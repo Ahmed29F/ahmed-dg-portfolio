@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUHAD (سُهاد) — Visual System &amp; Optical Motion Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Scheherazade+New:wght@500;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #261622;
+      --vault: #1A0E17;
+      --bone: #F4EFE8;
+      --stone: #EAE2D6;
+      --brass: #A88454;
+      --ink: #241520;
+      --muted: #614E5C;
+      --line: rgba(36, 21, 32, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--stone);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.5;
+    }
+    .board {
+      max-width: 1440px;
+      margin-inline: auto;
+      background: var(--bone);
+      border: 1px solid var(--brass);
+      padding: 24px 28px;
+      display: grid;
+      gap: 18px;
+    }
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-block-end: 1px solid var(--brass);
+      padding-block-end: 14px;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--brass);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Bodoni Moda", serif;
+      font-size: 2.15rem;
+      margin: 4px 0 0;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .panel {
+      background: #FAF7F2;
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+    .panel-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--brass);
+      margin-block: 0 12px;
+      text-transform: uppercase;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .swatch {
+      background: var(--bone);
+      border: 1px solid var(--line);
+      padding: 8px;
+    }
+    .swatch-chip {
+      height: 36px;
+      border: 1px solid var(--line);
+      margin-block-end: 6px;
+    }
+    .type-ar {
+      font-family: "Scheherazade New", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      direction: rtl;
+      text-align: start;
+      margin: 2px 0;
+    }
+    .type-en {
+      font-family: "Bodoni Moda", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+    .strip-9 {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .strip-9 img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    @media (max-width: 960px) {
+      .grid-3, .strip-9 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <header class="board-head">
+      <div>
+        <div class="mono">DESIGN SYSTEM BOARD // LANDING PROJECT 03 — CONCEPT PROJECT</div>
+        <h1>SUHAD (<span dir="rtl" style="font-family: 'Scheherazade New', serif;">سُهاد</span>)</h1>
+      </div>
+      <div class="mono">PALETTE: DEEP PLUM #261622 ↔ DESERT BONE #F4EFE8 · SMOKED GLASS · OXIDIZED BRASS</div>
+    </header>
+
+    <section class="grid-3">
+      <div class="panel">
+        <div class="panel-title">01 / Optical Plum &amp; Stone Color World</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#1A0E17;"></div>
+            <div class="mono">#1A0E17</div>
+            <small style="color:var(--muted)">Plum Vault</small>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#261622;"></div>
+            <div class="mono">#261622</div>
+            <small style="color:var(--muted)">Deep Plum</small>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#F4EFE8;"></div>
+            <div class="mono">#F4EFE8</div>
+            <small style="color:var(--muted)">Desert Bone</small>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#EAE2D6;"></div>
+            <div class="mono">#EAE2D6</div>
+            <small style="color:var(--muted)">Limestone</small>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#A88454;"></div>
+            <div class="mono">#A88454</div>
+            <small style="color:var(--muted)">Oxidized Brass</small>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:rgba(38,22,34,0.68);"></div>
+            <div class="mono">SMOKED</div>
+            <small style="color:var(--muted)">Glass Veil</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">02 / High-Contrast Editorial Typography</div>
+        <div class="type-ar">الضوء يعبر الزجاج قبل أن يبدأ العطر</div>
+        <p style="font-family:'Tajawal',sans-serif; direction:rtl; color:var(--muted); font-size:0.84rem; margin:0 0 8px;">
+          Scheherazade New 700 + Tajawal (Zero Arabesque Ornament)
+        </p>
+        <div class="type-en">Light moves through glass.</div>
+        <p style="color:var(--muted); font-size:0.8rem; margin:0;">
+          Bodoni Moda 700 + DM Sans + JetBrains Mono
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">03 / Optical &amp; Olfactory Signature</div>
+        <ul style="margin:0; padding-inline-start:18px; color:var(--muted); font-size:0.82rem;">
+          <li>Hero: 4-phase 0.0–3.0s smoked-glass veil &amp; diagonal caustic reveal</li>
+          <li>Chapters: Spatial Top → Heart → Base temperature shift + light refraction slider</li>
+          <li>Motion: Fluid optical curve cubic-bezier(0.25, 0.85, 0.35, 1)</li>
+          <li>Ethics: 100% brand-neutral unbranded bottle; fictional notes only</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">04 / Complete 9-Asset Canva-First Studio Collection (100% Consistent Unbranded Flacon)</div>
+      <div class="strip-9">
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/canva-suhad-seal.webp" alt="Canva geometric botanical seal" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/hero-bottle.webp" alt="Refractive hero bottle" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/glass-macro.webp" alt="Fluted glass macro" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/cap-detail.webp" alt="Travertine cap and brass collar" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/atmosphere-composition.webp" alt="Atmospheric caustic beam" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/ingredient-still-life.webp" alt="Botanical and resin still life" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/refraction-study.webp" alt="Optical caustic projection study" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/mobile-hero-bottle.webp" alt="Vertical mobile archway composition" style="object-position: center 78%;" />
+        <img src="../projects/landing-pages/luxury-arabic-fragrance-house/assets/images/wide-cinematic.webp" alt="Wide minimalist gallery composition" />
+      </div>
+    </section>
+  </div>
+</body>
+</html>

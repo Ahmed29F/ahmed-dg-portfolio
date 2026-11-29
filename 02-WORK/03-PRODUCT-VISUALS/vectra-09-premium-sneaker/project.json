@@ -1,0 +1,41 @@
+{
+  "id": "sneaker-vectra-09",
+  "slug": "vectra-09-premium-sneaker",
+  "title_ar": "فيكترا 09 — حذاء رياضي تقني نحتي",
+  "title_en": "VECTRA 09 — Sculptural Technical Runner",
+  "category": "Premium Sneaker",
+  "year": 2026,
+  "conceptProject": true,
+  "shortDescription_ar": "توجيه بصري وتصوير أحذية معاصر لحذاء فيكترا 09 (VECTRA 09) المفهومي، يجمع بين النعل النحتي المجزأ والشمواه الرملي والشبك التقني في بيئة خرسانية صناعية.",
+  "shortDescription_en": "Contemporary footwear art direction for VECTRA 09, an original sculptural runner uniting cantilevered sole architecture, raw sand suede, ballistic mesh, and industrial brutalist staging.",
+  "thumbnail": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/thumbnail/sneaker-thumbnail.webp",
+  "hero": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-hero.webp",
+  "presentationBoard": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/presentation/presentation-board.webp",
+  "gallery": [
+    "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-hero.webp",
+    "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-detail.webp",
+    "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-side.webp",
+    "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-campaign.webp"
+  ],
+  "services": [
+    "Footwear Art Direction",
+    "Material & Construction Macro",
+    "E-Commerce Hero Production",
+    "Campaign Staging",
+    "Brand Consistency QA"
+  ],
+  "tags": [
+    "sneaker",
+    "footwear",
+    "streetwear",
+    "industrial",
+    "brutalist",
+    "product-visuals",
+    "concept"
+  ],
+  "status": "completed",
+  "sourceType": "concept-project",
+  "siteCategory": "product-visuals",
+  "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker",
+  "featured": true
+}

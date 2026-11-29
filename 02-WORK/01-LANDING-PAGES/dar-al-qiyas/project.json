@@ -1,0 +1,97 @@
+{
+  "id": "lp-01",
+  "slug": "saudi-luxury-tailor",
+  "projectType": "landing-page",
+  "category": "WEB",
+  "industry": "Luxury Men's Tailoring",
+  "realOrConcept": "CONCEPT PROJECT",
+  "year": 2026,
+  "featured": false,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "completed",
+  "order": 1,
+  "tools": [
+    "Canva MCP",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Studio AI Photography",
+    "Pillow WebP"
+  ],
+  "platform": "Static Bilingual Web Experience",
+  "sourceUrl": "./projects/landing-pages/saudi-luxury-tailor/index.html",
+  "cover": "./optimized-assets/landing-pages/saudi-luxury-tailor/hero-desktop.webp",
+  "desktopAssets": [
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/hero-desktop.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/fullpage-desktop.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/detail-01.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/detail-02.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/detail-03.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/detail-04.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/hero-mobile.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/mobile-craft.webp"
+  ],
+  "galleryAssets": [
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/hero-atelier.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/fabric-wool-macro.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/fabric-serge-macro.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/fabric-summer-macro.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/craft-tools-detail.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/silhouette-editorial.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/atelier-lounge.webp",
+    "./optimized-assets/landing-pages/saudi-luxury-tailor/canva-brand-plate.webp"
+  ],
+  "videoAssets": [],
+  "designSystemAssets": [
+    "./design-systems/tailor-design-system.webp",
+    "./design-systems/saudi-luxury-tailor-board.html"
+  ],
+  "qaScore": {
+    "artDirection": 9.5,
+    "originality": 9.5,
+    "typography": 9.5,
+    "layout": 9.5,
+    "composition": 9.5,
+    "imageQuality": 9.5,
+    "mobileQuality": 9.5,
+    "storytelling": 9.5,
+    "portfolioValue": 10.0,
+    "commercialAppeal": 9.5
+  },
+  "title": {
+    "ar": "دار القياس — مشغل خياطة رجالية فاخرة",
+    "en": "Dar Al-Qiyas — Saudi Bespoke Tailoring Atelier"
+  },
+  "summary": {
+    "ar": "تجربة رقمية ثنائية اللغة لدار خياطة سعودية فاخرة تركز على خامات الصوف والحرير، دقة القص، وأناقة المجلس الخاص.",
+    "en": "Bilingual digital flagship for a Saudi bespoke menswear atelier highlighting wool-silk textiles, anatomical cut precision, and private lounge hospitality."
+  },
+  "creativeDirection": {
+    "ar": "صوف داكن بلون الأوبسيديان مع إضاءة نحاسية دافئة وتفاصيل حجر نجدي، وبنية تحريرية تبرز ملمس النسيج قبل الواجهة.",
+    "en": "Obsidian wool palette paired with warm atelier brass lighting, Najdi limestone warmth, and macro textile storytelling."
+  },
+  "scope": {
+    "ar": "مشروع تجريبي متكامل: الهوية المفاهيمية، نظام التصميم، التصوير الفني، التطوير المتجاوب ثنائي اللغة، ودراسة الحالة.",
+    "en": "End-to-end concept build: brand positioning, visual system board, studio art direction, bilingual responsive engineering, and Level 3 case study."
+  },
+  "challenge": {
+    "ar": "تحويل تجربة الخياطة الرجالية السعودية الفاخرة إلى صفحة ويب سينمائية متكاملة دون الوقوع في قوالب الأزياء المستهلكة.",
+    "en": "Translating tactile Saudi bespoke tailoring into a restrained cinematic web experience free of generic fashion e-commerce templates."
+  },
+  "solution": {
+    "ar": "تقسيم الصفحة إلى خمسة فصول بصرية متباينة مع مفتش أقمشة تفاعلي ومواصفات هندسية للقص ونظام حجز موعد خاص.",
+    "en": "Five non-repetitive editorial chapters anchored by an interactive cloth archive inspector, numbered craft dossier, and private fitting modal."
+  },
+  "alt": {
+    "ar": "واجهة سطح المكتب لمشروع دار القياس للخياطة الرجالية السعودية الفاخرة",
+    "en": "Desktop hero presentation for Dar Al-Qiyas Saudi bespoke tailoring concept landing page"
+  },
+  "notes": "CONCEPT PROJECT — Flagship Phase C benchmark.",
+  "canonicalPath": "02-WORK/01-LANDING-PAGES/dar-al-qiyas",
+  "sourceType": "concept-project",
+  "siteCategory": "web",
+  "hero": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png",
+  "thumbnail": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png"
+}

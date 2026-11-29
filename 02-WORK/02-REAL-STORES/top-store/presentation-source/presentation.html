@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر تــوب — عرض الأزياء الحقيقي | TOP Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1EA;
+      --surface: #FFFDF9;
+      --ink: #1D1A17;
+      --muted: #6C6358;
+      --gold: #9E7B4F;
+      --line: rgba(29, 26, 23, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      line-height: 1.7;
+      padding: clamp(18px, 3vw, 36px);
+    }
+    .board {
+      max-width: 1400px;
+      margin-inline: auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: clamp(22px, 3vw, 38px);
+      display: grid;
+      gap: 24px;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-block-end: 1px solid var(--line);
+      padding-block-end: 18px;
+    }
+    .bidi-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    h1 {
+      font-family: "Amiri", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 6px 0 4px;
+      line-height: 1.15;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0;
+      max-width: 58ch;
+    }
+    .badge {
+      border: 1px solid rgba(158, 123, 79, 0.45);
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(158, 123, 79, 0.08);
+    }
+    .lookbook-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .col {
+      display: grid;
+      gap: 18px;
+    }
+    .frame {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .frame-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-block-end: 1px solid var(--line);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 18px;
+    }
+    .meta-cell span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .meta-cell strong {
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    @media (max-width: 960px) {
+      .lookbook-split, .meta-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <article class="board">
+    <header class="head">
+      <div>
+        <div class="mono">REAL PROJECT // STORES — TOP STORE (VELVETS.STYLE)</div>
+        <h1>متجر تــوب — عرض أزياء وتشكيلات موسمية</h1>
+        <p class="sub">توثيق للمتجر الحي للأزياء والفساتين على نطاق velvets.style، يعرض واجهة الهيرو وشبكة التصاميم الرباعية وتجربة الجوال الثنائية.</p>
+      </div>
+      <div class="badge mono">WOOCOMMERCE FASHION STORE // LIVE CAPTURE</div>
+    </header>
+
+    <section class="lookbook-split">
+      <div class="col">
+        <div class="frame">
+          <div class="frame-bar">
+            <span>الشبكة الثنائية على الجوال (<span class="bidi-ltr">390×844</span>)</span>
+            <span class="mono">MOBILE 390PX</span>
+          </div>
+          <img src="../../../optimized-assets/ecommerce-stores/top-store/mobile-products-grid.webp" alt="بطاقات الفساتين على جوال متجر توب" />
+        </div>
+        <div class="frame">
+          <div class="frame-bar">
+            <span>تشكيلات الجوال (<span class="bidi-ltr">390×844</span>)</span>
+            <span class="mono">COLLECTIONS MOBILE</span>
+          </div>
+          <img src="../../../optimized-assets/ecommerce-stores/top-store/mobile-collections.webp" alt="تشكيلات متجر توب على الجوال" />
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="frame">
+          <div class="frame-bar">
+            <span>تصاميم الموسم الجديد — شبكة ٤ أعمدة (<span class="bidi-ltr">1440×900</span>)</span>
+            <span class="mono">DESKTOP SEASON GRID</span>
+          </div>
+          <img src="../../../optimized-assets/ecommerce-stores/top-store/desktop-products-grid.webp" alt="شبكة منتجات الموسم الجديد في متجر توب" />
+        </div>
+        <div class="frame">
+          <div class="frame-bar">
+            <span>أناقة تناسب كل ذوق — التشكيلات المختارة</span>
+            <span class="mono">EDITORIAL COLLECTIONS</span>
+          </div>
+          <img src="../../../optimized-assets/ecommerce-stores/top-store/desktop-collections.webp" alt="تشكيلات متجر توب للأزياء" />
+        </div>
+      </div>
+    </section>
+
+    <footer class="meta-strip">
+      <div class="meta-cell">
+        <span>التصنيف</span>
+        <strong>REAL PROJECT (مشروع حقيقي)</strong>
+      </div>
+      <div class="meta-cell">
+        <span>المنصة الموثقة</span>
+        <strong class="mono">WordPress + WooCommerce + Elementor</strong>
+      </div>
+      <div class="meta-cell">
+        <span>الرابط الدائم</span>
+        <strong class="mono">https://velvets.style/</strong>
+      </div>
+      <div class="meta-cell">
+        <span>نطاق العرض</span>
+        <strong>استعراض التشكيلات وشبكات المنتجات عبر سطح المكتب والجوال.</strong>
+      </div>
+    </footer>
+  </article>
+</body>
+</html>

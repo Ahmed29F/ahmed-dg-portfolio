@@ -1,0 +1,165 @@
+---
+import { getCopy } from '../lib/i18n';
+import {
+  ALL_PROJECTS,
+  getCategoryMeta,
+  getProjectLiveDemoRel,
+  getUncroppedPreviewImage,
+  SITE_CONTENT,
+} from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const total = ALL_PROJECTS.length;
+---
+
+<section class="band work-archive-band">
+  <div class="archive-bg-scene" aria-hidden="true">
+    <span class="archive-orb archive-orb--iris"></span>
+    <span class="archive-orb archive-orb--emerald"></span>
+    <span class="archive-orb archive-orb--gold"></span>
+  </div>
+  <div class="container">
+    <div class="band-head">
+      <div class="band-meta-row">
+        <span class="eyebrow-mono bidi-ltr">{copy.workPage.indexCode}</span>
+        <span class="eyebrow-mono" style="color:var(--text-muted);">{locale === 'ar' ? `${total} عملاً` : `${total} WORKS`}</span>
+      </div>
+      <h1 class="band-title">{copy.workPage.title}</h1>
+      <p class="band-subtitle">{copy.workPage.subtitle}</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label={locale === 'ar' ? 'تصفية الأعمال' : 'Filter projects'}>
+      <button type="button" class="filter-btn" data-filter-cat="all" aria-pressed="true">
+        <span>{copy.workPage.allFilter}</span>
+        <span class="filter-count bidi-ltr">{String(total).padStart(2, '0')}</span>
+      </button>
+
+      {SITE_CONTENT.categories.map((cat) => {
+        const count = SITE_CONTENT.counts.byCategory[cat.id] || 0;
+        const label = locale === 'ar' ? cat.title_ar : cat.title_en;
+        return (
+          <button type="button" class="filter-btn" data-filter-cat={cat.id} aria-pressed="false">
+            <span>{label}</span>
+            <span class="filter-count bidi-ltr">{String(count).padStart(2, '0')}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="work-status-row" aria-live="polite">
+      <span>
+        {copy.workPage.showingPrefix}{' '}
+        <strong class="bidi-ltr" data-work-visible-count>{total}</strong>{' '}
+        {copy.workPage.showingSuffix}
+      </span>
+      <span style="color:var(--text-muted);font-weight:600;">
+        {locale === 'ar' ? 'الأرشيف الكامل المعتمد' : 'CANONICAL ARCHIVE'}
+      </span>
+    </div>
+
+    <div class="work-grid">
+      {ALL_PROJECTS.map((project) => {
+        const catMeta = getCategoryMeta(project.siteCategory);
+        const catLabel = catMeta ? (locale === 'ar' ? catMeta.title_ar : catMeta.title_en) : project.siteCategory;
+        const idxStr = String(project.index).padStart(2, '0');
+        const imgAsset = getUncroppedPreviewImage(project);
+        const isPortrait = imgAsset.height > imgAsset.width;
+        const caseStudyHref = localeHref(locale, `work/${project.slug}/`);
+        const liveDemoRel = getProjectLiveDemoRel(project);
+        const liveDemoHref = liveDemoRel ? `${withBase(liveDemoRel)}?lang=${locale}` : '';
+        return (
+          <article
+            class="work-card"
+            data-work-card
+            data-card-glow
+            data-work-cat={project.siteCategory}
+            style={`--card-rgb:${project.atmosphere.rgb}; --card-accent:${project.atmosphere.accent};`}
+          >
+            <a class="spread-link" href={caseStudyHref}>
+              <div class={`work-card-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+                <img
+                  src={withBase(imgAsset.out_rel)}
+                  alt={project.alt[locale]}
+                  width={imgAsset.width}
+                  height={imgAsset.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {project.siteCategory === 'web' && (
+                  <span class="live-site-badge">
+                    <span class="hero-live-dot" aria-hidden="true"></span>
+                    <span>{locale === 'ar' ? 'موقع تفاعلي حي' : 'LIVE SITE'}</span>
+                  </span>
+                )}
+              </div>
+
+              <div class="work-card-body">
+                <h2 class="work-card-title">{project.title[locale]}</h2>
+
+                <div class="work-card-meta">
+                  <span class="work-card-meta-cat">{catLabel}</span>
+                  <span class={`classification-pill ${project.isConcept ? '' : 'is-real'}`}>
+                    {project.classification[locale]}
+                  </span>
+                  <span class="bidi-ltr" style="color:var(--accent-primary);">
+                    {idxStr}
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            {liveDemoHref && (
+              <div class="work-card-actions">
+                <a
+                  class="card-live-btn card-live-btn--primary"
+                  href={liveDemoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-card-live-launch
+                >
+                  <span class="hero-live-dot" aria-hidden="true"></span>
+                  <span>{copy.detail.liveInspectBtn}</span>
+                  <span class="bidi-ltr">↗</span>
+                </a>
+                <a
+                  class="card-live-btn card-live-btn--ghost"
+                  href={`${caseStudyHref}#live-inspector`}
+                  data-card-live-device
+                >
+                  <span>{copy.detail.liveDeviceBtn}</span>
+                </a>
+              </div>
+            )}
+
+            {!liveDemoHref && project.liveUrl && (
+              <div class="work-card-actions">
+                <a
+                  class="card-live-btn card-live-btn--store"
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{copy.detail.liveStoreBtn}</span>
+                  <span class="bidi-ltr">↗</span>
+                </a>
+                <a class="card-live-btn card-live-btn--ghost" href={caseStudyHref}>
+                  <span>{copy.selected.openProject}</span>
+                </a>
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="band-subtitle" data-work-empty hidden style="margin-block-start:24px;">
+      {copy.workPage.emptyState}
+    </p>
+  </div>
+</section>

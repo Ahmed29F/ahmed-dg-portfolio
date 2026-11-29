@@ -1,0 +1,110 @@
+---
+import { getCopy } from '../lib/i18n';
+import { getCategoryLeadImage, SITE_CONTENT } from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const categories = SITE_CONTENT.categories;
+
+const worldColors: Record<string, { rgb: string; accent: string }> = {
+  web: { rgb: '157, 122, 255', accent: '#9D7AFF' },
+  stores: { rgb: '212, 175, 122', accent: '#D4AF7A' },
+  'product-visuals': { rgb: '45, 212, 191', accent: '#2DD4BF' },
+  advertising: { rgb: '224, 122, 72', accent: '#E07A48' },
+  motion: { rgb: '56, 189, 248', accent: '#38BDF8' },
+};
+---
+
+<section
+  id="worlds"
+  class="tome-track"
+  data-chapter-section
+  data-chapter-label={locale === 'ar' ? '03 // كتاب التخصصات 3D' : '03 // 3D PAGE-FLIP TOME'}
+  data-flip-tome
+>
+  <div class="tome-sticky">
+    <div class="worlds-bg-scene" aria-hidden="true">
+      <span class="worlds-orb worlds-orb--emerald"></span>
+      <span class="worlds-orb worlds-orb--sapphire"></span>
+      <span class="worlds-ring"></span>
+    </div>
+    <div class="tome-ambient-glow" aria-hidden="true"></div>
+    <div class="container band-meta-row">
+      <span class="eyebrow-mono">
+        <span class="bidi-ltr">03 //</span>{' '}
+        <span>{locale === 'ar' ? 'تقليب الصفحات ثلاثي الأبعاد' : '3D PAGE-FLIPPING MONOGRAPH'}</span>
+      </span>
+      <span class="eyebrow-mono bidi-ltr" data-flip-counter>01 / 0{categories.length}</span>
+    </div>
+
+    <div class="container tome-deck" data-flip-deck>
+      {categories.map((cat, idx) => {
+        const title = locale === 'ar' ? cat.title_ar : cat.title_en;
+        const count = String(SITE_CONTENT.counts.byCategory[cat.id] || 0).padStart(2, '0');
+        const img = getCategoryLeadImage(cat.id);
+        const isPortrait = img.height > img.width;
+        const href = `${localeHref(locale, 'work/')}?category=${cat.id}`;
+        const wColor = worldColors[cat.id] || worldColors.web;
+        return (
+          <article
+            class="tome-page"
+            data-flip-page
+            data-card-glow
+            style={`z-index:${categories.length - idx}; --world-rgb:${wColor.rgb}; --world-accent:${wColor.accent};`}
+          >
+            <div class="tome-spine-notches" aria-hidden="true"></div>
+            <div class="tome-page-copy">
+              <span class="eyebrow-mono">
+                {locale === 'ar' ? `المسار 0${idx + 1} · ${count} أعمال` : `DISCIPLINE 0${idx + 1} · ${count} WORKS`}
+              </span>
+              <h2 class="tome-page-title">{title}</h2>
+              <p class="tome-page-desc">{copy.worlds.descriptors[cat.id]}</p>
+              <div>
+                <a class="btn-primary mobile-full-cta" href={href}>
+                  <span>{copy.worlds.exploreWorld}</span>
+                  <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class={`tome-page-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+              <img
+                src={withBase(img.out_rel)}
+                alt={title}
+                width={img.width}
+                height={img.height}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="container tome-footer-hud">
+      <div class="tome-pills" role="group" aria-label={locale === 'ar' ? 'اختيار التخصص' : 'Select discipline'}>
+        {categories.map((_, idx) => (
+          <button
+            type="button"
+            class="tome-pill-btn bidi-ltr"
+            data-flip-pill={String(idx)}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            0{idx + 1}
+          </button>
+        ))}
+      </div>
+      <a class="btn-outline btn-compact tome-all-link" href={localeHref(locale, 'work/')}>
+        <span>{locale === 'ar' ? 'كل الأعمال (27) ↗' : 'All 27 ↗'}</span>
+      </a>
+    </div>
+  </div>
+</section>

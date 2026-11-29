@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar" data-roast="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وَقْد — محمصة قهوة مختصة | مشروع تصوّري</title>
+  <meta name="description" content="تجربة رقمية تصوّرية لمحمصة قهوة مختصة (وَقْد) تتتبع منحنى التحميص من الحبة الخضراء حتى استخلاص الكريمة في الفخار الداكن." />
+
+  <script>
+    (function () {
+      var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+      var p = new URLSearchParams(window.location.search);
+      var saved = '';
+      try { saved = localStorage.getItem('waqd_coffee_lang') || ''; } catch (e) {}
+      var lang = (p.get('lang') || saved || document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+      if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = RTL[lang] ? 'rtl' : 'ltr';
+      root.setAttribute('data-lang', lang);
+      if (p.get('capture') === 'stitch') {
+        root.setAttribute('data-capture', 'stitch');
+        root.classList.add('hero-steam', 'hero-title-in', 'intro-done');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <!-- Scroll-Linked Thermal Progress & Continuous Extraction Conduit -->
+  <div class="thermal-progress-track" aria-hidden="true">
+    <div class="thermal-progress-fill" id="thermalProgressBar"></div>
+  </div>
+  <div class="extraction-conduit" aria-hidden="true">
+    <div class="extraction-conduit-stream" id="extractionConduit"></div>
+  </div>
+
+  <!-- Minimal Corner Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#act-hero" class="brand-lockup" aria-label="وَقْد">
+        <img
+          src="./assets/images/canva-waqd-mark.webp"
+          alt="شعار وَقد التوضيحي"
+          class="brand-emblem-img"
+          width="36"
+          height="36"
+        />
+        <span class="brand-text-group">
+          <span class="brand-wordmark" data-i18n="brand.name">وَقْد</span>
+          <span class="brand-sub" data-i18n="brand.tag">مشروع تصوّري · تحميص واستخلاص</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header-ghost bidi-ltr" id="langToggle" aria-label="Switch to English">
+          <span id="langToggleLabel">EN</span>
+        </button>
+        <button type="button" class="btn-header-copper" data-open-modal="tastingModal" data-i18n="nav.tastingBtn">
+          منضدة التذوّق
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Vertical Phase Rail (Hidden on <= 900px and ?capture=stitch) -->
+  <nav class="phase-rail" id="phaseRail" aria-label="مراحل الرحلة الحرارية">
+    <a href="#act-hero" class="phase-dot is-active" data-phase="act-hero">
+      <span class="bidi-ltr">01</span>
+      <span class="phase-tooltip" data-i18n="nav.hero">الصبّة الأولى</span>
+    </a>
+    <a href="#act-roast" class="phase-dot" data-phase="act-roast">
+      <span class="bidi-ltr">02</span>
+      <span class="phase-tooltip" data-i18n="nav.roast">منحنى التحميص</span>
+    </a>
+    <a href="#act-extraction" class="phase-dot" data-phase="act-extraction">
+      <span class="bidi-ltr">03</span>
+      <span class="phase-tooltip" data-i18n="nav.extraction">معايرة الاستخلاص</span>
+    </a>
+    <a href="#act-material" class="phase-dot" data-phase="act-material">
+      <span class="bidi-ltr">04</span>
+      <span class="phase-tooltip" data-i18n="nav.material">الخزف والإصدارات</span>
+    </a>
+    <a href="#act-ritual" class="phase-dot" data-phase="act-ritual">
+      <span class="bidi-ltr">05</span>
+      <span class="phase-tooltip" data-i18n="nav.ritual">طقوس الصباح</span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- ACT 1: CHARCOAL MACRO CREMA & RISING STEAM HERO -->
+    <section id="act-hero" class="hero-chamber">
+      <div class="ember-glow" id="emberGlow" aria-hidden="true"></div>
+      <div class="steam-veil" aria-hidden="true"></div>
+
+      <div class="container hero-split-grid">
+        <div class="hero-copy-col">
+          <div class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">مشروع تصوّري · التحميص كحرارة واستخلاص</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero.title">قبل ما يبدأ الصبّ… تبدأ الحرارة تحكي.</h1>
+          <p class="hero-lead" data-i18n="hero.subtitle">
+            دراسة حسّية لحركة القهوة من حبة خضراء باردة لين خيط كريمة ذهبية نازل في فخار أسود مطفّى. بدون مبالغة؛ بس حرارة مضبوطة، معدن، وبخار.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#act-roast" class="btn-tamper" data-i18n="hero.ctaPrimary">ادخل منحنى التحميص</a>
+            <button type="button" class="btn-stone-outline" data-open-modal="tastingModal" data-i18n="hero.ctaSecondary">
+              جرّب دعوة التذوّق
+            </button>
+          </div>
+
+          <div class="hero-telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-key" data-i18n="hero.stat1Label">مسار التحميص التصوّري</span>
+              <span class="telemetry-val bidi-ltr">165°C -> 209°C</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-key" data-i18n="hero.stat2Label">ضغط المعايرة الافتراضي</span>
+              <span class="telemetry-val bidi-ltr">9 BAR / 1:2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-col">
+          <div class="hero-vessel-frame" id="heroVesselFrame">
+            <div class="extraction-line-drop" aria-hidden="true"></div>
+            <picture>
+              <source media="(max-width: 640px)" srcset="./assets/images/mobile-vertical-hero.webp" />
+              <img
+                src="./assets/images/hero-espresso-pour.webp"
+                alt="استخلاص إسبريسو بكريمة ذهبية متداخلة ينزل في كوب فخاري أسود مطفّى بحافة تراكوتا خام"
+                data-alt-ar="استخلاص إسبريسو بكريمة ذهبية متداخلة ينزل في كوب فخاري أسود مطفّى بحافة تراكوتا خام"
+                data-alt-en="Brushed steel naked portafilter pulling golden tiger-striped crema into a matte charcoal stoneware cup"
+                width="896"
+                height="1200"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: INTERACTIVE ROAST CURVE CHAMBER (GREEN #172A24 -> CHARCOAL #191412) -->
+    <section id="act-roast" class="roast-section" data-roast="green">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <div class="section-kicker bidi-ltr">02 // ROAST CURVE · GREEN TO DEVELOPMENT</div>
+            <h2 class="section-heading" data-i18n="roast.title">منحنى التحميص: كيف يتحوّل الأخضر لقوام داكن</h2>
+          </div>
+          <p class="section-desc" data-i18n="roast.lead">
+            تنقّل بين مراحل الحمصة التصوّرية الأربع لتشوف تغيّر الحرارة، لون الحبة، والمنحنى الحراري لحظة بلحظة.
+          </p>
+        </div>
+
+        <div class="roast-chips" id="roastChips" role="tablist" aria-label="مراحل التحميص">
+          <!-- Populated dynamically from catalog.json -->
+        </div>
+
+        <div class="roast-stage-grid">
+          <div class="roast-visual-column">
+            <div class="roast-photo-box">
+              <img
+                id="roastStageImg"
+                src="./assets/images/green-bean-macro.webp"
+                alt="حبوب قهوة خضراء غير محمّصة على حجر داكن"
+                width="1200"
+                height="896"
+              />
+              <div class="roast-badge-bar">
+                <span class="bidi-ltr" id="roastTempBadge">165°C ~ DEMO</span>
+                <span class="bidi-ltr" id="roastTimeBadge">01:40</span>
+              </div>
+            </div>
+          </div>
+
+          <article class="roast-dossier" aria-live="polite">
+            <div class="dossier-eyebrow" id="roastPhaseLabel">بداية التحوّل · الحبة الخضراء (عرض تصوّري)</div>
+            <h3 class="dossier-title" id="roastStageTitle">برودة البذرة قبل ما تلمس النار</h3>
+            <p class="dossier-copy" id="roastStageCopy">
+              هنا الحبة محتفظة بكامل رطوبتها وكثافتها العشبية. ما فيه كراميل ولا دخان؛ مجرد بداية صافية تنتظر أول دفقة حرارة جافة.
+            </p>
+            <div class="note-pills-row" id="roastNotesRow">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="roast-curve-svg-wrap">
+              <svg viewBox="0 0 480 236" class="roast-curve-svg" direction="ltr" fill="none" role="img" aria-label="مخطط منحنى التحميص التصوّري">
+                <line x1="24" y1="204" x2="456" y2="204" stroke="rgba(247,245,240,0.18)" stroke-width="1" />
+                <line x1="24" y1="36" x2="24" y2="204" stroke="rgba(247,245,240,0.18)" stroke-width="1" />
+                <path
+                  id="roastCurvePath"
+                  d="M 24 198 C 90 198, 160 192, 230 164 C 310 132, 390 105, 456 88"
+                  stroke="#D98A3C"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <circle id="roastMarkerHalo" cx="68" cy="190" r="14" fill="rgba(196, 92, 38, 0.28)" />
+                <circle id="roastMarkerDot" cx="68" cy="190" r="5.5" fill="#F7F5F0" stroke="#C45C26" stroke-width="2.5" />
+                <text id="roastSvgLabel" x="456" y="24" text-anchor="end" fill="rgba(247,245,240,0.72)" font-family="Space Mono, monospace" font-size="11">
+                  منحنى الحرارة التصوّري · DEMO
+                </text>
+                <text id="roastSvgAxis" x="24" y="224" text-anchor="start" fill="rgba(217,138,60,0.9)" font-family="Space Mono, monospace" font-size="11">
+                  المرحلة 01
+                </text>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: EXTRACTION RITUAL & BREW CALIBRATION BENCH (WARM STONE WHITE #F7F5F0) -->
+    <section id="act-extraction" class="extraction-section">
+      <div class="container">
+        <div class="section-head-split dark-ink">
+          <div>
+            <div class="section-kicker copper-kicker bidi-ltr">03 // EXTRACTION RITUAL &amp; BREW CALIBRATION</div>
+            <h2 class="section-heading" data-i18n="extraction.title">الاستخلاص: توازن الضغط مع الوقت</h2>
+          </div>
+          <p class="section-desc muted-ink" data-i18n="extraction.lead">
+            اختر طريقة التحضير لتعاين كيف تتبدّل كثافة التدفق ونسبة العائد داخل الكوب الواحد في هذه التجربة التصوّرية.
+          </p>
+        </div>
+
+        <div class="brew-bench-grid">
+          <div class="brew-controls-panel">
+            <div class="brew-mode-tabs" id="brewTabs" role="tablist" aria-label="أنماط التحضير">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="brew-metrics-row">
+              <div class="brew-metric-box">
+                <span class="metric-label" data-i18n="extraction.ratioLbl">النسبة (تصوّري)</span>
+                <span class="metric-value bidi-ltr" id="brewRatioVal">1:2 DEMO</span>
+              </div>
+              <div class="brew-metric-box">
+                <span class="metric-label" data-i18n="extraction.pressLbl">الضغط</span>
+                <span class="metric-value bidi-ltr" id="brewPressVal">9 BAR DEMO</span>
+              </div>
+              <div class="brew-metric-box">
+                <span class="metric-label" data-i18n="extraction.timeLbl">الزمن</span>
+                <span class="metric-value bidi-ltr" id="brewTimeVal">28s DEMO</span>
+              </div>
+            </div>
+
+            <div class="brew-flow-svg-box">
+              <svg viewBox="0 0 460 220" class="brew-flow-svg" direction="ltr" fill="none" role="img" aria-label="مخطط انسياب القهوة">
+                <path
+                  d="M 20 110 L 440 110"
+                  stroke="rgba(25,20,18,0.10)"
+                  stroke-dasharray="4 6"
+                  stroke-width="1"
+                />
+                <path
+                  id="brewFlowPath"
+                  d="M 20 38 C 130 38, 175 120, 230 165 C 285 205, 360 198, 440 202"
+                  stroke="#A74818"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <text id="brewSvgTag" x="440" y="24" text-anchor="end" fill="#574E49" font-family="Space Mono, monospace" font-size="11">
+                  تدفق الاستخلاص · DEMO
+                </text>
+              </svg>
+            </div>
+
+            <div class="brew-dossier" aria-live="polite">
+              <h3 class="dossier-title dark-title" id="brewTitle">ضغط مركّز يطلع الكريمة على أصولها</h3>
+              <p class="dossier-copy muted-ink" id="brewCopy">
+                استخلاص قصير وكثيف ينزل بخيط عسلي متماسك، يركّز الكاكاو والكرمل في رشفة ثقيلة وموزونة داخل الفخار الداكن.
+              </p>
+              <div class="brew-meters">
+                <div class="meter-item">
+                  <div class="meter-head">
+                    <span data-i18n="extraction.bodyMeter">القوام (تصوّري)</span>
+                    <span class="bidi-ltr" id="bodyPct">92%</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" id="bodyFill"></div></div>
+                </div>
+                <div class="meter-item">
+                  <div class="meter-head">
+                    <span data-i18n="extraction.clarityMeter">الصفاء (تصوّري)</span>
+                    <span class="bidi-ltr" id="clarityPct">64%</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" id="clarityFill"></div></div>
+                </div>
+                <div class="meter-item">
+                  <div class="meter-head">
+                    <span data-i18n="extraction.sweetMeter">الحلاوة (تصوّري)</span>
+                    <span class="bidi-ltr" id="sweetPct">86%</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" id="sweetFill"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brew-photo-col">
+            <img
+              id="brewPhoto"
+              src="./assets/images/extraction-closeup.webp"
+              alt="استخلاص إسبريسو بكريمة ذهبية متداخلة من بورتافلتر مكشوف في كوب سيراميك داكن"
+              width="1200"
+              height="896"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: CERAMIC MATERIALITY & CONCEPT ROAST RELEASES (RAW PAPER #EFECE4) -->
+    <section id="act-material" class="material-section">
+      <div class="container">
+        <div class="section-head-split dark-ink">
+          <div>
+            <div class="section-kicker copper-kicker bidi-ltr">04 // STONEWARE MATERIALITY &amp; CONCEPT RELEASES</div>
+            <h2 class="section-heading" data-i18n="material.title">حِرفة الفخار الداكن وحمصات وَقد التصوّرية</h2>
+          </div>
+          <p class="section-desc muted-ink" data-i18n="material.lead">
+            خامات ملموسة تحفظ حرارة الكوب بدون تكلف: طين فخاري خام القاعدة، فلتر ورقي غير مبيّض، وثلاث قراءات تحميص مفاهيمية.
+          </p>
+        </div>
+
+        <div class="material-dual-layout">
+          <div class="craft-plates-pair">
+            <figure class="craft-plate">
+              <div class="craft-img-wrap">
+                <img
+                  src="./assets/images/steam-cup-atmosphere.webp"
+                  alt="كوب فخار داكن بحافة طين خام تتصاعد منه خيوط بخار في ضوء الصباح على حجر فاتح"
+                  data-alt-ar="كوب فخار داكن بحافة طين خام تتصاعد منه خيوط بخار في ضوء الصباح على حجر فاتح"
+                  data-alt-en="Matte charcoal ceramic cup with raw foot ring steaming through morning light on honed limestone"
+                  width="1200"
+                  height="896"
+                />
+              </div>
+              <figcaption class="craft-caption">
+                <span class="bidi-ltr">MATERIAL // 01</span>
+                <strong data-i18n="material.plate1Title">ثبات الحرارة والبخار</strong>
+                <span data-i18n="material.plate1Desc">سماكة الفخار تحفظ دفء القهوة وتوجّه البخار الصاعد بهدوء.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="craft-plate">
+              <div class="craft-img-wrap">
+                <img
+                  src="./assets/images/ceramic-cup-detail.webp"
+                  alt="ملمس الفخار الداكن مع قاعدة تراكوتا غير مطلية وبجانبها فلتر ترشيح ورقي غير مبيّض"
+                  data-alt-ar="ملمس الفخار الداكن مع قاعدة تراكوتا غير مطلية وبجانبها فلتر ترشيح ورقي غير مبيّض"
+                  data-alt-en="Close-up of unglazed terracotta cup base beside unbleached paper coffee filter edge"
+                  width="1200"
+                  height="896"
+                />
+              </div>
+              <figcaption class="craft-caption">
+                <span class="bidi-ltr">MATERIAL // 02</span>
+                <strong data-i18n="material.plate2Title">حجر مسامي وورق طبيعي</strong>
+                <span data-i18n="material.plate2Desc">التقاء الفخار الخام مع ملمس الورق غير المبيّض في ضوء الصباح.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="releases-inspector">
+            <div class="release-tabs" id="releaseTabs" role="tablist" aria-label="إصدارات وَقد التصوّرية">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="release-detail-card">
+              <div class="release-media-thumb">
+                <img
+                  id="releaseImg"
+                  src="./assets/images/roasted-bean-macro.webp"
+                  alt="حبوب وَقد الأولى بحمصة متوسطة داكنة مطفّية فوق حجر أسود"
+                  width="1200"
+                  height="896"
+                />
+              </div>
+              <div class="release-meta-body">
+                <div class="release-tag" id="releaseTag">إصدار تصوّري · قوام ممتلئ</div>
+                <h3 class="release-title" id="releaseTitle">وَقْد ٠١ — حمصة الإسبريسو</h3>
+                <p class="release-summary" id="releaseSummary">
+                  حمص تصوّري موجّه للضغط العالي؛ كاكاو داكن، كرمل، ونهاية لوزية دافئة متماسكة في الكوب المفرد أو مع الحليب.
+                </p>
+                <div class="note-pills-row" id="releasePills">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: MORNING RITUAL TASTING BAR & CLOSING INVITATION -->
+    <section id="act-ritual" class="ritual-section">
+      <div class="container">
+        <div class="ritual-banner-card">
+          <div class="ritual-copy-pane">
+            <div class="section-kicker bidi-ltr">05 // MORNING TASTING BAR · CONCEPT</div>
+            <h2 class="ritual-heading" data-i18n="ritual.title">كوب الصباح ما يحتاج ضجة؛ يحتاج حرارة موزونة.</h2>
+            <p class="ritual-lead" data-i18n="ritual.lead">
+              جرّب نموذج الدعوة التفاعلية لمنضدة تذوّق «وَقْد» وحدّد أسلوبك المفضّل لمعاينة رحلة الاختيار في هذه التجربة التصوّرية.
+            </p>
+            <div>
+              <button type="button" class="btn-tamper" data-open-modal="tastingModal" data-i18n="ritual.cta">
+                احجز تجربة منضدة التذوّق (عرض تجريبي)
+              </button>
+            </div>
+          </div>
+
+          <div class="ritual-image-pane">
+            <img
+              src="./assets/images/wide-cinematic-ritual.webp"
+              alt="منضدة تذوّق قهوة مختصة بإبريق معدني مصقول وأداة ترشيح وفنجان فخار داكن في ضوء الصباح"
+              data-alt-ar="منضدة تذوّق قهوة مختصة بإبريق معدني مصقول وأداة ترشيح وفنجان فخار داكن في ضوء الصباح"
+              data-alt-en="Architectural morning coffee bar counter displaying brushed steel gooseneck kettle, pour-over server, and ceramic cup"
+              width="1376"
+              height="768"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-note">
+          <strong data-i18n="brand.name">وَقْد</strong>
+          <span> — </span>
+          <span data-i18n="footer.desc">محمصة قهوة مختصة وتجربة استخلاص رقمية</span>
+        </div>
+
+        <div class="footer-seal-pill">
+          <img
+            src="./assets/images/canva-waqd-mark.webp"
+            alt="شعار وَقد في التذييل"
+            class="footer-seal-img"
+            width="34"
+            height="34"
+          />
+          <span class="bidi-ltr">LP-04 // CONCEPT PROJECT</span>
+          <span data-i18n="footer.conceptTag">مشروع تصوّري غير تجاري</span>
+        </div>
+      </div>
+
+      <p class="footer-provenance" data-i18n="footer.provenance">
+        تنويه: جميع منحنيات التحميص، درجات الحرارة، نسب التحضير، ونكهات التذوّق المعروضة هي بيانات افتراضية تصوّرية لأغراض عرض البورتفوليو فقط، ولا تمثّل محمصة قائمة أو ادعاءات منشأ ومزارع أو تقييمات SCA حقيقية.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Closed-by-Default Concept Tasting Bar Modal -->
+  <div class="tasting-modal" id="tastingModal" role="dialog" aria-modal="true" aria-labelledby="tastingModalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-heading" id="tastingModalTitle" data-i18n="modal.title">منضدة التذوّق — معاينة تصوّرية</h2>
+          <p class="modal-sub" data-i18n="modal.subtitle">نموذج تجريبي لاستعراض تجربة اختيار أسلوب التحضير.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" data-close-modal aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="tastingForm" class="tasting-form" novalidate>
+        <div class="field-group">
+          <label for="guestName" data-i18n="modal.nameLbl">الاسم</label>
+          <input id="guestName" type="text" required data-placeholder-ar="مثال: فهد العتيبي" data-placeholder-en="e.g. Jordan Rivera" placeholder="مثال: فهد العتيبي" />
+        </div>
+
+        <div class="field-group">
+          <label for="guestEmail" data-i18n="modal.emailLbl">البريد الإلكتروني</label>
+          <input id="guestEmail" type="email" required placeholder="name@example.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="brewChoice" data-i18n="modal.releaseLbl">الإصدار التصوّري المفضّل</label>
+          <select id="brewChoice">
+            <option value="waqd-espresso" data-i18n="modal.opt1">وَقْد ٠١ — حمصة الإسبريسو</option>
+            <option value="waqd-filter" data-i18n="modal.opt2">وَقْد ٠٢ — حمصة الترشيح</option>
+            <option value="waqd-seasonal" data-i18n="modal.opt3">وَقْد ٠٣ — مفهوم موسمي هادئ</option>
+          </select>
+        </div>
+
+        <div class="modal-feedback" id="modalFeedback" hidden></div>
+
+        <button type="submit" class="btn-tamper modal-submit-btn" data-i18n="modal.submit">
+          معاينة تأكيد الطلب التجريبي
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

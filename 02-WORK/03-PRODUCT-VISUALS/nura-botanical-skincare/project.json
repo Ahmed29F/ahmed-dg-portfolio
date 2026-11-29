@@ -1,0 +1,41 @@
+{
+  "id": "skincare-nura",
+  "slug": "nura-botanical-skincare",
+  "title_ar": "نورا — سيروم نباتي للعناية بالبشرة",
+  "title_en": "NURA — Botanical Barrier Serum",
+  "category": "Premium Skincare",
+  "year": 2026,
+  "conceptProject": true,
+  "shortDescription_ar": "توجيه بصري هادئ لمستحضرات العناية الفاخرة لسيروم نورا (NURA) المفهومي، يرتكز على شفافية الزجاج المصنفر بلون الميرمية والسيراميك غير المصقول وضوء الصباح الطبيعي.",
+  "shortDescription_en": "Refined cosmetic visual direction for NURA, a conceptual botanical serum built around frosted celadon translucency, unglazed ceramic staging, and quiet morning shadow play.",
+  "thumbnail": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/thumbnail/skincare-thumbnail.webp",
+  "hero": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-hero.webp",
+  "presentationBoard": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/presentation/presentation-board.webp",
+  "gallery": [
+    "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-hero.webp",
+    "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-detail.webp",
+    "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-texture.webp",
+    "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-campaign.webp"
+  ],
+  "services": [
+    "Beauty & Skincare Art Direction",
+    "Packaging Visualization",
+    "Texture & Formulation Studies",
+    "Natural Light Direction",
+    "E-Commerce Assets"
+  ],
+  "tags": [
+    "skincare",
+    "beauty",
+    "serum",
+    "botanical",
+    "frosted-glass",
+    "minimalist",
+    "concept"
+  ],
+  "status": "completed",
+  "sourceType": "concept-project",
+  "siteCategory": "product-visuals",
+  "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare",
+  "featured": false
+}

@@ -1,0 +1,23 @@
+# Node.js / Astro Build Artifacts (Built automatically on GitHub Actions)
+05-SITE/node_modules/
+05-SITE/dist/
+05-SITE/.astro/
+05-SITE/qa-screenshots/
+07-EXPORTS/
+
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

@@ -1,0 +1,97 @@
+{
+  "id": "lp-03",
+  "slug": "luxury-arabic-fragrance-house",
+  "projectType": "landing-page",
+  "category": "WEB",
+  "industry": "Luxury Arabic Perfumery",
+  "realOrConcept": "CONCEPT PROJECT",
+  "year": 2026,
+  "featured": true,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "completed",
+  "order": 3,
+  "tools": [
+    "Canva MCP",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Pillow WebP"
+  ],
+  "platform": "Static Bilingual Web Experience",
+  "sourceUrl": "./projects/landing-pages/luxury-arabic-fragrance-house/index.html",
+  "cover": "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/hero-desktop.webp",
+  "desktopAssets": [
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/hero-desktop.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/fullpage-desktop.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/detail-01.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/detail-02.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/detail-03.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/detail-04.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/hero-mobile.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/mobile-olfactory.webp"
+  ],
+  "galleryAssets": [
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/hero-bottle.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/glass-macro.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/cap-detail.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/atmosphere-composition.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/ingredient-still-life.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/refraction-study.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/mobile-hero-bottle.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/wide-cinematic.webp",
+    "./optimized-assets/landing-pages/luxury-arabic-fragrance-house/canva-suhad-seal.webp"
+  ],
+  "videoAssets": [],
+  "designSystemAssets": [
+    "./design-systems/fragrance-design-system.webp",
+    "./design-systems/fragrance-design-system-board.html"
+  ],
+  "qaScore": {
+    "artDirection": 9.0,
+    "originality": 9.1,
+    "typography": 9.0,
+    "layout": 9.0,
+    "composition": 9.0,
+    "imageQuality": 9.1,
+    "mobileQuality": 8.8,
+    "storytelling": 8.9,
+    "portfolioValue": 9.2,
+    "commercialAppeal": 8.7
+  },
+  "title": {
+    "ar": "سُهاد — دار عطور عربية فاخرة",
+    "en": "SUHAD — Contemporary Arabic Fragrance House"
+  },
+  "summary": {
+    "ar": "تجربة رقمية حسّية ثنائية اللغة لدار عطور عربية تصوّرية تبدأ بافتتاحية انكسار الضوء عبر الزجاج العنبري وتتنقّل بين ثلاثة فصول عطرية بدرجات حرارية مكانية متغيّرة.",
+    "en": "Bilingual sensory digital flagship for a concept Arabic fragrance house built around a 4-phase smoked-glass hero, spatial TOP-to-BASE olfactory temperature chambers, and macro bottle studies."
+  },
+  "creativeDirection": {
+    "ar": "البرقوق العميق (#261622 / #1A0E17) وعظم الصحراء والحجر الجيري (#F4EFE8 / #EAE2D6) مع النحاس المؤكسد (#A88454) وتصوير استوديو متكامل عبر Canva.",
+    "en": "Deep Plum (#261622 / #1A0E17) and Desert Bone Limestone (#F4EFE8 / #EAE2D6) with Oxidized Brass (#A88454) and a 9-asset Canva-first studio visual suite."
+  },
+  "scope": {
+    "ar": "مشروع تجريبي متكامل: 3 توجهات إبداعية واختبار التمايز، خط إنتاج مرئي Canva بالكامل، تجربة تفاعلية لانكسار الضوء والفصول العطرية، نظام التصميم، التطوير المتجاوب، ودراسة الحالة.",
+    "en": "End-to-end concept build: 3-concept exploration, 9-asset Canva visual pipeline, optical refraction & spatial chapter engine, bilingual engineering, design board, and Level 3 case study."
+  },
+  "challenge": {
+    "ar": "تصميم دار عطور عربية معاصرة تشعر بالفخامة والهدوء العربي المعاصر دون تكرار ألوان الأسود والذهب أو استنساخ بنية دار القياس أو محور للأداء.",
+    "en": "Crafting a calm, luminous Arabic perfumery experience that rejects black-gold clichés and shares zero hero, grid, typography, or interaction templates with LP-01 or LP-02."
+  },
+  "solution": {
+    "ar": "قاعة زجاج مدخّن مركزية بإضاءة كاوستيك، وحدة انكسار ضوئي تحدّث موجة الانتشار ودرجة حرارة الخلفية عبر الافتتاحية والقلب والأثر، وثلاث لوحات ماكرو مع نموذج دعوة معاينة.",
+    "en": "Centered arched flacon over pointer/scroll caustic light, an interactive optical chamber syncing SVG ray geometry with spatial color shifts (TOP/HEART/BASE), a 3-plate material study, and a trapped-focus sample modal."
+  },
+  "alt": {
+    "ar": "واجهة سطح المكتب لمشروع سُهاد لدار العطور العربية الفاخرة",
+    "en": "Desktop hero presentation for SUHAD luxury Arabic fragrance house concept landing page"
+  },
+  "notes": "CONCEPT PROJECT — Landing Page 03 V2 Standard (7/7 Differentiation Test PASS; Critical Reviewer 8.97/10 PASS).",
+  "canonicalPath": "02-WORK/01-LANDING-PAGES/suhad",
+  "sourceType": "concept-project",
+  "siteCategory": "web",
+  "hero": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png",
+  "thumbnail": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png"
+}

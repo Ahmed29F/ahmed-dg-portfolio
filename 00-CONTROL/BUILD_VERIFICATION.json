@@ -1,0 +1,13 @@
+{
+  "totalProjects": 27,
+  "byCategory": {
+    "web": 6,
+    "stores": 3,
+    "product-visuals": 5,
+    "advertising": 8,
+    "motion": 5
+  },
+  "missingCanonicalMedia": [],
+  "jsonErrors": [],
+  "files": 425
+}

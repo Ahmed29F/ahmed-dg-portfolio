@@ -1,0 +1,96 @@
+{
+  "pipeline": "antigravity-canva-hybrid",
+  "canva_connected": true,
+  "primary_canva_design_id": "DAHcMN9wXTM",
+  "assets": [
+    {
+      "id": "canva-brand-plate",
+      "canva_design_id": "DAHcMN9wXTM",
+      "canva_media_id": "MAHcMcBCfZs",
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/canva-brand-plate.png",
+      "final_path": "./assets/images/canva-brand-plate.webp",
+      "target_section": "brand-system-board",
+      "aspect_ratio": "16/9",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": false,
+      "notes": "Canva editorial brand design (DAHcMN9wXTM) & generated brand crest asset (MAHcMcBCfZs)"
+    },
+    {
+      "id": "hero-atelier",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/hero-atelier.jpg",
+      "final_path": "./assets/images/hero-atelier.webp",
+      "target_section": "act-hero",
+      "aspect_ratio": "16/10",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Studio photography plate: smoked walnut and obsidian cutting table under directional tungsten lamp"
+    },
+    {
+      "id": "fabric-wool-macro",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/fabric-wool-macro.jpg",
+      "final_path": "./assets/images/fabric-wool-macro.webp",
+      "target_section": "act-archive",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Studio macro plate: Super 160s obsidian merino twill weave under raking warm side light"
+    },
+    {
+      "id": "fabric-serge-macro",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/fabric-serge-macro.jpg",
+      "final_path": "./assets/images/fabric-serge-macro.webp",
+      "target_section": "act-archive",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Studio macro plate: 310 GSM heavyweight ceremonial charcoal serge wool in crisp architectural folds"
+    },
+    {
+      "id": "fabric-summer-macro",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/fabric-summer-macro.jpg",
+      "final_path": "./assets/images/fabric-summer-macro.webp",
+      "target_section": "act-archive",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Studio macro plate: warm ivory Egyptian cotton-silk summer fabric sculptural pleats"
+    },
+    {
+      "id": "craft-tools-detail",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/craft-tools-detail.jpg",
+      "final_path": "./assets/images/craft-tools-detail.webp",
+      "target_section": "act-craft",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Studio still life: brass shears, horn buttons, raw silk spools, and cedar clapper on basalt"
+    },
+    {
+      "id": "silhouette-editorial",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/silhouette-editorial.jpg",
+      "final_path": "./assets/images/silhouette-editorial.webp",
+      "target_section": "act-lounge",
+      "aspect_ratio": "3/4",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Headless studio silhouette study highlighting shoulder pitch and concealed placket"
+    },
+    {
+      "id": "atelier-lounge",
+      "canva_design_id": null,
+      "raw_export": "../../source-assets/landing-pages/saudi-luxury-tailor/atelier-lounge.jpg",
+      "final_path": "./assets/images/atelier-lounge.webp",
+      "target_section": "act-lounge",
+      "aspect_ratio": "16/10",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Architectural plate: private Najdi limestone tailoring salon with concealed linear lighting"
+    }
+  ]
+}

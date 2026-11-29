@@ -1,0 +1,38 @@
+{
+  "id": "ad-shemagh",
+  "slug": "ad-shemagh",
+  "title": {
+    "ar": "إعلان شماغ",
+    "en": "Shemagh Product Reel"
+  },
+  "category": "ADVERTISING",
+  "siteCategory": "advertising",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": true,
+  "editorialScore": 8.8,
+  "canonicalPath": "02-WORK/04-ADVERTISING/ad-shemagh",
+  "thumbnail": "02-WORK/04-ADVERTISING/ad-shemagh/media/thumbnail.webp",
+  "hero": "02-WORK/04-ADVERTISING/ad-shemagh/media/poster.webp",
+  "videos": [
+    "02-WORK/04-ADVERTISING/ad-shemagh/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 23.2,
+    "fps": "30/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "advertising",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

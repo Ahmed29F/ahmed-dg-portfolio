@@ -1,0 +1,41 @@
+{
+  "id": "perfume-solith",
+  "slug": "solith-luxury-perfume",
+  "title_ar": "سوليث — عطر نيش معماري فاخر",
+  "title_en": "SOLITH — Architectural Niche Perfume",
+  "category": "Luxury Perfume",
+  "year": 2026,
+  "conceptProject": true,
+  "shortDescription_ar": "توجيه بصري وتصوير منتجات تجاري لعطر النيش المعماري المفهومي سوليث (SOLITH)، يجمع بين الزجاج المدخن الثقيل وحجر البازلت البركاني وإضاءة الترافرتين الهندسية.",
+  "shortDescription_en": "Concept product visual direction for SOLITH, an architectural niche extrait de parfum defined by smoked optical glass, raw volcanic basalt, and directional travertine light caustics.",
+  "thumbnail": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/thumbnail/perfume-thumbnail.webp",
+  "hero": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-hero.webp",
+  "presentationBoard": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/presentation/presentation-board.webp",
+  "gallery": [
+    "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-hero.webp",
+    "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-detail.webp",
+    "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-atmosphere.webp",
+    "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-campaign.webp"
+  ],
+  "services": [
+    "Art Direction",
+    "Product Visualization",
+    "Lighting Design",
+    "Campaign Composition",
+    "Material Macro Studies"
+  ],
+  "tags": [
+    "perfume",
+    "fragrance",
+    "luxury",
+    "minimalist",
+    "architectural",
+    "product-visuals",
+    "concept"
+  ],
+  "status": "completed",
+  "sourceType": "concept-project",
+  "siteCategory": "product-visuals",
+  "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume",
+  "featured": true
+}

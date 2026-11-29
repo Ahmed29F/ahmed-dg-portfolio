@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نَبْر M1 — هندسة صوتية مكتبية | مشروع تصوّري</title>
+  <meta name="description" content="نَبْر M1 — مشروع تصوّري لهندسة جهاز صوتي مكتبي دقيق التكوين يركز على الطبقات المفككة واستجابة الموجة الصوتية واستبدال الأصول البصرية." />
+
+  <script>
+    (function () {
+      var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+      var p = new URLSearchParams(window.location.search);
+      var saved = '';
+      try { saved = localStorage.getItem('nabr_tech_lang') || ''; } catch (e) {}
+      var lang = (p.get('lang') || saved || document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+      if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = RTL[lang] ? 'rtl' : 'ltr';
+      root.setAttribute('data-lang', lang);
+      if (p.get('capture') === 'stitch') {
+        root.setAttribute('data-capture', 'stitch');
+        root.classList.add('hero-assemble', 'hero-locked', 'intro-done');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="stylesheet" href="./assets/css/sovereign-motion.css" />
+</head>
+<body data-demo-slug="premium-technology-product" data-demo-rgb="94, 146, 204" data-demo-accent="#5E92CC" data-demo-hero-dark="true" data-demo-page-dark="true">
+  <div class="datum-progress-track" aria-hidden="true">
+    <div class="datum-progress-fill" id="datumProgressBar"></div>
+  </div>
+
+  <!-- Precision Architectural Hardware Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#act-hero" class="brand-mark-link" aria-label="نَبْر">
+        <svg viewBox="0 0 36 36" class="nabr-logo-svg" aria-hidden="true" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="4" stroke="#25558A" stroke-width="1.6" fill="#F1F3F5" />
+          <line x1="12" y1="10" x2="12" y2="26" stroke="#14171C" stroke-width="2" />
+          <line x1="18" y1="8" x2="18" y2="28" stroke="#25558A" stroke-width="2.4" />
+          <line x1="24" y1="12" x2="24" y2="24" stroke="#14171C" stroke-width="2" />
+        </svg>
+        <span class="brand-meta-stack">
+          <span class="brand-wordmark" data-i18n="brand.name">نَبْر M1</span>
+          <span class="brand-classification" data-i18n="brand.tag">مشروع تصوّري · تقنية مكتبية</span>
+        </span>
+      </a>
+
+      <nav class="desktop-links" aria-label="أقسام الجهاز">
+        <a href="#act-exploded" data-i18n="nav.exploded">تفكيك الطبقات</a>
+        <a href="#act-signal" data-i18n="nav.signal">استجابة الصوت</a>
+        <a href="#act-materials" data-i18n="nav.materials">الخامات والدقّة</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="btn-outline-tech bidi-ltr" id="langToggle" aria-label="Switch to English">
+          <span id="langToggleLabel">EN</span>
+        </button>
+        <button type="button" class="btn-signal-primary" data-open-modal="reserveModal" data-i18n="nav.cta">
+          طلب معاينة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACT 1: PRODUCT-FIRST CENTERED HARDWARE ASSEMBLY HERO (0.0 -> 3.0s) -->
+    <section id="act-hero" class="hero-datum-stage">
+      <div class="container hero-centered-col">
+        <div class="hero-datum-meta-top">
+          <span class="slot-badge bidi-ltr">HARDWARE EDITION // 10 VERIFIED STUDIO STUDIES</span>
+          <span class="bidi-ltr" style="color:rgba(241,243,245,0.68);">MODEL M1 // CONCEPT</span>
+        </div>
+
+        <div class="hero-hardware-frame" id="heroHardwareFrame">
+          <picture>
+            <source media="(max-width: 640px)" srcset="./assets/images/mobile-product.webp" />
+            <img
+              src="./assets/images/hero-product.webp"
+              alt="الواجهة الأمامية ثلاثية الأبعاد لمكبر المكتب الهندسي نَبْر M1 بالألمنيوم المؤكسد والواجهة المنسوجة الداكنة"
+              data-alt-ar="الواجهة الأمامية ثلاثية الأبعاد لمكبر المكتب الهندسي نَبْر M1 بالألمنيوم المؤكسد والواجهة المنسوجة الداكنة"
+              data-alt-en="NABR M1 monolithic anodized silver-aluminum desk acoustic monitor with dark charcoal woven grille"
+              width="1264"
+              height="790"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+
+        <div class="hero-typography-anchor">
+          <div class="hero-kicker" data-i18n="hero.kicker">مشروع تصوّري · هندسة صوتية مكتبية</div>
+          <h1 class="hero-title" data-i18n="hero.title">الصوت المضبوط يبدأ من دقّة التجميع.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            وحدة صوتية مكتبية أحادية الكتلة مصممة بتسامحات دقيقة بين الألمنيوم المسفوع والنسيج الصوتي وقاعدة العزل — حضور هادئ ومنضبط على سطح المكتب.
+          </p>
+          <div class="hero-action-group">
+            <a href="#act-exploded" class="btn-signal-primary" data-i18n="hero.ctaPrimary">استكشف تفكيك الطبقات</a>
+            <button type="button" class="btn-outline-light" data-open-modal="reserveModal" data-i18n="hero.ctaSecondary">
+              معاينة الاهتمام التجريبي
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: EXPLODED PRODUCT ASSEMBLY SCRUBBER (ANODIZED OFF-WHITE #F1F3F5) -->
+    <section id="act-exploded" class="exploded-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="tech-kicker bidi-ltr">02 // EXPLODED TOLERANCE ASSEMBLY</div>
+            <h2 class="tech-heading" data-i18n="exploded.title">تفكيك الطبقات: كيف تجتمع الكتلة الواحدة</h2>
+          </div>
+          <p class="tech-lead" data-i18n="exploded.lead">
+            اسحب شريط التباعد أو اختر نقطة تثبيت لتعاين انفصال الشبكة الأمامية عن هيكل الألمنيوم وقاعدة الارتكاز بمحاذاة ثلاثية الأبعاد.
+          </p>
+        </div>
+
+        <div class="exploded-grid">
+          <div class="exploded-visual-stage">
+            <div class="exploded-stage-3d" id="explodedStage3D">
+              <div class="hardware-plate plate-grille" id="plateGrille">
+                <span class="bidi-ltr plate-code">LAYER 01 // ACOUSTIC GRILLE</span>
+                <span class="plate-name" data-i18n="exploded.layer1">الشبكة الصوتية المنسوجة</span>
+              </div>
+              <div class="hardware-plate plate-chassis" id="plateChassis">
+                <span class="bidi-ltr plate-code">LAYER 02 // UNIBODY &amp; DIAL</span>
+                <span class="plate-name" data-i18n="exploded.layer2">جسم الألمنيوم وقرص التحكّم</span>
+              </div>
+              <div class="hardware-plate plate-base" id="plateBase">
+                <span class="bidi-ltr plate-code">LAYER 03 // ISOLATION PLINTH</span>
+                <span class="plate-name" data-i18n="exploded.layer3">قاعدة العزل السفلية</span>
+              </div>
+            </div>
+
+            <div class="slot-preview-row">
+              <div class="slot-frame-card">
+                <img
+                  src="./assets/images/exploded-view.webp"
+                  alt="تفكيك هندسي ثلاثي الطبقات يظهر الشبكة المنسوجة وهيكل الألمنيوم الداخلي المصمت واللوح الخلفي لجهاز نَبْر M1"
+                  data-alt-ar="تفكيك هندسي ثلاثي الطبقات يظهر الشبكة المنسوجة وهيكل الألمنيوم الداخلي المصمت واللوح الخلفي لجهاز نَبْر M1"
+                  data-alt-en="NABR M1 precision three-tier exploded assembly revealing woven grille, CNC-milled unibody cavity, and brushed backplate"
+                  width="1280"
+                  height="800"
+                />
+              </div>
+              <div class="slot-frame-card narrow-slot">
+                <img
+                  src="./assets/images/control-detail.webp"
+                  alt="لقطة مقربة لقرص التحكّم الميكانيكي المخرّش مع نقطة التوجيه الزرقاء المطفيّة"
+                  data-alt-ar="لقطة مقربة لقرص التحكّم الميكانيكي المخرّش مع نقطة التوجيه الزرقاء المطفيّة"
+                  data-alt-en="Precision diamond-knurled anodized aluminum rotary control dial with single muted signal-blue index dot"
+                  width="1200"
+                  height="896"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="exploded-controls-bench">
+            <div class="preset-tabs" id="assemblyPresetTabs" role="tablist" aria-label="حالات تفكيك الجهاز">
+              <!-- Populated cleanly via app.js -->
+            </div>
+
+            <div class="slider-control-row">
+              <label for="explodeRange" class="sr-only" data-i18n="exploded.sliderLabel">نسبة تباعد الطبقات التصوّرية</label>
+              <span class="slider-title" data-i18n="exploded.gapLabel">تباعد الطبقات</span>
+              <input id="explodeRange" type="range" min="0" max="100" value="50" class="precision-range" />
+              <span class="bidi-ltr range-readout" id="explodeOffsetVal">9.0 mm ~ DEMO</span>
+            </div>
+
+            <article class="assembly-dossier" aria-live="polite">
+              <div class="dossier-meta-line bidi-ltr" id="assemblyIndexTag">STAGE 02 // 50%</div>
+              <h3 class="dossier-heading" id="assemblyTitle">انفصال الحاجز عن الغلاف المصقول</h3>
+              <p class="dossier-copy" id="assemblyCopy">
+                عند منتصف المسار تنفتح الفجوة بين الواجهة المنسوجة وهيكل الألمنيوم المسفوع بالرمل لتوضيح الحجرة الداخلية.
+              </p>
+              <div class="dossier-footnote" id="assemblyNote">مسار وسطي: موازنة الكتلة الداخلية مع فتحات التهوية الخلفية.</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: PHYSICAL ACOUSTIC FIELD RESPONSE (MACHINED GRAPHITE #1C2026) -->
+    <section id="act-signal" class="signal-section">
+      <div class="container">
+        <div class="section-header-row light-text">
+          <div>
+            <div class="tech-kicker light-blue bidi-ltr">03 // ACOUSTIC FIELD DISPERSION</div>
+            <h2 class="tech-heading" data-i18n="signal.title">استجابة المجال: صوت يتشكّل حسب المسافة</h2>
+          </div>
+          <p class="tech-lead light-muted" data-i18n="signal.lead">
+            بدلاً من أشرطة التردد التقليدية، بدّل بين أنماط الانتشار لتعاين هندسة الضغط الموجي حول الجهاز على المكتب أو في الغرفة.
+          </p>
+        </div>
+
+        <div class="signal-bench-grid">
+          <div class="signal-controls-col">
+            <div class="signal-mode-tabs" id="signalModeTabs" role="tablist" aria-label="أنماط الانتشار الصوتي">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="wave-svg-bench">
+              <svg viewBox="0 0 460 300" class="acoustic-svg" direction="ltr" fill="none" role="img" aria-label="تمثيل هندسي للمجال الصوتي التصوّري">
+                <line x1="230" y1="38" x2="230" y2="272" stroke="rgba(241,243,245,0.12)" stroke-dasharray="4 6" stroke-width="1" />
+                <line x1="24" y1="155" x2="436" y2="155" stroke="rgba(241,243,245,0.12)" stroke-dasharray="4 6" stroke-width="1" />
+                <circle id="waveRing3" cx="230" cy="155" r="88" stroke="rgba(94,146,204,0.28)" stroke-width="1.4" stroke-dasharray="6 6" />
+                <circle id="waveRing2" cx="230" cy="155" r="62" stroke="rgba(241,243,245,0.34)" stroke-width="1.8" />
+                <circle id="waveRing1" cx="230" cy="155" r="34" stroke="#5E92CC" stroke-width="2.4" />
+                <circle cx="230" cy="155" r="6" fill="#F1F3F5" />
+                <text id="signalSvgBanner" x="436" y="20" text-anchor="end" fill="rgba(241,243,245,0.72)" font-family="JetBrains Mono, monospace" font-size="11">
+                  مخطط الانتشار التصوّري · DEMO
+                </text>
+                <text id="signalSvgSpan" x="24" y="286" text-anchor="start" fill="#5E92CC" font-family="JetBrains Mono, monospace" font-size="11">
+                  ARC 45° ~ DEMO
+                </text>
+              </svg>
+            </div>
+
+            <div class="signal-dossier" aria-live="polite">
+              <h3 class="dossier-heading" id="signalTitle">تركيز مباشر نحو مساحة العمل</h3>
+              <p class="dossier-copy light-muted" id="signalCopy">
+                توجيه متوازن يحصر انتشار الموجة في مدى الجلوس القريب بدون انعكاسات مشتّتة على الجدران الجانبية.
+              </p>
+            </div>
+          </div>
+
+          <div class="signal-slot-col">
+            <img
+              id="signalSlotImg"
+              class="slot-swap-fade"
+              src="./assets/images/signal-visual.webp"
+              alt="دراسة إضاءة استوديو وبعد قريب لنطاق المكتب أمام جهاز نَبْر M1 على خلفية أردوازية داكنة"
+              width="1200"
+              height="900"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: TACTILE MATERIAL SPECIMENS (PRECISION SILVER #E5E8EC) -->
+    <section id="act-materials" class="materials-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="tech-kicker bidi-ltr">04 // SURFACE SPECIMENS</div>
+            <h2 class="tech-heading" data-i18n="materials.title">مختبر الخامات: ملمس صلب بدون لمعان مزعج</h2>
+          </div>
+          <p class="tech-lead" data-i18n="materials.lead">
+            افحص الخامات الثلاث الأساسية المصمّمة للجهاز: الألمنيوم المسفوع، النسيج الصوتي المحبوك، وقاعدة البوليمر العازلة.
+          </p>
+        </div>
+
+        <div class="materials-tabs" id="materialTabs" role="tablist" aria-label="خامات الجهاز">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="material-bench-card">
+          <div class="material-slot-media">
+            <img
+              id="materialSlotImg"
+              class="slot-swap-fade"
+              src="./assets/images/material-detail.webp"
+              alt="تفاصيل معدن الألمنيوم المسفوع بالرمل والزاوية المشطوفة مع قاعدة البوليمر العازلة"
+              width="1200"
+              height="896"
+            />
+          </div>
+          <div class="material-slot-info" aria-live="polite">
+            <div class="tech-kicker bidi-ltr" id="materialSpecCode">SPEC MAT-01 // CONCEPT</div>
+            <h3 class="dossier-heading" id="materialTitle">قشرة ألمنيوم مطفّية مسفوعة بدقة</h3>
+            <p class="dossier-copy" id="materialCopy">
+              معالجة سطحية غير عاكسة تقاوم البصمات وتمنح الجهاز ملمساً بارداً ومتزناً على الطاولة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: WIDE ARCHITECTURAL DESK CONTEXT & RESERVATION INVITATION -->
+    <section id="act-studio" class="closing-stage">
+      <div class="container">
+        <div class="closing-spread">
+          <div class="closing-slot-image">
+            <img
+              src="./assets/images/wide-cinematic.webp"
+              alt="مشهد معماري واسع لجهاز نَبْر M1 على سطح حجري مطفّى في استوديو نهاري هادئ"
+              data-alt-ar="مشهد معماري واسع لجهاز نَبْر M1 على سطح حجري مطفّى في استوديو نهاري هادئ"
+              data-alt-en="Wide architectural desk view of NABR M1 resting cleanly on a honed stone studio table under calm daylight"
+              width="1440"
+              height="810"
+            />
+          </div>
+          <div class="closing-copy-box">
+            <div class="tech-kicker light-blue bidi-ltr">05 // ARCHITECTURAL INTEGRATION · MODEL M1</div>
+            <h2 class="closing-heading" data-i18n="closing.title">حضور مكتبي هادئ ينسجم مع المكان.</h2>
+            <p class="dossier-copy light-muted" data-i18n="closing.lead">
+              كتلة مصمّمة لتستقر بثبات على سطح العمل الحجري أو الخشبي دون أسلاك مزعجة أو إضاءة تشتّت الانتباه.
+            </p>
+            <div>
+              <button type="button" class="btn-signal-primary" data-open-modal="reserveModal" data-i18n="closing.cta">
+                افتح نموذج المعاينة التجريبي
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>
+          <strong data-i18n="brand.name">نَبْر M1</strong>
+          <span> — </span>
+          <span data-i18n="footer.desc">هندسة صوتية مكتبية وتجربة منتج تصوّرية</span>
+        </div>
+        <div class="footer-status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="bidi-ltr">LP-06 // CONCEPT PROJECT · VISUALS COMPLETE</span>
+        </div>
+      </div>
+      <p class="footer-disclaimer" data-i18n="footer.disclaimer">
+        تنويه: نَبْر M1 مشروع عرض تصوّري غير تجاري لهندسة الواجهة والمنتج. لا توجد أي قياسات صوتية مخبرية حقيقية أو براءات اختراع أو علامة تجارية فعلية أو حجوزات بيع حقيقية.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Closed-by-Default Modal -->
+  <div class="reserve-modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <h2 class="modal-title" id="reserveModalTitle" data-i18n="modal.title">نَبْر M1 — معاينة الاهتمام التجريبي</h2>
+          <p class="modal-sub" data-i18n="modal.subtitle">نموذج محاكاة واجهة حجز أو استفسار مبدئي غير تجاري.</p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" data-close-modal aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="reserveForm" class="reserve-form" novalidate>
+        <div class="field-item">
+          <label for="guestName" data-i18n="modal.nameLbl">الاسم</label>
+          <input id="guestName" type="text" required data-placeholder-ar="مثال: طارق السهلي" data-placeholder-en="e.g. Alex Mercer" placeholder="مثال: طارق السهلي" />
+        </div>
+        <div class="field-item">
+          <label for="guestEmail" data-i18n="modal.emailLbl">البريد الإلكتروني</label>
+          <input id="guestEmail" type="email" required placeholder="name@example.com" />
+        </div>
+        <div class="field-item">
+          <label for="finishChoice" data-i18n="modal.finishLbl">الخامة المفضّلة (تصوّري)</label>
+          <select id="finishChoice">
+            <option value="aluminum" data-i18n="modal.opt1">ألمنيوم مؤكسد مطفّى (Concept)</option>
+            <option value="textile" data-i18n="modal.opt2">تشطيب جرافيت ونسيج صوتي (Concept)</option>
+          </select>
+        </div>
+        <div class="modal-feedback" id="modalFeedback" hidden></div>
+        <button type="submit" class="btn-signal-primary full-width" data-i18n="modal.submit">
+          معاينة تأكيد التسجيل التجريبي
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/sovereign-motion.js" defer></script>
+</body>
+</html>

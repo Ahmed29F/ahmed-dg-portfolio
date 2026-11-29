@@ -1,0 +1,38 @@
+{
+  "id": "motion-digital-identity",
+  "slug": "motion-digital-identity",
+  "title": {
+    "ar": "موشن الهوية الرقمية",
+    "en": "Digital Identity Motion"
+  },
+  "category": "MOTION",
+  "siteCategory": "motion",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": false,
+  "editorialScore": 8.0,
+  "canonicalPath": "02-WORK/05-MOTION/motion-digital-identity",
+  "thumbnail": "02-WORK/05-MOTION/motion-digital-identity/media/thumbnail.webp",
+  "hero": "02-WORK/05-MOTION/motion-digital-identity/media/poster.webp",
+  "videos": [
+    "02-WORK/05-MOTION/motion-digital-identity/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 30.0,
+    "fps": "30/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "motion",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

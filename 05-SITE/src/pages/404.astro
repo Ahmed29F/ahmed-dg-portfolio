@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCopy } from '../lib/i18n';
+import { localeHref } from '../lib/paths';
+
+const copyAr = getCopy('ar').notFound;
+const copyEn = getCopy('en').notFound;
+---
+
+<BaseLayout locale="en" title="404" currentPath={localeHref('en')}>
+  <div class="finale-dark-band">
+    <section class="band">
+      <div class="container">
+        <div class="contact-box">
+          <span class="eyebrow-mono bidi-ltr">{copyEn.code}</span>
+          <h1 class="band-title">{copyEn.title} / {copyAr.title}</h1>
+          <p class="band-subtitle">{copyEn.desc}</p>
+          <p class="band-subtitle" dir="rtl" lang="ar">{copyAr.desc}</p>
+
+          <div class="contact-actions">
+            <a class="btn-primary mobile-full-cta" href={localeHref('ar')}>{copyAr.homeAr}</a>
+            <a class="btn-outline mobile-full-cta" href={localeHref('en')}>{copyEn.homeEn}</a>
+            <a class="btn-outline mobile-full-cta" href={localeHref('ar', 'work/')}>{copyAr.allWork}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

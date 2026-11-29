@@ -1,0 +1,190 @@
+{
+  "project": {
+    "id": "lp-01",
+    "slug": "saudi-luxury-tailor",
+    "classification": "CONCEPT PROJECT",
+    "brandName": {
+      "ar": "دار القياس",
+      "en": "Dar Al-Qiyas"
+    }
+  },
+  "fabrics": [
+    {
+      "id": "obsidian-merino",
+      "code": "FAB-01",
+      "theme": "obsidian-merino",
+      "image": "./assets/images/fabric-wool-macro.webp",
+      "name": {
+        "ar": "صوف ميرينو سوبر ١٦٠ — أسود أوبسيديان",
+        "en": "Super 160s Merino — Obsidian Twill"
+      },
+      "origin": {
+        "ar": "نسيج إيطالي بمواصفات مقصورة على الدار",
+        "en": "Biella Mill — Atelier Exclusive Weave"
+      },
+      "weight": {
+        "ar": "٢٧٠ جم / م² — خريف وشتاء",
+        "en": "270 GSM — Autumn & Winter"
+      },
+      "finish": {
+        "ar": "انسيابية عالية ومقاومة طبيعية للتجعد",
+        "en": "High-twist matte finish with natural crease recovery"
+      },
+      "description": {
+        "ar": "قماش شتوي داكن بلمعة مطفية هادئة يحفظ حدة الكتف واستقامة الثوب من أول اليوم لآخره.",
+        "en": "A dense matte twill engineered to hold a razor-sharp shoulder line and clean vertical drape from morning meetings through evening receptions."
+      },
+      "alt": {
+        "ar": "لقطة ماكرو لنسيج صوف ميرينو داكن فاخر تحت إضاءة جانبية دافئة",
+        "en": "Macro view of superfine obsidian merino wool twill under warm directional studio light"
+      }
+    },
+    {
+      "id": "najdi-ceremonial",
+      "code": "FAB-02",
+      "theme": "najdi-ceremonial",
+      "image": "./assets/images/fabric-serge-macro.webp",
+      "name": {
+        "ar": "صوف مناسبات ثقيل — رمادي فحمي",
+        "en": "Ceremonial Charcoal Serge — Weighted Drape"
+      },
+      "origin": {
+        "ar": "غزل مزدوج البرم للمناسبات الرسمية",
+        "en": "Double-Twisted Ceremonial Wool"
+      },
+      "weight": {
+        "ar": "٣١٠ جم / م² — مناسبات رسمية",
+        "en": "310 GSM — Formal Evening"
+      },
+      "finish": {
+        "ar": "بنية متماسكة تبرز تفاصيل الياقة والأزرار المخفية",
+        "en": "Structured architectural hand for crisp collar standing"
+      },
+      "description": {
+        "ar": "خامة مخصصة للمناسبات واللقاءات الرسمية، تمنح الثوب حضوراً متزناً وثباتاً واضحاً في الحركة.",
+        "en": "Cut specifically for formal occasions where architectural posture, concealed placket precision, and weighted movement matter most."
+      },
+      "alt": {
+        "ar": "لقطة ماكرو لنسيج صوف سيرج فحمي ثقيل للمناسبات بطيات معمارية حادة",
+        "en": "Macro photograph of heavyweight ceremonial charcoal serge wool weave in architectural folds"
+      }
+    },
+    {
+      "id": "luminous-cotton-silk",
+      "code": "FAB-03",
+      "theme": "luminous-cotton-silk",
+      "image": "./assets/images/fabric-summer-macro.webp",
+      "name": {
+        "ar": "قطن مصري ممزوج بالحرير — عاجي رملي",
+        "en": "Egyptian Cotton & Silk — Warm Ivory"
+      },
+      "origin": {
+        "ar": "نسيج صيفي فائق التهوية",
+        "en": "Long-Staple Giza Cotton + Mulberry Silk"
+      },
+      "weight": {
+        "ar": "١٦٥ جم / م² — ربيع وصيف",
+        "en": "165 GSM — Spring & Summer"
+      },
+      "finish": {
+        "ar": "ملمس بارد وانعكاس ضوئي ناعم يناسب أجواء المملكة",
+        "en": "Cool-touch breathable weave tuned for Saudi daylight"
+      },
+      "description": {
+        "ar": "خفة مدروسة للصيف السعودي؛ يجمع برودة القطن الطويل التيلة مع لمسة حرير ناعمة بدون لمعان مبالغ فيه.",
+        "en": "Engineered for high-heat Saudi days—combining breathable long-staple cotton crispness with a quiet mulberry silk luster."
+      },
+      "alt": {
+        "ar": "لقطة مقربة لقماش قطن وحرير صيفي بلون عاجي رملي دافئ",
+        "en": "Macro pleat detail of warm ivory Egyptian cotton-silk summer suiting fabric"
+      }
+    }
+  ],
+  "craftSteps": [
+    {
+      "number": "01",
+      "code": "STAGE 01",
+      "image": "./assets/images/fabric-wool-macro.webp",
+      "title": {
+        "ar": "انتقاء النسيج وقراءة الاتجاه",
+        "en": "Cloth Selection & Grain Reading"
+      },
+      "detail": {
+        "ar": "نبدأ بفحص وزن القماش واتجاه خيوطه تحت الإضاءة الدافئة حتى يتطابق النسيج مع موسمك وقوامك.",
+        "en": "Every garment begins on the inspection cloth book—matching mill weight, twist recovery, and natural grain direction to season and posture."
+      },
+      "alt": {
+        "ar": "تفاصيل نسيج الصوف الداكن تحت إضاءة جانبية دافئة",
+        "en": "Close-up merino weave inspected under directional warm studio light"
+      }
+    },
+    {
+      "number": "02",
+      "code": "STAGE 02",
+      "image": "./assets/images/hero-atelier.webp",
+      "title": {
+        "ar": "قراءة القوام وأخذ ٣٢ قياساً",
+        "en": "Posture Reading & 32-Point Measure"
+      },
+      "detail": {
+        "ar": "ما نعتمد مقاسات جاهزة؛ نحلّل ميلان الكتف، طول الذراع، وتوازن الوقفة عشان القصة تطلع مفصّلة عليك بالملّي.",
+        "en": "Zero standard blocks. We map shoulder slope, sleeve pitch, and natural stance across 32 points so weight distributes effortlessly."
+      },
+      "alt": {
+        "ar": "طاولة القص والتفصيل مع خطوط الطباشير والمقص النحاسي",
+        "en": "Bespoke cutting bench with chalk draft lines and brass shears"
+      }
+    },
+    {
+      "number": "03",
+      "code": "STAGE 03",
+      "image": "./assets/images/craft-tools-detail.webp",
+      "title": {
+        "ar": "رسم الباترون والقص اليدوي",
+        "en": "Individual Paper Pattern & Hand Shear"
+      },
+      "detail": {
+        "ar": "يُحفظ باترون ورقي خاص باسمك في الأرشيف، ويُقص القماش يدوياً بالمقص النحاسي لاحترام استقامة الخيط.",
+        "en": "A dedicated paper pattern is drafted and archived under your name, then cut strictly by hand shears along the exact grain."
+      },
+      "alt": {
+        "ar": "مقص نحاسي وأزرار قرن وخيوط حرير على حجر بازلتي",
+        "en": "Brass tailoring shears, horn buttons, and silk spools on basalt"
+      }
+    },
+    {
+      "number": "04",
+      "code": "STAGE 04",
+      "image": "./assets/images/fabric-summer-macro.webp",
+      "title": {
+        "ar": "بناء الياقة والحشوة العائمة",
+        "en": "Floating Canvas & Collar Architecture"
+      },
+      "detail": {
+        "ar": "تُشكّل الياقة والأساور بطبقات مدروسة تثبت شكلها مع الاستخدام والغسيل بدون قساوة مزعجة على الرقبة.",
+        "en": "Multi-layer natural interlining builds crisp collar and cuff snap while staying supple against the neck."
+      },
+      "alt": {
+        "ar": "طيات قماش القطن والحرير العاجي بدرجات ضوء دافئة",
+        "en": "Pleated ivory cotton-silk interlining detail under warm directional light"
+      }
+    },
+    {
+      "number": "05",
+      "code": "STAGE 05",
+      "image": "./assets/images/silhouette-editorial.webp",
+      "title": {
+        "ar": "البروفة الخاصة وتشطيب الحرير",
+        "en": "Private Basted Fitting & Silk Finish"
+      },
+      "detail": {
+        "ar": "بروفة منفردة في المجلس الخاص لضبط الطول والانسيابية قبل قفل الخياطة اليدوية وتركيب أزرار القرن الطبيعي.",
+        "en": "An unhurried basted fitting refines sleeve length and vertical drape before final silk bar-tacking and horn button placement."
+      },
+      "alt": {
+        "ar": "تفصيل الكتف والجبزور المخفي لثوب سعودي داكن مفصل بدقة",
+        "en": "Headless silhouette showing sharp shoulder pitch and concealed placket stitching"
+      }
+    }
+  ]
+}

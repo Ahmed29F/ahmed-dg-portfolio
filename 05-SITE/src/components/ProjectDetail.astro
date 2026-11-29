@@ -1,0 +1,372 @@
+---
+import { getCopy } from '../lib/i18n';
+import { getAdjacentProjects, getCategoryMeta, getProjectLiveDemoRel, type NormalizedProject } from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+import OnDemandVideo from './OnDemandVideo.astro';
+
+interface Props {
+  locale: Locale;
+  project: NormalizedProject;
+}
+
+const { locale, project } = Astro.props;
+const copy = getCopy(locale);
+const catMeta = getCategoryMeta(project.siteCategory);
+const catLabel = catMeta ? (locale === 'ar' ? catMeta.title_ar : catMeta.title_en) : project.siteCategory;
+const { prev, next } = getAdjacentProjects(project.index);
+const counterCode = `${String(project.index).padStart(2, '0')} / 27`;
+
+const isVideoCategory = project.siteCategory === 'advertising' || project.siteCategory === 'motion';
+const liveDemoRel = getProjectLiveDemoRel(project);
+const liveDemoHref = liveDemoRel ? `${withBase(liveDemoRel)}?lang=${locale}` : '';
+const hasNarrative =
+  Boolean(project.creativeDirection[locale]) ||
+  Boolean(project.scope[locale]) ||
+  Boolean(project.challenge[locale]) ||
+  Boolean(project.solution[locale]);
+---
+
+<article class="band detail-stage-band" style={`--atmo-r-init:${project.atmosphere.rgb}; --card-accent:${project.atmosphere.accent};`}>
+  <div class="detail-bg-scene" aria-hidden="true">
+    <span class="detail-orb detail-orb--primary"></span>
+    <span class="detail-orb detail-orb--secondary"></span>
+  </div>
+  <div class="container">
+    <nav class="detail-wayfinding" aria-label={locale === 'ar' ? 'مسار العودة' : 'Case study navigation'}>
+      <a class="wayfinding-link" href={localeHref(locale, 'work/')}>
+        <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{copy.detail.backToAll}</span>
+      </a>
+
+      <span class="eyebrow-mono bidi-ltr">{counterCode}</span>
+    </nav>
+
+    <header class="detail-header">
+      <div class="detail-badges">
+        <span class="detail-badge">{catLabel}</span>
+        <span class={`detail-badge ${project.isConcept ? '' : 'detail-badge--real'}`}>
+          {project.classification[locale]}
+        </span>
+        <span class="detail-badge bidi-ltr">{project.year}</span>
+      </div>
+
+      <h1 class="detail-title">{project.title[locale]}</h1>
+      <p class="detail-summary">{project.summary[locale]}</p>
+
+      {project.liveUrl && (
+        <div>
+          <a
+            class="btn-primary mobile-full-cta"
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{copy.detail.liveStoreLink}</span>
+            <span class="bidi-ltr">↗</span>
+          </a>
+        </div>
+      )}
+
+      {liveDemoHref && (
+        <div class="detail-live-actions">
+          <a
+            class="btn-primary mobile-full-cta"
+            href={liveDemoHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-live-launch-btn
+          >
+            <span>{copy.detail.liveDemoCta}</span>
+            <span class="bidi-ltr">↗</span>
+          </a>
+          <a class="btn-outline mobile-full-cta" href="#live-inspector">
+            <span>{copy.detail.liveInspectorJump}</span>
+            <span class="bidi-ltr">↓</span>
+          </a>
+        </div>
+      )}
+    </header>
+
+    {liveDemoHref && (
+      <section
+        id="live-inspector"
+        class="live-inspector-section"
+        data-live-inspector
+        data-base-demo-url={withBase(liveDemoRel!)}
+        data-demo-lang={locale}
+      >
+        <div class="live-inspector-bar">
+          <div class="live-inspector-title-group">
+            <span class="hero-live-dot" aria-hidden="true"></span>
+            <span class="live-inspector-title">{copy.detail.liveInspectorTitle}</span>
+          </div>
+
+          <div class="live-inspector-controls">
+            <div class="live-inspector-vp-group" role="group" aria-label={copy.detail.liveInspectorTitle}>
+              <button
+                type="button"
+                class="inspector-vp-btn"
+                data-inspector-vp="desktop"
+                aria-pressed="true"
+              >
+                {copy.detail.vpDesktop}
+              </button>
+              <button
+                type="button"
+                class="inspector-vp-btn"
+                data-inspector-vp="tablet"
+                aria-pressed="false"
+              >
+                {copy.detail.vpTablet}
+              </button>
+              <button
+                type="button"
+                class="inspector-vp-btn"
+                data-inspector-vp="mobile"
+                aria-pressed="false"
+              >
+                {copy.detail.vpMobile}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="inspector-vp-btn inspector-lang-btn bidi-ltr"
+              data-inspector-lang-toggle
+              aria-label={copy.detail.inspectorLangToggle}
+              title={copy.detail.inspectorLangToggle}
+            >
+              {locale === 'ar' ? 'EN' : 'AR'}
+            </button>
+
+            <a
+              class="inspector-open-link"
+              href={liveDemoHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-inspector-open-link
+            >
+              <span>{copy.detail.openFullscreen}</span>
+              <span class="bidi-ltr">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="live-inspector-stage" data-inspector-stage>
+          <div class="live-inspector-viewport" data-inspector-viewport>
+            <iframe
+              src={liveDemoHref}
+              title={project.title[locale]}
+              loading="lazy"
+              data-inspector-iframe
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {isVideoCategory && project.media.videos.length > 0 ? (
+      <OnDemandVideo
+        locale={locale}
+        videos={project.media.videos}
+        poster={project.media.hero}
+        title={project.title[locale]}
+        alt={project.alt[locale]}
+        videoMeta={project.videoMeta}
+      />
+    ) : (
+      <div
+        class="detail-hero-frame"
+        data-lightbox-src={withBase(project.media.hero.out_rel)}
+        data-lightbox-alt={project.title[locale]}
+      >
+        <img
+          src={withBase(project.media.hero.out_rel)}
+          alt={project.alt[locale]}
+          width={project.media.hero.width}
+          height={project.media.hero.height}
+          fetchpriority="high"
+          decoding="sync"
+        />
+      </div>
+    )}
+
+    <section class="detail-specs-grid">
+      <div class="detail-narrative">
+        <div class="detail-block">
+          <h2>{project.isConcept ? project.classification[locale] : copy.detail.scope}</h2>
+          <p>{project.isConcept ? copy.detail.conceptNote : copy.detail.realStoreNote}</p>
+        </div>
+
+        {hasNarrative && project.creativeDirection[locale] && (
+          <div class="detail-block">
+            <h2>{copy.detail.creativeDirection}</h2>
+            <p>{project.creativeDirection[locale]}</p>
+          </div>
+        )}
+
+        {project.scope[locale] && (
+          <div class="detail-block">
+            <h2>{copy.detail.scope}</h2>
+            <p>{project.scope[locale]}</p>
+          </div>
+        )}
+
+        {project.challenge[locale] && (
+          <div class="detail-block">
+            <h2>{copy.detail.challenge}</h2>
+            <p>{project.challenge[locale]}</p>
+          </div>
+        )}
+
+        {project.solution[locale] && (
+          <div class="detail-block">
+            <h2>{copy.detail.solution}</h2>
+            <p>{project.solution[locale]}</p>
+          </div>
+        )}
+      </div>
+
+      <aside class="detail-meta-panel">
+        {project.platform && (
+          <div class="meta-row">
+            <span class="meta-label">{copy.detail.metadataPlatform}</span>
+            <span class="meta-val">{project.platform}</span>
+          </div>
+        )}
+        {project.industry && (
+          <div class="meta-row">
+            <span class="meta-label">{copy.detail.metadataIndustry}</span>
+            <span class="meta-val">{project.industry}</span>
+          </div>
+        )}
+        <div class="meta-row">
+          <span class="meta-label">{copy.detail.metadataYear}</span>
+          <span class="meta-val bidi-ltr">{project.year}</span>
+        </div>
+        {project.tools.length > 0 && (
+          <div class="meta-row">
+            <span class="meta-label">{copy.detail.metadataTools}</span>
+            <span class="meta-val bidi-ltr">{project.tools.join(' · ')}</span>
+          </div>
+        )}
+        {project.services.length > 0 && (
+          <div class="meta-row">
+            <span class="meta-label">{copy.detail.metadataServices}</span>
+            <span class="meta-val">{project.services.join(' · ')}</span>
+          </div>
+        )}
+      </aside>
+    </section>
+
+    {project.media.desktop.length > 0 && (
+      <section class="media-section">
+        <h2 class="media-section-title">{copy.detail.desktopScreens}</h2>
+        <div class="desktop-gallery-grid">
+          {project.media.desktop.map((img, i) => (
+            <figure
+              class="media-figure"
+              data-lightbox-src={withBase(img.out_rel)}
+              data-lightbox-alt={`${project.title[locale]} — ${copy.detail.desktopScreens} ${i + 1}`}
+            >
+              <img
+                src={withBase(img.out_rel)}
+                alt={`${project.title[locale]} — ${i + 1}`}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {project.media.mobile.length > 0 && (
+      <section class="media-section">
+        <h2 class="media-section-title">{copy.detail.mobileScreens}</h2>
+        <div class="mobile-gallery-grid">
+          {project.media.mobile.map((img, i) => (
+            <figure
+              class="media-figure"
+              data-lightbox-src={withBase(img.out_rel)}
+              data-lightbox-alt={`${project.title[locale]} Mobile — ${i + 1}`}
+            >
+              <img
+                src={withBase(img.out_rel)}
+                alt={`${project.title[locale]} Mobile — ${i + 1}`}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {project.media.gallery.length > 0 && !isVideoCategory && (
+      <section class="media-section">
+        <h2 class="media-section-title">{copy.detail.galleryTitle}</h2>
+        <div class="desktop-gallery-grid">
+          {project.media.gallery.map((img, i) => (
+            <figure
+              class="media-figure"
+              data-lightbox-src={withBase(img.out_rel)}
+              data-lightbox-alt={`${project.title[locale]} Study — ${i + 1}`}
+            >
+              <img
+                src={withBase(img.out_rel)}
+                alt={`${project.title[locale]} Study — ${i + 1}`}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {project.media.boards.length > 0 && (
+      <section class="media-section">
+        <h2 class="media-section-title">{copy.detail.boardsTitle}</h2>
+        <div class="desktop-gallery-grid">
+          {project.media.boards.map((img, i) => (
+            <figure
+              class="media-figure"
+              data-lightbox-src={withBase(img.out_rel)}
+              data-lightbox-alt={`${project.title[locale]} Board — ${i + 1}`}
+            >
+              <img
+                src={withBase(img.out_rel)}
+                alt={`${project.title[locale]} Board — ${i + 1}`}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="detail-pagination" aria-label={locale === 'ar' ? 'تصفح المشاريع' : 'Project pagination'}>
+      <a class="pager-card" href={localeHref(locale, `work/${prev.slug}/`)}>
+        <span class="pager-dir">{copy.detail.prevProject}</span>
+        <span class="pager-title">{prev.title[locale]}</span>
+      </a>
+
+      <a class="pager-card" href={localeHref(locale, `work/${next.slug}/`)}>
+        <span class="pager-dir">{copy.detail.nextProject}</span>
+        <span class="pager-title">{next.title[locale]}</span>
+      </a>
+    </nav>
+  </div>
+</article>

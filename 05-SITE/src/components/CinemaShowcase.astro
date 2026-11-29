@@ -1,0 +1,197 @@
+---
+import { getCopy } from '../lib/i18n';
+import { getCategoryMeta, getFeaturedProjects, getProjectLiveDemoRel } from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const featured = getFeaturedProjects();
+---
+
+<section
+  id="selected-work"
+  class="corridor-track"
+  data-chapter-section
+  data-chapter-label={locale === 'ar' ? '02 // نفق الأعمال 3D' : '02 // 3D Z-CORRIDOR'}
+  data-z-corridor
+>
+  <div class="corridor-sticky">
+    <div class="corridor-light-beams" aria-hidden="true"></div>
+    <div class="corridor-orbital-ring" aria-hidden="true"></div>
+    <div class="corridor-ambient-grid" aria-hidden="true"></div>
+    <div class="corridor-glow-orb" aria-hidden="true"></div>
+    <div class="corridor-reactive-aura" data-corridor-aura aria-hidden="true"></div>
+    <div class="corridor-ghost-word wordmark" data-corridor-ghost aria-hidden="true">
+      {featured[0]?.title.en.split('—')[0].trim().toUpperCase()}
+    </div>
+    <div class="container corridor-hud-top">
+      <div>
+        <span class="eyebrow-mono">
+          <span class="bidi-ltr">02 //</span>{' '}
+          <span>{locale === 'ar' ? 'رحلة العمق ثلاثي الأبعاد' : 'Z-AXIS FLY-THROUGH'}</span>
+        </span>
+      </div>
+      <span class="eyebrow-mono bidi-ltr" data-z-counter>01 / 0{featured.length}</span>
+    </div>
+
+    <div class="corridor-stage" data-z-stage>
+      {featured.map((project, idx) => {
+        const catMeta = getCategoryMeta(project.siteCategory);
+        const catLabel = catMeta ? (locale === 'ar' ? catMeta.title_ar : catMeta.title_en) : project.siteCategory;
+        const isVideo = project.media.videos.length > 0;
+        const liveDemoRel = getProjectLiveDemoRel(project);
+        const liveDemoHref = liveDemoRel ? `${withBase(liveDemoRel)}?lang=${locale}` : '';
+        const hasLiveDemo = Boolean(liveDemoHref);
+        const caseStudyHref = localeHref(locale, `work/${project.slug}/`);
+        const imgAsset = project.media.hero;
+        const isPortrait = imgAsset.height > imgAsset.width;
+        const ghostLabel = project.title.en.split('—')[0].trim().toUpperCase();
+        return (
+          <article
+            class="z-card"
+            data-z-card
+            data-card-glow
+            data-project-rgb={project.atmosphere.rgb}
+            data-project-ghost={ghostLabel}
+            style={`--card-rgb:${project.atmosphere.rgb}; --card-accent:${project.atmosphere.accent};`}
+          >
+            <div class="z-card-grid">
+              <a class="z-media-link" href={caseStudyHref} aria-label={project.title[locale]}>
+                <div class={`z-card-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+                  <img
+                    src={withBase(imgAsset.out_rel)}
+                    alt={project.alt[locale]}
+                    width={imgAsset.width}
+                    height={imgAsset.height}
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    fetchpriority={idx === 0 ? 'high' : undefined}
+                    decoding="async"
+                  />
+                  <span class="frame-chrome bidi-ltr">0{idx + 1} / 0{featured.length}</span>
+                  {isVideo && (
+                    <span class="reel-badge">
+                      <span>{locale === 'ar' ? 'ريلز 9:16' : '9:16 REEL'}</span>
+                    </span>
+                  )}
+                  {hasLiveDemo && (
+                    <span class="live-site-badge">
+                      <span class="hero-live-dot" aria-hidden="true"></span>
+                      <span>{locale === 'ar' ? 'موقع تفاعلي حي' : 'LIVE SITE'}</span>
+                    </span>
+                  )}
+                </div>
+              </a>
+
+              <div class="z-card-body">
+                <div class="z-card-meta">
+                  <span>{catLabel}</span>
+                  <span class={`classification-pill ${project.isConcept ? '' : 'is-real'}`}>
+                    {project.classification[locale]}
+                  </span>
+                </div>
+                <h2 class="z-card-title">
+                  <a href={caseStudyHref}>{project.title[locale]}</a>
+                </h2>
+                <p class="z-card-summary">{project.summary[locale]}</p>
+                <div class="z-card-foot">
+                  <div class="z-card-actions">
+                    {liveDemoHref && (
+                      <a
+                        class="card-live-btn card-live-btn--primary"
+                        href={liveDemoHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-corridor-live-launch
+                      >
+                        <span class="hero-live-dot" aria-hidden="true"></span>
+                        <span>{copy.detail.liveInspectBtn}</span>
+                        <span class="bidi-ltr">↗</span>
+                      </a>
+                    )}
+                    {liveDemoHref && (
+                      <a
+                        class="card-live-btn card-live-btn--ghost"
+                        href={`${caseStudyHref}#live-inspector`}
+                      >
+                        <span>{copy.detail.liveDeviceBtn}</span>
+                      </a>
+                    )}
+                    {!liveDemoHref && project.liveUrl && (
+                      <a
+                        class="card-live-btn card-live-btn--store"
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{copy.detail.liveStoreBtn}</span>
+                        <span class="bidi-ltr">↗</span>
+                      </a>
+                    )}
+                    <a class="z-study-link" href={caseStudyHref}>
+                      <span>{copy.selected.openProject}</span>
+                      <svg class="icon-directional" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="container corridor-mobile-all-cta">
+      <a class="btn-outline mobile-full-cta" href={localeHref(locale, 'work/')}>
+        <span>{copy.selected.viewAll}</span>
+        <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="container corridor-hud-bottom">
+      <div class="corridor-pills" role="group" aria-label={locale === 'ar' ? 'محطات النفق' : 'Corridor stops'}>
+        {featured.map((p, idx) => (
+          <button
+            type="button"
+            class="corridor-pill-btn bidi-ltr"
+            data-z-pill
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            aria-label={p.title[locale]}
+          >
+            0{idx + 1}
+          </button>
+        ))}
+      </div>
+
+      <div class="corridor-arrows">
+        <button
+          type="button"
+          class="corridor-arrow-btn"
+          data-z-prev
+          aria-label={locale === 'ar' ? 'السابق' : 'Previous'}
+        >
+          <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="corridor-arrow-btn"
+          data-z-next
+          aria-label={locale === 'ar' ? 'التالي' : 'Next'}
+        >
+          <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

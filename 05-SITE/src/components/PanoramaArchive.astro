@@ -1,0 +1,145 @@
+---
+import { getCopy } from '../lib/i18n';
+import { ALL_PROJECTS, getUncroppedPreviewImage } from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const rowA = ALL_PROJECTS.slice(0, 14);
+const rowB = ALL_PROJECTS.slice(14);
+---
+
+<section
+  class="panorama-band"
+  data-chapter-section
+  data-chapter-label={locale === 'ar' ? '04 // بانوراما الأرشيف' : '04 // 27-WORK PANORAMA'}
+  data-panorama-stage
+>
+  <div class="pano-bg-scene" aria-hidden="true">
+    <span class="pano-orb pano-orb--copper"></span>
+    <span class="pano-orb pano-orb--gold"></span>
+    <span class="pano-grid-plane"></span>
+  </div>
+  <div class="container">
+    <div class="band-head">
+      <div class="band-meta-row">
+        <span class="eyebrow-mono">
+          <span class="bidi-ltr">04 //</span>{' '}
+          <span>{locale === 'ar' ? 'شريط الأعمال الـ 27 اللانهائي' : 'CONTINUOUS 27-WORK PANORAMA'}</span>
+        </span>
+        <span class="eyebrow-mono bidi-ltr">27 / 27</span>
+      </div>
+      <h2 class="band-title">{copy.workPage.title}</h2>
+      <p class="band-subtitle">{copy.workPage.subtitle}</p>
+    </div>
+  </div>
+
+  <div class="panorama-ribbons">
+    <div class="panorama-strip" data-ribbon-a>
+      {rowA.map((p) => {
+        const imgAsset = getUncroppedPreviewImage(p);
+        const isPortrait = imgAsset.height > imgAsset.width;
+        return (
+          <a class="panorama-tile" href={localeHref(locale, `work/${p.slug}/`)}>
+            <div class={`panorama-tile-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+              <img
+                src={withBase(imgAsset.out_rel)}
+                alt={p.alt[locale]}
+                width={imgAsset.width}
+                height={imgAsset.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="panorama-tile-cap">
+              <span>{p.title[locale]}</span>
+              <span class="bidi-ltr" style="color:var(--accent-bronze);">{String(p.index).padStart(2, '0')}</span>
+            </div>
+          </a>
+        );
+      })}
+      {rowA.map((p) => {
+        const imgAsset = getUncroppedPreviewImage(p);
+        const isPortrait = imgAsset.height > imgAsset.width;
+        return (
+          <a class="panorama-tile" href={localeHref(locale, `work/${p.slug}/`)} aria-hidden="true" tabindex="-1">
+            <div class={`panorama-tile-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+              <img
+                src={withBase(imgAsset.out_rel)}
+                alt=""
+                width={imgAsset.width}
+                height={imgAsset.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="panorama-tile-cap">
+              <span>{p.title[locale]}</span>
+              <span class="bidi-ltr" style="color:var(--accent-bronze);">{String(p.index).padStart(2, '0')}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="panorama-strip" data-ribbon-b>
+      {rowB.map((p) => {
+        const imgAsset = getUncroppedPreviewImage(p);
+        const isPortrait = imgAsset.height > imgAsset.width;
+        return (
+          <a class="panorama-tile" href={localeHref(locale, `work/${p.slug}/`)}>
+            <div class={`panorama-tile-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+              <img
+                src={withBase(imgAsset.out_rel)}
+                alt={p.alt[locale]}
+                width={imgAsset.width}
+                height={imgAsset.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="panorama-tile-cap">
+              <span>{p.title[locale]}</span>
+              <span class="bidi-ltr" style="color:var(--accent-bronze);">{String(p.index).padStart(2, '0')}</span>
+            </div>
+          </a>
+        );
+      })}
+      {rowB.map((p) => {
+        const imgAsset = getUncroppedPreviewImage(p);
+        const isPortrait = imgAsset.height > imgAsset.width;
+        return (
+          <a class="panorama-tile" href={localeHref(locale, `work/${p.slug}/`)} aria-hidden="true" tabindex="-1">
+            <div class={`panorama-tile-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+              <img
+                src={withBase(imgAsset.out_rel)}
+                alt=""
+                width={imgAsset.width}
+                height={imgAsset.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="panorama-tile-cap">
+              <span>{p.title[locale]}</span>
+              <span class="bidi-ltr" style="color:var(--accent-bronze);">{String(p.index).padStart(2, '0')}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="container">
+    <a class="btn-primary mobile-full-cta" href={localeHref(locale, 'work/')}>
+      <span>{copy.selected.viewAll}</span>
+      <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+</section>

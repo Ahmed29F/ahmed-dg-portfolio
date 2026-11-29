@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر السرية للسيارات — العرض المعماري | Al-Siriya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --muted: #5A6065;
+      --teal: #2A5C5A;
+      --line: rgba(24, 24, 27, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      line-height: 1.7;
+      padding: clamp(18px, 3vw, 36px);
+    }
+    .board {
+      max-width: 1400px;
+      margin-inline: auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: clamp(22px, 3vw, 38px);
+      display: grid;
+      gap: 24px;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-block-end: 2px solid var(--teal);
+      padding-block-end: 18px;
+    }
+    .bidi-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--teal);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    h1 {
+      font-family: "Cairo", sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      margin: 6px 0 4px;
+      line-height: 1.2;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0;
+      max-width: 60ch;
+    }
+    .badge {
+      border: 1px solid var(--teal);
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--teal);
+      background: rgba(42, 92, 90, 0.08);
+    }
+    .dossier-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.65fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .spec-col {
+      display: grid;
+      gap: 14px;
+    }
+    .spec-card {
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--teal);
+      padding: 16px 18px;
+      background: var(--bg);
+    }
+    .spec-card h2 {
+      font-family: "Cairo", sans-serif;
+      font-size: 1rem;
+      margin: 0 0 6px;
+      color: var(--teal);
+    }
+    .spec-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .frame {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .frame-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-block-end: 1px solid var(--line);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 18px;
+    }
+    .meta-cell span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .meta-cell strong {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    @media (max-width: 960px) {
+      .dossier-layout, .meta-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <article class="board">
+    <header class="head">
+      <div>
+        <div class="mono">REAL PROJECT // STORES — AL-SIRIYA AUTOMOTIVE</div>
+        <h1>متجر السرية للسيارات — نظام ورقي فاتح وهيكلة تقنية</h1>
+        <p class="sub">متجر سعودي متخصص في براقات وإضاءات السيارات والإكسسوارات، مصمم على باقة سلة الأساسية (ثيم رائد) بهوية نظيفة عالية التباين.</p>
+      </div>
+      <div class="badge mono">SALLA RAED ARCHITECTURE // FL-496765071</div>
+    </header>
+
+    <section class="dossier-layout">
+      <div class="spec-col">
+        <div class="spec-card">
+          <h2>الهوية واللوحة اللونية</h2>
+          <p>اعتماد خلفية ورقية هادئة (<span class="bidi-ltr">#FAFAF8</span>) مع لون تيل معماري عميق (<span class="bidi-ltr">#2A5C5A</span>) وبانر معدني مخصص لإضاءات السيارات.</p>
+        </div>
+        <div class="spec-card">
+          <h2>واقع التنفيذ ضمن الباقة الأساسية</h2>
+          <p>هيكلة كاملة عبر محرر سلة وثيم رائد وترتيب المزايا تحت البانر مباشرة بدون أي حقن <span class="bidi-ltr">CSS/HTML</span> مخصص.</p>
+        </div>
+        <div class="spec-card">
+          <h2>شفافية التوثيق</h2>
+          <p>تم استبعاد بطاقات المنتجات المفرغة لأن استجابة <span class="bidi-ltr">API</span> المنتجات كانت محجوبة بـ <span class="bidi-ltr">CORS 403</span> داخل بيئة الفحص المعزولة.</p>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar">
+          <span>الهيرو والمزايا على سطح المكتب (<span class="bidi-ltr">1440×900</span>)</span>
+          <span class="mono">DESKTOP HERO</span>
+        </div>
+        <img src="../../../optimized-assets/ecommerce-stores/al-siriya-automotive/desktop-hero-trust.webp" alt="هيرو متجر السرية للسيارات على سطح المكتب" />
+      </div>
+
+      <div class="frame">
+        <div class="frame-bar">
+          <span>الهيرو على الجوال (<span class="bidi-ltr">390×844</span>)</span>
+          <span class="mono">MOBILE 390PX</span>
+        </div>
+        <img src="../../../optimized-assets/ecommerce-stores/al-siriya-automotive/mobile-hero.webp" alt="واجهة متجر السرية على الجوال" />
+      </div>
+    </section>
+
+    <footer class="meta-strip">
+      <div class="meta-cell">
+        <span>التصنيف</span>
+        <strong>REAL PROJECT (مشروع حقيقي)</strong>
+      </div>
+      <div class="meta-cell">
+        <span>المنصة والثيم</span>
+        <strong>Salla — ثيم رائد (وثيقة <span class="bidi-ltr">FL-496765071</span>)</strong>
+      </div>
+      <div class="meta-cell">
+        <span>الرابط العام النظيف</span>
+        <strong class="mono">https://salla.sa/f55cec89-b569-47fc-8fb9-8e6ef8cf34f3</strong>
+      </div>
+      <div class="meta-cell">
+        <span>الأقسام الموثقة</span>
+        <strong>البانر الرئيسي، شريط المزايا، وتوافق الجوال.</strong>
+      </div>
+    </footer>
+  </article>
+</body>
+</html>

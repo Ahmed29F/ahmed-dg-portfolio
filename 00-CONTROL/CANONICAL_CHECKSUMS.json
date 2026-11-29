@@ -1,0 +1,207 @@
+[
+  {
+    "path": "00-CONTROL/BUILD_VERIFICATION.json",
+    "sha256": "bd7e3a4b1561a61b8a468586ff662df1b08ecfb3088ec7131b5e8674a4b093e3",
+    "bytes": 210
+  },
+  {
+    "path": "00-CONTROL/CONTENT_INVENTORY.md",
+    "sha256": "68dd3aca4382fdcd50dd560c4b1a9798cfef1a533c8aece3767b1f29f1308a90",
+    "bytes": 2096
+  },
+  {
+    "path": "00-CONTROL/CONTENT_RULES.md",
+    "sha256": "332b356d2354c2313b7aa022c01760aa4cb5224e4e69db5d177d0abd6b7c0599",
+    "bytes": 532
+  },
+  {
+    "path": "00-CONTROL/DO_NOT_TOUCH.md",
+    "sha256": "b703ccdb34595df3a7de4a21a735ecbdda373cd3eed184c03a8ab766bbf73964",
+    "bytes": 478
+  },
+  {
+    "path": "00-CONTROL/MASTER_RULES.md",
+    "sha256": "5bd44e6530cdbddfa39a405b853a1c3a19cc81cfc83ec67bbcfd830657a39013",
+    "bytes": 1210
+  },
+  {
+    "path": "00-CONTROL/ORIGINAL_FILE_AUDIT.md",
+    "sha256": "dd8c8726f2343bb5e6ad9dee008058b56037b16b9cc2e200b9af76dc24692db1",
+    "bytes": 5428
+  },
+  {
+    "path": "00-CONTROL/QA_CHECKLIST.md",
+    "sha256": "5cf1df31e1282b8b91ec3bdf82238ab352340768eddcd07477425ff2051e99ef",
+    "bytes": 542
+  },
+  {
+    "path": "00-CONTROL/SITE_BRIEF.md",
+    "sha256": "ad76a72917e82a9ba7b2594e7089284e72c9285c60aca4753da9e25fc8430f0d",
+    "bytes": 1007
+  },
+  {
+    "path": "00-CONTROL/SKILL_EXECUTION_MAP.md",
+    "sha256": "17ad8fbd8624a50056bb405f21e542368719c2e065b6ad4b295c450ccfb6ab17",
+    "bytes": 597
+  },
+  {
+    "path": "00-CONTROL/SOURCE_PROVENANCE.json",
+    "sha256": "afce1d38c02ffedc3bdd947c544760c8d131cba6fcbcfe96746a59d3ac96d922",
+    "bytes": 326
+  },
+  {
+    "path": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/project.json",
+    "sha256": "237d290b917601f9b0342997ef4e2413a22975f4c14f52ce4062e6db3e74735c",
+    "bytes": 5094
+  },
+  {
+    "path": "02-WORK/01-LANDING-PAGES/matn/project.json",
+    "sha256": "8d49d1da1c8a8d9df630ed74347793ac42b0a32c06e682a048890c0306448407",
+    "bytes": 6300
+  },
+  {
+    "path": "02-WORK/01-LANDING-PAGES/mihwar-performance/project.json",
+    "sha256": "6fa22833a0a2e67028a318e677f6bbefab906b212a39997e2e27b8ad62b1d51d",
+    "bytes": 5275
+  },
+  {
+    "path": "02-WORK/01-LANDING-PAGES/nabr-m1/project.json",
+    "sha256": "1278061f9d5c92a308c0f28ba3f4622e8fde063124350b383687f0dcdd8a1329",
+    "bytes": 6363
+  },
+  {
+    "path": "02-WORK/01-LANDING-PAGES/suhad/project.json",
+    "sha256": "6bc45ca8c996b679e7e0e8269e6c1a0e2eadec311968a3f5d3129afdf7c4ffdf",
+    "bytes": 5952
+  },
+  {
+    "path": "02-WORK/01-LANDING-PAGES/waqd/project.json",
+    "sha256": "af3d8fc8afb91ebaeb5b92c9d298d8f9fef8e688d963fae1c0c24977787276d5",
+    "bytes": 6155
+  },
+  {
+    "path": "02-WORK/02-REAL-STORES/al-siriya-automotive/project.json",
+    "sha256": "ba4eb819d3b17549f5c6ad0b2dbd83ba1fa4caaefd0427e6d96dab6d7f241ff7",
+    "bytes": 3407
+  },
+  {
+    "path": "02-WORK/02-REAL-STORES/mukth-oud/project.json",
+    "sha256": "62524bb77d257dba6875039ac67dbd7f29acb1dc239695ab0c3117d508fe78ce",
+    "bytes": 2540
+  },
+  {
+    "path": "02-WORK/02-REAL-STORES/top-store/project.json",
+    "sha256": "1e66f96f0b2c6bfc1e7917f3d84f73cb41ea10fd858de21d965c2ec2aeee141f",
+    "bytes": 2700
+  },
+  {
+    "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/project.json",
+    "sha256": "6ff685c6d58406f27c96530ef4c9ad79f94868d54ff09f09a6a2998e733207a3",
+    "bytes": 2028
+  },
+  {
+    "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/project.json",
+    "sha256": "6176a066a0baaeae0bb45f234e382c21629781815ee82ac8d2eda2939cd5458d",
+    "bytes": 1983
+  },
+  {
+    "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/project.json",
+    "sha256": "2266f5210e3d5b6ec65de38aa6e326ace78b96ac1b2f71bd77ea88ef81643d83",
+    "bytes": 1928
+  },
+  {
+    "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/project.json",
+    "sha256": "86459bd55e25927e0803126e6272c39a2c3413197bc9c7d975a5b46d48dc271a",
+    "bytes": 1981
+  },
+  {
+    "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/project.json",
+    "sha256": "4207a6de49c706b7257fbbb69a4ceed35951cabe487db7e90825600dced8b4e4",
+    "bytes": 1929
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-burger/project.json",
+    "sha256": "157deaf1909b55e2707d9a2165acd118621c7a89a60e61f6e0f13576d8c991e2",
+    "bytes": 840
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/project.json",
+    "sha256": "fd114505045129bdc3000f94b821966f8a8f3f6d9e21b9a0d1b35da972a2b30b",
+    "bytes": 936
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-headphones/project.json",
+    "sha256": "da4e95819b437604d6d3dc4addb9e83e61d768f6d4753b058c3621551c8cf360",
+    "bytes": 880
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-perfume/project.json",
+    "sha256": "1a70f5e3aa698e23a10e7f6282b57cc5045cfe6a71bae98c682c5279efdec960",
+    "bytes": 855
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-shemagh/project.json",
+    "sha256": "e812aa56374d7905d1308f51c8f2671f0c7434281c492a6b5bae637feece0e92",
+    "bytes": 841
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-skincare/project.json",
+    "sha256": "1c0f0e04775ee8d81e8bc01a420889c6b32ec4e62a20dc9c6d00357499f4277a",
+    "bytes": 864
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-sneaker/project.json",
+    "sha256": "d241879bdbca3e460b621cc547416e7df23fddd7ef76ffad9628d7e43801da3d",
+    "bytes": 849
+  },
+  {
+    "path": "02-WORK/04-ADVERTISING/ad-watch/project.json",
+    "sha256": "4e8a8fbe29d210ca586068dd5770df8bceb655b5aee5af1250f91795ac2065da",
+    "bytes": 843
+  },
+  {
+    "path": "02-WORK/05-MOTION/motion-chatgpt-plus/project.json",
+    "sha256": "d8871d8f95c0c18e775ab620c928368680572e3031e068a0654a6d7615aaa62f",
+    "bytes": 898
+  },
+  {
+    "path": "02-WORK/05-MOTION/motion-digital-identity/project.json",
+    "sha256": "5fa441d766237829a144ef884b1333fe7a4eaab27c4ae93e13946d3d9e0d0dbc",
+    "bytes": 905
+  },
+  {
+    "path": "02-WORK/05-MOTION/motion-furniture-moving/project.json",
+    "sha256": "f8112ac8328c0e5e1b8cf02f6bde8838a622368f3e5485f9dc712e97b4fc5cd4",
+    "bytes": 897
+  },
+  {
+    "path": "02-WORK/05-MOTION/motion-instagram-social/project.json",
+    "sha256": "1f3025702f6a69bd2f28ff39dc0627a7cd4177d11696f1703b89c6365b0f8ab2",
+    "bytes": 898
+  },
+  {
+    "path": "02-WORK/05-MOTION/motion-salla-store/project.json",
+    "sha256": "e713fc824a51a074ae2dcb80a200e186807c868840716f958f166a6e830d2ddf",
+    "bytes": 892
+  },
+  {
+    "path": "04-DATA/categories.json",
+    "sha256": "75dc5f711be4e67b6a6b83c577d84aded2faac2b7c7902568b1d7aedae69be50",
+    "bytes": 525
+  },
+  {
+    "path": "04-DATA/featured-work.json",
+    "sha256": "f7eb2b53356919011ee5d6a893b69bf1145af5eb2512c4316d87c303a8478fbf",
+    "bytes": 268
+  },
+  {
+    "path": "04-DATA/media-manifest.json",
+    "sha256": "7dc08190182509ebeb3115eb80ac956dba4d74e158542ae9e7685d919e17e317",
+    "bytes": 13587
+  },
+  {
+    "path": "04-DATA/projects.json",
+    "sha256": "ea301988289660fb759442ba190fa612be52e92019438ce77fa5d7410a92821e",
+    "bytes": 71188
+  }
+]

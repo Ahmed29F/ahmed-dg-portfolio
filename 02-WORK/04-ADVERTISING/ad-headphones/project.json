@@ -1,0 +1,38 @@
+{
+  "id": "ad-headphones",
+  "slug": "ad-headphones",
+  "title": {
+    "ar": "إعلان سماعات تقنية",
+    "en": "Headphones Tech Commercial"
+  },
+  "category": "ADVERTISING",
+  "siteCategory": "advertising",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": true,
+  "editorialScore": 8.9,
+  "canonicalPath": "02-WORK/04-ADVERTISING/ad-headphones",
+  "thumbnail": "02-WORK/04-ADVERTISING/ad-headphones/media/thumbnail.webp",
+  "hero": "02-WORK/04-ADVERTISING/ad-headphones/media/poster.webp",
+  "videos": [
+    "02-WORK/04-ADVERTISING/ad-headphones/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 12.0,
+    "fps": "24/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "advertising",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

@@ -1,0 +1,77 @@
+:root {
+  /* Sovereign Cosmos-Obsidian & Jewel-Gold Color System (Zero Banned Neon Hexes) */
+  --theater-bg: #07070C;
+  --theater-surface: #10121E;
+  --theater-elevated: #171A2B;
+  --theater-ink: #F4F6FB;
+  --theater-secondary: #B8C0DC;
+  --theater-muted: #8B93B0;
+  --theater-border: rgba(157, 122, 255, 0.18);
+
+  /* Unified Obsidian-Glass Tome & Archive Surfaces */
+  --bg-canvas: #07070C;
+  --bg-surface: #10121E;
+  --bg-elevated: #171A2B;
+  --bg-plinth: #0B0D16;
+  --text-primary: #F4F6FB;
+  --text-secondary: #B8C0DC;
+  --text-muted: #8B93B0;
+
+  /* Sovereign Champagne-Gold, Royal Iris & Emerald Starlight Accents */
+  --accent-primary: #F4F6FB;
+  --accent-hover: #D4AF7A;
+  --accent-ink: #07070C;
+  --accent-warm: #D4AF7A;
+  --accent-bronze: #D4AF7A;
+  --accent-iris: #9D7AFF;
+  --accent-emerald: #2DD4BF;
+  --accent-sky: #38BDF8;
+  --accent-soft: rgba(157, 122, 255, 0.14);
+
+  /* Deep Cosmos Finale */
+  --dark-bg: #07070C;
+  --dark-surface: #10121E;
+  --dark-elevated: #171A2B;
+  --dark-ink: #F4F6FB;
+  --dark-secondary: #B8C0DC;
+  --dark-muted: #8B93B0;
+  --dark-border: rgba(157, 122, 255, 0.18);
+  --dark-cta-bg: #F4F6FB;
+  --dark-cta-ink: #07070C;
+
+  /* Architectural Hairlines */
+  --border-hairline: rgba(157, 122, 255, 0.16);
+  --border-strong: rgba(212, 175, 122, 0.44);
+  --border-active: rgba(45, 212, 191, 0.55);
+
+  /* Emil Kowalski <300ms Physics & Cinema Curves */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit-fast: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-press: 120ms;
+  --dur-exit: 160ms;
+  --dur-ui: 220ms;
+  --dur-reveal: 320ms;
+
+  --dir-sign: 1;
+
+  /* Typography Stacks */
+  --font-ar-display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+  --font-ar-body: 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif;
+  --font-en-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-en-serif: 'Instrument Serif', Georgia, serif;
+  --font-en-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout Metrics */
+  --header-h: 64px;
+  --container-max: 1520px;
+  --container-pad: clamp(16px, 4.5vw, 32px);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+html[dir="rtl"] {
+  --dir-sign: -1;
+}

@@ -1,0 +1,89 @@
+{
+  "pipeline": "canva-first-verified",
+  "canva_connected": true,
+  "canva_export_design_id": "DAHcNBmjxKk",
+  "brand_neutral_verified": true,
+  "assets": [
+    {
+      "id": "canva-suhad-seal",
+      "canva_media_id": "MAHcM5LwSC0",
+      "canva_url": "https://www.canva.com/M/MAHcM5LwSC0?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/canva-suhad-seal.jpg",
+      "final_path": "./assets/images/canva-suhad-seal.webp",
+      "dimensions": "2048x2048",
+      "target_section": "footer & design-system-board"
+    },
+    {
+      "id": "hero-bottle",
+      "canva_media_id": "MAHcMxhd5rc",
+      "canva_url": "https://www.canva.com/M/MAHcMxhd5rc?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/hero-bottle.jpg",
+      "final_path": "./assets/images/hero-bottle.webp",
+      "dimensions": "2304x3056",
+      "target_section": "act-hero"
+    },
+    {
+      "id": "glass-macro",
+      "canva_media_id": "MAHcM_Md-q8",
+      "canva_url": "https://www.canva.com/M/MAHcM_Md-q8?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/glass-macro.jpg",
+      "final_path": "./assets/images/glass-macro.webp",
+      "dimensions": "2336x1760",
+      "target_section": "act-macro"
+    },
+    {
+      "id": "cap-detail",
+      "canva_media_id": "MAHcNeoco44",
+      "canva_url": "https://www.canva.com/M/MAHcNeoco44?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/cap-detail.jpg",
+      "final_path": "./assets/images/cap-detail.webp",
+      "dimensions": "2336x1760",
+      "target_section": "act-macro"
+    },
+    {
+      "id": "atmosphere-composition",
+      "canva_media_id": "MAHcNUCfQzc",
+      "canva_url": "https://www.canva.com/M/MAHcNUCfQzc?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/atmosphere-composition.jpg",
+      "final_path": "./assets/images/atmosphere-composition.webp",
+      "dimensions": "1680x944",
+      "target_section": "act-statement"
+    },
+    {
+      "id": "ingredient-still-life",
+      "canva_media_id": "MAHcNcCT3Ug",
+      "canva_url": "https://www.canva.com/M/MAHcNcCT3Ug?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/ingredient-still-life.jpg",
+      "final_path": "./assets/images/ingredient-still-life.webp",
+      "dimensions": "1456x1088",
+      "target_section": "act-statement"
+    },
+    {
+      "id": "refraction-study",
+      "canva_media_id": "MAHcNe53HAw",
+      "canva_url": "https://www.canva.com/M/MAHcNe53HAw?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/refraction-study.jpg",
+      "final_path": "./assets/images/refraction-study.webp",
+      "dimensions": "1456x1088",
+      "target_section": "act-macro"
+    },
+    {
+      "id": "mobile-hero-bottle",
+      "canva_media_id": "MAHcNXTxe-c",
+      "canva_url": "https://www.canva.com/M/MAHcNXTxe-c?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/mobile-hero-bottle.jpg",
+      "final_path": "./assets/images/mobile-hero-bottle.webp",
+      "dimensions": "1080x1920",
+      "target_section": "act-hero-mobile"
+    },
+    {
+      "id": "wide-cinematic",
+      "canva_media_id": "MAHcNdD08GQ",
+      "canva_url": "https://www.canva.com/M/MAHcNdD08GQ?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "raw_export": "../../../source-assets/landing-pages/luxury-arabic-fragrance-house/wide-cinematic.jpg",
+      "final_path": "./assets/images/wide-cinematic.webp",
+      "dimensions": "1680x944",
+      "target_section": "act-discover"
+    }
+  ]
+}

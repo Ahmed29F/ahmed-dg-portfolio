@@ -1,0 +1,131 @@
+{
+  "pipeline": "antigravity-canva-hybrid-with-verified-cooldown-fallback",
+  "canva_connected": true,
+  "canva_design_id": "DAHcN9kAbd8",
+  "fallback_note": "canva-waqd-mark (MAHcN-D5nS4) was generated in Canva Magic Media and exported from Canva design DAHcN9kAbd8 (page 2, 2048x2048 pro quality). Subsequent Canva AI generate-image & create-design calls returned quota cooldown ('Your credit usage is cooling down. Please try again later.'). Per Canva-first fallback policy, the remaining 9 unified stoneware/roast/extraction studio scenes were generated via Antigravity image-generator fallback and visually inspected locally via read_file.",
+  "assets": [
+    {
+      "id": "canva-waqd-mark",
+      "source": "canva-mcp-native",
+      "canva_asset_id": "MAHcN-D5nS4",
+      "canva_url": "https://www.canva.com/M/MAHcN-D5nS4?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "canva_design_id": "DAHcN9kAbd8",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/canva-waqd-mark.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/canva-waqd-mark.webp",
+      "webPath": "./assets/images/canva-waqd-mark.webp",
+      "dimensions": { "width": 2048, "height": 2048 },
+      "targetSection": "header-footer-identity",
+      "visuallyVerified": true
+    },
+    {
+      "id": "hero-espresso-pour",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/hero-espresso-pour.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/hero-espresso-pour.webp",
+      "webPath": "./assets/images/hero-espresso-pour.webp",
+      "dimensions": { "width": 896, "height": 1200 },
+      "targetSection": "act-hero",
+      "visuallyVerified": true
+    },
+    {
+      "id": "green-bean-macro",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/green-bean-macro.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/green-bean-macro.webp",
+      "webPath": "./assets/images/green-bean-macro.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-roast",
+      "visuallyVerified": true
+    },
+    {
+      "id": "roasted-bean-macro",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/roasted-bean-macro.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/roasted-bean-macro.webp",
+      "webPath": "./assets/images/roasted-bean-macro.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-roast",
+      "visuallyVerified": true
+    },
+    {
+      "id": "extraction-closeup",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/extraction-closeup.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/extraction-closeup.webp",
+      "webPath": "./assets/images/extraction-closeup.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-extraction",
+      "visuallyVerified": true
+    },
+    {
+      "id": "steam-cup-atmosphere",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/steam-cup-atmosphere.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/steam-cup-atmosphere.webp",
+      "webPath": "./assets/images/steam-cup-atmosphere.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-material",
+      "visuallyVerified": true
+    },
+    {
+      "id": "ceramic-cup-detail",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/ceramic-cup-detail.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/ceramic-cup-detail.webp",
+      "webPath": "./assets/images/ceramic-cup-detail.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-material",
+      "visuallyVerified": true
+    },
+    {
+      "id": "roasting-heat-texture",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/roasting-heat-texture.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/roasting-heat-texture.webp",
+      "webPath": "./assets/images/roasting-heat-texture.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-roast",
+      "visuallyVerified": true
+    },
+    {
+      "id": "mobile-vertical-hero",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/mobile-vertical-hero.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/mobile-vertical-hero.webp",
+      "webPath": "./assets/images/mobile-vertical-hero.webp",
+      "dimensions": { "width": 768, "height": 1376 },
+      "targetSection": "act-hero-mobile",
+      "visuallyVerified": true
+    },
+    {
+      "id": "wide-cinematic-ritual",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/wide-cinematic-ritual.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/wide-cinematic-ritual.webp",
+      "webPath": "./assets/images/wide-cinematic-ritual.webp",
+      "dimensions": { "width": 1376, "height": 768 },
+      "targetSection": "act-ritual",
+      "visuallyVerified": true
+    },
+    {
+      "id": "first-crack-beans",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/first-crack-beans.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/first-crack-beans.webp",
+      "webPath": "./assets/images/first-crack-beans.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-roast-first-crack",
+      "visuallyVerified": true
+    },
+    {
+      "id": "cold-steep-carafe",
+      "source": "image-generator-fallback-after-canva-cooldown",
+      "sourcePath": "./source-assets/landing-pages/specialty-coffee-brand/cold-steep-carafe.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/specialty-coffee-brand/cold-steep-carafe.webp",
+      "webPath": "./assets/images/cold-steep-carafe.webp",
+      "dimensions": { "width": 1200, "height": 896 },
+      "targetSection": "act-extraction-cold-steep",
+      "visuallyVerified": true
+    }
+  ]
+}

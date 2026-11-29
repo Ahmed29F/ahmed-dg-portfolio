@@ -1,0 +1,22 @@
+{
+  "name": "ahmed-dg-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "python scripts/sync-portfolio.py",
+    "sync:demos": "python scripts/build-live-demos.py",
+    "validate": "python scripts/validate-site.py",
+    "qa:browser": "node tests/browser-qa.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.10",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { ALL_PROJECTS, type NormalizedProject } from '../../../lib/projects';
+
+export function getStaticPaths() {
+  return ALL_PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: NormalizedProject;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  locale="ar"
+  title={project.title.ar}
+  description={project.summary.ar}
+  ogImage={project.media.hero.out_rel}
+>
+  <ProjectDetail locale="ar" project={project} />
+</BaseLayout>

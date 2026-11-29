@@ -1,0 +1,73 @@
+{
+  "pipeline": "antigravity-canva-hybrid",
+  "canva_connected": true,
+  "canva_mode": "canva_media_asset",
+  "assets": [
+    {
+      "id": "canva-mihwar-emblem",
+      "canva_media_id": "MAHcMrlyiw0",
+      "raw_export": "../../../source-assets/landing-pages/premium-automotive-workshop/canva-mihwar-emblem.png",
+      "final_path": "./assets/images/canva-mihwar-emblem.webp",
+      "target_section": "design-system-board & footer",
+      "aspect_ratio": "1/1",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": false,
+      "notes": "Canva geometric motorsport engineering emblem on concrete #ECEEF0 (MAHcMrlyiw0)"
+    },
+    {
+      "id": "hero-bay-wheel",
+      "canva_design_id": null,
+      "raw_export": "../../../source-assets/landing-pages/premium-automotive-workshop/hero-bay-wheel.jpg",
+      "final_path": "./assets/images/hero-bay-wheel.webp",
+      "target_section": "act-hero",
+      "aspect_ratio": "16/10",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Forged matte gunmetal wheel & cross-drilled carbon-ceramic rotor in sunlit concrete bay"
+    },
+    {
+      "id": "xray-brake-plate",
+      "canva_design_id": null,
+      "raw_export": "../../../source-assets/landing-pages/premium-automotive-workshop/xray-brake-plate.jpg",
+      "final_path": "./assets/images/xray-brake-plate.webp",
+      "target_section": "act-xray",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Carbon-ceramic brake rotor, 6-piston caliper, and upright for CAD X-Ray split inspection"
+    },
+    {
+      "id": "bay-suspension-detail",
+      "canva_design_id": null,
+      "raw_export": "../../../source-assets/landing-pages/premium-automotive-workshop/bay-suspension-detail.jpg",
+      "final_path": "./assets/images/bay-suspension-detail.webp",
+      "target_section": "act-bays",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "CNC billet aluminum coilover damper and knurled titanium adjustment collar"
+    },
+    {
+      "id": "bay-tools-precision",
+      "canva_design_id": null,
+      "raw_export": "../../../source-assets/landing-pages/premium-automotive-workshop/bay-tools-precision.jpg",
+      "final_path": "./assets/images/bay-tools-precision.webp",
+      "target_section": "act-garage",
+      "aspect_ratio": "4/3",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Overhead flat-lay of digital torque wrench, micrometer, and titanium wheel lugs"
+    },
+    {
+      "id": "workshop-architectural",
+      "canva_design_id": null,
+      "raw_export": "../../../source-assets/landing-pages/premium-automotive-workshop/workshop-architectural.jpg",
+      "final_path": "./assets/images/workshop-architectural.webp",
+      "target_section": "act-garage",
+      "aspect_ratio": "16/10",
+      "alpha_ground_aligned": false,
+      "ai_enhanced": true,
+      "notes": "Minimalist honed concrete Saudi performance bay with overhead linear LED grid"
+    }
+  ]
+}

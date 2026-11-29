@@ -1,0 +1,39 @@
+{
+  "id": "ad-dessert-cup",
+  "slug": "ad-dessert-cup",
+  "title": {
+    "ar": "حملة كوب حلى",
+    "en": "Dessert Cup Campaign"
+  },
+  "category": "ADVERTISING",
+  "siteCategory": "advertising",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": false,
+  "editorialScore": 8.5,
+  "canonicalPath": "02-WORK/04-ADVERTISING/ad-dessert-cup",
+  "thumbnail": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/thumbnail.webp",
+  "hero": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/poster.webp",
+  "videos": [
+    "02-WORK/04-ADVERTISING/ad-dessert-cup/video/final.mp4",
+    "02-WORK/04-ADVERTISING/ad-dessert-cup/video/ice-variant.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 12.0,
+    "fps": "30/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "advertising",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

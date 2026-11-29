@@ -1,0 +1,101 @@
+{
+  "id": "lp-04",
+  "slug": "specialty-coffee-brand",
+  "projectType": "landing-page",
+  "category": "WEB",
+  "industry": "Specialty Coffee Roastery",
+  "realOrConcept": "CONCEPT PROJECT",
+  "year": 2026,
+  "featured": false,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "completed",
+  "order": 4,
+  "tools": [
+    "Canva MCP",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Studio AI Fallback",
+    "Pillow WebP"
+  ],
+  "platform": "Static Bilingual Web Experience",
+  "sourceUrl": "./projects/landing-pages/specialty-coffee-brand/index.html",
+  "cover": "./optimized-assets/landing-pages/specialty-coffee-brand/hero-desktop.webp",
+  "desktopAssets": [
+    "./optimized-assets/landing-pages/specialty-coffee-brand/hero-desktop.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/fullpage-desktop.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/detail-01.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/detail-02.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/detail-03.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/detail-04.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/landing-pages/specialty-coffee-brand/hero-mobile.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/mobile-roast.webp"
+  ],
+  "galleryAssets": [
+    "./optimized-assets/landing-pages/specialty-coffee-brand/hero-espresso-pour.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/green-bean-macro.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/roasted-bean-macro.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/first-crack-beans.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/extraction-closeup.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/cold-steep-carafe.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/steam-cup-atmosphere.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/ceramic-cup-detail.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/roasting-heat-texture.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/mobile-vertical-hero.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/wide-cinematic-ritual.webp",
+    "./optimized-assets/landing-pages/specialty-coffee-brand/canva-waqd-mark.webp"
+  ],
+  "videoAssets": [],
+  "designSystemAssets": [
+    "./design-systems/coffee-design-system.webp",
+    "./design-systems/coffee-design-system-board.html"
+  ],
+  "qaScore": {
+    "artDirection": 9.0,
+    "originality": 8.9,
+    "typography": 9.1,
+    "layout": 8.8,
+    "composition": 9.2,
+    "imageQuality": 8.9,
+    "mobileQuality": 9.0,
+    "storytelling": 9.2,
+    "portfolioValue": 9.2,
+    "commercialAppeal": 9.0
+  },
+  "title": {
+    "ar": "وَقْد — محمصة قهوة مختصة",
+    "en": "WAQD — Specialty Coffee Roastery"
+  },
+  "summary": {
+    "ar": "تجربة رقمية تصوّرية ثنائية اللغة لمحمصة قهوة مختصة تنطلق من استخلاص الكريمة في الفخار الداكن وتتبع منحنى التحميص الحراري ومعايرة الاستخلاص بدون قوالب بنّية متكررة.",
+    "en": "Bilingual specialty coffee roastery concept built around charcoal stoneware espresso extraction, a 4-stage interactive green-to-development Roast Curve, and a live Brew Calibration bench free of beige café clichés."
+  },
+  "creativeDirection": {
+    "ar": "الحجر الأبيض الدافئ (#F7F5F0) والورق الخام (#EFECE4) مع غابة البن الأخضر (#172A24) وفحم الحمصة (#191412) ونحاس الوقود (#A74818) وكريمة ذهبية (#D98A3C).",
+    "en": "Warm Stone White (#F7F5F0), Raw Paper (#EFECE4), Deep Green-Bean Forest (#172A24), Roast Charcoal (#191412), Copper Ember (#A74818), and Crema Gold (#D98A3C)."
+  },
+  "scope": {
+    "ar": "مشروع تجريبي متكامل: 3 توجهات إبداعية واختبار التمايز، شعار Canva مع حزمة صور موحّدة الخزف، منحنى تحميص ومعايرة استخلاص تفاعلية، التطوير المتجاوب عبر 7 مقاسات، ودراسة حالة.",
+    "en": "End-to-end concept flagship: 3-concept exploration, Canva WAQD mark + unified dark-stoneware photography, interactive Roast Curve & Brew Calibration systems, 7-viewport QA, design board, and Level 3 case study."
+  },
+  "challenge": {
+    "ar": "تقديم محمصة قهوة مختصة بهوية حرارية وحسية ملموسة تبتعد تماماً عن القوالب البنية والبيج المستهلكة ولا تشبه دار القياس أو محور أو سُهاد.",
+    "en": "Creating a tactile, heat-driven specialty coffee experience completely independent of beige/brown café templates and zero structural overlap with LP-01, LP-02, or LP-03."
+  },
+  "solution": {
+    "ar": "هيرو غير متناظر باستخلاص البورتافلتر المكشوف، ومسار استخلاص مرتبط بالتمرير، وغرفة منحنى تحميص تفاعلية من 4 مراحل، ومنصة معايرة الاستخلاص مع نموذج منضدة تذوق حصري.",
+    "en": "Split macro crema opening (0.0–2.8s), scroll-linked extraction conduit, interactive 4-stage thermal Roast Curve (#172A24 to #191412), 3-mode Brew Bench (Espresso / Pour-Over / Cold Steep), and trapped-focus Tasting Modal."
+  },
+  "alt": {
+    "ar": "واجهة سطح المكتب لمشروع وَقد لمحمصة القهوة المختصة التصوّرية",
+    "en": "Desktop hero presentation for WAQD specialty coffee roastery concept landing page"
+  },
+  "notes": "CONCEPT PROJECT — Landing Page 04 V2 Standard (7/7 Differentiation Test PASS; Critical Reviewer 9.08/10 PASS).",
+  "canonicalPath": "02-WORK/01-LANDING-PAGES/waqd",
+  "sourceType": "concept-project",
+  "siteCategory": "web",
+  "hero": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png",
+  "thumbnail": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png"
+}

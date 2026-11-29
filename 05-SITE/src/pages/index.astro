@@ -1,0 +1,35 @@
+---
+import { localeHref, withBase } from '../lib/paths';
+
+const arTarget = localeHref('ar');
+const enTarget = localeHref('en');
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090A0D" />
+    <title>AHMED DG — Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <meta http-equiv="refresh" content={`0; url=${arTarget}`} />
+    <script is:inline define:vars={{ arTarget, enTarget }}>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('ahmed_dg_locale');
+          if (saved === 'en') {
+            window.location.replace(enTarget);
+            return;
+          }
+        } catch (err) {
+          /* ignore */
+        }
+        window.location.replace(arTarget);
+      })();
+    </script>
+  </head>
+  <body style="background:#090A0D;color:#F3F1EC;font-family:system-ui,sans-serif;padding:32px;">
+    <p>AHMED DG — <a href={arTarget} style="color:#C9A46B;">العربية</a> · <a href={enTarget} style="color:#C9A46B;">English</a></p>
+  </body>
+</html>

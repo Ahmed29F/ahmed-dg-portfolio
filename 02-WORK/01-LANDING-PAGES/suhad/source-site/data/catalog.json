@@ -1,0 +1,143 @@
+{
+  "project": {
+    "id": "lp-03",
+    "slug": "luxury-arabic-fragrance-house",
+    "classification": "CONCEPT PROJECT",
+    "brandName": {
+      "ar": "سُهاد",
+      "en": "SUHAD"
+    }
+  },
+  "chapters": [
+    {
+      "id": "top",
+      "index": "01",
+      "angle": 35,
+      "theme": "top",
+      "phase": { "ar": "النوتات العليا — وميض الافتتاحية", "en": "TOP CHAPTER — FIRST RADIANCE" },
+      "title": { "ar": "البرغموت الأبيض والزعفران المضيء", "en": "White Bergamot, Saffron Thread & Pink Pepper" },
+      "poetic": {
+        "ar": "انفتاحٌ صافٍ يشبه ملامسة الضوء البارد لحواف الزجاج؛ انتعاشٌ جاف يتهيّأ فيه الفلفل الوردي مع خيوط الزعفران.",
+        "en": "An unhurried crystalline opening where dry pink peppercorn and sunlit bergamot meet saffron thread along translucent glass."
+      },
+      "accordTags": {
+        "ar": ["برغموت أبيض (تصوّري)", "زعفران جاف (تصوّري)", "فلفل وردي (تصوّري)"],
+        "en": ["White Bergamot (Concept)", "Dry Saffron Thread (Concept)", "Pink Peppercorn (Concept)"]
+      },
+      "density": { "ar": "شفافية عليا · انكسار خفيف", "en": "UPPER TRANSPARENCY · LOW REFRACTION" },
+      "wavePath": "M 20 130 Q 115 35, 220 95 T 440 85"
+    },
+    {
+      "id": "heart",
+      "index": "02",
+      "angle": 95,
+      "theme": "heart",
+      "phase": { "ar": "القلب العطري — دفء التكوين", "en": "HEART CHAPTER — WARM CORE" },
+      "title": { "ar": "بتلات الورد وضباب اللبان والأرز", "en": "Rose Petal Accord, Pale Olibanum & Cedar" },
+      "poetic": {
+        "ar": "في منتصف الأثر يتكاثف الضوء داخل السائل العنبري؛ يمتزج الورد الخفيف بصفاء اللبان وخشب الأرز الممسوح.",
+        "en": "As refraction deepens through amber liquid, a dry rose accord settles beside pale olibanum mist and pale cedarwood."
+      },
+      "accordTags": {
+        "ar": ["نوتة الورد (تصوّري)", "لبان فاتح (تصوّري)", "خشب الأرز (تصوّري)"],
+        "en": ["Rose Accord (Concept)", "Olibanum Mist (Concept)", "Pale Cedarwood (Concept)"]
+      },
+      "density": { "ar": "تشبّع وسطي · دفء متوازن", "en": "MID-DEPTH EQUILIBRIUM · AMBER CORE" },
+      "wavePath": "M 20 150 C 110 140, 145 45, 240 60 C 335 75, 370 110, 440 50"
+    },
+    {
+      "id": "base",
+      "index": "03",
+      "angle": 155,
+      "theme": "base",
+      "phase": { "ar": "القاعدة — سكون الأثر العميق", "en": "BASE CHAPTER — DEEP SILLAGE" },
+      "title": { "ar": "راتنج العنبر والعود والمسك المعدني", "en": "Smoked Amber Resin, Oud Accord & Mineral Musk" },
+      "poetic": {
+        "ar": "الطبقة الهادئة التي تستقر في الظل البرقوقي؛ دفء الراتنج والعود المتزن يترك انطباعاً مخملياً لا يزاحم الحواس.",
+        "en": "A quiet nocturnal anchor in deep plum shadow where smoked amber resin and an oud accord rest upon soft mineral musk."
+      },
+      "accordTags": {
+        "ar": ["عنبر مدخّن (تصوّري)", "أكورد العود (تصوّري)", "مسك معدني (تصوّري)"],
+        "en": ["Smoked Amber Resin (Concept)", "Oud Accord (Concept)", "Mineral Musk (Concept)"]
+      },
+      "density": { "ar": "عمق قاعدي · استقرار دافئ", "en": "DEEP RESONANCE · NOCTURNAL PLUM" },
+      "wavePath": "M 20 175 C 95 170, 165 130, 250 118 C 335 106, 390 124, 440 132"
+    }
+  ],
+  "macroGallery": [
+    {
+      "id": "macro-glass",
+      "code": "PLATE // 01",
+      "image": "./assets/images/glass-macro.webp",
+      "title": { "ar": "سماكة الزجاج المضلّع", "en": "Fluted Smoked Crystal Wall" },
+      "caption": {
+        "ar": "حواف زجاجية مصقولة تحبس الضوء العنبري وتكسر الظلال البرقوقية عبر جدار القنينة الثقيل.",
+        "en": "Thick beveled crystal flutes catch warm amber luminescence across smoked edges."
+      },
+      "alt": { "ar": "تفصيل ماكرو لحواف زجاج العطر المضلّع وانكسار السائل العنبري", "en": "Macro view of fluted amber crystal bottle glass and light refraction" }
+    },
+    {
+      "id": "macro-cap",
+      "code": "PLATE // 02",
+      "image": "./assets/images/cap-detail.webp",
+      "title": { "ar": "غطاء الحجر الطبيعي والنحاس المؤكسد", "en": "Bone Stone Cap & Oxidized Brass" },
+      "caption": {
+        "ar": "تلاقي ملمس الترافرتين العاجي غير المصقول مع طوق نحاسي دافئ بفرشاة خطية دقيقة.",
+        "en": "Porous cream travertine crowns a finely brushed oxidized brass collar."
+      },
+      "alt": { "ar": "تفصيل ماكرو لغطاء الحجر العاجي وطوق النحاس المؤكسد", "en": "Macro study of travertine stone bottle cap and brushed brass collar" }
+    },
+    {
+      "id": "macro-refraction",
+      "code": "PLATE // 03",
+      "image": "./assets/images/refraction-study.webp",
+      "title": { "ar": "تشتّت الضوء عبر السائل", "en": "Optical Caustic Projection" },
+      "caption": {
+        "ar": "انكسار شعاع ضوئي جانبي يرسُم هالة دافئة على سطح الحجر الجيري حول قاعدة الزجاجة.",
+        "en": "Low-angle studio beam projecting sculpted amber caustics onto honed stone."
+      },
+      "alt": { "ar": "دراسة انكسار الضوء الذهبي حول قاعدة زجاجة العطر على الحجر", "en": "Optical caustic light study casting golden refraction patterns around glass bottle" }
+    }
+  ],
+  "studies": [
+    {
+      "id": "suhad-01",
+      "code": "SUHAD 01",
+      "name": { "ar": "سُهاد — أثر الضوء", "en": "SUHAD I — Sillage of Light" },
+      "family": { "ar": "عنبر خشبي مضيء (تركيبة تصوّرية)", "en": "Luminous Woody Amber (Concept Study)" },
+      "image": "./assets/images/atmosphere-composition.webp",
+      "alt": { "ar": "قنينة سُهاد الأولى في ضوء مائل داخل ركن حجري برقوقي", "en": "SUHAD bottle resting in angled golden shaft against plum shadow" },
+      "notes": {
+        "ar": "التكوين العطري الرئيسي: برغموت أبيض، بتلات ورد جافة، وعنبر مدخّن مستقر.",
+        "en": "Primary conceptual composition: crisp white bergamot, dry rose petal accord, and calm smoked amber."
+      },
+      "accords": { "woody": 78, "floral": 46, "resinous": 88 }
+    },
+    {
+      "id": "suhad-02",
+      "code": "SUHAD 02",
+      "name": { "ar": "سُهاد — ظِلّ الرقّ", "en": "SUHAD II — Vellum Shade" },
+      "family": { "ar": "لبان وزهور هادئة (تركيبة تصوّرية)", "en": "Olibanum & Soft Iris (Concept Study)" },
+      "image": "./assets/images/ingredient-still-life.webp",
+      "alt": { "ar": "تكوين حسي لمكونات العطر التصورية من راتنج وبتلات على حجر عاجي", "en": "Overhead still life of resin tears, saffron threads, and rose petals on limestone" },
+      "notes": {
+        "ar": "دراسة نهارية أخفّ توازن بين خيوط الزعفران واللبان الفاتح وخشب الأرز الأبيض.",
+        "en": "A quieter daylight balance weaving saffron threads, pale olibanum, and pale cedarwood."
+      },
+      "accords": { "woody": 62, "floral": 74, "resinous": 64 }
+    },
+    {
+      "id": "suhad-03",
+      "code": "SUHAD 03",
+      "name": { "ar": "سُهاد — سكون الحجر", "en": "SUHAD III — Stone Stillness" },
+      "family": { "ar": "عود راتنجي ومسك معدني (تركيبة تصوّرية)", "en": "Resinous Wood & Mineral (Concept Study)" },
+      "image": "./assets/images/hero-bottle.webp",
+      "alt": { "ar": "قنينة سُهاد الثالثة داخل مشكاة الظل البرقوقي", "en": "SUHAD evening study in deep plum shadow alcove" },
+      "notes": {
+        "ar": "قراءة مسائية مركّزة على أكورد العود الجاف والمسك المعدني الدافئ بدون ثقل دخاني.",
+        "en": "Restrained evening nuance centered on dry oud accord and warm mineral skin musk without heavy smoke."
+      },
+      "accords": { "woody": 92, "floral": 28, "resinous": 84 }
+    }
+  ]
+}

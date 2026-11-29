@@ -1,0 +1,79 @@
+{
+  "brand": "AHMED DG",
+  "categories": [
+    {
+      "id": "web",
+      "title_ar": "ويب وتجارب رقمية",
+      "title_en": "Web & Digital Experiences"
+    },
+    {
+      "id": "stores",
+      "title_ar": "متاجر حقيقية",
+      "title_en": "Real Stores"
+    },
+    {
+      "id": "product-visuals",
+      "title_ar": "مرئيات المنتجات",
+      "title_en": "Product Visuals"
+    },
+    {
+      "id": "advertising",
+      "title_ar": "إعلانات",
+      "title_en": "Advertising"
+    },
+    {
+      "id": "motion",
+      "title_ar": "موشن",
+      "title_en": "Motion"
+    }
+  ],
+  "featuredIds": [
+    "lp-05",
+    "lp-06",
+    "lp-03",
+    "watch-verne",
+    "perfume-solith",
+    "ad-perfume",
+    "ad-shemagh",
+    "st-02"
+  ],
+  "about": {
+    "ar": "Ahmed DG — معرض أعمال إبداعي يركز على التصميم الرقمي، المتاجر، مرئيات المنتجات، الإعلانات والموشن.",
+    "en": "Ahmed DG is a focused creative portfolio spanning digital experiences, e-commerce, product visuals, advertising, and motion."
+  },
+  "services": {
+    "ar": [
+      "تصميم تجارب رقمية",
+      "تصميم المتاجر الإلكترونية",
+      "مرئيات المنتجات",
+      "الإعلانات",
+      "الموشن"
+    ],
+    "en": [
+      "Digital Experiences",
+      "E-commerce Design",
+      "Product Visuals",
+      "Advertising",
+      "Motion"
+    ]
+  },
+  "contact": {
+    "status": "approved",
+    "note": "Verified official WhatsApp and email channels approved by Ahmed Smaili.",
+    "email": "ahmed.fathi.smaili2009@gmail.com",
+    "whatsapp": "+966507432678",
+    "whatsappDisplay": "+966 50 743 2678",
+    "whatsappUrl": "https://wa.me/966507432678",
+    "socials": []
+  },
+  "counts": {
+    "total": 27,
+    "byCategory": {
+      "web": 6,
+      "stores": 3,
+      "product-visuals": 5,
+      "advertising": 8,
+      "motion": 5
+    }
+  }
+}

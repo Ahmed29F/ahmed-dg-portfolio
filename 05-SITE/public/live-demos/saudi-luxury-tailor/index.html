@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار القياس — مشغل خياطة رجالية سعودية فاخرة | مشروع تجريبي</title>
+  <meta name="description" content="دار القياس: تجربة رقمية حركية لمشغل خياطة رجالية سعودية فاخرة — مشروع تجريبي ضمن مكتبة الأعمال." />
+  <script>
+    (function () {
+      var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+      var params = new URLSearchParams(window.location.search);
+      var saved = '';
+      try { saved = localStorage.getItem('dar_alqiyas_lang') || ''; } catch (e) {}
+      var lang = (params.get('lang') || saved || 'ar').toLowerCase().slice(0, 2);
+      if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = RTL[lang] ? 'rtl' : 'ltr';
+      root.setAttribute('data-lang', lang);
+      root.classList.add('js-ready');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="stylesheet" href="./assets/css/sovereign-motion.css" />
+</head>
+<body data-demo-slug="saudi-luxury-tailor" data-demo-rgb="201, 164, 107" data-demo-accent="#C9A46B" data-demo-hero-dark="true" data-demo-page-dark="true">
+  <!-- Global Top Scroll Progress Hairline -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Adaptive Vertical Chapter Rail (Desktop >= 1180px) -->
+  <aside class="chapter-rail" aria-hidden="true">
+    <span class="bidi-ltr chapter-rail-index" id="chapterRailIndex">01 / 05</span>
+    <span class="chapter-rail-track">
+      <span class="chapter-rail-fill" id="chapterRailFill"></span>
+    </span>
+  </aside>
+
+  <!-- Matte Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#act-hero" class="brand-lockup" aria-label="دار القياس">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" stroke="currentColor" stroke-width="1.25" />
+          <path d="M18 6V30M10 12L18 6L26 12M11 24H25" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">دار القياس</span>
+          <span class="brand-tag" data-i18n="brand.tag">مشغل تفصيل رجالي — مشروع تجريبي</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="التنقل الرئيسي">
+        <a href="#act-archive" class="nav-link" data-i18n="nav.archive">أرشيف الأقمشة</a>
+        <a href="#act-craft" class="nav-link" data-i18n="nav.craft">مراحل التفصيل</a>
+        <a href="#act-lounge" class="nav-link" data-i18n="nav.lounge">المجلس الخاص</a>
+        <a href="#act-appointment" class="nav-link" data-i18n="nav.appointment">حجز قياس</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to English">
+          <span class="bidi-ltr" id="langToggleLabel">EN</span>
+        </button>
+        <button type="button" class="btn-primary header-cta" data-magnetic data-open-modal="fittingModal" data-i18n="nav.cta">
+          اطلب جلسة قياس
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Closed by Default) -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة الجوال">
+      <div class="drawer-header">
+        <span class="brand-name" data-i18n="brand.name">دار القياس</span>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="إغلاق القائمة" data-close-drawer>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="روابط الجوال">
+        <a href="#act-archive" class="drawer-link" data-i18n="nav.archive" data-close-drawer>أرشيف الأقمشة</a>
+        <a href="#act-craft" class="drawer-link" data-i18n="nav.craft" data-close-drawer>مراحل التفصيل</a>
+        <a href="#act-lounge" class="drawer-link" data-i18n="nav.lounge" data-close-drawer>المجلس الخاص</a>
+        <a href="#act-appointment" class="drawer-link" data-i18n="nav.appointment" data-close-drawer>حجز قياس</a>
+      </nav>
+      <button type="button" class="btn-primary" data-open-modal="fittingModal" data-close-drawer data-i18n="nav.cta">
+        اطلب جلسة قياس
+      </button>
+    </aside>
+  </div>
+
+  <main>
+    <!-- ACT 1: LAYERED ATELIER HERO WITH CURTAIN REVEAL & POINTER DEPTH -->
+    <section id="act-hero" class="hero-section" data-act-index="01 / 05" data-scroll-stage="hero">
+      <div class="hero-ambient-light" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="chapter-meta">
+            <span class="bidi-ltr">01 / 05</span>
+            <span class="chapter-rule" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">طاولة القص الخاصة — مشروع تجريبي</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="curtain-line-wrap">
+              <span class="curtain-line" data-i18n="hero.titleMain">الوقار في التفاصيل،</span>
+            </span>
+            <span class="curtain-line-wrap">
+              <span class="curtain-line hero-title-accent" data-i18n="hero.titleAccent">تفصيل يُرسم لقوامك.</span>
+            </span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.subtitle">
+            في دار القياس ما نشتغل على مقاسات جاهزة؛ نبدأ بقراءة كتفك ووقفتك ونختار لك أنسجة صوف الميرينو والحرير الطبيعي لتفصيل ثوب يثبت حضوره بهدوء.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" data-magnetic data-open-modal="fittingModal" data-i18n="hero.ctaPrimary">
+              احجز موعد القياس الخاص
+            </button>
+            <a href="#act-archive" class="btn-secondary" data-i18n="hero.ctaSecondary">
+              تصفّح أرشيف الأقمشة
+            </a>
+          </div>
+
+          <div class="hero-spec-strip">
+            <div class="spec-cell">
+              <span class="spec-label" data-i18n="hero.spec1Label">نظام الباترون</span>
+              <strong class="spec-value" data-i18n="hero.spec1Value">٣٢ نقطة قياس فردية</strong>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label" data-i18n="hero.spec2Label">خامات النسيج</span>
+              <strong class="spec-value" data-i18n="hero.spec2Value">ميرينو ١٦٠ وقطن حريري</strong>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label" data-i18n="hero.spec3Label">مدة التفصيل</span>
+              <strong class="spec-value" data-i18n="hero.spec3Value">١٠ – ١٤ يوم عمل</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media-column">
+          <div class="hero-depth-stage">
+            <div class="hero-depth-frame-back" aria-hidden="true" data-cursor-parallax="-0.45"></div>
+            <div class="hero-media-frame" id="heroMediaFrame">
+              <img
+                src="./assets/images/hero-atelier.webp"
+                alt="طاولة تفصيل سعودية فاخرة من الخشب الداكن والحجر مع قماش صوف مطبّق ومقص نحاسي"
+                data-alt-ar="طاولة تفصيل سعودية فاخرة من الخشب الداكن والحجر مع قماش صوف مطبّق ومقص نحاسي"
+                data-alt-en="Luxury Saudi bespoke tailoring cutting table in smoked walnut and obsidian stone with draped wool fabric and brass shears"
+                data-cursor-parallax="0.85"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="hero-measure-overlay" aria-hidden="true" data-cursor-parallax="1.2">
+              <span class="bidi-ltr">32-PT PATTERN // 160s WOOL</span>
+            </div>
+          </div>
+          <div class="hero-media-caption">
+            <span data-i18n="hero.captionLeft">ورشة القص — إضاءة دافئة موجهة على قماش الميرينو</span>
+            <span class="bidi-ltr">FIG. 01 — CUTTING BENCH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: THE CLOTH ARCHIVE (OPTICAL LAMP + SPATIAL WIPE + ATMOSPHERE SHIFT) -->
+    <section id="act-archive" class="archive-section" data-fabric-theme="obsidian-merino" data-act-index="02 / 05" data-act-label-ar="أرشيف الأقمشة" data-act-label-en="CLOTH ARCHIVE">
+      <div class="container">
+        <div class="archive-header reveal-block">
+          <div>
+            <div class="chapter-meta">
+              <span class="bidi-ltr">02 / 05</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span data-i18n="archive.kicker">مختبر الخامات والأنسجة</span>
+            </div>
+            <h2 class="section-title" data-i18n="archive.title">أقمشة تُقرأ باللمس والضوء</h2>
+          </div>
+          <p class="section-lead" data-i18n="archive.lead">
+            اختر الخامة لتعاين نسيجها تحت إضاءة الطاولة الموجهة وتفاصيل وزنها وملاءمتها لموسمك.
+          </p>
+        </div>
+
+        <div class="archive-grid reveal-block">
+          <div class="fabric-selector-list" id="fabricSelectorList" role="tablist" aria-label="قائمة الأقمشة">
+            <!-- Rendered and updated in place by assets/js/app.js -->
+          </div>
+
+          <article class="fabric-stage glow-lamp-surface" id="fabricStage" aria-live="polite">
+            <div class="fabric-stage-media" id="fabricWipeFrame">
+              <img
+                id="fabricStageImg"
+                src="./assets/images/fabric-wool-macro.webp"
+                alt="لقطة ماكرو لنسيج صوف ميرينو داكن فاخر"
+                width="1200"
+                height="896"
+              />
+            </div>
+            <div class="fabric-stage-body">
+              <div class="chapter-meta">
+                <span class="bidi-ltr" id="fabricStageCode">FAB-01</span>
+                <span class="chapter-rule" aria-hidden="true"></span>
+                <span id="fabricStageOrigin">نسيج إيطالي بمواصفات مقصورة على الدار</span>
+              </div>
+              <h3 class="step-title" id="fabricStageName">صوف ميرينو سوبر ١٦٠ — أسود أوبسيديان</h3>
+              <div class="fabric-meta-row">
+                <div>
+                  <span class="spec-label" data-i18n="archive.weightLabel">الكثافة والموسم</span>
+                  <strong id="fabricStageWeight">٢٧٠ جم / م² — خريف وشتاء</strong>
+                </div>
+                <div>
+                  <span class="spec-label" data-i18n="archive.finishLabel">طابع النسيج</span>
+                  <strong id="fabricStageFinish">انسيابية عالية ومقاومة طبيعية للتجعد</strong>
+                </div>
+              </div>
+              <p class="fabric-desc" id="fabricStageDesc">
+                قماش شتوي داكن بلمعة مطفية هادئة يحفظ حدة الكتف واستقامة الثوب من أول اليوم لآخره.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: 5-STAGE SCROLL-CHOREOGRAPHED TAILORING WORKBENCH -->
+    <section id="act-craft" class="craft-track" data-scroll-stage="craft" data-act-index="03 / 05" data-act-label-ar="مراحل التفصيل" data-act-label-en="COMMISSION TIMELINE">
+      <div class="craft-sticky">
+        <div class="container craft-workbench">
+          <div class="craft-narrative-col">
+            <div class="chapter-meta">
+              <span class="bidi-ltr">03 / 05</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span data-i18n="craft.kicker">تسلسل التفصيل اليدوي</span>
+            </div>
+            <h2 class="section-title" data-i18n="craft.title">خمس محطات من الخيط إلى الوقفة</h2>
+
+            <div class="craft-progress-wrap">
+              <div class="craft-progress-head">
+                <span class="bidi-ltr" id="craftActiveCode">STAGE 01 / 05</span>
+                <span class="spec-label" data-i18n="craft.scrubHint">مرّر أو اختر المرحلة</span>
+              </div>
+              <div class="craft-progress-track">
+                <div class="craft-progress-fill" id="craftProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="craft-stage-pills" id="craftStagePills" role="tablist" aria-label="مراحل التفصيل">
+              <!-- Populated in place by app.js -->
+            </div>
+
+            <div class="craft-active-card" aria-live="polite">
+              <h3 class="craft-active-title" id="craftActiveTitle">انتقاء النسيج وقراءة الاتجاه</h3>
+              <p class="craft-active-detail" id="craftActiveDetail">
+                نبدأ بفحص وزن القماش واتجاه خيوطه تحت الإضاءة الدافئة حتى يتطابق النسيج مع موسمك وقوامك.
+              </p>
+            </div>
+
+            <div class="craft-ledger" aria-label="المواصفات الهندسية للتفصيل">
+              <div class="ledger-row">
+                <span class="ledger-key" data-i18n="craft.ledger1Key">نقاط القياس الميداني</span>
+                <span class="ledger-val" data-i18n="craft.ledger1Val">٣٢ قياساً تشريحياً</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key" data-i18n="craft.ledger2Key">الأزرار والخياطة</span>
+                <span class="ledger-val" data-i18n="craft.ledger2Val">قرن طبيعي وخيوط حرير</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key" data-i18n="craft.ledger3Key">بنية الياقة</span>
+                <span class="ledger-val" data-i18n="craft.ledger3Val">حشوة عائمة متعددة الطبقات</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="craft-visual-col">
+            <div class="craft-plate-frame">
+              <img
+                id="craftStageImg"
+                src="./assets/images/fabric-wool-macro.webp"
+                alt="تفاصيل نسيج الصوف الداكن تحت إضاءة جانبية دافئة"
+                width="1200"
+                height="896"
+              />
+              <div class="craft-plate-badge bidi-ltr" id="craftPlateBadge">01 / 05</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: LAYERED PRIVATE LOUNGE & SILHOUETTE DEPTH STAGE -->
+    <section id="act-lounge" class="lounge-section" data-scroll-stage="lounge" data-act-index="04 / 05" data-act-label-ar="المجلس الخاص" data-act-label-en="PRIVATE SALON">
+      <div class="container">
+        <div class="lounge-header reveal-block">
+          <div>
+            <div class="chapter-meta">
+              <span class="bidi-ltr">04 / 05</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span data-i18n="lounge.kicker">المجلس الخاص والقصّة</span>
+            </div>
+            <h2 class="section-title" data-i18n="lounge.title">ضيافة هادئة في عمارة نجدية معاصرة</h2>
+          </div>
+          <p class="section-lead" data-i18n="lounge.lead">
+            جلسة القياس عندنا بموعد منفرد داخل مجلس حجري دافئ، بعيد عن صخب الأسواق وبكامل خصوصيتك.
+          </p>
+        </div>
+
+        <div class="lounge-layered-stage reveal-block">
+          <div class="lounge-backdrop-plate">
+            <img
+              src="./assets/images/atelier-lounge.webp"
+              alt="مجلس تفصيل خاص بتفاصيل حجر نجدي مضاء وخشب مدخن ومقعد جلدي"
+              data-alt-ar="مجلس تفصيل خاص بتفاصيل حجر نجدي مضاء وخشب مدخن ومقعد جلدي"
+              data-alt-en="Private Najdi limestone tailoring lounge with warm recessed niche lighting, smoked oak, and leather fitting bench"
+              width="1376"
+              height="768"
+              loading="lazy"
+            />
+          </div>
+
+          <aside class="lounge-floating-plinth">
+            <div class="lounge-silhouette-frame">
+              <img
+                src="./assets/images/silhouette-editorial.webp"
+                alt="تفصيل كتف وياقة ثوب سعودي داكن مفصّل بدقة عالية"
+                data-alt-ar="تفصيل كتف وياقة ثوب سعودي داكن مفصّل بدقة عالية"
+                data-alt-en="Headless studio silhouette highlighting sharp shoulder pitch and concealed placket stitching on charcoal Saudi bespoke thobe"
+                width="896"
+                height="1200"
+                loading="lazy"
+              />
+            </div>
+            <div class="lounge-side-caption">
+              <div class="chapter-meta" style="margin-block-end: 8px;">
+                <span class="bidi-ltr">SILHOUETTE // 04</span>
+              </div>
+              <h3 class="lounge-side-title" data-i18n="lounge.cardTitle">توازن الكتف والجبزور</h3>
+              <p class="lounge-side-text" data-i18n="lounge.cardText">
+                خياطة مخفية لصف الأزرار مع تحديد هندسي للكم يحفظ انسيابية الذراع بدون شد.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: PRIVATE APPOINTMENT & COLOPHON -->
+    <section id="act-appointment" class="appointment-section" data-act-index="05 / 05" data-act-label-ar="حجز الموعد" data-act-label-en="APPOINTMENT">
+      <div class="container">
+        <div class="appointment-panel reveal-block">
+          <div>
+            <div class="chapter-meta">
+              <span class="bidi-ltr">05 / 05</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span data-i18n="appointment.kicker">حجز جلسة القياس</span>
+            </div>
+            <h2 class="section-title" data-i18n="appointment.title">جاهز تفصّل قطعتك القادمة على مقاسك؟</h2>
+            <p class="section-lead" data-i18n="appointment.lead">
+              احجز موعدك في المجلس الخاص أو اطلب زيارة الخيّاط المختص لمكتبك مع حقيبة عينات الأقمشة.
+            </p>
+          </div>
+
+          <div>
+            <div class="appointment-details">
+              <div>
+                <span class="spec-label" data-i18n="appointment.locLabel">المقر المفاهيمي</span>
+                <strong data-i18n="appointment.locVal">الرياض — حي السفارات / مجلس خاص</strong>
+              </div>
+              <div>
+                <span class="spec-label" data-i18n="appointment.timeLabel">أوقات الاستقبال</span>
+                <strong data-i18n="appointment.timeVal">١:٠٠ ظهراً – ١٠:٣٠ مساءً (بموعد مسبق)</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" data-magnetic data-open-modal="fittingModal" data-i18n="appointment.cta">
+              تأكيد طلب الموعد الخاص
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="brand.name">دار القياس</strong>
+        <span> — </span>
+        <span data-i18n="footer.desc">عرض مفاهيمي لدار خياطة رجالية سعودية فاخرة</span>
+      </div>
+      <div class="concept-badge">
+        <span class="bidi-ltr">CONCEPT PROJECT // V2</span>
+        <span data-i18n="footer.conceptNote">مشروع عرض غير تجاري</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Private Fitting Appointment Modal (Closed by Default, 4-Way Dismiss) -->
+  <div class="fitting-modal" id="fittingModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modalTitle" data-i18n="modal.title">حجز جلسة قياس خاصة</h2>
+          <p class="section-lead" data-i18n="modal.subtitle">نموذج تفاعلي تجريبي لمعاينة تجربة الحجز.</p>
+        </div>
+        <button type="button" class="drawer-close-btn" aria-label="إغلاق النافذة" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="fittingForm" class="form-grid" novalidate>
+        <div>
+          <label for="clientName" class="field-label" data-i18n="modal.nameLabel">الاسم الكامل</label>
+          <input id="clientName" name="clientName" type="text" class="field-input" required placeholder="مثال: عبدالعزيز العتيبي" data-placeholder-ar="مثال: عبدالعزيز العتيبي" data-placeholder-en="e.g. Tariq Al-Mansour" />
+        </div>
+
+        <div>
+          <label for="clientPhone" class="field-label" data-i18n="modal.phoneLabel">رقم الجوال</label>
+          <input id="clientPhone" name="clientPhone" type="tel" class="field-input bidi-ltr" required placeholder="+966 5X XXX XXXX" />
+        </div>
+
+        <div>
+          <label for="fabricChoice" class="field-label" data-i18n="modal.fabricLabel">الخامة المفضلة للمعاينة</label>
+          <select id="fabricChoice" name="fabricChoice" class="field-select">
+            <option value="obsidian-merino" data-i18n="modal.opt1">صوف ميرينو سوبر ١٦٠ — أسود أوبسيديان</option>
+            <option value="najdi-ceremonial" data-i18n="modal.opt2">صوف مناسبات ثقيل — رمادي فحمي</option>
+            <option value="luminous-cotton-silk" data-i18n="modal.opt3">قطن مصري ممزوج بالحرير — عاجي رملي</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" data-i18n="modal.submit">
+          تسجيل الطلب التجريبي
+        </button>
+      </form>
+
+      <div id="formFeedback" class="form-feedback" hidden role="status"></div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/sovereign-motion.js" defer></script>
+</body>
+</html>

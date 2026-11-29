@@ -1,0 +1,103 @@
+{
+  "id": "lp-06",
+  "slug": "premium-technology-product",
+  "projectType": "landing-page",
+  "category": "WEB",
+  "industry": "Consumer Technology Hardware",
+  "realOrConcept": "CONCEPT PROJECT",
+  "year": 2026,
+  "featured": true,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "completed",
+  "order": 6,
+  "tools": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Image-Generator WebP",
+    "Pillow WebP"
+  ],
+  "platform": "Static Bilingual Web Experience",
+  "sourceUrl": "./projects/landing-pages/premium-technology-product/index.html",
+  "manifestUrl": "./projects/landing-pages/premium-technology-product/assets/manifest.json",
+  "exportPackage": "./exports/premium-technology-product.zip",
+  "cover": "./optimized-assets/landing-pages/premium-technology-product/hero-desktop.webp",
+  "desktopAssets": [
+    "./optimized-assets/landing-pages/premium-technology-product/hero-desktop.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/fullpage-desktop.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/detail-01-exploded.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/detail-02-signal.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/detail-03-materials.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/landing-pages/premium-technology-product/hero-mobile.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/mobile-exploded.webp"
+  ],
+  "galleryAssets": [
+    "./optimized-assets/landing-pages/premium-technology-product/hero-product.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/product-side.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/product-macro.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/material-detail.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/exploded-view.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/control-detail.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/wide-cinematic.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/mobile-product.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/signal-visual.webp",
+    "./optimized-assets/landing-pages/premium-technology-product/object-study.webp"
+  ],
+  "videoAssets": [],
+  "designSystemAssets": [
+    "./design-systems/technology-design-system.webp",
+    "./design-systems/technology-design-system-board.html"
+  ],
+  "qaScore": {
+    "heroCompositionAndFraming": 8.7,
+    "typographicDisciplineArEn": 9.0,
+    "colorContrastAndLightLogic": 9.2,
+    "productIdentityConsistency": 8.8,
+    "explodedSignatureCraft": 9.1,
+    "signalResponseCraft": 9.0,
+    "materialSpecimenCraft": 9.1,
+    "mobileAdaptationAndFit": 9.0,
+    "bilingualRtlLtrIntegrity": 9.1,
+    "epistemicAndConceptHygiene": 9.2,
+    "technicalCodeAndBundleCleanliness": 9.2,
+    "portfolioDifferentiationVsLp01To05": 9.3,
+    "weightedFinal": 9.05,
+    "verdict": "PASS"
+  },
+  "title": {
+    "ar": "نَبْر M1 — وحدة صوتية مكتبية",
+    "en": "NABR M1 — Acoustic Desk Monitor"
+  },
+  "summary": {
+    "ar": "تجربة إطلاق صناعية ثنائية اللغة لوحدة صوتية مكتبية أحادية الكتلة، مبنية بـ 10 لقطات استوديو متناسقة، ومفكّك طبقات ثلاثي الأبعاد، وخريطة انتشار صوتي، ومختبر خامات تفاعلي.",
+    "en": "Completed bilingual industrial-hardware launch featuring 10 cohesive studio renders, a CSS 3D Exploded Layer Scrubber, SVG Acoustic Field Switch, and Material Specimen Inspector."
+  },
+  "creativeDirection": {
+    "ar": "عالم صناعي بارد بألمنيوم مؤكسد (#F1F3F5/#E5E8EC) وجرافيت داكن (#1C2026/#14171C) ولمسة إشارة زرقاء منضبطة (#25558A)، بدون نيون أو قوالب SaaS.",
+    "en": "Cool Industrial Datum aesthetic pairing Anodized Off-White (#F1F3F5) and Machined Graphite (#1C2026/#14171C) with WCAG AAA Signal Blue (#25558A), Alexandria/Sora typography, and zero neon or SaaS clichés."
+  },
+  "scope": {
+    "ar": "مشروع تصوّري مكتمل (النسخة النهائية): 10 صور استوديو متطابقة الهوية، تفكيك 3D للطبقات، موجات انتشار صوتي، فحص 7 مقاسات، لوحة نظام تصميم، وحزمة .zip جاهزة.",
+    "en": "End-to-end Concept Flagship 06 (V2 Standard): 10 geometry-locked studio hardware WebPs, 3D Exploded Layer Scrubber, Acoustic Field Switch, 7-viewport QA, design system board, Level 3 case study, and export zip."
+  },
+  "challenge": {
+    "ar": "بناء إطلاق تقني متكامل بمصداقية صناعية خالية من قوالب البرمجيات وأضواء RGB مع توحيد كامل لشكل المنتج across 10 زوايا تصوير ودقة محاذاة في اللغتين.",
+    "en": "Engineer a zero-cliché desktop hardware launch completely decoupled from SaaS/RGB tropes with tight industrial geometry consistency across 10 bespoke studio angles."
+  },
+  "solution": {
+    "ar": "دمج تفكيك الطبقات الثلاثي الأبعاد (`Exploded Scrubber`) مع موجات الانتشار الصوتي ومختبر الخامات في بنية ثنائية اللغة موثّقة بـ `10/10` أصول استوديو عالية الدقة.",
+    "en": "Combined a CSS perspective(1100px) 3-tier Exploded Layer Scrubber, concentric SVG standing-wave field diagram, and tactile Material Specimen Inspector backed by 10 verified studio renders."
+  },
+  "alt": {
+    "ar": "واجهة سطح المكتب لمشروع نَبْر M1 للأجهزة الصوتية المكتبية",
+    "en": "Desktop hero presentation for NABR M1 precision acoustic desk monitor concept"
+  },
+  "notes": "CONCEPT PROJECT — Landing Page 06 V2 Standard (10/10 studio renders verified; 7/7 Differentiation Test PASS; Round-2 Creative Director 9.05/10 PASS; exports/premium-technology-product.zip).",
+  "canonicalPath": "02-WORK/01-LANDING-PAGES/nabr-m1",
+  "sourceType": "concept-project",
+  "siteCategory": "web",
+  "hero": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png",
+  "thumbnail": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png"
+}

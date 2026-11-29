@@ -1,0 +1,201 @@
+---
+import { getCopy } from '../lib/i18n';
+import { SITE_CONTENT } from '../lib/projects';
+import type { Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const servicesList = SITE_CONTENT.services[locale];
+const aboutText = SITE_CONTENT.about[locale];
+const ledLevels = [10, 10, 9, 9, 9];
+
+const telemetryStats = [
+  {
+    value: '27',
+    label: locale === 'ar' ? 'عملاً تصميمياً موثقاً' : 'Verified Design Works',
+    tone: 'gold',
+  },
+  {
+    value: '05',
+    label: locale === 'ar' ? 'تخصصات إبداعية' : 'Creative Disciplines',
+    tone: 'iris',
+  },
+  {
+    value: '08',
+    label: locale === 'ar' ? 'أعمال رئيسية مختارة' : 'Featured Flagships',
+    tone: 'emerald',
+  },
+  {
+    value: '03',
+    label: locale === 'ar' ? 'متاجر إلكترونية حية' : 'Live Client Stores',
+    tone: 'sky',
+  },
+];
+
+const domainMastery = [
+  {
+    num: '01',
+    badge: locale === 'ar' ? '06 أعمال' : '06 Works',
+    accent: 'iris',
+    title: locale === 'ar' ? 'تصميم الواجهات وصفحات الهبوط' : 'Web & Landing Page Design',
+    desc: locale === 'ar'
+      ? 'تصميم واجهات مواقع وصفحات هبوط ثنائية اللغة (RTL / LTR) بهوية بصرية خاصة لكل علامة تجارية وحركة عرض مدروسة.'
+      : 'Crafting bespoke bilingual (RTL / LTR) web experiences and launch pages with distinct brand art direction and fluid motion.',
+    tags: ['UI / UX Design', 'Landing Pages', 'Brand Systems', 'Responsive Layout'],
+  },
+  {
+    num: '02',
+    badge: locale === 'ar' ? '03 متاجر حقيقية' : '03 Live Stores',
+    accent: 'gold',
+    title: locale === 'ar' ? 'تصميم المتاجر الإلكترونية' : 'E-Commerce Storefront Design',
+    desc: locale === 'ar'
+      ? 'تصميم وتخصيص واجهات المتاجر الإلكترونية على منصة سلة وووكومرس بأسلوب يرفع الجاذبية البصرية ويحسّن عرض المنتجات.'
+      : 'Designing commercial storefronts on Salla and WooCommerce with tailored visual hierarchy, clear product framing, and retail polish.',
+    tags: ['Salla Design', 'WooCommerce', 'Storefront UI', 'Product Presentation'],
+  },
+  {
+    num: '03',
+    badge: locale === 'ar' ? '05 أعمال' : '05 Works',
+    accent: 'emerald',
+    title: locale === 'ar' ? 'مرئيات المنتجات والإخراج الاستوديوي' : 'Product Visuals & Studio Direction',
+    desc: locale === 'ar'
+      ? 'توجيه بصري وإضاءة استوديوية لمنتجات فاخرة وتقنية مع لوحات عرض متكاملة تبرز الخامات والتفاصيل بدقة عالية.'
+      : 'Directing low-key studio product compositions, tactile material lighting studies, and structured visual presentation boards.',
+    tags: ['Product Art Direction', 'Studio Lighting', 'Luxury Packaging', 'Visual Boards'],
+  },
+  {
+    num: '04',
+    badge: locale === 'ar' ? '13 عملاً' : '13 Works',
+    accent: 'sky',
+    title: locale === 'ar' ? 'الحملات الإعلانية والموشن جرافيك' : 'Commercial Advertising & Motion',
+    desc: locale === 'ar'
+      ? 'إنتاج بوسترات وإعلانات تجارية وفيديوهات موشن جرافيك وتايبوغرافي حركي بمقاسات 9:16 مصممة لإيقاع المنصات الحديثة.'
+      : 'Producing commercial ad posters, vertical 9:16 social spots, and crisp kinetic typography engineered for instant visual pull.',
+    tags: ['Commercial Posters', '9:16 Reels', 'Motion Graphics', 'Social Campaigns'],
+  },
+];
+
+const studioProcess = [
+  {
+    step: '01',
+    role: locale === 'ar' ? 'التوجيه الفني وبناء الهوية البصرية' : 'Art Direction & Positioning',
+    org: 'Visual Strategy',
+    meta: locale === 'ar'
+      ? 'دراسة شخصية العلامة التجارية وتحديد نظام الألوان والخطوط والانطباع المطلوب قبل بدء التنفيذ.'
+      : 'Defining palette architecture, typographic voice, and brand positioning before visual execution begins.',
+  },
+  {
+    step: '02',
+    role: locale === 'ar' ? 'التنفيذ الإبداعي عالي الدقة' : 'High-Craft Visual Execution',
+    org: 'Studio Craft',
+    meta: locale === 'ar'
+      ? 'بناء الواجهات، المتاجر، لقطات المنتجات، والبوسترات الإعلانية بتوازن بصري وتفاصيل متقنة.'
+      : 'Designing cohesive interfaces, live storefronts, product compositions, and campaign visuals with sharp restraint.',
+  },
+  {
+    step: '03',
+    role: locale === 'ar' ? 'التجهيز والتسليم التجاري الجاهز للإطلاق' : 'Launch-Ready Commercial Delivery',
+    org: 'AR / EN & Multi-Screen',
+    meta: locale === 'ar'
+      ? 'مراجعة التوافق الكامل على الجوال وسطح المكتب باللغتين العربية والإنجليزية لضمان جاهزية الإطلاق.'
+      : 'Validating desktop and mobile responsiveness across Arabic RTL and English LTR layouts for immediate launch.',
+  },
+];
+---
+
+<section
+  id="services"
+  class="band cosmos-dossier-band"
+  data-chapter-section
+  data-chapter-label={locale === 'ar' ? '05 // الخدمات والتخصصات' : '05 // DESIGN SERVICES'}
+  data-reveal
+>
+  <div class="services-bg-scene" aria-hidden="true">
+    <span class="services-orb services-orb--amethyst"></span>
+    <span class="services-orb services-orb--emerald"></span>
+    <span class="services-radar-ring"></span>
+  </div>
+  <div class="container">
+    <div class="band-head">
+      <div class="band-meta-row">
+        <span class="eyebrow-mono">
+          <span class="bidi-ltr">05 //</span>{' '}
+          <span>{locale === 'ar' ? 'نطاق الخدمات الإبداعية' : 'COMMERCIAL DESIGN SCOPE'}</span>
+        </span>
+      </div>
+      <h2 class="band-title">{copy.servicesAbout.servicesTitle}</h2>
+      <p class="band-subtitle">{aboutText}</p>
+    </div>
+
+    <div class="exp-metrics-grid">
+      {telemetryStats.map((stat) => (
+        <div class={`exp-metric-card exp-metric-card--${stat.tone}`}>
+          <span class="exp-metric-num bidi-ltr">{stat.value}</span>
+          <span class="exp-metric-label">{stat.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="exp-pillars-grid">
+      {domainMastery.map((domain) => (
+        <article class={`exp-pillar-card exp-pillar-card--${domain.accent}`} data-spotlight-card>
+          <div class="exp-pillar-head">
+            <span class="dossier-num bidi-ltr">{domain.num}</span>
+            <span class="classification-pill is-real">{domain.badge}</span>
+          </div>
+          <h3 class="exp-pillar-title">{domain.title}</h3>
+          <p class="exp-pillar-desc">{domain.desc}</p>
+          <div class="skill-chips-wrap">
+            {domain.tags.map((tag) => (
+              <span class="skill-chip bidi-ltr">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="skills-arsenal-grid">
+      <div class="glass-dossier-card">
+        <span class="eyebrow-mono">{locale === 'ar' ? 'مؤشرات التخصصات الخمسة' : 'FIVE STUDIO DISCIPLINES'}</span>
+        <h3 class="card-section-title">{locale === 'ar' ? 'مجالات التركيز في الاستوديو' : 'Core Creative Capabilities'}</h3>
+        <ol class="dossier-list" style="margin-block-start:6px;">
+          {servicesList.map((serviceName, idx) => {
+            const lit = ledLevels[idx] || 9;
+            return (
+              <li class="dossier-item">
+                <span class="dossier-num bidi-ltr">0{idx + 1}</span>
+                <span class="dossier-name">{serviceName}</span>
+                <span class="led-meter" aria-hidden="true">
+                  {Array.from({ length: 10 }).map((_, seg) => (
+                    <span class={`led-seg ${seg < lit ? 'is-lit' : ''}`}></span>
+                  ))}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div class="glass-dossier-card">
+        <span class="eyebrow-mono">{locale === 'ar' ? 'منهجية تنفيذ المشاريع التجارية' : 'COMMERCIAL STUDIO PROCESS'}</span>
+        <h3 class="card-section-title">{locale === 'ar' ? 'خطوات العمل من الفكرة إلى الإطلاق' : 'How Projects Move to Launch'}</h3>
+        <div class="timeline-stack">
+          {studioProcess.map((item) => (
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">{item.role}</span>
+                <span class="timeline-period bidi-ltr">{item.step}</span>
+              </div>
+              <div class="timeline-org">{item.org}</div>
+              <div class="timeline-meta">{item.meta}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

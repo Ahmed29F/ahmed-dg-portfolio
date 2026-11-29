@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "basePath": "/",
+  "canonicalChecksumsVerified": 41,
+  "distStats": {
+    "htmlPages": 66,
+    "checkedRefs": 2097
+  },
+  "counts": {
+    "dataErrors": 0,
+    "checksumErrors": 0,
+    "hygieneErrors": 0,
+    "distErrors": 0,
+    "totalErrors": 0
+  },
+  "errors": []
+}

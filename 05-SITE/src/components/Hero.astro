@@ -1,0 +1,188 @@
+---
+import { getCategoryMeta, getProjectById, getUncroppedPreviewImage } from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const showcaseIds = ['lp-05', 'st-02', 'watch-verne', 'ad-shemagh'];
+const showcaseProjects = showcaseIds
+  .map((id) => getProjectById(id))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const heroStats = [
+  {
+    value: '27',
+    label: locale === 'ar' ? 'عملاً إبداعياً' : 'Curated Works',
+  },
+  {
+    value: '05',
+    label: locale === 'ar' ? 'تخصصات تصميم' : 'Design Worlds',
+  },
+  {
+    value: '03',
+    label: locale === 'ar' ? 'متاجر حقيقية' : 'Live Stores',
+  },
+];
+
+const ecosystemItems = [
+  { name: locale === 'ar' ? 'تصميم متاجر سلة' : 'Salla Storefront Design', tag: 'E-Commerce' },
+  { name: locale === 'ar' ? 'متاجر ووكومرس والعلامات' : 'WooCommerce Storefronts', tag: 'Retail' },
+  { name: locale === 'ar' ? 'تصميم الواجهات وصفحات الهبوط' : 'Web & Landing Page UI', tag: 'UI / UX' },
+  { name: locale === 'ar' ? 'مرئيات وتصوير المنتجات' : 'Studio Product Visuals', tag: 'Art Direction' },
+  { name: locale === 'ar' ? 'تصاميم الإعلانات التجارية' : 'Commercial Ad Campaigns', tag: 'Campaigns' },
+  { name: locale === 'ar' ? 'موشن جرافيك وريلز 9:16' : '9:16 Motion & Reels', tag: 'Motion' },
+];
+---
+
+<section
+  class="hero-sovereign-track"
+  data-chapter-section
+  data-chapter-label={locale === 'ar' ? '01 // الواجهة الرئيسية' : '01 // STUDIO OVERTURE'}
+  data-overture-stage
+>
+  <div id="hero-3d-canvas" class="webgl-stage-bg" aria-hidden="true"></div>
+  <div class="section-bg-scene" aria-hidden="true">
+    <span class="bg-prism-beam"></span>
+    <span class="bg-orbital-ring bg-orbital-ring--gold"></span>
+    <span class="bg-orbital-ring bg-orbital-ring--iris"></span>
+  </div>
+  <div class="hero-ambient-aura" aria-hidden="true"></div>
+  <div class="hero-center-vignette" aria-hidden="true"></div>
+
+  <div class="container hero-sovereign-split" data-hero-monument>
+    <div class="hero-copy-col">
+      <div class="hero-top-badge-row">
+        <span class="hero-status-pill">
+          <span class="hero-live-dot" aria-hidden="true"></span>
+          <span>
+            {locale === 'ar' ? 'متاح للمشاريع التجارية المختارة · تأسس 2027' : 'AVAILABLE FOR SELECT PROJECTS · EST. 2027'}
+          </span>
+        </span>
+      </div>
+
+      <span class="hero-overline eyebrow-mono">
+        {locale === 'ar'
+          ? 'الإخراج الإبداعي · تصميم الويب والمتاجر · الإعلانات والموشن'
+          : 'CREATIVE DIRECTION · WEB & E-COMMERCE · ADS & MOTION'}
+      </span>
+
+      {locale === 'en' ? (
+        <h1 class="hero-monument-title">
+          Creative Design at <span class="text-gradient-sovereign serif-accent">Sovereign Scale.</span>
+        </h1>
+      ) : (
+        <h1 class="hero-monument-title">
+          تصميم رقمي وإخراج بصري <span class="text-gradient-sovereign">بمستوى سيادي.</span>
+        </h1>
+      )}
+
+      <p class="hero-monument-sub">
+        {locale === 'ar'
+          ? 'واجهات ويب متقنة، متاجر إلكترونية حقيقية، مرئيات منتجات استوديوية، وحملات إعلانية وموشن — مصممة لترفع حضور العلامات التجارية.'
+          : 'Bespoke web experiences, live e-commerce stores, studio product visuals, commercial campaigns, and motion — crafted to elevate modern brands.'}
+      </p>
+
+      <div class="hero-monument-cta">
+        <a class="hero-sovereign-cta" href="#selected-work">
+          <span>{locale === 'ar' ? 'استكشف الأعمال المختارة' : 'Explore Selected Work'}</span>
+          <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="hero-secondary-cta" href={localeHref(locale, 'work/')}>
+          <span>{locale === 'ar' ? 'جميع الأعمال (27)' : 'All 27 Works'}</span>
+        </a>
+      </div>
+
+      <div class="hero-metrics-bar">
+        {heroStats.map((st) => (
+          <div class="hero-metric-cell">
+            <strong class="hero-stat-num bidi-ltr">{st.value}</strong>
+            <span class="hero-stat-lbl">{st.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="hero-showcase-col" data-hero-artboard>
+      <div class="hero-artboard">
+        <div class="hero-artboard-head">
+          <div class="hero-window-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span class="wordmark hero-artboard-brand">AHMED DG</span>
+          <span class="bidi-ltr hero-artboard-code">EST. 2027</span>
+        </div>
+
+        <div class="hero-artboard-grid">
+          {showcaseProjects.map((project) => {
+            const catMeta = getCategoryMeta(project.siteCategory);
+            const catLabel = catMeta ? (locale === 'ar' ? catMeta.title_ar : catMeta.title_en) : project.siteCategory;
+            const imgAsset = getUncroppedPreviewImage(project);
+            const isPortrait = imgAsset.height > imgAsset.width;
+            const isLiveWeb = project.siteCategory === 'web';
+            const isLiveStore = project.siteCategory === 'stores';
+            return (
+              <a class="hero-artboard-card" href={localeHref(locale, `work/${project.slug}/`)}>
+                <div class={`hero-artboard-media ${isPortrait ? 'is-portrait-media' : ''}`}>
+                  <img
+                    src={withBase(imgAsset.out_rel)}
+                    alt={project.alt[locale]}
+                    width={imgAsset.width}
+                    height={imgAsset.height}
+                    loading="eager"
+                    decoding="async"
+                  />
+                  {(isLiveWeb || isLiveStore) && (
+                    <span class="hero-artboard-live">
+                      <span class="hero-live-dot" aria-hidden="true"></span>
+                      <span>{isLiveWeb ? (locale === 'ar' ? 'معاينة حية' : 'LIVE') : (locale === 'ar' ? 'متجر حي' : 'STORE')}</span>
+                    </span>
+                  )}
+                </div>
+                <div class="hero-artboard-cap">
+                  <span>{catLabel}</span>
+                  <span class="bidi-ltr">↗</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        <div class="hero-artboard-foot">
+          <span>{locale === 'ar' ? 'مختارات من 5 مسارات تصميمية' : 'Selected across 5 design worlds'}</span>
+          <a class="hero-artboard-link" href="#selected-work">
+            {locale === 'ar' ? 'مرّر للاستعراض ↓' : 'Scroll to tour ↓'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ecosystem-marquee-band" aria-label={locale === 'ar' ? 'تخصصات التصميم التجاري' : 'Commercial Design Disciplines'}>
+  <div class="marquee-viewport">
+    <div class="ecosystem-marquee-track">
+      {ecosystemItems.map((item) => (
+        <div class="eco-pill">
+          <span class="eco-dot" aria-hidden="true"></span>
+          <span class="eco-name">{item.name}</span>
+          <span class="eco-tag bidi-ltr">{item.tag}</span>
+        </div>
+      ))}
+      {ecosystemItems.map((item) => (
+        <div class="eco-pill" aria-hidden="true">
+          <span class="eco-dot"></span>
+          <span class="eco-name">{item.name}</span>
+          <span class="eco-tag bidi-ltr">{item.tag}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

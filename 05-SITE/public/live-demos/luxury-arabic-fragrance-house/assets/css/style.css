@@ -1,0 +1,1149 @@
+/* ==========================================================================
+   SUHAD (سُهاد) — Landing Page 03 (Deep Plum, Desert Bone & Refractive Glass)
+   Pure Logical CSS | Fluid Optical Easing | Strict Zero Black+Gold Cliches
+   ========================================================================== */
+
+:root {
+  /* Deep Plum & Desert Bone Palette (Option 1 — Strictly Distinct from LP-01 & LP-02) */
+  --plum-vault: #1A0E17;
+  --plum-deep: #261622;
+  --plum-mid: #382132;
+  --bone-alabaster: #F4EFE8;
+  --limestone: #EAE2D6;
+  --stone-card: #FAF7F2;
+  --ink-plum: #241520;
+  --ink-muted: #614E5C;
+  --brass: #A88454;
+  --brass-bright: #C8A470;
+  --hairline-light: rgba(36, 21, 32, 0.14);
+  --hairline-plum: rgba(244, 239, 232, 0.16);
+  --glass-bg: rgba(38, 22, 34, 0.56);
+
+  /* Typography */
+  --font-display: "Scheherazade New", "Tajawal", serif;
+  --font-body: "Tajawal", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Fluid Optical Curve */
+  --ease-optical: cubic-bezier(0.25, 0.85, 0.35, 1);
+  --dir-sign: 1;
+}
+
+html[lang="en"] {
+  --font-display: "Bodoni Moda", "DM Sans", serif;
+  --font-body: "DM Sans", sans-serif;
+  --dir-sign: -1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--plum-vault);
+  color: var(--bone-alabaster);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.72;
+  background-color: var(--plum-vault);
+  color: var(--bone-alabaster);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-block-start: 92px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 40px, 1280px);
+  margin-inline: auto;
+}
+
+/* Global Brass Scroll Progress Hairline */
+.scent-progress-track {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 90;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scent-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+  transform-origin: right center;
+  transform: scaleX(0);
+}
+
+html[dir="ltr"] .scent-progress-bar {
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   FLOATING TRANSLUCENT BAR & OLFACTORY INDEX OVERLAY
+   ========================================================================== */
+.floating-nav {
+  position: fixed;
+  inset-block-start: 18px;
+  inset-inline: 24px;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background-color: rgba(26, 14, 23, 0.90);
+  border: 1px solid var(--hairline-plum);
+  backdrop-filter: blur(14px);
+  color: var(--bone-alabaster);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 720ms var(--ease-optical), transform 720ms var(--ease-optical);
+}
+
+html.intro-done .floating-nav,
+html[data-capture="stitch"] .floating-nav {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html[data-capture="stitch"] .floating-nav {
+  position: static;
+  margin: 0;
+  width: 100%;
+  border-inline: 0;
+  border-block-start: 0;
+  border-block-end: 1px solid var(--hairline-plum);
+  padding-inline: max(20px, calc((100% - 1280px) / 2));
+}
+
+.nav-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 44px;
+  align-items: center;
+}
+
+.wordmark-script {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bone-alabaster);
+}
+
+html[lang="ar"] .wordmark-script {
+  letter-spacing: 0;
+}
+
+.wordmark-concept {
+  font-size: 0.72rem;
+  color: var(--brass-bright);
+  opacity: 0.92;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glass-pill-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 16px;
+  background-color: rgba(244, 239, 232, 0.06);
+  border: 1px solid var(--hairline-plum);
+  color: var(--bone-alabaster);
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 360ms var(--ease-optical), background-color 360ms var(--ease-optical);
+}
+
+.glass-pill-btn:hover {
+  border-color: var(--brass-bright);
+  background-color: rgba(168, 132, 84, 0.16);
+}
+
+/* Olfactory Index Overlay (Closed by Default) */
+.index-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background-color: rgba(26, 14, 23, 0.96);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-optical), visibility 0s linear 420ms;
+}
+
+.index-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 420ms var(--ease-optical), visibility 0s linear 0s;
+}
+
+.index-panel {
+  width: min(100%, 720px);
+  display: grid;
+  gap: 20px;
+}
+
+.index-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-block-end: 1px solid var(--hairline-plum);
+  padding-block-end: 14px;
+}
+
+.index-links {
+  display: grid;
+  gap: 8px;
+}
+
+.index-link {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 12px;
+  border-block-end: 1px solid var(--hairline-plum);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  transition: color 320ms var(--ease-optical), padding-inline-start 320ms var(--ease-optical);
+}
+
+.index-link:hover {
+  color: var(--brass-bright);
+  padding-inline-start: 20px;
+}
+
+/* ==========================================================================
+   ACT 1 — REFRACTIVE SMOKED-GLASS HERO (0.0s -> 3.0s 4-PHASE REVEAL)
+   ========================================================================== */
+.hero-chamber {
+  position: relative;
+  min-height: 100svh;
+  min-height: 700px;
+  padding-block: 82px 36px;
+  background-color: var(--plum-vault);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  --light-x: 52%;
+  --light-y: 38%;
+}
+
+html[data-capture="stitch"] .hero-chamber {
+  min-height: 820px;
+  padding-block: 42px 64px;
+}
+
+/* Caustic Optical Glow driven by Pointer (Desktop) / Scroll (Mobile) */
+.caustic-aura {
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(circle 480px at var(--light-x) var(--light-y), rgba(200, 164, 112, 0.2), rgba(56, 33, 50, 0.25) 44%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 180ms linear;
+}
+
+/* Phase 1->2 Smoked Glass Veil & Oblique Light Beam Sweep */
+.refractive-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: linear-gradient(125deg, rgba(26, 14, 23, 0.96) 28%, rgba(168, 132, 84, 0.16) 50%, rgba(26, 14, 23, 0.94) 72%);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 960ms var(--ease-optical), backdrop-filter 960ms var(--ease-optical);
+}
+
+.refractive-beam {
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(200, 164, 112, 0.24), transparent);
+  transform: translate3d(-120%, 0, 0) rotate(18deg);
+  transition: transform 920ms var(--ease-optical);
+}
+
+html.hero-lit .refractive-beam {
+  transform: translate3d(260%, 0, 0) rotate(18deg);
+}
+
+html.hero-lit .refractive-veil,
+html.intro-done .refractive-veil,
+html[data-capture="stitch"] .refractive-veil {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+}
+
+.hero-stage-center {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* Framed Architectural Archway Flacon */
+.hero-flacon-frame {
+  position: relative;
+  width: min(100%, 310px);
+  aspect-ratio: 3 / 4;
+  border-radius: 210px 210px 8px 8px;
+  padding: 10px;
+  border: 1px solid rgba(200, 164, 112, 0.42);
+  background: rgba(244, 239, 232, 0.04);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  transition: transform 280ms var(--ease-optical), opacity 900ms var(--ease-optical);
+}
+
+.hero-flacon-frame picture,
+.hero-flacon-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 202px 202px 4px 4px;
+}
+
+.hero-typography {
+  max-width: 780px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.hero-concept-kicker {
+  font-size: 0.78rem;
+  color: var(--brass-bright);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 620ms var(--ease-optical), transform 620ms var(--ease-optical);
+}
+
+html[lang="ar"] .hero-concept-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Phase 3 Vapor Mask Resolve for Hero Title */
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--bone-alabaster);
+  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+  transition: clip-path 880ms var(--ease-optical), opacity 720ms var(--ease-optical);
+}
+
+html.hero-title-in .hero-title,
+html.intro-done .hero-title,
+html[data-capture="stitch"] .hero-title {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.hero-sub {
+  margin: 0;
+  max-width: 54ch;
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  color: rgba(244, 239, 232, 0.8);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 640ms var(--ease-optical), transform 640ms var(--ease-optical);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-block-start: 6px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 640ms var(--ease-optical), transform 640ms var(--ease-optical);
+}
+
+html.intro-done .hero-concept-kicker,
+html.intro-done .hero-sub,
+html.intro-done .hero-actions,
+html[data-capture="stitch"] .hero-concept-kicker,
+html[data-capture="stitch"] .hero-sub,
+html[data-capture="stitch"] .hero-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-brass,
+.btn-outline-bone {
+  min-height: 46px;
+  padding-inline: 26px;
+  padding-block: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 360ms var(--ease-optical), color 360ms var(--ease-optical), border-color 360ms var(--ease-optical), transform 360ms var(--ease-optical);
+}
+
+.btn-brass {
+  background-color: var(--brass);
+  color: #1A0E17;
+  border: 1px solid var(--brass);
+}
+
+.btn-brass:hover {
+  background-color: var(--brass-bright);
+  transform: translateY(-2px);
+}
+
+.btn-outline-bone {
+  background-color: transparent;
+  color: var(--bone-alabaster);
+  border: 1px solid rgba(244, 239, 232, 0.38);
+}
+
+.btn-outline-bone:hover {
+  border-color: var(--brass-bright);
+  background-color: rgba(244, 239, 232, 0.08);
+}
+
+/* ==========================================================================
+   ACT 2 — SPATIAL OLFACTORY CHAPTERS & OPTICAL REFRACTION CONTROL
+   Shifts full color temperature smoothly between TOP (Bone) -> HEART (Smoked) -> BASE (Plum)
+   ========================================================================== */
+.olfactory-section {
+  --olf-bg: var(--bone-alabaster);
+  --olf-surface: var(--limestone);
+  --olf-ink: var(--ink-plum);
+  --olf-muted: var(--ink-muted);
+  --olf-accent: var(--brass);
+  --olf-border: var(--hairline-light);
+  background-color: var(--olf-bg);
+  color: var(--olf-ink);
+  padding-block: clamp(72px, 9vw, 120px);
+  border-block-end: 1px solid var(--olf-border);
+  transition: background-color 640ms var(--ease-optical), color 640ms var(--ease-optical);
+}
+
+.olfactory-section[data-theme="heart"] {
+  --olf-bg: #3A2534;
+  --olf-surface: #2B1A26;
+  --olf-ink: #F4EFE8;
+  --olf-muted: rgba(244, 239, 232, 0.76);
+  --olf-accent: #D1AB76;
+  --olf-border: rgba(244, 239, 232, 0.16);
+}
+
+.olfactory-section[data-theme="base"] {
+  --olf-bg: #20121C;
+  --olf-surface: #170C14;
+  --olf-ink: #F4EFE8;
+  --olf-muted: rgba(244, 239, 232, 0.74);
+  --olf-accent: #C8A470;
+  --olf-border: rgba(244, 239, 232, 0.16);
+}
+
+.section-header-editorial {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-block-end: 42px;
+}
+
+.kicker-line {
+  font-size: 0.78rem;
+  color: var(--olf-accent);
+  margin-block-end: 10px;
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--olf-muted);
+}
+
+.olfactory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.optical-chamber {
+  background-color: var(--olf-surface);
+  border: 1px solid var(--olf-border);
+  padding: clamp(20px, 3vw, 32px);
+  display: grid;
+  gap: 18px;
+  transition: background-color 640ms var(--ease-optical), border-color 640ms var(--ease-optical);
+}
+
+.refraction-controls-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chapter-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.chapter-tab {
+  min-height: 44px;
+  padding-inline: 12px;
+  background-color: transparent;
+  border: 1px solid var(--olf-border);
+  color: var(--olf-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 360ms var(--ease-optical), color 360ms var(--ease-optical), border-color 360ms var(--ease-optical);
+}
+
+.chapter-tab.is-active {
+  background-color: var(--olf-accent);
+  border-color: var(--olf-accent);
+  color: #1A0E17;
+}
+
+.refraction-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.refraction-range {
+  flex: 1;
+  accent-color: var(--olf-accent);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.refraction-svg-box {
+  position: relative;
+  aspect-ratio: 460 / 260;
+  background-color: #1A0E17;
+  border: 1px solid rgba(200, 164, 112, 0.25);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.refraction-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.olfactory-dossier {
+  display: grid;
+  gap: 20px;
+}
+
+.dossier-chapter-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-block-end: 1px solid var(--olf-border);
+  padding-block-end: 12px;
+  font-size: 0.84rem;
+  color: var(--olf-accent);
+}
+
+.dossier-chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.dossier-chapter-copy {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--olf-muted);
+}
+
+.accord-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.accord-pill {
+  padding: 8px 14px;
+  border: 1px solid var(--olf-border);
+  background-color: var(--olf-surface);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   ACT 3 — MACRO CRAFTSMANSHIP & OPTICAL CLOSE-UPS
+   ========================================================================== */
+.macro-section {
+  background-color: var(--plum-vault);
+  color: var(--bone-alabaster);
+  padding-block: clamp(72px, 9vw, 116px);
+  border-block-end: 1px solid var(--hairline-plum);
+}
+
+.macro-section .kicker-line {
+  color: var(--brass-bright);
+}
+
+.macro-section .section-lead {
+  color: rgba(244, 239, 232, 0.72);
+}
+
+.macro-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.macro-plate {
+  border: 1px solid var(--hairline-plum);
+  background-color: var(--plum-deep);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.macro-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.macro-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 780ms var(--ease-optical);
+}
+
+.macro-plate:hover .macro-media img {
+  transform: scale(1.03);
+}
+
+.macro-body {
+  padding: 20px 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.macro-code {
+  font-size: 0.74rem;
+  color: var(--brass-bright);
+}
+
+.macro-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.macro-caption {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(244, 239, 232, 0.74);
+}
+
+/* ==========================================================================
+   ACT 4 — CONCEPT STATEMENT & 3-STUDY EDITION TOGGLE
+   ========================================================================== */
+.statement-section {
+  background-color: var(--bone-alabaster);
+  color: var(--ink-plum);
+  padding-block: clamp(72px, 9vw, 116px);
+  border-block-end: 1px solid var(--hairline-light);
+}
+
+.statement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.statement-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.9vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.32;
+  margin-block: 0 18px;
+}
+
+.study-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 24px 18px;
+}
+
+.study-btn {
+  min-height: 44px;
+  padding-inline: 16px;
+  background-color: var(--limestone);
+  border: 1px solid var(--hairline-light);
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 360ms var(--ease-optical), color 360ms var(--ease-optical), border-color 360ms var(--ease-optical);
+}
+
+.study-btn.is-active {
+  background-color: var(--plum-deep);
+  border-color: var(--plum-deep);
+  color: var(--bone-alabaster);
+}
+
+.study-card {
+  background-color: var(--stone-card);
+  border: 1px solid var(--hairline-light);
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.accord-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  gap: 4px;
+}
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.bar-track {
+  height: 5px;
+  background-color: var(--limestone);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--brass);
+  transform-origin: right center;
+  transform: scaleX(0.78);
+  transition: transform 560ms var(--ease-optical);
+}
+
+html[dir="ltr"] .bar-fill {
+  transform-origin: left center;
+}
+
+.study-media-col {
+  display: grid;
+  gap: 18px;
+}
+
+.study-frame {
+  border: 1px solid var(--hairline-light);
+  padding: 10px;
+  background-color: var(--stone-card);
+}
+
+.study-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.still-life-frame {
+  border: 1px solid var(--hairline-light);
+  padding: 10px;
+  background-color: var(--stone-card);
+}
+
+.still-life-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   ACT 5 — WIDE GALLERY CLOSING INVITATION & SUBTLE PROVENANCE FOOTER
+   ========================================================================== */
+.discover-section {
+  background-color: var(--plum-deep);
+  color: var(--bone-alabaster);
+  padding-block: clamp(64px, 8vw, 108px);
+  border-block-end: 1px solid var(--hairline-plum);
+}
+
+.discover-panel {
+  border: 1px solid var(--hairline-plum);
+  background-color: var(--plum-vault);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+}
+
+.discover-media {
+  aspect-ratio: 16 / 9;
+}
+
+.discover-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discover-copy {
+  padding: clamp(26px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.site-footer {
+  background-color: var(--plum-vault);
+  color: rgba(244, 239, 232, 0.78);
+  padding-block: 28px 22px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.86rem;
+}
+
+.concept-seal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--hairline-plum);
+  background-color: rgba(244, 239, 232, 0.04);
+  font-size: 0.78rem;
+  color: var(--bone-alabaster);
+}
+
+.suhad-seal-thumb {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #F4EFE8;
+  padding: 2px;
+  border: 1px solid var(--brass);
+}
+
+.discover-copy .display-heading {
+  text-wrap: balance;
+}
+
+.footer-provenance {
+  margin: 14px 0 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--hairline-plum);
+  font-size: 0.78rem;
+  color: rgba(244, 239, 232, 0.66);
+}
+
+/* Scent Sample Modal (Closed by Default) */
+.scent-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-optical), visibility 0s linear 320ms;
+}
+
+.scent-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 320ms var(--ease-optical), visibility 0s linear 0s;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(16, 8, 14, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 540px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bone-alabaster);
+  color: var(--ink-plum);
+  border: 1px solid var(--brass);
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  border-block-end: 1px solid var(--hairline-light);
+  padding-block-end: 14px;
+  margin-block-end: 18px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin: 0 0 4px;
+}
+
+.modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  background-color: transparent;
+  border: 1px solid var(--hairline-light);
+  color: var(--ink-plum);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-block-end: 6px;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 16px;
+  background-color: var(--stone-card);
+  border: 1px solid var(--hairline-light);
+  color: var(--ink-plum);
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: #9E2B25;
+}
+
+.form-feedback {
+  margin-block-start: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--brass);
+  background-color: var(--limestone);
+  font-size: 0.9rem;
+}
+
+.form-feedback.is-error {
+  border-color: #9E2B25;
+}
+
+.form-feedback[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (1024px, 900px, 768px, 640px, 375px–430px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .olfactory-grid,
+  .statement-grid,
+  .discover-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .macro-triptych {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  section[id] {
+    scroll-margin-block-start: 78px;
+  }
+
+  .floating-nav {
+    inset-block-start: 10px;
+    inset-inline: 14px;
+    padding: 8px 12px;
+  }
+
+  .wordmark-concept {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .macro-triptych {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-chamber {
+    padding-block: 74px 36px;
+  }
+
+  .hero-flacon-frame {
+    width: min(100%, 240px);
+    aspect-ratio: 3 / 4;
+  }
+
+  .chapter-tab {
+    white-space: nowrap;
+    font-size: 0.74rem;
+    padding-inline: 6px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .hero-actions .btn-brass,
+  .hero-actions .btn-outline-bone {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .refractive-veil {
+    display: none;
+  }
+
+  .hero-title {
+    clip-path: none;
+    opacity: 1;
+  }
+
+  .hero-concept-kicker,
+  .hero-sub,
+  .hero-actions,
+  .floating-nav {
+    opacity: 1;
+    transform: none;
+  }
+}

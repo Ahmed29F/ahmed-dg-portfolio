@@ -1,0 +1,152 @@
+---
+import { getCopy } from '../lib/i18n';
+import { getCategoryMeta, getFeaturedProjects, getProjectLiveDemoRel } from '../lib/projects';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const featured = getFeaturedProjects();
+---
+
+<section id="selected-work" class="dof-band" data-reveal>
+  <div class="container">
+    <div class="band-head">
+      <div class="band-meta-row">
+        <span class="eyebrow-mono">
+          <span class="bidi-ltr">03 //</span>{' '}
+          <span>{locale === 'ar' ? 'مدار الأعمال المختارة' : 'SELECTED WORK RUNWAY'}</span>
+        </span>
+        <span class="eyebrow-mono bidi-ltr" style="color:var(--text-muted);">08 / 27</span>
+      </div>
+      <h2 class="band-title">{copy.selected.title}</h2>
+      <p class="band-subtitle">
+        {locale === 'ar'
+          ? 'اسحب أو تنقّل عبر المدار ثلاثي الأبعاد لاستعراض ثماني محطات مختارة بفيزياء نابض متزن.'
+          : 'Swipe or step through the 3D depth-of-field runway across eight curated flagship works.'}
+      </p>
+    </div>
+
+    <div
+      class="dof-runway-stage"
+      data-dof-stage
+      tabindex="0"
+      aria-label={locale === 'ar' ? 'مدار الأعمال المختارة' : 'Selected work 3D runway'}
+    >
+      {featured.map((project, idx) => {
+        const catMeta = getCategoryMeta(project.siteCategory);
+        const catLabel = catMeta ? (locale === 'ar' ? catMeta.title_ar : catMeta.title_en) : project.siteCategory;
+        const isVideo = project.media.videos.length > 0;
+        const caseStudyHref = localeHref(locale, `work/${project.slug}/`);
+        const liveDemoRel = getProjectLiveDemoRel(project);
+        const liveDemoHref = liveDemoRel ? `${withBase(liveDemoRel)}?lang=${locale}` : '';
+        return (
+          <article class="dof-card" data-dof-card>
+            <a class="spread-link" href={caseStudyHref}>
+              <div class="dof-card-media">
+                <img
+                  src={withBase(project.media.thumbnail.out_rel)}
+                  alt={project.alt[locale]}
+                  width={project.media.thumbnail.width}
+                  height={project.media.thumbnail.height}
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="frame-chrome bidi-ltr">0{idx + 1} / 08</span>
+                {isVideo && (
+                  <span class="reel-badge bidi-ltr">
+                    <span>9:16 REEL</span>
+                  </span>
+                )}
+              </div>
+
+              <div class="dof-card-body">
+                <div class="dof-card-meta">
+                  <span>{catLabel}</span>
+                  <span>{project.classification[locale]}</span>
+                </div>
+                <h3 class="dof-card-title">{project.title[locale]}</h3>
+                <p class="dof-card-summary">{project.summary[locale]}</p>
+                <span class="dof-card-cta">
+                  <span>{copy.selected.openProject}</span>
+                  <svg class="icon-directional" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            {liveDemoHref && (
+              <div class="work-card-actions">
+                <a
+                  class="card-live-btn card-live-btn--primary"
+                  href={liveDemoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="hero-live-dot" aria-hidden="true"></span>
+                  <span>{copy.detail.liveInspectBtn}</span>
+                  <span class="bidi-ltr">↗</span>
+                </a>
+                <a class="card-live-btn card-live-btn--ghost" href={`${caseStudyHref}#live-inspector`}>
+                  <span>{copy.detail.liveDeviceBtn}</span>
+                </a>
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="dof-controls">
+      <div class="dof-arrows">
+        <button
+          type="button"
+          class="dof-arrow-btn"
+          data-dof-prev
+          aria-label={locale === 'ar' ? 'العمل السابق' : 'Previous work'}
+        >
+          <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="dof-arrow-btn"
+          data-dof-next
+          aria-label={locale === 'ar' ? 'العمل التالي' : 'Next work'}
+        >
+          <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dof-pills" role="group" aria-label={locale === 'ar' ? 'اختيار العمل' : 'Select featured work'}>
+        {featured.map((p, idx) => (
+          <button
+            type="button"
+            class="dof-pill-btn bidi-ltr"
+            data-dof-pill
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            aria-label={p.title[locale]}
+          >
+            0{idx + 1}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="selected-footer-cta">
+      <a class="btn-outline mobile-full-cta" href={localeHref(locale, 'work/')}>
+        <span>{copy.selected.viewAll}</span>
+        <svg class="icon-directional" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

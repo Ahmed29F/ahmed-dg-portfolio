@@ -1,0 +1,91 @@
+{
+  "videoFiles": 14,
+  "imageFilesVerified": 250,
+  "badMedia": [],
+  "videos": [
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-sneaker/video/final.mp4",
+      "duration": 7.5,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-perfume/video/final.mp4",
+      "duration": 7.93,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/video/ice-variant.mp4",
+      "duration": 7.93,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/video/final.mp4",
+      "duration": 12.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-shemagh/video/final.mp4",
+      "duration": 23.2,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-skincare/video/final.mp4",
+      "duration": 11.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-watch/video/final.mp4",
+      "duration": 12.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-headphones/video/final.mp4",
+      "duration": 12.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/04-ADVERTISING/ad-burger/video/final.mp4",
+      "duration": 12.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/05-MOTION/motion-digital-identity/video/final.mp4",
+      "duration": 30.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/05-MOTION/motion-instagram-social/video/final.mp4",
+      "duration": 29.5,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/05-MOTION/motion-furniture-moving/video/final.mp4",
+      "duration": 30.0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/05-MOTION/motion-salla-store/video/final.mp4",
+      "duration": 17.8,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "02-WORK/05-MOTION/motion-chatgpt-plus/video/final.mp4",
+      "duration": 20.2,
+      "width": 1080,
+      "height": 1920
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ad-sneaker",
+  "slug": "ad-sneaker",
+  "title": {
+    "ar": "إعلان حذاء رياضي",
+    "en": "Sneaker Commercial"
+  },
+  "category": "ADVERTISING",
+  "siteCategory": "advertising",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": true,
+  "editorialScore": 8.6,
+  "canonicalPath": "02-WORK/04-ADVERTISING/ad-sneaker",
+  "thumbnail": "02-WORK/04-ADVERTISING/ad-sneaker/media/thumbnail.webp",
+  "hero": "02-WORK/04-ADVERTISING/ad-sneaker/media/poster.webp",
+  "videos": [
+    "02-WORK/04-ADVERTISING/ad-sneaker/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 7.5,
+    "fps": "24/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "advertising",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

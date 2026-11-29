@@ -1,0 +1,43 @@
+{
+  "status": "PASSED",
+  "screenshotCount": 23,
+  "screenshots": [
+    "qa-screenshots/rc1/01-ar-mobile-home.png",
+    "qa-screenshots/rc1/05-ar-mobile-home-fullpage.png",
+    "qa-screenshots/rc1/07-ar-mobile-selected-work.png",
+    "qa-screenshots/rc1/22-ar-mobile-contact.png",
+    "qa-screenshots/rc1/21-ar-mobile-navigation.png",
+    "qa-screenshots/rc1/02-en-mobile-home.png",
+    "qa-screenshots/rc1/06-en-mobile-home-fullpage.png",
+    "qa-screenshots/rc1/09-ar-mobile-all-work.png",
+    "qa-screenshots/rc1/12-ar-mobile-web-matn.png",
+    "qa-screenshots/rc1/14-ar-mobile-store-top.png",
+    "qa-screenshots/rc1/16-ar-mobile-pv-verne.png",
+    "qa-screenshots/rc1/17-ar-mobile-ad-perfume-poster.png",
+    "qa-screenshots/rc1/18-ar-mobile-ad-perfume-playing.png",
+    "qa-screenshots/rc1/19-ar-mobile-motion-identity-poster.png",
+    "qa-screenshots/rc1/20-ar-mobile-motion-identity-playing.png",
+    "qa-screenshots/rc1/03-ar-desktop-home.png",
+    "qa-screenshots/rc1/04-en-desktop-home.png",
+    "qa-screenshots/rc1/08-en-desktop-selected-work.png",
+    "qa-screenshots/rc1/23-en-desktop-contact.png",
+    "qa-screenshots/rc1/10-en-desktop-all-work.png",
+    "qa-screenshots/rc1/11-en-desktop-web-matn.png",
+    "qa-screenshots/rc1/13-en-desktop-store-top.png",
+    "qa-screenshots/rc1/15-en-desktop-pv-verne.png"
+  ],
+  "adVideoCheck": {
+    "beforeClick": 0,
+    "afterClick": 1,
+    "readyState": 4,
+    "src": "/media/ad-perfume/final.mp4"
+  },
+  "motionVideoCheck": {
+    "beforeClick": 0,
+    "afterClick": 1,
+    "readyState": 4,
+    "src": "/media/motion-digital-identity/final.mp4"
+  },
+  "consoleErrors": [],
+  "failedRequests": []
+}

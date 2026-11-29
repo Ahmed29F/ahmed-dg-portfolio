@@ -1,0 +1,71 @@
+{
+  "id": "st-02",
+  "slug": "top-store",
+  "projectType": "ecommerce-store",
+  "category": "STORES",
+  "industry": "Fashion & Apparel E-Commerce",
+  "realOrConcept": "REAL PROJECT",
+  "year": 2026,
+  "featured": true,
+  "caseStudyLevel": "LEVEL 2/3",
+  "status": "portfolio-ready",
+  "order": 14,
+  "tools": [
+    "WordPress",
+    "WooCommerce",
+    "Elementor",
+    "Live Browser Capture",
+    "Pillow WebP"
+  ],
+  "platform": "WordPress 7.0.9 + WooCommerce 11.3.0 + Elementor 4.4.1",
+  "sourceUrl": "https://velvets.style/",
+  "cover": "./optimized-assets/ecommerce-stores/top-store/desktop-hero.webp",
+  "desktopAssets": [
+    "./optimized-assets/ecommerce-stores/top-store/desktop-hero.webp",
+    "./optimized-assets/ecommerce-stores/top-store/desktop-collections.webp",
+    "./optimized-assets/ecommerce-stores/top-store/desktop-products-grid.webp",
+    "./optimized-assets/ecommerce-stores/top-store/presentation-board.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/ecommerce-stores/top-store/mobile-hero.webp",
+    "./optimized-assets/ecommerce-stores/top-store/mobile-collections.webp",
+    "./optimized-assets/ecommerce-stores/top-store/mobile-products-grid.webp"
+  ],
+  "galleryAssets": [],
+  "videoAssets": [],
+  "designSystemAssets": [],
+  "title": {
+    "ar": "متجر تــوب",
+    "en": "TOP Store"
+  },
+  "summary": {
+    "ar": "متجر أزياء وفساتين حقيقي مبني على ووردبريس ووكومرس وإليمنتور على نطاق velvets.style.",
+    "en": "Real Saudi womenswear and evening dress storefront on velvets.style powered by WordPress, WooCommerce, and Elementor."
+  },
+  "creativeDirection": {
+    "ar": "عرض واقعي يجمع شبكات الأزياء الرباعية على الديسكتوب مع العرض الثنائي على الجوال.",
+    "en": "Editorial lookbook browser pairing showcasing desktop dress collections alongside 390px mobile product grids."
+  },
+  "scope": {
+    "ar": "PROJECT_INFO_REQUIRED",
+    "en": "PROJECT_INFO_REQUIRED"
+  },
+  "challenge": {
+    "ar": null,
+    "en": null
+  },
+  "solution": {
+    "ar": null,
+    "en": null
+  },
+  "alt": {
+    "ar": "واجهة متجر توب للأزياء على سطح المكتب",
+    "en": "TOP Store live storefront desktop presentation"
+  },
+  "notes": "REAL PROJECT — Phase B live browser inspection complete; hero video timed out on initial load and mobile hides desktop hero.",
+  "canonicalPath": "02-WORK/02-REAL-STORES/top-store",
+  "sourceType": "real-store",
+  "siteCategory": "stores",
+  "hero": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp",
+  "thumbnail": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp"
+}

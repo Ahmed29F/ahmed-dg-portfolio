@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مَتْن — استوديو العمارة الداخلية والأثاث النحتي | مشروع تصوّري</title>
+  <meta
+    name="description"
+    content="مشروع تصوّري لعمارة المكان والأثاث المنحوت: حجر جيري مصقول، بلوط مدخّن، وكتّان خام بإخراج ثنائي اللغة."
+  />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var langParam = params.get('lang');
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('matn_studio_lang'); } catch (e) {}
+      var activeLang = langParam === 'en' ? 'en' : (langParam === 'ar' ? 'ar' : (savedLang === 'en' ? 'en' : 'ar'));
+      var root = document.documentElement;
+      root.lang = activeLang;
+      root.dir = activeLang === 'ar' ? 'rtl' : 'ltr';
+      root.setAttribute('data-lang', activeLang);
+      if (params.get('capture') === 'stitch') {
+        root.setAttribute('data-capture', 'stitch');
+        root.classList.add('room-lit', 'room-settled', 'hero-ready', 'intro-done');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Kufi+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#act-threshold" class="brand-lockup" aria-label="مَتْن">
+        <span class="mark-frame">
+          <img
+            src="./assets/images/canva-matn-mark.webp"
+            alt="شعار استوديو مَتْن الهندسي"
+            data-alt-ar="شعار استوديو مَتْن الهندسي"
+            data-alt-en="MATN architectural emblem"
+            width="42"
+            height="42"
+          />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name" data-i18n="brand.name">مَتْن</span>
+          <span class="brand-sub" data-i18n="brand.sub">عمارة داخلية · أثاث نحتي</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="فصول المعرض">
+        <a href="#act-materials" data-i18n="nav.materials">مكتبة الخامات</a>
+        <a href="#act-walkthrough" data-i18n="nav.walkthrough">مسار الضوء</a>
+        <a href="#act-object" data-i18n="nav.object">القطعة النحتية</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-lang" id="langToggle" aria-label="Switch to English">
+          <span class="bidi-ltr" id="langToggleLabel">EN</span>
+        </button>
+        <button type="button" class="btn-olive" data-open-modal="studioModal" data-i18n="nav.cta">
+          طلب استشارة استوديو
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ACT 1: FULL-BLEED ARCHITECTURAL ROOM THRESHOLD (0.0 -> 3.0s) -->
+    <section id="act-threshold" class="threshold-hero">
+      <div class="hero-media-canvas">
+        <picture>
+          <source media="(max-width: 640px)" srcset="./assets/images/mobile-vertical-room.webp" />
+          <img
+            src="./assets/images/hero-interior.webp"
+            alt="عتبة فضاء معماري بالحجر الجيري المصقول وضوء نهار قطري وأريكة بلوط مدخّن وكتّان خام"
+            data-alt-ar="عتبة فضاء معماري بالحجر الجيري المصقول وضوء نهار قطري وأريكة بلوط مدخّن وكتّان خام"
+            data-alt-en="Monolithic limestone architectural room threshold bathed in diagonal daylight with low smoked-oak sofa"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hero-daylight-veil" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container threshold-content">
+        <div class="threshold-meta-row">
+          <span class="spatial-tag bidi-ltr">ROOM 01 // ARCHITECTURAL THRESHOLD</span>
+          <span class="spatial-status bidi-ltr">CONCEPT STUDY // 11 STUDIO PLATES</span>
+        </div>
+
+        <div class="threshold-copy-lock">
+          <div class="hero-kicker" data-i18n="hero.kicker">مشروع تصوّري · الحجر والبلوط المدخّن</div>
+          <h1 class="hero-title" data-i18n="hero.title">الفضاء يتحدّث بصدق الخامة، قبل أي قطعة أثاث.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            دراسة معمارية هادئة تلتقي فيها جدران الحجر الجيري المصقول مع البلوط الأوروبي المدخّن والكتّان الخام تحت ضوء النهار الطبيعي.
+          </p>
+          <div class="hero-actions">
+            <a href="#act-materials" class="btn-olive-solid" data-i18n="hero.ctaPrimary">ادخل مكتبة الخامات</a>
+            <button type="button" class="btn-chalk-outline" data-open-modal="studioModal" data-i18n="hero.ctaSecondary">
+              حجز معاينة تصوّرية
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: INTERACTIVE MATERIAL LIBRARY (POLARITY SHIFT: CHALK / WALNUT / SOFT GRAY) -->
+    <section id="act-materials" class="materials-library" data-material-polarity="chalk">
+      <div class="container">
+        <div class="act-header-grid">
+          <div>
+            <div class="mono-kicker bidi-ltr">ACT 02 // MATERIAL LIBRARY [LIVE POLARITY SWITCH]</div>
+            <h2 class="section-heading" data-i18n="materials.title">مكتبة الخامات: الحجر والخشب والكتّان في حوار واحد</h2>
+          </div>
+          <p class="section-lead" data-i18n="materials.lead">
+            بدّل بين الثلاث خامات الأساسية للمشروع لتشهد انتقال المزاج المكاني، ملمس العينة المكبّرة، وتوصيف التعشيق.
+          </p>
+        </div>
+
+        <div class="material-tab-strip" id="materialTabs" role="tablist" aria-label="اختيار خامة العينة">
+          <!-- Rendered cleanly by app.js -->
+        </div>
+
+        <div class="material-stage-grid">
+          <div class="material-plate-frame">
+            <img
+              id="materialPlateImg"
+              src="./assets/images/material-stone-macro.webp"
+              alt="ماكرو تلاقي الحجر الجيري المسامي الفاتح مع البلوط المدخّن وفاصل الظل المعدني"
+              width="1200"
+              height="896"
+            />
+          </div>
+
+          <article class="material-dossier-panel" aria-live="polite">
+            <div class="dossier-meta-bar">
+              <span class="mono-tag bidi-ltr" id="materialCodeTag">MAT 01 // HONED LIMESTONE</span>
+              <span class="mono-tag bidi-ltr" id="materialIndexBadge">01 / 03</span>
+            </div>
+            <h3 class="dossier-title" id="materialTitle">كتلة حجرية هادئة تحتفظ بمسامها الطبيعية</h3>
+            <p class="dossier-copy" id="materialCopy">
+              نترك سطح الحجر الجيري مطفياً بملمسه الترابي الطبيعي ليلتقط ضوء النهار القادم من الفتحات العالية بدون لمعان مزعج.
+            </p>
+            <div class="dossier-divider"></div>
+            <p class="dossier-note" id="materialJoinery">
+              فاصل ظل بعرض موزون يفصل الكتلة الحجرية عن الخشب الداكن بوضوح معماري.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: ARCHITECTURAL WALKTHROUGH & GRAZING LIGHT PLANES (MULTI-PLANE PARALLAX) -->
+    <section id="act-walkthrough" class="walkthrough-section">
+      <div class="container">
+        <div class="act-header-grid">
+          <div>
+            <div class="mono-kicker bidi-ltr">ACT 03 // SPATIAL WALKTHROUGH &amp; APERTURE LIGHT [ROOMS 02–03]</div>
+            <h2 class="section-heading" data-i18n="walkthrough.title">مسار الضوء: كيف يتحرّك الظل بين الجدران</h2>
+          </div>
+          <p class="section-lead" data-i18n="walkthrough.lead">
+            تكوين معماري يتدرّج من الممر الضوئي الضيّق إلى اتساع جناح المعيشة الهادئ مع تحرّك التصفح.
+          </p>
+        </div>
+
+        <div class="walkthrough-planes">
+          <figure class="plane-figure plane-back" id="parallaxBack">
+            <div class="plane-img-wrap ratio-16-10">
+              <img
+                src="./assets/images/architectural-light-study.webp"
+                alt="ممر معماري بالحجر الجيري المصقول مع مسقط إضاءة نهارية قطرية وزاوية قاعدة بلوط داكن"
+                data-alt-ar="ممر معماري بالحجر الجيري المصقول مع مسقط إضاءة نهارية قطرية وزاوية قاعدة بلوط داكن"
+                data-alt-en="Honed limestone gallery corridor with diagonal afternoon sunlight shaft and dark smoked-oak plinth"
+                width="1264"
+                height="790"
+              />
+            </div>
+            <figcaption class="plane-caption">
+              <span class="bidi-ltr">ROOM 02 // CORRIDOR STUDY [16:10]</span>
+              <span data-i18n="walkthrough.cap1">ممر الحجر الجيري وضوء الظهيرة القطري</span>
+            </figcaption>
+          </figure>
+
+          <figure class="plane-figure plane-front" id="parallaxFront">
+            <div class="plane-img-wrap ratio-16-9">
+              <img
+                src="./assets/images/wide-room-composition.webp"
+                alt="جناح معيشة معماري هادئ بالحجر الجيري مع منضدة بلوط مدخّن منخفضة وكرسي كتّان خام"
+                data-alt-ar="جناح معيشة معماري هادئ بالحجر الجيري مع منضدة بلوط مدخّن منخفضة وكرسي كتّان خام"
+                data-alt-en="Wide architectural living pavilion in limestone featuring low smoked-oak coffee slab and linen armchair"
+                width="1365"
+                height="768"
+              />
+            </div>
+            <figcaption class="plane-caption">
+              <span class="bidi-ltr">ROOM 03 // LIVING PAVILION [16:9]</span>
+              <span data-i18n="walkthrough.cap2">اتساع الجناح الداخلي ومنضدة البلوط المنخفضة</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: COLLECTIBLE MONOLITH PIECE 3-VIEW INSPECTOR -->
+    <section id="act-object" class="object-inspector-section">
+      <div class="container">
+        <div class="act-header-grid light-on-dark">
+          <div>
+            <div class="mono-kicker light-accent bidi-ltr">ACT 04 // COLLECTIBLE MONOLITH [VIEWS 01–03]</div>
+            <h2 class="section-heading" data-i18n="object.title">القطعة النحتية: مقعد الحجر والبلوط المدخّن</h2>
+          </div>
+          <p class="section-lead light-muted" data-i18n="object.lead">
+            افحص القطعة التصوّرية من ثلاث زوايا: الشكل العام، مفصل الظل الداخلي، ولوحة الخامات المجمّعة.
+          </p>
+        </div>
+
+        <div class="object-bench-grid">
+          <div class="object-stage-perspective" id="objectPerspectiveStage">
+            <div class="object-plate-card" id="objectPlateCard">
+              <img
+                id="objectPlateImg"
+                src="./assets/images/signature-furniture-piece.webp"
+                alt="مقعد وطاولة مَتْن المنحوتة من البلوط المدخّن على كتلتين من الحجر الجيري داخل قاعة هادئة"
+                width="1200"
+                height="896"
+              />
+            </div>
+          </div>
+
+          <div class="object-controls-col">
+            <div class="object-view-tabs" id="objectViewTabs" role="tablist" aria-label="زوايا فحص القطعة">
+              <!-- Populated cleanly via app.js -->
+            </div>
+
+            <article class="object-spec-card" aria-live="polite">
+              <div class="mono-tag light-accent bidi-ltr" id="objectViewIndex">VIEW 01 // PROPORTION</div>
+              <h3 class="dossier-title" id="objectViewTitle">مقعد وطاولة منخفضة بامتداد أفقي هادئ</h3>
+              <p class="dossier-copy light-muted" id="objectViewCopy">
+                قطعة نحتية منخفضة ترتكز على قاعدة حجر جيري مصقولة وتحمل لوحاً سميكاً من البلوط المدخّن بخطوط نظيفة بعيدة عن الزخرفة.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: CLOSING STUDIO BRIEF INVITATION -->
+    <section id="act-studio" class="closing-studio-band">
+      <div class="container closing-box">
+        <div class="closing-mark-seal">
+          <img
+            src="./assets/images/canva-matn-mark.webp"
+            alt="ختم استوديو مَتْن المعماري"
+            data-alt-ar="ختم استوديو مَتْن المعماري"
+            data-alt-en="MATN studio architectural seal"
+            width="64"
+            height="64"
+          />
+        </div>
+        <div class="mono-kicker bidi-ltr">ACT 05 // STUDIO BRIEF &amp; CONSULTATION</div>
+        <h2 class="closing-heading" data-i18n="closing.title">فضاء يكتمل بسكينة النسب وصدق الخامة.</h2>
+        <p class="closing-lead" data-i18n="closing.lead">
+          تجربة تصوّرية لعمارة المكان والأثاث المنحوت تجمع الحجر الجيري، البلوط المدخّن، والكتّان الخام في نسق ثنائي اللغة متوازن.
+        </p>
+        <div>
+          <button type="button" class="btn-olive-solid" data-open-modal="studioModal" data-i18n="closing.cta">
+            افتح نموذج الاستشارة التجريبي
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>مَتْن · MATN</strong>
+        <span data-i18n="footer.desc">عمارة داخلية وأثاث نحتي — مشروع تصوّري</span>
+      </div>
+      <p class="footer-provenance" data-i18n="footer.disclaimer">
+        هذا المشروع تصوّري بالكامل ضمن معرض الأعمال ولا يمثّل مكتباً هندسياً قائماً أو مشاريع منجزة على أرض الواقع.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ACCESSIBLE CLOSED-BY-DEFAULT STUDIO CONSULTATION DIALOG -->
+  <div class="modal-backdrop" id="studioModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="studioModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="studioModalTitle" data-i18n="modal.title">طلب معاينة لمشروع مَتْن التصوّري</h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" data-close-modal aria-label="إغلاق">×</button>
+      </div>
+      <p class="modal-desc" data-i18n="modal.desc">
+        نموذج تفاعلي للمعاينة — لن يتم إرسال أي بيانات أو حجز تجاري حقيقي.
+      </p>
+      <form id="studioForm" class="studio-form" novalidate>
+        <div class="field-group">
+          <label for="clientName" data-i18n="modal.nameLabel">الاسم</label>
+          <input
+            id="clientName"
+            name="clientName"
+            type="text"
+            required
+            placeholder="مثال: خالد العتيبي"
+            data-placeholder-ar="مثال: خالد العتيبي"
+            data-placeholder-en="e.g., Khalid Al-Otaibi"
+          />
+        </div>
+        <div class="field-group">
+          <label for="clientEmail" data-i18n="modal.emailLabel">البريد الإلكتروني</label>
+          <input
+            id="clientEmail"
+            name="clientEmail"
+            type="email"
+            required
+            dir="ltr"
+            placeholder="studio@example.com"
+          />
+        </div>
+        <div class="field-group">
+          <label for="focusScope" data-i18n="modal.scopeLabel">مجال الاهتمام التصوّري</label>
+          <select id="focusScope" name="focusScope">
+            <option value="interior" data-i18n="modal.opt1">تصميم فراغ معماري متكامل</option>
+            <option value="object" data-i18n="modal.opt2">قطعة أثاث نحتية مخصّصة</option>
+            <option value="materials" data-i18n="modal.opt3">مراجعة مكتبة الخامات</option>
+          </select>
+        </div>
+        <div class="modal-feedback" id="modalFeedback" role="status" hidden></div>
+        <button type="submit" class="btn-olive-solid full-width" data-i18n="modal.submit">
+          معاينة تأكيد الطلب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

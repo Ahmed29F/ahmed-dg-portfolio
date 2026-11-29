@@ -1,0 +1,3858 @@
+[
+  {
+    "index": 1,
+    "id": "lp-01",
+    "slug": "saudi-luxury-tailor",
+    "siteCategory": "web",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Luxury Men's Tailoring",
+    "platform": "Static Bilingual Web Experience",
+    "liveUrl": "",
+    "title": {
+      "ar": "دار القياس — مشغل خياطة رجالية فاخرة",
+      "en": "Dar Al-Qiyas — Saudi Bespoke Tailoring Atelier"
+    },
+    "summary": {
+      "ar": "تجربة رقمية ثنائية اللغة لدار خياطة سعودية فاخرة تركز على خامات الصوف والحرير، دقة القص، وأناقة المجلس الخاص.",
+      "en": "Bilingual digital flagship for a Saudi bespoke menswear atelier highlighting wool-silk textiles, anatomical cut precision, and private lounge hospitality."
+    },
+    "creativeDirection": {
+      "ar": "صوف داكن بلون الأوبسيديان مع إضاءة نحاسية دافئة وتفاصيل حجر نجدي، وبنية تحريرية تبرز ملمس النسيج قبل الواجهة.",
+      "en": "Obsidian wool palette paired with warm atelier brass lighting, Najdi limestone warmth, and macro textile storytelling."
+    },
+    "scope": {
+      "ar": "مشروع تجريبي متكامل: الهوية المفاهيمية، نظام التصميم، التصوير الفني، التطوير المتجاوب ثنائي اللغة، ودراسة الحالة.",
+      "en": "End-to-end concept build: brand positioning, visual system board, studio art direction, bilingual responsive engineering, and Level 3 case study."
+    },
+    "challenge": {
+      "ar": "تحويل تجربة الخياطة الرجالية السعودية الفاخرة إلى صفحة ويب سينمائية متكاملة دون الوقوع في قوالب الأزياء المستهلكة.",
+      "en": "Translating tactile Saudi bespoke tailoring into a restrained cinematic web experience free of generic fashion e-commerce templates."
+    },
+    "solution": {
+      "ar": "تقسيم الصفحة إلى خمسة فصول بصرية متباينة مع مفتش أقمشة تفاعلي ومواصفات هندسية للقص ونظام حجز موعد خاص.",
+      "en": "Five non-repetitive editorial chapters anchored by an interactive cloth archive inspector, numbered craft dossier, and private fitting modal."
+    },
+    "alt": {
+      "ar": "واجهة سطح المكتب لمشروع دار القياس للخياطة الرجالية السعودية الفاخرة",
+      "en": "Desktop hero presentation for Dar Al-Qiyas Saudi bespoke tailoring concept landing page"
+    },
+    "tools": [
+      "Canva MCP",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Studio AI Photography",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "186, 148, 92",
+      "accent": "#C9A46B",
+      "label": "Najdi Brass"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png",
+        "out_rel": "/media/saudi-luxury-tailor/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 279333,
+        "out_bytes": 40368
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png",
+        "out_rel": "/media/saudi-luxury-tailor/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 279333,
+        "out_bytes": 25954
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png",
+          "out_rel": "/media/saudi-luxury-tailor/desktop-01-hero-desktop.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 279333,
+          "out_bytes": 40368
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/fullpage-desktop.png",
+          "out_rel": "/media/saudi-luxury-tailor/desktop-02-fullpage-desktop.webp",
+          "width": 1024,
+          "height": 3200,
+          "orig_width": 1024,
+          "orig_height": 3200,
+          "orig_bytes": 1236591,
+          "out_bytes": 158948
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/detail-01.png",
+          "out_rel": "/media/saudi-luxury-tailor/desktop-03-detail-01.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 322329,
+          "out_bytes": 46406
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/detail-02.png",
+          "out_rel": "/media/saudi-luxury-tailor/desktop-04-detail-02.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 181091,
+          "out_bytes": 22870
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/detail-03.png",
+          "out_rel": "/media/saudi-luxury-tailor/desktop-05-detail-03.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 381916,
+          "out_bytes": 30858
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/detail-04.png",
+          "out_rel": "/media/saudi-luxury-tailor/desktop-06-detail-04.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 64962,
+          "out_bytes": 17660
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-mobile.png",
+          "out_rel": "/media/saudi-luxury-tailor/mobile-01-hero-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 85906,
+          "out_bytes": 28976
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/mobile-craft.png",
+          "out_rel": "/media/saudi-luxury-tailor/mobile-02-mobile-craft.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 75282,
+          "out_bytes": 26316
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/design-system.png",
+          "out_rel": "/media/saudi-luxury-tailor/board-01-design-system.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 322723,
+          "out_bytes": 54988
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/01-LANDING-PAGES/dar-al-qiyas"
+  },
+  {
+    "index": 2,
+    "id": "lp-02",
+    "slug": "premium-automotive-workshop",
+    "siteCategory": "web",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Automotive Performance Workshop",
+    "platform": "Static Bilingual Web Experience",
+    "liveUrl": "",
+    "title": {
+      "ar": "مِحور للأداء — ورشة هندسة وضبط السيارات",
+      "en": "MIHWAR PERFORMANCE — Motorsport Engineering & Dyno Lab"
+    },
+    "summary": {
+      "ar": "تجربة هندسية ثنائية اللغة لورشة أداء سيارات فاخرة تفتح بضوء الخرسانة النهاري وتغوص في مختبر أشعة CAD ومسارات الورشة الأفقية ومنحنيات الداينو.",
+      "en": "Bilingual motorsport engineering flagship pairing a sunlit honed-concrete bay hero with an interactive Photoreal-to-CAD X-Ray brake caliper, horizontal 4-bay rail, and live SVG dyno telemetry."
+    },
+    "creativeDirection": {
+      "ar": "ثنائية الخرسانة النهارية الفاتحة (#ECEEF0) والبرتقالي الميكانيكي (#D95D24) مع غرفة الأشعة المظلمة (#0C1016) وخطوط هندسية خالية من السيريف.",
+      "en": "Honed Concrete Daylight (#ECEEF0 + #D95D24) dropping into Dark CAD Blueprint Chamber (#0C1016 + #4A8FE7) with 100% geometric typography."
+    },
+    "scope": {
+      "ar": "مشروع تجريبي متكامل: استكشاف ٣ توجهات إبداعية، التصوير الهندسي، نظام التصميم، التطوير المتجاوب التفاعلي، ودراسة الحالة.",
+      "en": "End-to-end concept build: 3-concept evaluation, studio hardware photography, CAD/Dyno interactions, bilingual engineering, and Level 3 case study."
+    },
+    "challenge": {
+      "ar": "تقديم ورشة سيارات رياضية بتجربة هندسية مقنعة تختلف جذرياً عن قوالب المعارض والواجهات الداكنة المتكررة.",
+      "en": "Designing a credible precision automotive engineering experience structurally distinct from both dealership templates and Dar Al-Qiyas."
+    },
+    "solution": {
+      "ar": "بناء فحص الكاليبر بالأشعة السينية CAD مع نقاط قياس التفاوتات، مسار الورش الأفقي، ومحول أوضاع الداينو التفاعلي.",
+      "en": "Built an interactive Photoreal-to-CAD X-Ray caliper split with 4 tolerance pins, a horizontal 4-bay detent rail, and live dyno profile switching."
+    },
+    "alt": {
+      "ar": "واجهة سطح المكتب لمشروع مِحور للأداء الهندسي للسيارات",
+      "en": "Desktop hero presentation for MIHWAR PERFORMANCE automotive engineering concept"
+    },
+    "tools": [
+      "Canva MCP",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Studio AI Photography",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "217, 93, 36",
+      "accent": "#D95D24",
+      "label": "Dyno Orange"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png",
+        "out_rel": "/media/premium-automotive-workshop/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 232383,
+        "out_bytes": 40564
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png",
+        "out_rel": "/media/premium-automotive-workshop/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 232383,
+        "out_bytes": 26460
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png",
+          "out_rel": "/media/premium-automotive-workshop/desktop-01-hero-desktop.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 232383,
+          "out_bytes": 40564
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/fullpage-desktop.png",
+          "out_rel": "/media/premium-automotive-workshop/desktop-02-fullpage-desktop.webp",
+          "width": 1024,
+          "height": 2830,
+          "orig_width": 1024,
+          "orig_height": 2830,
+          "orig_bytes": 970003,
+          "out_bytes": 158006
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/detail-01.png",
+          "out_rel": "/media/premium-automotive-workshop/desktop-03-detail-01.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 198810,
+          "out_bytes": 39166
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/detail-02.png",
+          "out_rel": "/media/premium-automotive-workshop/desktop-04-detail-02.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 182002,
+          "out_bytes": 33146
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/detail-03.png",
+          "out_rel": "/media/premium-automotive-workshop/desktop-05-detail-03.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 327607,
+          "out_bytes": 35532
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/detail-04.png",
+          "out_rel": "/media/premium-automotive-workshop/desktop-06-detail-04.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 116839,
+          "out_bytes": 24204
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-mobile.png",
+          "out_rel": "/media/premium-automotive-workshop/mobile-01-hero-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 134117,
+          "out_bytes": 34504
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/mobile-xray.png",
+          "out_rel": "/media/premium-automotive-workshop/mobile-02-mobile-xray.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 94212,
+          "out_bytes": 30554
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/design-system.png",
+          "out_rel": "/media/premium-automotive-workshop/board-01-design-system.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 242200,
+          "out_bytes": 47358
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/01-LANDING-PAGES/mihwar-performance"
+  },
+  {
+    "index": 3,
+    "id": "lp-03",
+    "slug": "luxury-arabic-fragrance-house",
+    "siteCategory": "web",
+    "featured": true,
+    "featuredOrder": 3,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Luxury Arabic Perfumery",
+    "platform": "Static Bilingual Web Experience",
+    "liveUrl": "",
+    "title": {
+      "ar": "سُهاد — دار عطور عربية فاخرة",
+      "en": "SUHAD — Contemporary Arabic Fragrance House"
+    },
+    "summary": {
+      "ar": "تجربة رقمية حسّية ثنائية اللغة لدار عطور عربية تصوّرية تبدأ بافتتاحية انكسار الضوء عبر الزجاج العنبري وتتنقّل بين ثلاثة فصول عطرية بدرجات حرارية مكانية متغيّرة.",
+      "en": "Bilingual sensory digital flagship for a concept Arabic fragrance house built around a 4-phase smoked-glass hero, spatial TOP-to-BASE olfactory temperature chambers, and macro bottle studies."
+    },
+    "creativeDirection": {
+      "ar": "البرقوق العميق (#261622 / #1A0E17) وعظم الصحراء والحجر الجيري (#F4EFE8 / #EAE2D6) مع النحاس المؤكسد (#A88454) وتصوير استوديو متكامل عبر Canva.",
+      "en": "Deep Plum (#261622 / #1A0E17) and Desert Bone Limestone (#F4EFE8 / #EAE2D6) with Oxidized Brass (#A88454) and a 9-asset Canva-first studio visual suite."
+    },
+    "scope": {
+      "ar": "مشروع تجريبي متكامل: 3 توجهات إبداعية واختبار التمايز، خط إنتاج مرئي Canva بالكامل، تجربة تفاعلية لانكسار الضوء والفصول العطرية، نظام التصميم، التطوير المتجاوب، ودراسة الحالة.",
+      "en": "End-to-end concept build: 3-concept exploration, 9-asset Canva visual pipeline, optical refraction & spatial chapter engine, bilingual engineering, design board, and Level 3 case study."
+    },
+    "challenge": {
+      "ar": "تصميم دار عطور عربية معاصرة تشعر بالفخامة والهدوء العربي المعاصر دون تكرار ألوان الأسود والذهب أو استنساخ بنية دار القياس أو محور للأداء.",
+      "en": "Crafting a calm, luminous Arabic perfumery experience that rejects black-gold clichés and shares zero hero, grid, typography, or interaction templates with LP-01 or LP-02."
+    },
+    "solution": {
+      "ar": "قاعة زجاج مدخّن مركزية بإضاءة كاوستيك، وحدة انكسار ضوئي تحدّث موجة الانتشار ودرجة حرارة الخلفية عبر الافتتاحية والقلب والأثر، وثلاث لوحات ماكرو مع نموذج دعوة معاينة.",
+      "en": "Centered arched flacon over pointer/scroll caustic light, an interactive optical chamber syncing SVG ray geometry with spatial color shifts (TOP/HEART/BASE), a 3-plate material study, and a trapped-focus sample modal."
+    },
+    "alt": {
+      "ar": "واجهة سطح المكتب لمشروع سُهاد لدار العطور العربية الفاخرة",
+      "en": "Desktop hero presentation for SUHAD luxury Arabic fragrance house concept landing page"
+    },
+    "tools": [
+      "Canva MCP",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "124, 62, 102",
+      "accent": "#C792B0",
+      "label": "Suhad Plum"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png",
+        "out_rel": "/media/luxury-arabic-fragrance-house/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 153755,
+        "out_bytes": 19482
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png",
+        "out_rel": "/media/luxury-arabic-fragrance-house/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 153755,
+        "out_bytes": 12044
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/desktop-01-hero-desktop.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 153755,
+          "out_bytes": 19482
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/fullpage-desktop.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/desktop-02-fullpage-desktop.webp",
+          "width": 1024,
+          "height": 3045,
+          "orig_width": 1024,
+          "orig_height": 3045,
+          "orig_bytes": 1267516,
+          "out_bytes": 157208
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/detail-01.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/desktop-03-detail-01.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 159803,
+          "out_bytes": 25064
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/detail-02.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/desktop-04-detail-02.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 355766,
+          "out_bytes": 49196
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/detail-03.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/desktop-05-detail-03.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 411314,
+          "out_bytes": 42666
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/detail-04.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/desktop-06-detail-04.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 204235,
+          "out_bytes": 22370
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/hero-mobile.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/mobile-01-hero-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 188580,
+          "out_bytes": 20152
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/mobile-olfactory.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/mobile-02-mobile-olfactory.webp",
+          "width": 390,
+          "height": 348,
+          "orig_width": 390,
+          "orig_height": 348,
+          "orig_bytes": 53253,
+          "out_bytes": 9428
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/suhad/media/design-system.png",
+          "out_rel": "/media/luxury-arabic-fragrance-house/board-01-design-system.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 179283,
+          "out_bytes": 36364
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/01-LANDING-PAGES/suhad"
+  },
+  {
+    "index": 4,
+    "id": "lp-04",
+    "slug": "specialty-coffee-brand",
+    "siteCategory": "web",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Specialty Coffee Roastery",
+    "platform": "Static Bilingual Web Experience",
+    "liveUrl": "",
+    "title": {
+      "ar": "وَقْد — محمصة قهوة مختصة",
+      "en": "WAQD — Specialty Coffee Roastery"
+    },
+    "summary": {
+      "ar": "تجربة رقمية تصوّرية ثنائية اللغة لمحمصة قهوة مختصة تنطلق من استخلاص الكريمة في الفخار الداكن وتتبع منحنى التحميص الحراري ومعايرة الاستخلاص بدون قوالب بنّية متكررة.",
+      "en": "Bilingual specialty coffee roastery concept built around charcoal stoneware espresso extraction, a 4-stage interactive green-to-development Roast Curve, and a live Brew Calibration bench free of beige café clichés."
+    },
+    "creativeDirection": {
+      "ar": "الحجر الأبيض الدافئ (#F7F5F0) والورق الخام (#EFECE4) مع غابة البن الأخضر (#172A24) وفحم الحمصة (#191412) ونحاس الوقود (#A74818) وكريمة ذهبية (#D98A3C).",
+      "en": "Warm Stone White (#F7F5F0), Raw Paper (#EFECE4), Deep Green-Bean Forest (#172A24), Roast Charcoal (#191412), Copper Ember (#A74818), and Crema Gold (#D98A3C)."
+    },
+    "scope": {
+      "ar": "مشروع تجريبي متكامل: 3 توجهات إبداعية واختبار التمايز، شعار Canva مع حزمة صور موحّدة الخزف، منحنى تحميص ومعايرة استخلاص تفاعلية، التطوير المتجاوب عبر 7 مقاسات، ودراسة حالة.",
+      "en": "End-to-end concept flagship: 3-concept exploration, Canva WAQD mark + unified dark-stoneware photography, interactive Roast Curve & Brew Calibration systems, 7-viewport QA, design board, and Level 3 case study."
+    },
+    "challenge": {
+      "ar": "تقديم محمصة قهوة مختصة بهوية حرارية وحسية ملموسة تبتعد تماماً عن القوالب البنية والبيج المستهلكة ولا تشبه دار القياس أو محور أو سُهاد.",
+      "en": "Creating a tactile, heat-driven specialty coffee experience completely independent of beige/brown café templates and zero structural overlap with LP-01, LP-02, or LP-03."
+    },
+    "solution": {
+      "ar": "هيرو غير متناظر باستخلاص البورتافلتر المكشوف، ومسار استخلاص مرتبط بالتمرير، وغرفة منحنى تحميص تفاعلية من 4 مراحل، ومنصة معايرة الاستخلاص مع نموذج منضدة تذوق حصري.",
+      "en": "Split macro crema opening (0.0–2.8s), scroll-linked extraction conduit, interactive 4-stage thermal Roast Curve (#172A24 to #191412), 3-mode Brew Bench (Espresso / Pour-Over / Cold Steep), and trapped-focus Tasting Modal."
+    },
+    "alt": {
+      "ar": "واجهة سطح المكتب لمشروع وَقد لمحمصة القهوة المختصة التصوّرية",
+      "en": "Desktop hero presentation for WAQD specialty coffee roastery concept landing page"
+    },
+    "tools": [
+      "Canva MCP",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Studio AI Fallback",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "194, 122, 74",
+      "accent": "#C27A4A",
+      "label": "Waqd Copper"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png",
+        "out_rel": "/media/specialty-coffee-brand/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 269955,
+        "out_bytes": 26874
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png",
+        "out_rel": "/media/specialty-coffee-brand/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 269955,
+        "out_bytes": 17234
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png",
+          "out_rel": "/media/specialty-coffee-brand/desktop-01-hero-desktop.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 269955,
+          "out_bytes": 26874
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/fullpage-desktop.png",
+          "out_rel": "/media/specialty-coffee-brand/desktop-02-fullpage-desktop.webp",
+          "width": 1024,
+          "height": 3263,
+          "orig_width": 1024,
+          "orig_height": 3263,
+          "orig_bytes": 1623703,
+          "out_bytes": 195464
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/detail-01.png",
+          "out_rel": "/media/specialty-coffee-brand/desktop-03-detail-01.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 372227,
+          "out_bytes": 52382
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/detail-02.png",
+          "out_rel": "/media/specialty-coffee-brand/desktop-04-detail-02.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 230796,
+          "out_bytes": 32888
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/detail-03.png",
+          "out_rel": "/media/specialty-coffee-brand/desktop-05-detail-03.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 409264,
+          "out_bytes": 45446
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/detail-04.png",
+          "out_rel": "/media/specialty-coffee-brand/desktop-06-detail-04.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 243176,
+          "out_bytes": 30782
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/hero-mobile.png",
+          "out_rel": "/media/specialty-coffee-brand/mobile-01-hero-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 207612,
+          "out_bytes": 24998
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/mobile-roast.png",
+          "out_rel": "/media/specialty-coffee-brand/mobile-02-mobile-roast.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 225513,
+          "out_bytes": 41710
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/waqd/media/design-system.png",
+          "out_rel": "/media/specialty-coffee-brand/board-01-design-system.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 407537,
+          "out_bytes": 63804
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/01-LANDING-PAGES/waqd"
+  },
+  {
+    "index": 5,
+    "id": "lp-05",
+    "slug": "interior-furniture-studio",
+    "siteCategory": "web",
+    "featured": true,
+    "featuredOrder": 1,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Interior Design & Furniture",
+    "platform": "Static Bilingual Web Experience",
+    "liveUrl": "",
+    "title": {
+      "ar": "مَتْن — استوديو العمارة الداخلية والأثاث النحتي",
+      "en": "MATN — Interior Architecture & Sculpted Objects"
+    },
+    "summary": {
+      "ar": "تجربة رقمية تصوّرية ثنائية اللغة لعمارة المكان والأثاث المنحوت تجمع الحجر الجيري والبلوط المدخّن والكتّان الخام عبر 11 لوحة استوديو ومبدّل خامات حيّ.",
+      "en": "Bilingual architectural monograph and bespoke object studio pairing honed limestone, wire-brushed smoked oak, and Belgian linen across a live polarity-shifting Material Library, walkthrough parallax, and 3-view monolith inspector."
+    },
+    "creativeDirection": {
+      "ar": "طباشيري معماري (#F4F3EF)، رمادي ناعم (#E6E5E0)، زيتوني داكن (#2C332B)، وجوز مدخّن (#3B2E26) مع خطوط الكوفي العربي/تجوّل وNewsreader/Manrope.",
+      "en": "Gallery Chalk (#F4F3EF), Architectural Soft Gray (#E6E5E0), Deep Olive-Slate (#2C332B), and Smoked Walnut (#3B2E26) paired with Noto Kufi Arabic/Tajawal and Newsreader/Manrope."
+    },
+    "scope": {
+      "ar": "مشروع تصوّري مكتمل (النسخة الثانية): شعار Canva مع 10 مشاهد وملمس موحّدة، مبدّل خامات حيّ، مسار ضوء، مستكشف القطعة النحتية، فحص 7 مقاسات، وحزمة .zip جاهزة.",
+      "en": "End-to-end Concept Flagship 05 (V2 Standard): Canva architectural mark + 10 cohesive studio scenes, live Chalk/Walnut/SoftGray Material Library, multi-plane parallax, 7-viewport QA, design system board, Level 3 case study, and export zip."
+    },
+    "challenge": {
+      "ar": "تقديم استوديو عمارة داخلية وأثاث نحتي يبتعد تماماً عن قوالب البيج التقليدية مع الحفاظ على سكينة النسب ومصداقية الخامات في اللغتين.",
+      "en": "Establish an architectural monograph that avoids beige furniture-catalog clichés while harmonizing spatial light, dark smoked-oak grain, and accessible RTL/LTR interaction."
+    },
+    "solution": {
+      "ar": "عتبة فضاء كاملة مع افتتاحية 4 مراحل، ومكتبة خامات تغيّر قطبية القسم بالكامل، ومسار ضوء ببارالاكس موزون، ومستكشف ثلاثي الزوايا مع حوار استشارة مقفل التركيز.",
+      "en": "Delivered a 4-phase threshold reveal, interactive Chalk/Walnut/SoftGray Material Library switcher, matched-height walkthrough planes, CSS 3D pointer-only Monolith Inspector, and accessible modal brief."
+    },
+    "alt": {
+      "ar": "واجهة سطح المكتب لمشروع مَتْن للعمارة الداخلية والأثاث النحتي",
+      "en": "Desktop hero presentation for MATN interior architecture and sculpted furniture studio concept"
+    },
+    "tools": [
+      "Canva MCP",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Image-Generator WebP",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "140, 133, 123",
+      "accent": "#B5AEA2",
+      "label": "Matn Stone"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp",
+        "out_rel": "/media/interior-furniture-studio/hero.webp",
+        "width": 1010,
+        "height": 640,
+        "orig_width": 1010,
+        "orig_height": 640,
+        "orig_bytes": 29786,
+        "out_bytes": 22464
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp",
+        "out_rel": "/media/interior-furniture-studio/thumb.webp",
+        "width": 720,
+        "height": 456,
+        "orig_width": 1010,
+        "orig_height": 640,
+        "orig_bytes": 29786,
+        "out_bytes": 14610
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp",
+          "out_rel": "/media/interior-furniture-studio/desktop-01-hero-desktop.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 29786,
+          "out_bytes": 22464
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/fullpage-desktop.webp",
+          "out_rel": "/media/interior-furniture-studio/desktop-02-fullpage-desktop.webp",
+          "width": 1010,
+          "height": 2842,
+          "orig_width": 1010,
+          "orig_height": 2842,
+          "orig_bytes": 140264,
+          "out_bytes": 114172
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/detail-01-materials.webp",
+          "out_rel": "/media/interior-furniture-studio/desktop-03-detail-01-materials.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 59132,
+          "out_bytes": 43846
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/detail-02-walkthrough.webp",
+          "out_rel": "/media/interior-furniture-studio/desktop-04-detail-02-walkthrough.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 31434,
+          "out_bytes": 22594
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/detail-03-object.webp",
+          "out_rel": "/media/interior-furniture-studio/desktop-05-detail-03-object.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 32380,
+          "out_bytes": 24336
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/hero-mobile.webp",
+          "out_rel": "/media/interior-furniture-studio/mobile-01-hero-mobile.webp",
+          "width": 376,
+          "height": 844,
+          "orig_width": 376,
+          "orig_height": 844,
+          "orig_bytes": 33220,
+          "out_bytes": 25066
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/mobile-materials.webp",
+          "out_rel": "/media/interior-furniture-studio/mobile-02-mobile-materials.webp",
+          "width": 376,
+          "height": 844,
+          "orig_width": 376,
+          "orig_height": 844,
+          "orig_bytes": 40236,
+          "out_bytes": 29636
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/matn/media/design-system.webp",
+          "out_rel": "/media/interior-furniture-studio/board-01-design-system.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 63364,
+          "out_bytes": 47838
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/01-LANDING-PAGES/matn"
+  },
+  {
+    "index": 6,
+    "id": "lp-06",
+    "slug": "premium-technology-product",
+    "siteCategory": "web",
+    "featured": true,
+    "featuredOrder": 2,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Consumer Technology Hardware",
+    "platform": "Static Bilingual Web Experience",
+    "liveUrl": "",
+    "title": {
+      "ar": "نَبْر M1 — وحدة صوتية مكتبية",
+      "en": "NABR M1 — Acoustic Desk Monitor"
+    },
+    "summary": {
+      "ar": "تجربة إطلاق صناعية ثنائية اللغة لوحدة صوتية مكتبية أحادية الكتلة، مبنية بـ 10 لقطات استوديو متناسقة، ومفكّك طبقات ثلاثي الأبعاد، وخريطة انتشار صوتي، ومختبر خامات تفاعلي.",
+      "en": "Completed bilingual industrial-hardware launch featuring 10 cohesive studio renders, a CSS 3D Exploded Layer Scrubber, SVG Acoustic Field Switch, and Material Specimen Inspector."
+    },
+    "creativeDirection": {
+      "ar": "عالم صناعي بارد بألمنيوم مؤكسد (#F1F3F5/#E5E8EC) وجرافيت داكن (#1C2026/#14171C) ولمسة إشارة زرقاء منضبطة (#25558A)، بدون نيون أو قوالب SaaS.",
+      "en": "Cool Industrial Datum aesthetic pairing Anodized Off-White (#F1F3F5) and Machined Graphite (#1C2026/#14171C) with WCAG AAA Signal Blue (#25558A), Alexandria/Sora typography, and zero neon or SaaS clichés."
+    },
+    "scope": {
+      "ar": "مشروع تصوّري مكتمل (النسخة النهائية): 10 صور استوديو متطابقة الهوية، تفكيك 3D للطبقات، موجات انتشار صوتي، فحص 7 مقاسات، لوحة نظام تصميم، وحزمة .zip جاهزة.",
+      "en": "End-to-end Concept Flagship 06 (V2 Standard): 10 geometry-locked studio hardware WebPs, 3D Exploded Layer Scrubber, Acoustic Field Switch, 7-viewport QA, design system board, Level 3 case study, and export zip."
+    },
+    "challenge": {
+      "ar": "بناء إطلاق تقني متكامل بمصداقية صناعية خالية من قوالب البرمجيات وأضواء RGB مع توحيد كامل لشكل المنتج across 10 زوايا تصوير ودقة محاذاة في اللغتين.",
+      "en": "Engineer a zero-cliché desktop hardware launch completely decoupled from SaaS/RGB tropes with tight industrial geometry consistency across 10 bespoke studio angles."
+    },
+    "solution": {
+      "ar": "دمج تفكيك الطبقات الثلاثي الأبعاد (`Exploded Scrubber`) مع موجات الانتشار الصوتي ومختبر الخامات في بنية ثنائية اللغة موثّقة بـ `10/10` أصول استوديو عالية الدقة.",
+      "en": "Combined a CSS perspective(1100px) 3-tier Exploded Layer Scrubber, concentric SVG standing-wave field diagram, and tactile Material Specimen Inspector backed by 10 verified studio renders."
+    },
+    "alt": {
+      "ar": "واجهة سطح المكتب لمشروع نَبْر M1 للأجهزة الصوتية المكتبية",
+      "en": "Desktop hero presentation for NABR M1 precision acoustic desk monitor concept"
+    },
+    "tools": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Image-Generator WebP",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "74, 123, 167",
+      "accent": "#8FAEC9",
+      "label": "Nabr Steel"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png",
+        "out_rel": "/media/premium-technology-product/hero.webp",
+        "width": 1010,
+        "height": 640,
+        "orig_width": 1010,
+        "orig_height": 640,
+        "orig_bytes": 165829,
+        "out_bytes": 23888
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png",
+        "out_rel": "/media/premium-technology-product/thumb.webp",
+        "width": 720,
+        "height": 456,
+        "orig_width": 1010,
+        "orig_height": 640,
+        "orig_bytes": 165829,
+        "out_bytes": 13974
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png",
+          "out_rel": "/media/premium-technology-product/desktop-01-hero-desktop.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 165829,
+          "out_bytes": 23888
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/fullpage-desktop.png",
+          "out_rel": "/media/premium-technology-product/desktop-02-fullpage-desktop.webp",
+          "width": 1010,
+          "height": 2990,
+          "orig_width": 1010,
+          "orig_height": 2990,
+          "orig_bytes": 756824,
+          "out_bytes": 114270
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/detail-01-exploded.png",
+          "out_rel": "/media/premium-technology-product/desktop-03-detail-01-exploded.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 153132,
+          "out_bytes": 30252
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/detail-02-signal.png",
+          "out_rel": "/media/premium-technology-product/desktop-04-detail-02-signal.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 216993,
+          "out_bytes": 34690
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/detail-03-materials.png",
+          "out_rel": "/media/premium-technology-product/desktop-05-detail-03-materials.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 130675,
+          "out_bytes": 21928
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-mobile.png",
+          "out_rel": "/media/premium-technology-product/mobile-01-hero-mobile.webp",
+          "width": 361,
+          "height": 812,
+          "orig_width": 361,
+          "orig_height": 812,
+          "orig_bytes": 100768,
+          "out_bytes": 19218
+        },
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/mobile-exploded.png",
+          "out_rel": "/media/premium-technology-product/mobile-02-mobile-exploded.webp",
+          "width": 361,
+          "height": 812,
+          "orig_width": 361,
+          "orig_height": 812,
+          "orig_bytes": 159517,
+          "out_bytes": 17478
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/01-LANDING-PAGES/nabr-m1/media/design-system.png",
+          "out_rel": "/media/premium-technology-product/board-01-design-system.webp",
+          "width": 1010,
+          "height": 640,
+          "orig_width": 1010,
+          "orig_height": 640,
+          "orig_bytes": 294299,
+          "out_bytes": 56232
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/01-LANDING-PAGES/nabr-m1"
+  },
+  {
+    "index": 7,
+    "id": "st-01",
+    "slug": "mukth-oud",
+    "siteCategory": "stores",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": false,
+    "classification": {
+      "ar": "متجر حقيقي",
+      "en": "Real Store"
+    },
+    "year": 2026,
+    "industry": "Oud & Fragrance E-Commerce",
+    "platform": "Salla (SBC 0000193388)",
+    "liveUrl": "https://mukthoud.com/",
+    "title": {
+      "ar": "مكث للعود",
+      "en": "Mukth Oud"
+    },
+    "summary": {
+      "ar": "متجر إلكتروني سعودي حقيقي متخصص في العود والعطور على منصة سلة، موثّق بلقطات حية لسطح المكتب والجوال.",
+      "en": "Real Saudi oud and fragrance Salla storefront audited and captured live across desktop and mobile."
+    },
+    "creativeDirection": {
+      "ar": "توثيق حقيقي لواجهة المتجر على سطح المكتب والجوال مع إبراز الهيرو وشبكة التصنيفات.",
+      "en": "Truthful live storefront documentation highlighting the oud smoke hero and 5-tile photographic bento grid."
+    },
+    "scope": {
+      "ar": "معاينة موثقة لواجهة المتجر الحية عبر سطح المكتب والجوال دون إضافة ادعاءات نطاق غير موثقة.",
+      "en": "Verified live storefront capture across desktop and mobile without unverified scope claims."
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "واجهة متجر مكث للعود على سطح المكتب",
+      "en": "Mukth Oud live storefront desktop hero"
+    },
+    "tools": [
+      "Salla",
+      "Live Browser Capture",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "176, 132, 78",
+      "accent": "#C9A46B",
+      "label": "Oud Amber"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp",
+        "out_rel": "/media/mukth-oud/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 37820,
+        "out_bytes": 32116
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp",
+        "out_rel": "/media/mukth-oud/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 37820,
+        "out_bytes": 20258
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp",
+          "out_rel": "/media/mukth-oud/desktop-01-desktop-hero.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 37820,
+          "out_bytes": 32116
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-bento.webp",
+          "out_rel": "/media/mukth-oud/desktop-02-desktop-bento.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 57836,
+          "out_bytes": 48032
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-reviews.webp",
+          "out_rel": "/media/mukth-oud/desktop-03-desktop-reviews.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 38558,
+          "out_bytes": 32260
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/mobile-categories.webp",
+          "out_rel": "/media/mukth-oud/mobile-01-mobile-categories.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 44394,
+          "out_bytes": 37446
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/mobile-reviews.webp",
+          "out_rel": "/media/mukth-oud/mobile-02-mobile-reviews.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 18916,
+          "out_bytes": 15530
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/mukth-oud/media/presentation-board.webp",
+          "out_rel": "/media/mukth-oud/board-01-presentation-board.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 35024,
+          "out_bytes": 29736
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/02-REAL-STORES/mukth-oud"
+  },
+  {
+    "index": 8,
+    "id": "st-02",
+    "slug": "top-store",
+    "siteCategory": "stores",
+    "featured": true,
+    "featuredOrder": 8,
+    "isConcept": false,
+    "classification": {
+      "ar": "متجر حقيقي",
+      "en": "Real Store"
+    },
+    "year": 2026,
+    "industry": "Fashion & Apparel E-Commerce",
+    "platform": "WordPress 7.0.9 + WooCommerce 11.3.0 + Elementor 4.4.1",
+    "liveUrl": "https://velvets.style/",
+    "title": {
+      "ar": "متجر تــوب",
+      "en": "TOP Store"
+    },
+    "summary": {
+      "ar": "متجر أزياء وفساتين حقيقي مبني على ووردبريس ووكومرس وإليمنتور على نطاق velvets.style.",
+      "en": "Real Saudi womenswear and evening dress storefront on velvets.style powered by WordPress, WooCommerce, and Elementor."
+    },
+    "creativeDirection": {
+      "ar": "عرض واقعي يجمع شبكات الأزياء الرباعية على الديسكتوب مع العرض الثنائي على الجوال.",
+      "en": "Editorial lookbook browser pairing showcasing desktop dress collections alongside 390px mobile product grids."
+    },
+    "scope": {
+      "ar": "معاينة موثقة لواجهة المتجر الحية عبر سطح المكتب والجوال دون إضافة ادعاءات نطاق غير موثقة.",
+      "en": "Verified live storefront capture across desktop and mobile without unverified scope claims."
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "واجهة متجر توب للأزياء على سطح المكتب",
+      "en": "TOP Store live storefront desktop presentation"
+    },
+    "tools": [
+      "WordPress",
+      "WooCommerce",
+      "Elementor",
+      "Live Browser Capture",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "196, 158, 124",
+      "accent": "#D1AD8E",
+      "label": "Velvet Rose"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp",
+        "out_rel": "/media/top-store/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 43856,
+        "out_bytes": 36896
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp",
+        "out_rel": "/media/top-store/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 43856,
+        "out_bytes": 22586
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp",
+          "out_rel": "/media/top-store/desktop-01-desktop-hero.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 43856,
+          "out_bytes": 36896
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/desktop-collections.webp",
+          "out_rel": "/media/top-store/desktop-02-desktop-collections.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 35866,
+          "out_bytes": 28956
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/desktop-products-grid.webp",
+          "out_rel": "/media/top-store/desktop-03-desktop-products-grid.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 37076,
+          "out_bytes": 31228
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/mobile-hero.webp",
+          "out_rel": "/media/top-store/mobile-01-mobile-hero.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 38378,
+          "out_bytes": 31904
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/mobile-collections.webp",
+          "out_rel": "/media/top-store/mobile-02-mobile-collections.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 21150,
+          "out_bytes": 17428
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/mobile-products-grid.webp",
+          "out_rel": "/media/top-store/mobile-03-mobile-products-grid.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 21612,
+          "out_bytes": 17920
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/top-store/media/presentation-board.webp",
+          "out_rel": "/media/top-store/board-01-presentation-board.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 37710,
+          "out_bytes": 31060
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/02-REAL-STORES/top-store"
+  },
+  {
+    "index": 9,
+    "id": "st-04",
+    "slug": "al-siriya-automotive",
+    "siteCategory": "stores",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": false,
+    "classification": {
+      "ar": "متجر حقيقي",
+      "en": "Real Store"
+    },
+    "year": 2026,
+    "industry": "Automotive Lighting & Accessories",
+    "platform": "Salla (Basic Plan / Raed Theme, Freelance FL-496765071)",
+    "liveUrl": "https://salla.sa/f55cec89-b569-47fc-8fb9-8e6ef8cf34f3",
+    "title": {
+      "ar": "متجر السرية للسيارات",
+      "en": "Al-Siriya Automotive Store"
+    },
+    "summary": {
+      "ar": "متجر سعودي حقيقي لإكسسوارات وإضاءات السيارات مبني على سلة بثيم رائد وهوية ورقية فاتحة.",
+      "en": "Real Saudi automotive lighting and accessories store built on Salla Raed theme with a light architectural palette."
+    },
+    "creativeDirection": {
+      "ar": "خلفية ورقية فاتحة (#FAFAF8) ولمسة تيل عميق (#2A5C5A) مع عرض منظم للمزايا والتصنيفات والمنتجات.",
+      "en": "Light architectural paper palette (#FAFAF8) with deep slate teal (#2A5C5A) accent under native Salla dashboard constraints."
+    },
+    "scope": {
+      "ar": "تخصيص الواجهة عبر محرر سلة وثيم رائد، تصميم الشعار والبانر وبطاقات المنتجات الموحدة.",
+      "en": "Native Salla Raed theme configuration, transparent logo, compact hero banner, and unified product card visuals."
+    },
+    "challenge": {
+      "ar": "تحقيق مظهر بصري متماسك وعالي الجودة ضمن قيود باقة سلة الأساسية بدون حقن CSS أو HTML مخصص.",
+      "en": "Achieving visual cohesion without custom CSS/HTML injection under Salla Basic Plan constraints."
+    },
+    "solution": {
+      "ar": "الاعتماد على ثيم رائد، ترتيب الأقسام بذكاء، وتوحيد خلفية بطاقات المنتجات عبر Canva.",
+      "en": "Leveraging Raed theme structure, deliberate section ordering, and uniform light product cards."
+    },
+    "alt": {
+      "ar": "واجهة متجر السرية للسيارات على منصة سلة",
+      "en": "Al-Siriya Automotive Store live Salla storefront hero"
+    },
+    "tools": [
+      "Salla Raed Theme",
+      "Canva",
+      "Live Browser Capture",
+      "Pillow WebP"
+    ],
+    "services": [],
+    "tags": [],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "68, 138, 134",
+      "accent": "#6FA8A4",
+      "label": "Siriya Teal"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp",
+        "out_rel": "/media/al-siriya-automotive/hero.webp",
+        "width": 1024,
+        "height": 640,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 22246,
+        "out_bytes": 19394
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp",
+        "out_rel": "/media/al-siriya-automotive/thumb.webp",
+        "width": 720,
+        "height": 450,
+        "orig_width": 1024,
+        "orig_height": 640,
+        "orig_bytes": 22246,
+        "out_bytes": 12782
+      },
+      "desktop": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero-trust.webp",
+          "out_rel": "/media/al-siriya-automotive/desktop-01-desktop-hero-trust.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 24692,
+          "out_bytes": 21102
+        },
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp",
+          "out_rel": "/media/al-siriya-automotive/desktop-02-desktop-hero.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 22246,
+          "out_bytes": 19394
+        }
+      ],
+      "mobile": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/mobile-hero.webp",
+          "out_rel": "/media/al-siriya-automotive/mobile-01-mobile-hero.webp",
+          "width": 390,
+          "height": 844,
+          "orig_width": 390,
+          "orig_height": 844,
+          "orig_bytes": 18974,
+          "out_bytes": 16146
+        }
+      ],
+      "gallery": [],
+      "boards": [
+        {
+          "src_rel": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/presentation-board.webp",
+          "out_rel": "/media/al-siriya-automotive/board-01-presentation-board.webp",
+          "width": 1024,
+          "height": 640,
+          "orig_width": 1024,
+          "orig_height": 640,
+          "orig_bytes": 40690,
+          "out_bytes": 34278
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/02-REAL-STORES/al-siriya-automotive"
+  },
+  {
+    "index": 10,
+    "id": "perfume-solith",
+    "slug": "solith-luxury-perfume",
+    "siteCategory": "product-visuals",
+    "featured": true,
+    "featuredOrder": 5,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Luxury Perfume",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "سوليث — عطر نيش معماري فاخر",
+      "en": "SOLITH — Architectural Niche Perfume"
+    },
+    "summary": {
+      "ar": "توجيه بصري وتصوير منتجات تجاري لعطر النيش المعماري المفهومي سوليث (SOLITH)، يجمع بين الزجاج المدخن الثقيل وحجر البازلت البركاني وإضاءة الترافرتين الهندسية.",
+      "en": "Concept product visual direction for SOLITH, an architectural niche extrait de parfum defined by smoked optical glass, raw volcanic basalt, and directional travertine light caustics."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع سوليث — عطر نيش معماري فاخر",
+      "en": "Visual presentation for SOLITH — Architectural Niche Perfume"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Product Visualization",
+      "Lighting Design",
+      "Campaign Composition",
+      "Material Macro Studies"
+    ],
+    "tags": [
+      "perfume",
+      "fragrance",
+      "luxury",
+      "minimalist",
+      "architectural",
+      "product-visuals",
+      "concept"
+    ],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "188, 152, 104",
+      "accent": "#C9A46B",
+      "label": "Solith Gold"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-hero.webp",
+        "out_rel": "/media/solith-luxury-perfume/hero.webp",
+        "width": 896,
+        "height": 1200,
+        "orig_width": 896,
+        "orig_height": 1200,
+        "orig_bytes": 137232,
+        "out_bytes": 66914
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/thumbnail/perfume-thumbnail.webp",
+        "out_rel": "/media/solith-luxury-perfume/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1600,
+        "orig_height": 1200,
+        "orig_bytes": 170486,
+        "out_bytes": 25212
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-hero.webp",
+          "out_rel": "/media/solith-luxury-perfume/gallery-01-perfume-hero.webp",
+          "width": 896,
+          "height": 1200,
+          "orig_width": 896,
+          "orig_height": 1200,
+          "orig_bytes": 137232,
+          "out_bytes": 66914
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-atmosphere.webp",
+          "out_rel": "/media/solith-luxury-perfume/gallery-02-perfume-atmosphere.webp",
+          "width": 1200,
+          "height": 896,
+          "orig_width": 1200,
+          "orig_height": 896,
+          "orig_bytes": 152262,
+          "out_bytes": 69840
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-campaign.webp",
+          "out_rel": "/media/solith-luxury-perfume/gallery-03-perfume-campaign.webp",
+          "width": 928,
+          "height": 1152,
+          "orig_width": 928,
+          "orig_height": 1152,
+          "orig_bytes": 97004,
+          "out_bytes": 49156
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-detail.webp",
+          "out_rel": "/media/solith-luxury-perfume/gallery-04-perfume-detail.webp",
+          "width": 1024,
+          "height": 1024,
+          "orig_width": 1024,
+          "orig_height": 1024,
+          "orig_bytes": 181234,
+          "out_bytes": 101794
+        }
+      ],
+      "boards": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/presentation/presentation-board.webp",
+          "out_rel": "/media/solith-luxury-perfume/board-01-presentation-board.webp",
+          "width": 1600,
+          "height": 1067,
+          "orig_width": 2400,
+          "orig_height": 1600,
+          "orig_bytes": 340578,
+          "out_bytes": 113764
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume"
+  },
+  {
+    "index": 11,
+    "id": "headphones-koma-a1",
+    "slug": "koma-a1-premium-headphones",
+    "siteCategory": "product-visuals",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Premium Headphones",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "كوما A1 — سماعات رأس صوتية مرجعية",
+      "en": "KOMA A1 — Acoustic Reference Headphones"
+    },
+    "summary": {
+      "ar": "توجيه بصري وتصوير صناعي لسماعات الرأس المفهومية كوما A1 (KOMA A1)، يبرز دقة التيتانيوم المصنفر ونسيج الصوت الإسكندنافي وإضاءة الاستوديو الشمالية الهادئة.",
+      "en": "Industrial-design visual direction for KOMA A1, an original over-ear reference headphone study defined by bead-blasted titanium, woven acoustic textile, and cool northern studio light."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع كوما A1 — سماعات رأس صوتية مرجعية",
+      "en": "Visual presentation for KOMA A1 — Acoustic Reference Headphones"
+    },
+    "tools": [],
+    "services": [
+      "Industrial Art Direction",
+      "3D-Grade Product Visuals",
+      "Hardware Macro Photography",
+      "Lighting Systems",
+      "Portfolio Case Study"
+    ],
+    "tags": [
+      "headphones",
+      "audio",
+      "industrial-design",
+      "titanium",
+      "minimalist",
+      "hardware",
+      "concept"
+    ],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "132, 146, 166",
+      "accent": "#9FB0C7",
+      "label": "Koma Titanium"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-hero.webp",
+        "out_rel": "/media/koma-a1-premium-headphones/hero.webp",
+        "width": 896,
+        "height": 1200,
+        "orig_width": 896,
+        "orig_height": 1200,
+        "orig_bytes": 106526,
+        "out_bytes": 61884
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/thumbnail/headphones-thumbnail.webp",
+        "out_rel": "/media/koma-a1-premium-headphones/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1600,
+        "orig_height": 1200,
+        "orig_bytes": 166802,
+        "out_bytes": 31130
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-hero.webp",
+          "out_rel": "/media/koma-a1-premium-headphones/gallery-01-headphones-hero.webp",
+          "width": 896,
+          "height": 1200,
+          "orig_width": 896,
+          "orig_height": 1200,
+          "orig_bytes": 106526,
+          "out_bytes": 61884
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-campaign.webp",
+          "out_rel": "/media/koma-a1-premium-headphones/gallery-02-headphones-campaign.webp",
+          "width": 928,
+          "height": 1152,
+          "orig_width": 928,
+          "orig_height": 1152,
+          "orig_bytes": 76630,
+          "out_bytes": 32940
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-material-detail.webp",
+          "out_rel": "/media/koma-a1-premium-headphones/gallery-03-headphones-material-detail.webp",
+          "width": 1024,
+          "height": 1024,
+          "orig_width": 1024,
+          "orig_height": 1024,
+          "orig_bytes": 192582,
+          "out_bytes": 124048
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-side.webp",
+          "out_rel": "/media/koma-a1-premium-headphones/gallery-04-headphones-side.webp",
+          "width": 1200,
+          "height": 896,
+          "orig_width": 1200,
+          "orig_height": 896,
+          "orig_bytes": 64832,
+          "out_bytes": 40810
+        }
+      ],
+      "boards": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/presentation/presentation-board.webp",
+          "out_rel": "/media/koma-a1-premium-headphones/board-01-presentation-board.webp",
+          "width": 1600,
+          "height": 1067,
+          "orig_width": 2400,
+          "orig_height": 1600,
+          "orig_bytes": 281412,
+          "out_bytes": 94358
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones"
+  },
+  {
+    "index": 12,
+    "id": "sneaker-vectra-09",
+    "slug": "vectra-09-premium-sneaker",
+    "siteCategory": "product-visuals",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Premium Sneaker",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "فيكترا 09 — حذاء رياضي تقني نحتي",
+      "en": "VECTRA 09 — Sculptural Technical Runner"
+    },
+    "summary": {
+      "ar": "توجيه بصري وتصوير أحذية معاصر لحذاء فيكترا 09 (VECTRA 09) المفهومي، يجمع بين النعل النحتي المجزأ والشمواه الرملي والشبك التقني في بيئة خرسانية صناعية.",
+      "en": "Contemporary footwear art direction for VECTRA 09, an original sculptural runner uniting cantilevered sole architecture, raw sand suede, ballistic mesh, and industrial brutalist staging."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع فيكترا 09 — حذاء رياضي تقني نحتي",
+      "en": "Visual presentation for VECTRA 09 — Sculptural Technical Runner"
+    },
+    "tools": [],
+    "services": [
+      "Footwear Art Direction",
+      "Material & Construction Macro",
+      "E-Commerce Hero Production",
+      "Campaign Staging",
+      "Brand Consistency QA"
+    ],
+    "tags": [
+      "sneaker",
+      "footwear",
+      "streetwear",
+      "industrial",
+      "brutalist",
+      "product-visuals",
+      "concept"
+    ],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "168, 126, 86",
+      "accent": "#C4996C",
+      "label": "Vectra Sand"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-hero.webp",
+        "out_rel": "/media/vectra-09-premium-sneaker/hero.webp",
+        "width": 896,
+        "height": 1200,
+        "orig_width": 896,
+        "orig_height": 1200,
+        "orig_bytes": 253640,
+        "out_bytes": 159168
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/thumbnail/sneaker-thumbnail.webp",
+        "out_rel": "/media/vectra-09-premium-sneaker/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1600,
+        "orig_height": 1200,
+        "orig_bytes": 343042,
+        "out_bytes": 72592
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-hero.webp",
+          "out_rel": "/media/vectra-09-premium-sneaker/gallery-01-sneaker-hero.webp",
+          "width": 896,
+          "height": 1200,
+          "orig_width": 896,
+          "orig_height": 1200,
+          "orig_bytes": 253640,
+          "out_bytes": 159168
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-campaign.webp",
+          "out_rel": "/media/vectra-09-premium-sneaker/gallery-02-sneaker-campaign.webp",
+          "width": 928,
+          "height": 1152,
+          "orig_width": 928,
+          "orig_height": 1152,
+          "orig_bytes": 185386,
+          "out_bytes": 110522
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-detail.webp",
+          "out_rel": "/media/vectra-09-premium-sneaker/gallery-03-sneaker-detail.webp",
+          "width": 1024,
+          "height": 1024,
+          "orig_width": 1024,
+          "orig_height": 1024,
+          "orig_bytes": 295272,
+          "out_bytes": 196060
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-side.webp",
+          "out_rel": "/media/vectra-09-premium-sneaker/gallery-04-sneaker-side.webp",
+          "width": 1200,
+          "height": 896,
+          "orig_width": 1200,
+          "orig_height": 896,
+          "orig_bytes": 149540,
+          "out_bytes": 90308
+        }
+      ],
+      "boards": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/presentation/presentation-board.webp",
+          "out_rel": "/media/vectra-09-premium-sneaker/board-01-presentation-board.webp",
+          "width": 1600,
+          "height": 1067,
+          "orig_width": 2400,
+          "orig_height": 1600,
+          "orig_bytes": 543850,
+          "out_bytes": 187752
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker"
+  },
+  {
+    "index": 13,
+    "id": "skincare-nura",
+    "slug": "nura-botanical-skincare",
+    "siteCategory": "product-visuals",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Premium Skincare",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "نورا — سيروم نباتي للعناية بالبشرة",
+      "en": "NURA — Botanical Barrier Serum"
+    },
+    "summary": {
+      "ar": "توجيه بصري هادئ لمستحضرات العناية الفاخرة لسيروم نورا (NURA) المفهومي، يرتكز على شفافية الزجاج المصنفر بلون الميرمية والسيراميك غير المصقول وضوء الصباح الطبيعي.",
+      "en": "Refined cosmetic visual direction for NURA, a conceptual botanical serum built around frosted celadon translucency, unglazed ceramic staging, and quiet morning shadow play."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع نورا — سيروم نباتي للعناية بالبشرة",
+      "en": "Visual presentation for NURA — Botanical Barrier Serum"
+    },
+    "tools": [],
+    "services": [
+      "Beauty & Skincare Art Direction",
+      "Packaging Visualization",
+      "Texture & Formulation Studies",
+      "Natural Light Direction",
+      "E-Commerce Assets"
+    ],
+    "tags": [
+      "skincare",
+      "beauty",
+      "serum",
+      "botanical",
+      "frosted-glass",
+      "minimalist",
+      "concept"
+    ],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "144, 164, 132",
+      "accent": "#A7BCA0",
+      "label": "Nura Botanical"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-hero.webp",
+        "out_rel": "/media/nura-botanical-skincare/hero.webp",
+        "width": 896,
+        "height": 1200,
+        "orig_width": 896,
+        "orig_height": 1200,
+        "orig_bytes": 54486,
+        "out_bytes": 25706
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/thumbnail/skincare-thumbnail.webp",
+        "out_rel": "/media/nura-botanical-skincare/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1600,
+        "orig_height": 1200,
+        "orig_bytes": 75880,
+        "out_bytes": 11506
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-hero.webp",
+          "out_rel": "/media/nura-botanical-skincare/gallery-01-skincare-hero.webp",
+          "width": 896,
+          "height": 1200,
+          "orig_width": 896,
+          "orig_height": 1200,
+          "orig_bytes": 54486,
+          "out_bytes": 25706
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-campaign.webp",
+          "out_rel": "/media/nura-botanical-skincare/gallery-02-skincare-campaign.webp",
+          "width": 928,
+          "height": 1152,
+          "orig_width": 928,
+          "orig_height": 1152,
+          "orig_bytes": 48790,
+          "out_bytes": 21954
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-detail.webp",
+          "out_rel": "/media/nura-botanical-skincare/gallery-03-skincare-detail.webp",
+          "width": 1024,
+          "height": 1024,
+          "orig_width": 1024,
+          "orig_height": 1024,
+          "orig_bytes": 48328,
+          "out_bytes": 18880
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-texture.webp",
+          "out_rel": "/media/nura-botanical-skincare/gallery-04-skincare-texture.webp",
+          "width": 1200,
+          "height": 896,
+          "orig_width": 1200,
+          "orig_height": 896,
+          "orig_bytes": 85266,
+          "out_bytes": 30718
+        }
+      ],
+      "boards": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/presentation/presentation-board.webp",
+          "out_rel": "/media/nura-botanical-skincare/board-01-presentation-board.webp",
+          "width": 1600,
+          "height": 1067,
+          "orig_width": 2400,
+          "orig_height": 1600,
+          "orig_bytes": 186104,
+          "out_bytes": 61758
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare"
+  },
+  {
+    "index": 14,
+    "id": "watch-verne",
+    "slug": "verne-luxury-watch",
+    "siteCategory": "product-visuals",
+    "featured": true,
+    "featuredOrder": 4,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "Luxury Watch",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "فيرن — ساعة ميكانيكية فاخرة بدقة معمارية",
+      "en": "VERNE — Minimalist Mechanical Chronometer"
+    },
+    "summary": {
+      "ar": "توجيه بصري وتصوير ساعات فاخرة لساعة فيرن (VERNE) الميكانيكية المفهومية من التيتانيوم المصقول وميناء أزرق بروسي ليلي وإضاءة جانبية دقيقة تبرز حرفية الصنع.",
+      "en": "Low-key horological product direction for VERNE, an original Grade-5 titanium mechanical watch study showcasing precision casework, faceted rhodium hands, and dramatic grazing studio light."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع فيرن — ساعة ميكانيكية فاخرة بدقة معمارية",
+      "en": "Visual presentation for VERNE — Minimalist Mechanical Chronometer"
+    },
+    "tools": [],
+    "services": [
+      "Horological Art Direction",
+      "Luxury Macro Visualization",
+      "Low-Key Lighting Systems",
+      "Case & Dial Precision QA",
+      "Campaign Composition"
+    ],
+    "tags": [
+      "watch",
+      "horology",
+      "luxury",
+      "titanium",
+      "low-key",
+      "macro",
+      "concept"
+    ],
+    "videoMeta": null,
+    "atmosphere": {
+      "rgb": "82, 118, 164",
+      "accent": "#86A8D4",
+      "label": "Verne Prussian"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-hero.webp",
+        "out_rel": "/media/verne-luxury-watch/hero.webp",
+        "width": 896,
+        "height": 1200,
+        "orig_width": 896,
+        "orig_height": 1200,
+        "orig_bytes": 112152,
+        "out_bytes": 60344
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/thumbnail/watch-thumbnail.webp",
+        "out_rel": "/media/verne-luxury-watch/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1600,
+        "orig_height": 1200,
+        "orig_bytes": 169828,
+        "out_bytes": 34910
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-hero.webp",
+          "out_rel": "/media/verne-luxury-watch/gallery-01-watch-hero.webp",
+          "width": 896,
+          "height": 1200,
+          "orig_width": 896,
+          "orig_height": 1200,
+          "orig_bytes": 112152,
+          "out_bytes": 60344
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-campaign.webp",
+          "out_rel": "/media/verne-luxury-watch/gallery-02-watch-campaign.webp",
+          "width": 928,
+          "height": 1152,
+          "orig_width": 928,
+          "orig_height": 1152,
+          "orig_bytes": 81556,
+          "out_bytes": 44234
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-case-detail.webp",
+          "out_rel": "/media/verne-luxury-watch/gallery-03-watch-case-detail.webp",
+          "width": 1200,
+          "height": 896,
+          "orig_width": 1200,
+          "orig_height": 896,
+          "orig_bytes": 88132,
+          "out_bytes": 50586
+        },
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-dial-macro.webp",
+          "out_rel": "/media/verne-luxury-watch/gallery-04-watch-dial-macro.webp",
+          "width": 1024,
+          "height": 1024,
+          "orig_width": 1024,
+          "orig_height": 1024,
+          "orig_bytes": 158478,
+          "out_bytes": 92616
+        }
+      ],
+      "boards": [
+        {
+          "src_rel": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/presentation/presentation-board.webp",
+          "out_rel": "/media/verne-luxury-watch/board-01-presentation-board.webp",
+          "width": 1600,
+          "height": 1067,
+          "orig_width": 2400,
+          "orig_height": 1600,
+          "orig_bytes": 313022,
+          "out_bytes": 103024
+        }
+      ],
+      "videos": []
+    },
+    "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch"
+  },
+  {
+    "index": 15,
+    "id": "ad-perfume",
+    "slug": "ad-perfume",
+    "siteCategory": "advertising",
+    "featured": true,
+    "featuredOrder": 6,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان عطر فاخر",
+      "en": "Luxury Fragrance Commercial"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (7.93 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (7.93s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان عطر فاخر",
+      "en": "Visual presentation for Luxury Fragrance Commercial"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 7.93,
+      "fps": "24/1"
+    },
+    "atmosphere": {
+      "rgb": "186, 142, 88",
+      "accent": "#C9A46B",
+      "label": "Fragrance Amber"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-perfume/media/poster.webp",
+        "out_rel": "/media/ad-perfume/hero.webp",
+        "width": 306,
+        "height": 545,
+        "orig_width": 306,
+        "orig_height": 545,
+        "orig_bytes": 25258,
+        "out_bytes": 19822
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-perfume/media/thumbnail.webp",
+        "out_rel": "/media/ad-perfume/thumb.webp",
+        "width": 372,
+        "height": 279,
+        "orig_width": 372,
+        "orig_height": 279,
+        "orig_bytes": 14530,
+        "out_bytes": 12536
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-perfume/media/poster.webp",
+          "out_rel": "/media/ad-perfume/gallery-01-poster.webp",
+          "width": 306,
+          "height": 545,
+          "orig_width": 306,
+          "orig_height": 545,
+          "orig_bytes": 25258,
+          "out_bytes": 19822
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-perfume/media/source-still.png",
+          "out_rel": "/media/ad-perfume/gallery-02-source-still.webp",
+          "width": 372,
+          "height": 545,
+          "orig_width": 372,
+          "orig_height": 545,
+          "orig_bytes": 284917,
+          "out_bytes": 22462
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-perfume/video/final.mp4",
+          "out_rel": "/media/ad-perfume/final.mp4",
+          "bytes": 7764374,
+          "mb": 7.4,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-perfume"
+  },
+  {
+    "index": 16,
+    "id": "ad-watch",
+    "slug": "ad-watch",
+    "siteCategory": "advertising",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان ساعة فاخرة",
+      "en": "Luxury Watch Commercial"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان ساعة فاخرة",
+      "en": "Visual presentation for Luxury Watch Commercial"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 12.0,
+      "fps": "24/1"
+    },
+    "atmosphere": {
+      "rgb": "152, 162, 178",
+      "accent": "#B3BDCC",
+      "label": "Chronometer Steel"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-watch/media/poster.webp",
+        "out_rel": "/media/ad-watch/hero.webp",
+        "width": 768,
+        "height": 1365,
+        "orig_width": 768,
+        "orig_height": 1365,
+        "orig_bytes": 76200,
+        "out_bytes": 51322
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-watch/media/thumbnail.webp",
+        "out_rel": "/media/ad-watch/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 768,
+        "orig_height": 576,
+        "orig_bytes": 37384,
+        "out_bytes": 26818
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-watch/media/poster.webp",
+          "out_rel": "/media/ad-watch/gallery-01-poster.webp",
+          "width": 768,
+          "height": 1365,
+          "orig_width": 768,
+          "orig_height": 1365,
+          "orig_bytes": 76200,
+          "out_bytes": 51322
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-watch/media/source-still.jpg",
+          "out_rel": "/media/ad-watch/gallery-02-source-still.webp",
+          "width": 768,
+          "height": 1376,
+          "orig_width": 768,
+          "orig_height": 1376,
+          "orig_bytes": 612527,
+          "out_bytes": 52158
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-watch/video/final.mp4",
+          "out_rel": "/media/ad-watch/final.mp4",
+          "bytes": 10689669,
+          "mb": 10.19,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-watch"
+  },
+  {
+    "index": 17,
+    "id": "ad-headphones",
+    "slug": "ad-headphones",
+    "siteCategory": "advertising",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان سماعات تقنية",
+      "en": "Headphones Tech Commercial"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان سماعات تقنية",
+      "en": "Visual presentation for Headphones Tech Commercial"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 12.0,
+      "fps": "24/1"
+    },
+    "atmosphere": {
+      "rgb": "116, 136, 162",
+      "accent": "#93A8C4",
+      "label": "Acoustic Slate"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-headphones/media/poster.webp",
+        "out_rel": "/media/ad-headphones/hero.webp",
+        "width": 768,
+        "height": 1365,
+        "orig_width": 768,
+        "orig_height": 1365,
+        "orig_bytes": 54624,
+        "out_bytes": 36756
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-headphones/media/thumbnail.webp",
+        "out_rel": "/media/ad-headphones/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 768,
+        "orig_height": 576,
+        "orig_bytes": 36928,
+        "out_bytes": 23714
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-headphones/media/poster.webp",
+          "out_rel": "/media/ad-headphones/gallery-01-poster.webp",
+          "width": 768,
+          "height": 1365,
+          "orig_width": 768,
+          "orig_height": 1365,
+          "orig_bytes": 54624,
+          "out_bytes": 36756
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-headphones/media/source-still.jpg",
+          "out_rel": "/media/ad-headphones/gallery-02-source-still.webp",
+          "width": 768,
+          "height": 1376,
+          "orig_width": 768,
+          "orig_height": 1376,
+          "orig_bytes": 513353,
+          "out_bytes": 37144
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-headphones/video/final.mp4",
+          "out_rel": "/media/ad-headphones/final.mp4",
+          "bytes": 11534308,
+          "mb": 11.0,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-headphones"
+  },
+  {
+    "index": 18,
+    "id": "ad-shemagh",
+    "slug": "ad-shemagh",
+    "siteCategory": "advertising",
+    "featured": true,
+    "featuredOrder": 7,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان شماغ",
+      "en": "Shemagh Product Reel"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (23.2 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (23.2s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان شماغ",
+      "en": "Visual presentation for Shemagh Product Reel"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 23.2,
+      "fps": "30/1"
+    },
+    "atmosphere": {
+      "rgb": "172, 74, 74",
+      "accent": "#C97C7C",
+      "label": "Heritage Crimson"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-shemagh/media/poster.webp",
+        "out_rel": "/media/ad-shemagh/hero.webp",
+        "width": 768,
+        "height": 1365,
+        "orig_width": 768,
+        "orig_height": 1365,
+        "orig_bytes": 79044,
+        "out_bytes": 47876
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-shemagh/media/thumbnail.webp",
+        "out_rel": "/media/ad-shemagh/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 768,
+        "orig_height": 576,
+        "orig_bytes": 37598,
+        "out_bytes": 24028
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-shemagh/media/poster.webp",
+          "out_rel": "/media/ad-shemagh/gallery-01-poster.webp",
+          "width": 768,
+          "height": 1365,
+          "orig_width": 768,
+          "orig_height": 1365,
+          "orig_bytes": 79044,
+          "out_bytes": 47876
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-shemagh/media/source-still.jpg",
+          "out_rel": "/media/ad-shemagh/gallery-02-source-still.webp",
+          "width": 768,
+          "height": 1376,
+          "orig_width": 768,
+          "orig_height": 1376,
+          "orig_bytes": 303388,
+          "out_bytes": 50136
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-shemagh/video/final.mp4",
+          "out_rel": "/media/ad-shemagh/final.mp4",
+          "bytes": 26065013,
+          "mb": 24.86,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-shemagh"
+  },
+  {
+    "index": 19,
+    "id": "ad-burger",
+    "slug": "ad-burger",
+    "siteCategory": "advertising",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان برجر",
+      "en": "Gourmet Burger Commercial"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان برجر",
+      "en": "Visual presentation for Gourmet Burger Commercial"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 12.0,
+      "fps": "24/1"
+    },
+    "atmosphere": {
+      "rgb": "196, 124, 58",
+      "accent": "#D29356",
+      "label": "Warm Grill"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-burger/media/poster.webp",
+        "out_rel": "/media/ad-burger/hero.webp",
+        "width": 768,
+        "height": 1365,
+        "orig_width": 768,
+        "orig_height": 1365,
+        "orig_bytes": 168392,
+        "out_bytes": 119168
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-burger/media/thumbnail.webp",
+        "out_rel": "/media/ad-burger/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 768,
+        "orig_height": 576,
+        "orig_bytes": 109402,
+        "out_bytes": 78460
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-burger/media/poster.webp",
+          "out_rel": "/media/ad-burger/gallery-01-poster.webp",
+          "width": 768,
+          "height": 1365,
+          "orig_width": 768,
+          "orig_height": 1365,
+          "orig_bytes": 168392,
+          "out_bytes": 119168
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-burger/media/source-still.jpg",
+          "out_rel": "/media/ad-burger/gallery-02-source-still.webp",
+          "width": 768,
+          "height": 1376,
+          "orig_width": 768,
+          "orig_height": 1376,
+          "orig_bytes": 771997,
+          "out_bytes": 120840
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-burger/video/final.mp4",
+          "out_rel": "/media/ad-burger/final.mp4",
+          "bytes": 15507082,
+          "mb": 14.79,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-burger"
+  },
+  {
+    "index": 20,
+    "id": "ad-sneaker",
+    "slug": "ad-sneaker",
+    "siteCategory": "advertising",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان حذاء رياضي",
+      "en": "Sneaker Commercial"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (7.5 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (7.5s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان حذاء رياضي",
+      "en": "Visual presentation for Sneaker Commercial"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 7.5,
+      "fps": "24/1"
+    },
+    "atmosphere": {
+      "rgb": "156, 144, 128",
+      "accent": "#B8AC9B",
+      "label": "Runner Limestone"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-sneaker/media/poster.webp",
+        "out_rel": "/media/ad-sneaker/hero.webp",
+        "width": 768,
+        "height": 1365,
+        "orig_width": 768,
+        "orig_height": 1365,
+        "orig_bytes": 129578,
+        "out_bytes": 90636
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-sneaker/media/thumbnail.webp",
+        "out_rel": "/media/ad-sneaker/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 768,
+        "orig_height": 576,
+        "orig_bytes": 88054,
+        "out_bytes": 61998
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-sneaker/media/poster.webp",
+          "out_rel": "/media/ad-sneaker/gallery-01-poster.webp",
+          "width": 768,
+          "height": 1365,
+          "orig_width": 768,
+          "orig_height": 1365,
+          "orig_bytes": 129578,
+          "out_bytes": 90636
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-sneaker/media/source-still.jpg",
+          "out_rel": "/media/ad-sneaker/gallery-02-source-still.webp",
+          "width": 768,
+          "height": 1376,
+          "orig_width": 768,
+          "orig_height": 1376,
+          "orig_bytes": 672905,
+          "out_bytes": 93150
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-sneaker/video/final.mp4",
+          "out_rel": "/media/ad-sneaker/final.mp4",
+          "bytes": 9089476,
+          "mb": 8.67,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-sneaker"
+  },
+  {
+    "index": 21,
+    "id": "ad-skincare",
+    "slug": "ad-skincare",
+    "siteCategory": "advertising",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "إعلان عناية بالبشرة",
+      "en": "Skincare Commercial"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (11.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (11.0s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع إعلان عناية بالبشرة",
+      "en": "Visual presentation for Skincare Commercial"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 11.0,
+      "fps": "24/1"
+    },
+    "atmosphere": {
+      "rgb": "168, 154, 136",
+      "accent": "#C2B39F",
+      "label": "Serum Silk"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-skincare/media/poster.webp",
+        "out_rel": "/media/ad-skincare/hero.webp",
+        "width": 768,
+        "height": 1365,
+        "orig_width": 768,
+        "orig_height": 1365,
+        "orig_bytes": 29738,
+        "out_bytes": 19416
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-skincare/media/thumbnail.webp",
+        "out_rel": "/media/ad-skincare/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 768,
+        "orig_height": 576,
+        "orig_bytes": 11958,
+        "out_bytes": 7346
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-skincare/media/poster.webp",
+          "out_rel": "/media/ad-skincare/gallery-01-poster.webp",
+          "width": 768,
+          "height": 1365,
+          "orig_width": 768,
+          "orig_height": 1365,
+          "orig_bytes": 29738,
+          "out_bytes": 19416
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-skincare/media/source-still.jpg",
+          "out_rel": "/media/ad-skincare/gallery-02-source-still.webp",
+          "width": 768,
+          "height": 1376,
+          "orig_width": 768,
+          "orig_height": 1376,
+          "orig_bytes": 494486,
+          "out_bytes": 19306
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-skincare/video/final.mp4",
+          "out_rel": "/media/ad-skincare/final.mp4",
+          "bytes": 6495051,
+          "mb": 6.19,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-skincare"
+  },
+  {
+    "index": 22,
+    "id": "ad-dessert-cup",
+    "slug": "ad-dessert-cup",
+    "siteCategory": "advertising",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "ADVERTISING",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "حملة كوب حلى",
+      "en": "Dessert Cup Campaign"
+    },
+    "summary": {
+      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع حملة كوب حلى",
+      "en": "Visual presentation for Dessert Cup Campaign"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "advertising",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 12.0,
+      "fps": "30/1"
+    },
+    "atmosphere": {
+      "rgb": "184, 126, 98",
+      "accent": "#C99278",
+      "label": "Praline Bronze"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/poster.webp",
+        "out_rel": "/media/ad-dessert-cup/hero.webp",
+        "width": 1080,
+        "height": 1920,
+        "orig_width": 1080,
+        "orig_height": 1920,
+        "orig_bytes": 132172,
+        "out_bytes": 94666
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/thumbnail.webp",
+        "out_rel": "/media/ad-dessert-cup/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1080,
+        "orig_height": 810,
+        "orig_bytes": 58726,
+        "out_bytes": 29576
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/poster.webp",
+          "out_rel": "/media/ad-dessert-cup/gallery-01-poster.webp",
+          "width": 1080,
+          "height": 1920,
+          "orig_width": 1080,
+          "orig_height": 1920,
+          "orig_bytes": 132172,
+          "out_bytes": 94666
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-dessert-cup/video/final.mp4",
+          "out_rel": "/media/ad-dessert-cup/final.mp4",
+          "bytes": 15444867,
+          "mb": 14.73,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        },
+        {
+          "src_rel": "02-WORK/04-ADVERTISING/ad-dessert-cup/video/ice-variant.mp4",
+          "out_rel": "/media/ad-dessert-cup/ice-variant.mp4",
+          "bytes": 7974069,
+          "mb": 7.6,
+          "label_ar": "نسخة إضافية",
+          "label_en": "Variant Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/04-ADVERTISING/ad-dessert-cup"
+  },
+  {
+    "index": 23,
+    "id": "motion-instagram-social",
+    "slug": "motion-instagram-social",
+    "siteCategory": "motion",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "MOTION",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "حملة سوشيال موشن",
+      "en": "Social Campaign Motion"
+    },
+    "summary": {
+      "ar": "عمل موشن جرافيك عمودي (29.5 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "en": "Vertical kinetic motion piece (29.5s) pairing typographic rhythm with structured visual pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع حملة سوشيال موشن",
+      "en": "Visual presentation for Social Campaign Motion"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "motion",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 29.5,
+      "fps": "60/1"
+    },
+    "atmosphere": {
+      "rgb": "164, 134, 96",
+      "accent": "#C4A378",
+      "label": "Editorial Gold"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/05-MOTION/motion-instagram-social/media/poster.webp",
+        "out_rel": "/media/motion-instagram-social/hero.webp",
+        "width": 1080,
+        "height": 1920,
+        "orig_width": 1080,
+        "orig_height": 1920,
+        "orig_bytes": 64508,
+        "out_bytes": 47008
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/05-MOTION/motion-instagram-social/media/thumbnail.webp",
+        "out_rel": "/media/motion-instagram-social/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1080,
+        "orig_height": 810,
+        "orig_bytes": 31266,
+        "out_bytes": 16384
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-instagram-social/media/poster.webp",
+          "out_rel": "/media/motion-instagram-social/gallery-01-poster.webp",
+          "width": 1080,
+          "height": 1920,
+          "orig_width": 1080,
+          "orig_height": 1920,
+          "orig_bytes": 64508,
+          "out_bytes": 47008
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-instagram-social/video/final.mp4",
+          "out_rel": "/media/motion-instagram-social/final.mp4",
+          "bytes": 19125208,
+          "mb": 18.24,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/05-MOTION/motion-instagram-social"
+  },
+  {
+    "index": 24,
+    "id": "motion-digital-identity",
+    "slug": "motion-digital-identity",
+    "siteCategory": "motion",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "MOTION",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "موشن الهوية الرقمية",
+      "en": "Digital Identity Motion"
+    },
+    "summary": {
+      "ar": "عمل موشن جرافيك عمودي (30.0 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "en": "Vertical kinetic motion piece (30.0s) pairing typographic rhythm with structured visual pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع موشن الهوية الرقمية",
+      "en": "Visual presentation for Digital Identity Motion"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "motion",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 30.0,
+      "fps": "30/1"
+    },
+    "atmosphere": {
+      "rgb": "112, 148, 178",
+      "accent": "#8EB4D4",
+      "label": "Identity Cyan-Slate"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/05-MOTION/motion-digital-identity/media/poster.webp",
+        "out_rel": "/media/motion-digital-identity/hero.webp",
+        "width": 1080,
+        "height": 1920,
+        "orig_width": 1080,
+        "orig_height": 1920,
+        "orig_bytes": 103734,
+        "out_bytes": 64026
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/05-MOTION/motion-digital-identity/media/thumbnail.webp",
+        "out_rel": "/media/motion-digital-identity/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1200,
+        "orig_height": 900,
+        "orig_bytes": 35906,
+        "out_bytes": 12806
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-digital-identity/media/poster.webp",
+          "out_rel": "/media/motion-digital-identity/gallery-01-poster.webp",
+          "width": 1080,
+          "height": 1920,
+          "orig_width": 1080,
+          "orig_height": 1920,
+          "orig_bytes": 103734,
+          "out_bytes": 64026
+        },
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-digital-identity/media/source-still.jpg",
+          "out_rel": "/media/motion-digital-identity/gallery-02-source-still.webp",
+          "width": 1500,
+          "height": 2688,
+          "orig_width": 1536,
+          "orig_height": 2752,
+          "orig_bytes": 2459028,
+          "out_bytes": 112154
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-digital-identity/video/final.mp4",
+          "out_rel": "/media/motion-digital-identity/final.mp4",
+          "bytes": 6699171,
+          "mb": 6.39,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/05-MOTION/motion-digital-identity"
+  },
+  {
+    "index": 25,
+    "id": "motion-furniture-moving",
+    "slug": "motion-furniture-moving",
+    "siteCategory": "motion",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "MOTION",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "موشن نقل الأثاث",
+      "en": "Furniture Moving Motion"
+    },
+    "summary": {
+      "ar": "عمل موشن جرافيك عمودي (30.0 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "en": "Vertical kinetic motion piece (30.0s) pairing typographic rhythm with structured visual pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع موشن نقل الأثاث",
+      "en": "Visual presentation for Furniture Moving Motion"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "motion",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 30.0,
+      "fps": "30/1"
+    },
+    "atmosphere": {
+      "rgb": "162, 132, 100",
+      "accent": "#BFA07E",
+      "label": "Timber Brass"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/05-MOTION/motion-furniture-moving/media/poster.webp",
+        "out_rel": "/media/motion-furniture-moving/hero.webp",
+        "width": 1080,
+        "height": 1920,
+        "orig_width": 1080,
+        "orig_height": 1920,
+        "orig_bytes": 264620,
+        "out_bytes": 136088
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/05-MOTION/motion-furniture-moving/media/thumbnail.webp",
+        "out_rel": "/media/motion-furniture-moving/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1200,
+        "orig_height": 900,
+        "orig_bytes": 111188,
+        "out_bytes": 25398
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-furniture-moving/media/poster.webp",
+          "out_rel": "/media/motion-furniture-moving/gallery-01-poster.webp",
+          "width": 1080,
+          "height": 1920,
+          "orig_width": 1080,
+          "orig_height": 1920,
+          "orig_bytes": 264620,
+          "out_bytes": 136088
+        },
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-furniture-moving/media/source-still.jpg",
+          "out_rel": "/media/motion-furniture-moving/gallery-02-source-still.webp",
+          "width": 1500,
+          "height": 2688,
+          "orig_width": 1536,
+          "orig_height": 2752,
+          "orig_bytes": 3060209,
+          "out_bytes": 335426
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-furniture-moving/video/final.mp4",
+          "out_rel": "/media/motion-furniture-moving/final.mp4",
+          "bytes": 5256730,
+          "mb": 5.01,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/05-MOTION/motion-furniture-moving"
+  },
+  {
+    "index": 26,
+    "id": "motion-salla-store",
+    "slug": "motion-salla-store",
+    "siteCategory": "motion",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "MOTION",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "موشن تصميم متجر إلكتروني",
+      "en": "E-commerce Store Kinetic Motion"
+    },
+    "summary": {
+      "ar": "عمل موشن جرافيك عمودي (17.8 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "en": "Vertical kinetic motion piece (17.8s) pairing typographic rhythm with structured visual pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع موشن تصميم متجر إلكتروني",
+      "en": "Visual presentation for E-commerce Store Kinetic Motion"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "motion",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 17.8,
+      "fps": "30/1"
+    },
+    "atmosphere": {
+      "rgb": "92, 148, 132",
+      "accent": "#7FB5A5",
+      "label": "Commerce Sage"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/05-MOTION/motion-salla-store/media/poster.webp",
+        "out_rel": "/media/motion-salla-store/hero.webp",
+        "width": 1080,
+        "height": 1920,
+        "orig_width": 1080,
+        "orig_height": 1920,
+        "orig_bytes": 69894,
+        "out_bytes": 51516
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/05-MOTION/motion-salla-store/media/thumbnail.webp",
+        "out_rel": "/media/motion-salla-store/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1080,
+        "orig_height": 810,
+        "orig_bytes": 43804,
+        "out_bytes": 21890
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-salla-store/media/poster.webp",
+          "out_rel": "/media/motion-salla-store/gallery-01-poster.webp",
+          "width": 1080,
+          "height": 1920,
+          "orig_width": 1080,
+          "orig_height": 1920,
+          "orig_bytes": 69894,
+          "out_bytes": 51516
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-salla-store/video/final.mp4",
+          "out_rel": "/media/motion-salla-store/final.mp4",
+          "bytes": 5063387,
+          "mb": 4.83,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/05-MOTION/motion-salla-store"
+  },
+  {
+    "index": 27,
+    "id": "motion-chatgpt-plus",
+    "slug": "motion-chatgpt-plus",
+    "siteCategory": "motion",
+    "featured": false,
+    "featuredOrder": null,
+    "isConcept": true,
+    "classification": {
+      "ar": "مشروع تصوّري",
+      "en": "Concept Project"
+    },
+    "year": 2026,
+    "industry": "MOTION",
+    "platform": "",
+    "liveUrl": "",
+    "title": {
+      "ar": "موشن ترويجي لخدمة ChatGPT Plus",
+      "en": "ChatGPT Plus Promotional Motion"
+    },
+    "summary": {
+      "ar": "عمل موشن جرافيك عمودي (20.2 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "en": "Vertical kinetic motion piece (20.2s) pairing typographic rhythm with structured visual pacing."
+    },
+    "creativeDirection": {
+      "ar": "",
+      "en": ""
+    },
+    "scope": {
+      "ar": "",
+      "en": ""
+    },
+    "challenge": {
+      "ar": "",
+      "en": ""
+    },
+    "solution": {
+      "ar": "",
+      "en": ""
+    },
+    "alt": {
+      "ar": "معاينة بصرية لمشروع موشن ترويجي لخدمة ChatGPT Plus",
+      "en": "Visual presentation for ChatGPT Plus Promotional Motion"
+    },
+    "tools": [],
+    "services": [
+      "Art Direction",
+      "Motion Design",
+      "Advertising"
+    ],
+    "tags": [
+      "motion",
+      "vertical-video",
+      "social",
+      "1080x1920"
+    ],
+    "videoMeta": {
+      "width": 1080,
+      "height": 1920,
+      "duration": 20.2,
+      "fps": "30/1"
+    },
+    "atmosphere": {
+      "rgb": "104, 152, 138",
+      "accent": "#8AB8AA",
+      "label": "Signal Mint"
+    },
+    "media": {
+      "hero": {
+        "src_rel": "02-WORK/05-MOTION/motion-chatgpt-plus/media/poster.webp",
+        "out_rel": "/media/motion-chatgpt-plus/hero.webp",
+        "width": 1080,
+        "height": 1920,
+        "orig_width": 1080,
+        "orig_height": 1920,
+        "orig_bytes": 51576,
+        "out_bytes": 39244
+      },
+      "thumbnail": {
+        "src_rel": "02-WORK/05-MOTION/motion-chatgpt-plus/media/thumbnail.webp",
+        "out_rel": "/media/motion-chatgpt-plus/thumb.webp",
+        "width": 720,
+        "height": 540,
+        "orig_width": 1080,
+        "orig_height": 810,
+        "orig_bytes": 29970,
+        "out_bytes": 14500
+      },
+      "desktop": [],
+      "mobile": [],
+      "gallery": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-chatgpt-plus/media/poster.webp",
+          "out_rel": "/media/motion-chatgpt-plus/gallery-01-poster.webp",
+          "width": 1080,
+          "height": 1920,
+          "orig_width": 1080,
+          "orig_height": 1920,
+          "orig_bytes": 51576,
+          "out_bytes": 39244
+        }
+      ],
+      "boards": [],
+      "videos": [
+        {
+          "src_rel": "02-WORK/05-MOTION/motion-chatgpt-plus/video/final.mp4",
+          "out_rel": "/media/motion-chatgpt-plus/final.mp4",
+          "bytes": 5756121,
+          "mb": 5.49,
+          "label_ar": "النسخة الأساسية",
+          "label_en": "Primary Cut"
+        }
+      ]
+    },
+    "canonicalPath": "02-WORK/05-MOTION/motion-chatgpt-plus"
+  }
+]

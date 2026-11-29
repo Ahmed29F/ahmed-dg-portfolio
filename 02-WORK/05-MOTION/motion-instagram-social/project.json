@@ -1,0 +1,38 @@
+{
+  "id": "motion-instagram-social",
+  "slug": "motion-instagram-social",
+  "title": {
+    "ar": "حملة سوشيال موشن",
+    "en": "Social Campaign Motion"
+  },
+  "category": "MOTION",
+  "siteCategory": "motion",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": false,
+  "editorialScore": 8.0,
+  "canonicalPath": "02-WORK/05-MOTION/motion-instagram-social",
+  "thumbnail": "02-WORK/05-MOTION/motion-instagram-social/media/thumbnail.webp",
+  "hero": "02-WORK/05-MOTION/motion-instagram-social/media/poster.webp",
+  "videos": [
+    "02-WORK/05-MOTION/motion-instagram-social/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 29.5,
+    "fps": "60/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "motion",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

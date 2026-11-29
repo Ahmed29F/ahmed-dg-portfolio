@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NABR M1 (نَبْر) — Precision Acoustic Hardware Design System Board | LP-06</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+    }
+    body {
+      padding: 16px;
+      background-color: #14171C;
+      color: #F1F3F5;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .board {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      background-color: #F1F3F5;
+      color: #14171C;
+      border: 1px solid rgba(20, 23, 28, 0.18);
+      padding: 20px 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(20, 23, 28, 0.14);
+      padding-bottom: 12px;
+      gap: 12px;
+    }
+    .brand-lock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background-color: #1C2026;
+      border: 1px solid #25558A;
+      border-radius: 4px;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #4C5460;
+      word-break: break-word;
+    }
+    .board-title {
+      margin: 4px 0 0;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.15;
+      color: #14171C;
+    }
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge-pill {
+      padding: 7px 12px;
+      background-color: #1C2026;
+      color: #F1F3F5;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .badge-pill--pending {
+      background-color: #25558A;
+      color: #F1F3F5;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background-color: #E5E8EC;
+      border: 1px solid rgba(20, 23, 28, 0.14);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-width: 0;
+    }
+    .panel h3 {
+      margin: 0;
+      font-size: 12px;
+      font-family: "JetBrains Mono", monospace;
+      color: #25558A;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .swatch {
+      border: 1px solid rgba(20, 23, 28, 0.16);
+      background-color: #F1F3F5;
+      padding: 7px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #14171C;
+    }
+    .swatch-chip {
+      height: 36px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(20, 23, 28, 0.12);
+    }
+    .type-sample-ar {
+      font-family: "Alexandria", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+      color: #14171C;
+    }
+    .type-sample-en {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 4px 0 0;
+      color: #14171C;
+    }
+    .spec-list {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #14171C;
+      display: grid;
+      gap: 6px;
+    }
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pending-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      background-color: #1C2026;
+      color: #6EA0D6;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .thumb-card {
+      background-color: #F1F3F5;
+      border: 1px solid rgba(20, 23, 28, 0.16);
+      padding: 6px;
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    .thumb-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      padding: 2px;
+      display: block;
+      background-color: #14171C;
+    }
+    .thumb-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: #4C5460;
+    }
+    .thumb-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      color: #25558A;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    @media (max-width: 1024px) {
+      .gallery-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .board { padding: 16px; gap: 16px; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="top-bar">
+      <div class="brand-lock">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="2.5" y="2.5" width="23" height="23" stroke="#F1F3F5" stroke-width="1.2" />
+            <circle cx="14" cy="14" r="6" stroke="#6EA0D6" stroke-width="1.3" />
+            <circle cx="14" cy="14" r="2" fill="#F1F3F5" />
+          </svg>
+        </div>
+        <div>
+          <div class="mono">PORTFOLIO SYSTEM // LP-06 PRECISION DESK AUDIO HARDWARE</div>
+          <h1 class="board-title">NABR M1 (نَبْر) — Industrial Datum &amp; Structural System Board</h1>
+        </div>
+      </div>
+      <div class="status-group">
+        <span class="badge-pill">CONCEPT PROJECT · ZERO NEON / ZERO SAAS</span>
+        <span class="badge-pill badge-pill--pending">10 OF 10 STUDIO RENDERS COMPLETE</span>
+      </div>
+    </header>
+
+    <section class="grid-3">
+      <div class="panel">
+        <h3>01 // Cool Industrial Material Palette</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-chip" style="background:#F1F3F5"></div>Anodized White<br><span class="mono">#F1F3F5</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#E5E8EC"></div>Precision Silver<br><span class="mono">#E5E8EC</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#1C2026"></div>Machined Graphite<br><span class="mono">#1C2026</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#14171C"></div>Deep Slate<br><span class="mono">#14171C</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#25558A"></div>Signal Blue (AAA)<br><span class="mono">#25558A</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#4C5460"></div>Steel Muted<br><span class="mono">#4C5460</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>02 // Bilingual Typography Pairing</h3>
+        <p class="type-sample-ar">الهندسة الدقيقة… قبل أي نغمة</p>
+        <div class="mono">AR: Alexandria (Display) + IBM Plex Sans Arabic (Body)</div>
+        <p class="type-sample-en">Precision tolerance meets near-field clarity.</p>
+        <div class="mono">EN: Sora (Display) + Instrument Sans + JetBrains Mono</div>
+      </div>
+
+      <div class="panel">
+        <h3>03 // Machined Motion &amp; Signatures</h3>
+        <div class="spec-list">
+          <div><strong>Curve:</strong> <span class="mono">cubic-bezier(0.24, 0.9, 0.3, 1)</span></div>
+          <div><strong>Hero Opening:</strong> 4-phase object assembly (<span class="mono">0.0s -> 3.0s</span>)</div>
+          <div><strong>Signature 01:</strong> Exploded 3D Layer Scrubber (<span class="mono">0% -> 100% · DEMO</span>)</div>
+          <div><strong>Signature 02:</strong> Acoustic Field Switch (<span class="mono">Near-Field / Room / Night</span>)</div>
+          <div><strong>Signature 03:</strong> Specimen Inspector (<span class="mono">Aluminum / Textile / Polymer</span>)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="background:#F8F9FA;">
+      <div class="gallery-header">
+        <h3>04 // Verified Visual Studio Matrix (10 / 10 Industrial Renders Integrated)</h3>
+        <span class="pending-tag">COMPLETE_10_OF_10_STUDIO_RENDERS</span>
+      </div>
+      <div class="gallery-strip">
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/hero-product.webp" alt="hero-product studio render" />
+          <div class="thumb-meta"><span>01 hero-product</span><span>16:10 · 1264w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/product-side.webp" alt="product-side studio render" />
+          <div class="thumb-meta"><span>02 product-side</span><span>4:3 · 1200w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/product-macro.webp" alt="product-macro studio render" />
+          <div class="thumb-meta"><span>03 product-macro</span><span>4:3 · 1200w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/material-detail.webp" alt="material-detail studio render" />
+          <div class="thumb-meta"><span>04 material-detail</span><span>4:3 · 1200w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/exploded-view.webp" alt="exploded-view studio render" />
+          <div class="thumb-meta"><span>05 exploded-view</span><span>16:10 · 1280w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/control-detail.webp" alt="control-detail studio render" />
+          <div class="thumb-meta"><span>06 control-detail</span><span>4:3 · 1200w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/wide-cinematic.webp" alt="wide-cinematic studio render" />
+          <div class="thumb-meta"><span>07 wide-cinematic</span><span>16:9 · 1440w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/mobile-product.webp" alt="mobile-product studio render" />
+          <div class="thumb-meta"><span>08 mobile-product</span><span>4:5 · 800w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/signal-visual.webp" alt="signal-visual studio render" />
+          <div class="thumb-meta"><span>09 signal-visual</span><span>4:3 · 1200w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/premium-technology-product/assets/images/object-study.webp" alt="object-study studio render" />
+          <div class="thumb-meta"><span>10 object-study</span><span>4:3 · 1200w</span></div>
+          <div class="thumb-status">APPROVED STUDIO RENDER</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

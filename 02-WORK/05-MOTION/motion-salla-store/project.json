@@ -1,0 +1,38 @@
+{
+  "id": "motion-salla-store",
+  "slug": "motion-salla-store",
+  "title": {
+    "ar": "موشن تصميم متجر إلكتروني",
+    "en": "E-commerce Store Kinetic Motion"
+  },
+  "category": "MOTION",
+  "siteCategory": "motion",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": false,
+  "editorialScore": 7.8,
+  "canonicalPath": "02-WORK/05-MOTION/motion-salla-store",
+  "thumbnail": "02-WORK/05-MOTION/motion-salla-store/media/thumbnail.webp",
+  "hero": "02-WORK/05-MOTION/motion-salla-store/media/poster.webp",
+  "videos": [
+    "02-WORK/05-MOTION/motion-salla-store/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 17.8,
+    "fps": "30/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "motion",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

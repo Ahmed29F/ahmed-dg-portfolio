@@ -1,0 +1,68 @@
+{
+  "id": "st-01",
+  "slug": "mukth-oud",
+  "projectType": "ecommerce-store",
+  "category": "STORES",
+  "industry": "Oud & Fragrance E-Commerce",
+  "realOrConcept": "REAL PROJECT",
+  "year": 2026,
+  "featured": false,
+  "caseStudyLevel": "LEVEL 2/3",
+  "status": "portfolio-ready",
+  "order": 13,
+  "tools": [
+    "Salla",
+    "Live Browser Capture",
+    "Pillow WebP"
+  ],
+  "platform": "Salla (SBC 0000193388)",
+  "sourceUrl": "https://mukthoud.com/",
+  "cover": "./optimized-assets/ecommerce-stores/mukth-oud/desktop-hero.webp",
+  "desktopAssets": [
+    "./optimized-assets/ecommerce-stores/mukth-oud/desktop-hero.webp",
+    "./optimized-assets/ecommerce-stores/mukth-oud/desktop-bento.webp",
+    "./optimized-assets/ecommerce-stores/mukth-oud/desktop-reviews.webp",
+    "./optimized-assets/ecommerce-stores/mukth-oud/presentation-board.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/ecommerce-stores/mukth-oud/mobile-categories.webp",
+    "./optimized-assets/ecommerce-stores/mukth-oud/mobile-reviews.webp"
+  ],
+  "galleryAssets": [],
+  "videoAssets": [],
+  "designSystemAssets": [],
+  "title": {
+    "ar": "مكث للعود",
+    "en": "Mukth Oud"
+  },
+  "summary": {
+    "ar": "متجر إلكتروني حقيقي متخصص في العود والعطور على منصة سلة، تم فحصه وتوثيق أقسامه الحية.",
+    "en": "Real Saudi oud and fragrance Salla storefront audited and captured live across desktop and mobile."
+  },
+  "creativeDirection": {
+    "ar": "توثيق حقيقي لواجهة المتجر على سطح المكتب والجوال مع إبراز الهيرو وشبكة التصنيفات.",
+    "en": "Truthful live storefront documentation highlighting the oud smoke hero and 5-tile photographic bento grid."
+  },
+  "scope": {
+    "ar": "PROJECT_INFO_REQUIRED",
+    "en": "PROJECT_INFO_REQUIRED"
+  },
+  "challenge": {
+    "ar": null,
+    "en": null
+  },
+  "solution": {
+    "ar": null,
+    "en": null
+  },
+  "alt": {
+    "ar": "واجهة متجر مكث للعود على سطح المكتب",
+    "en": "Mukth Oud live storefront desktop hero"
+  },
+  "notes": "REAL PROJECT — Phase B live browser inspection complete; headless audit saw api.salla.dev 403 CORS on dynamic product feeds and mobile hero clipping.",
+  "canonicalPath": "02-WORK/02-REAL-STORES/mukth-oud",
+  "sourceType": "real-store",
+  "siteCategory": "stores",
+  "hero": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp",
+  "thumbnail": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp"
+}

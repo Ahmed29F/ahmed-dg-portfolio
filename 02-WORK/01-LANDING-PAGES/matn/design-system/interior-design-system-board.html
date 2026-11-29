@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATN (مَتْن) — Interior Architecture &amp; Material System Board | LP-05</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
+    body {
+      padding: 28px;
+      background-color: #181A18;
+      color: #F4F3EF;
+      font-family: "Manrope", sans-serif;
+    }
+    .board {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      background-color: #F4F3EF;
+      color: #181A18;
+      border: 1px solid rgba(24, 26, 24, 0.16);
+      padding: 28px;
+      display: grid;
+      gap: 22px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(24, 26, 24, 0.14);
+      padding-bottom: 18px;
+      gap: 16px;
+    }
+    .brand-lock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-lock img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border: 1px solid rgba(24, 26, 24, 0.18);
+      background-color: #F4F3EF;
+    }
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: #555A54;
+      word-break: break-word;
+    }
+    .board-title {
+      margin: 4px 0 0;
+      font-family: "Newsreader", serif;
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.15;
+      color: #181A18;
+    }
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge-pill {
+      padding: 7px 12px;
+      background-color: #2C332B;
+      color: #F4F3EF;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+    }
+    .badge-pill--walnut {
+      background-color: #3B2E26;
+      color: #F4F3EF;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background-color: #E6E5E0;
+      border: 1px solid rgba(24, 26, 24, 0.14);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-width: 0;
+    }
+    .panel h3 {
+      margin: 0;
+      font-size: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      color: #2C332B;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .swatch {
+      border: 1px solid rgba(24, 26, 24, 0.14);
+      background-color: #F4F3EF;
+      padding: 7px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #181A18;
+    }
+    .swatch-chip {
+      height: 36px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(24, 26, 24, 0.1);
+    }
+    .type-sample-ar {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+      color: #181A18;
+    }
+    .type-sample-en {
+      font-family: "Newsreader", serif;
+      font-size: 22px;
+      margin: 4px 0 0;
+      color: #181A18;
+    }
+    .spec-list {
+      font-size: 13px;
+      line-height: 1.65;
+      display: grid;
+      gap: 6px;
+    }
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .count-tag {
+      padding: 4px 10px;
+      background-color: #2C332B;
+      color: #F4F3EF;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .thumb-card {
+      background-color: #F4F3EF;
+      border: 1px solid rgba(24, 26, 24, 0.16);
+      padding: 6px;
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+    }
+    .thumb-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background-color: #E6E5E0;
+      display: block;
+    }
+    .thumb-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5px;
+      color: #555A54;
+    }
+    .status-ready {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      font-weight: 600;
+      color: #2C332B;
+    }
+    @media (max-width: 1024px) {
+      .gallery-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .board { padding: 16px; gap: 16px; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="top-bar">
+      <div class="brand-lock">
+        <img src="../projects/landing-pages/interior-furniture-studio/assets/images/canva-matn-mark.webp" alt="MATN Architectural Mark" />
+        <div>
+          <div class="mono">PORTFOLIO SYSTEM // LP-05 INTERIOR ARCHITECTURE &amp; SCULPTED OBJECTS</div>
+          <h1 class="board-title">MATN (مَتْن) — Architectural Material &amp; Spatial System Board</h1>
+        </div>
+      </div>
+      <div class="status-group">
+        <span class="badge-pill">CONCEPT PROJECT · ZERO BEIGE CLICHÉ</span>
+        <span class="badge-pill badge-pill--walnut">11 VERIFIED STUDIO PLATES · V2 COMPLETE</span>
+      </div>
+    </header>
+
+    <section class="grid-3">
+      <div class="panel">
+        <h3>01 // Architectural Material Palette</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-chip" style="background:#F4F3EF"></div>Gallery Chalk<br><span class="mono">#F4F3EF</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#E6E5E0"></div>Soft Gray<br><span class="mono">#E6E5E0</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#2C332B"></div>Deep Olive<br><span class="mono">#2C332B</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#3B2E26"></div>Smoked Walnut<br><span class="mono">#3B2E26</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#181A18"></div>Charcoal Ink<br><span class="mono">#181A18</span></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#555A54"></div>Stone Muted<br><span class="mono">#555A54</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>02 // Bilingual Typography Pairing</h3>
+        <p class="type-sample-ar">الفضاء يتحدّث بصدق الخامة</p>
+        <div class="mono">AR: Noto Kufi Arabic (Display) + Tajawal (Body)</div>
+        <p class="type-sample-en">Proportion precedes every ornament.</p>
+        <div class="mono">EN: Newsreader (Display) + Manrope + IBM Plex Mono</div>
+      </div>
+
+      <div class="panel">
+        <h3>03 // Spatial Motion &amp; Signatures</h3>
+        <div class="spec-list">
+          <div><strong>Curve:</strong> <span class="mono">cubic-bezier(0.2, 0.8, 0.2, 1)</span></div>
+          <div><strong>Threshold Opening:</strong> 4-phase room daylight curtain (<span class="mono">0.0s -> 3.0s</span>)</div>
+          <div><strong>Signature 01:</strong> Material Polarity Switch (<span class="mono">Stone / Walnut / Linen</span>)</div>
+          <div><strong>Signature 02:</strong> Multi-Plane Walkthrough Scroll Parallax</div>
+          <div><strong>Signature 03:</strong> 3-Angle Monolith Inspector (<span class="mono">Form / Joinery / Triad</span>)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="background:#FAFAF7;">
+      <div class="gallery-header">
+        <h3>04 // Complete Architectural Material &amp; Spatial Suite (11 Studio Plates)</h3>
+        <span class="count-tag">11 / 11 ASSETS VERIFIED</span>
+      </div>
+      <div class="gallery-strip">
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/canva-matn-mark.webp" alt="MATN Emblem" />
+          <div class="thumb-meta"><span>01 canva-matn-mark</span><span>1:1 · 2048w</span></div>
+          <div class="status-ready">CANVA ARCHITECTURAL MARK</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/hero-interior.webp" alt="MATN Hero Interior" />
+          <div class="thumb-meta"><span>02 hero-interior</span><span>16:9 · 1376w</span></div>
+          <div class="status-ready">THRESHOLD HERO PLATE</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/material-stone-macro.webp" alt="Limestone Macro" />
+          <div class="thumb-meta"><span>03 material-stone-macro</span><span>4:3 · 1200w</span></div>
+          <div class="status-ready">HONED LIMESTONE</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/material-wood-macro.webp" alt="Smoked Oak Macro" />
+          <div class="thumb-meta"><span>04 material-wood-macro</span><span>4:3 · 1600w</span></div>
+          <div class="status-ready">SMOKED EUROPEAN OAK</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/textile-linen-detail.webp" alt="Raw Belgian Linen" />
+          <div class="thumb-meta"><span>05 textile-linen-detail</span><span>4:3 · 1200w</span></div>
+          <div class="status-ready">RAW BELGIAN LINEN</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/architectural-light-study.webp" alt="Limestone Corridor Light Study" />
+          <div class="thumb-meta"><span>06 architectural-light</span><span>16:10 · 1264w</span></div>
+          <div class="status-ready">CORRIDOR LIGHT STUDY</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/wide-room-composition.webp" alt="Wide Pavilion Living Room" />
+          <div class="thumb-meta"><span>07 wide-room-composition</span><span>16:9 · 1365w</span></div>
+          <div class="status-ready">PAVILION HORIZON</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/mobile-vertical-room.webp" alt="Vertical Corridor Threshold" />
+          <div class="thumb-meta"><span>08 mobile-vertical-room</span><span>4:5 · 896w</span></div>
+          <div class="status-ready">MOBILE THRESHOLD</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/signature-furniture-piece.webp" alt="Sculptural MATN Low Bench" />
+          <div class="thumb-meta"><span>09 signature-piece</span><span>4:3 · 1200w</span></div>
+          <div class="status-ready">MONOLITH BENCH VIEW 01</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/furniture-object-closeup.webp" alt="Steel Shadow Gap Joinery Closeup" />
+          <div class="thumb-meta"><span>10 object-closeup</span><span>4:3 · 1200w</span></div>
+          <div class="status-ready">SHADOW-GAP JOINERY</div>
+        </div>
+        <div class="thumb-card">
+          <img src="../projects/landing-pages/interior-furniture-studio/assets/images/material-library-composition.webp" alt="Stone Wood Linen Flat-Lay" />
+          <div class="thumb-meta"><span>11 material-library</span><span>4:3 · 1200w</span></div>
+          <div class="status-ready">STUDIO MATERIAL TRIAD</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

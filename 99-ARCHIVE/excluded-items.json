@@ -1,0 +1,28 @@
+[
+  {
+    "source": "portfolio-production/metadata/projects.json",
+    "ids": [
+      "pv-01",
+      "pv-02",
+      "pv-03",
+      "pv-04",
+      "pv-05",
+      "pv-06"
+    ],
+    "reason": "legacy planned Product Visual records superseded by the completed five-project Ahmed DG Product Visuals collection"
+  },
+  {
+    "source": "portfolio-production/metadata/projects.json",
+    "ids": [
+      "ad-01"
+    ],
+    "reason": "empty advertising intake placeholder superseded by real ads archive"
+  },
+  {
+    "source": "portfolio-production/metadata/projects.json",
+    "ids": [
+      "st-03"
+    ],
+    "reason": "Mazagg was blocked/maintenance capture and is not portfolio-ready"
+  }
+]

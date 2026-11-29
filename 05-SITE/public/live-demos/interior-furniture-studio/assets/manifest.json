@@ -1,0 +1,193 @@
+{
+  "pipeline": "canva-emblem-and-image-generator-studio-suite",
+  "canva_connected": true,
+  "canva_design_id": "DAHcOA9m9Lk",
+  "status": "COMPLETE",
+  "visual_completion_status": "COMPLETE",
+  "ready_assets_count": 11,
+  "pending_assets_count": 0,
+  "assets": [
+    {
+      "id": "canva-matn-mark",
+      "type": "architectural-brand-mark",
+      "source": "canva-mcp-native",
+      "canva_asset_id": "MAHcOE-Puhs",
+      "canva_url": "https://www.canva.com/M/MAHcOE-Puhs?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "canva_design_id": "DAHcOA9m9Lk",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/canva-matn-mark.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/canva-matn-mark.webp",
+      "webPath": "./assets/images/canva-matn-mark.webp",
+      "expectedAspectRatio": "1:1",
+      "dimensions": { "width": 2048, "height": 2048 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "شعار استوديو مَتْن الهندسي بخطوط معمارية بسيطة",
+        "en": "MATN Studio architectural geometric monogram mark"
+      }
+    },
+    {
+      "id": "hero-interior",
+      "type": "primary-hero-room",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/hero-interior.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/hero-interior.webp",
+      "webPath": "./assets/images/hero-interior.webp",
+      "expectedAspectRatio": "16:9",
+      "dimensions": { "width": 1376, "height": 768 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "عتبة فضاء معماري بالحجر الجيري المصقول وضوء نهار قطري وأريكة بلوط مدخّن وكتّان خام",
+        "en": "Monolithic limestone architectural room threshold bathed in diagonal daylight with low smoked-oak sofa"
+      }
+    },
+    {
+      "id": "material-stone-macro",
+      "type": "material-specimen-stone",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/material-stone-macro.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/material-stone-macro.webp",
+      "webPath": "./assets/images/material-stone-macro.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "ماكرو تلاقي الحجر الجيري المسامي الفاتح مع البلوط المدخّن وفاصل الظل المعدني",
+        "en": "Porous honed limestone architectural seam meeting dark smoked-oak cabinetry with brushed steel reveal"
+      }
+    },
+    {
+      "id": "material-wood-macro",
+      "type": "material-specimen-wood",
+      "source": "canva-mcp-native",
+      "canva_asset_id": "MAHcOd9D0zE",
+      "canva_url": "https://www.canva.com/M/MAHcOd9D0zE?utm_source=OC-AZb1vOWcedZR&utm_campaign=agent_connector_create_image_asset_opened",
+      "canva_design_id": "DAHcOfv2aAo",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/material-wood-macro.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/material-wood-macro.webp",
+      "webPath": "./assets/images/material-wood-macro.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1600, "height": 1205 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "ماكرو تفاصيل البلوط الأوروبي المدخّن المصقول بالسلك المعدني ومفصل النجارة المعماري",
+        "en": "Wire-brushed smoked European oak knife-edge joinery detail with dark steel shadow gap"
+      }
+    },
+    {
+      "id": "textile-linen-detail",
+      "type": "material-specimen-linen",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/textile-linen-detail.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/textile-linen-detail.webp",
+      "webPath": "./assets/images/textile-linen-detail.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "ماكرو نسيج الكتّان البلجيكي الخام غير المبيّض مع الدرزة المستقيمة على حافة البلوط المدخّن",
+        "en": "Raw unbleached Belgian linen upholstery weave and tailored French seam meeting dark smoked oak"
+      }
+    },
+    {
+      "id": "architectural-light-study",
+      "type": "walkthrough-corridor-study",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/architectural-light-study.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/architectural-light-study.webp",
+      "webPath": "./assets/images/architectural-light-study.webp",
+      "expectedAspectRatio": "16:10",
+      "dimensions": { "width": 1264, "height": 790 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "ممر معماري بالحجر الجيري المصقول مع مسقط إضاءة نهارية قطرية وزاوية قاعدة بلوط داكن",
+        "en": "Honed limestone gallery corridor with diagonal afternoon sunlight shaft and dark smoked-oak plinth"
+      }
+    },
+    {
+      "id": "wide-room-composition",
+      "type": "wide-pavilion-horizon",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/wide-room-composition.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/wide-room-composition.webp",
+      "webPath": "./assets/images/wide-room-composition.webp",
+      "expectedAspectRatio": "16:9",
+      "dimensions": { "width": 1365, "height": 768 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "جناح معيشة معماري هادئ بالحجر الجيري مع منضدة بلوط مدخّن منخفضة وكرسي كتّان خام",
+        "en": "Wide architectural living pavilion in limestone featuring low smoked-oak coffee slab and linen armchair"
+      }
+    },
+    {
+      "id": "mobile-vertical-room",
+      "type": "portrait-mobile-threshold",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/mobile-vertical-room.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/mobile-vertical-room.webp",
+      "webPath": "./assets/images/mobile-vertical-room.webp",
+      "expectedAspectRatio": "4:5",
+      "dimensions": { "width": 896, "height": 1120 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "عتبة ممر معماري عمودية من الحجر الجيري المصقول تطل على ضوء النهار وأريكة البلوط المدخّن",
+        "en": "Vertical limestone architectural corridor threshold framing diagonal afternoon sun and low oak sofa"
+      }
+    },
+    {
+      "id": "signature-furniture-piece",
+      "type": "collectible-object-form",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/signature-furniture-piece.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/signature-furniture-piece.webp",
+      "webPath": "./assets/images/signature-furniture-piece.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "مقعد وطاولة مَتْن المنحوتة من البلوط المدخّن على كتلتين من الحجر الجيري داخل قاعة هادئة",
+        "en": "Sculptural MATN monolithic smoked-oak bench resting across two honed limestone block plinths"
+      }
+    },
+    {
+      "id": "furniture-object-closeup",
+      "type": "collectible-object-joinery",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/furniture-object-closeup.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/furniture-object-closeup.webp",
+      "webPath": "./assets/images/furniture-object-closeup.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "لقطة مقربة لتلاقي لوح البلوط المدخّن السميك مع قاعدة الحجر الجيري عبر فاصل الظل المعدني",
+        "en": "Close-up of thick smoked-oak slab resting over honed limestone support via slim dark-steel shadow gap"
+      }
+    },
+    {
+      "id": "material-library-composition",
+      "type": "collectible-material-flatlay",
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/interior-furniture-studio/material-library-composition.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/interior-furniture-studio/material-library-composition.webp",
+      "webPath": "./assets/images/material-library-composition.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "status": "READY",
+      "visuallyVerified": true,
+      "alt": {
+        "ar": "تكوين علوي لعيّنات الخامات الثلاثة: بلاطة الحجر الجيري، قطعة البلوط المدخّن، وقماش الكتّان الخام",
+        "en": "Overhead architectural flat-lay of travertine stone tile, smoked-oak plank, and folded raw Belgian linen"
+      }
+    }
+  ]
+}

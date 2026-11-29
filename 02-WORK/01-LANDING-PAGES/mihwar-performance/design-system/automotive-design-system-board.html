@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIHWAR PERFORMANCE — Visual System &amp; Motion Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ECEEF0;
+      --panel: #FFFFFF;
+      --ink: #11151B;
+      --muted: #565E6B;
+      --orange: #D95D24;
+      --cad: #0C1016;
+      --steel: #4A8FE7;
+      --amber: #E58E26;
+      --line: rgba(17, 21, 27, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .board {
+      max-width: 1440px;
+      margin-inline: auto;
+      border: 1px solid var(--ink);
+      background: var(--panel);
+      padding: 24px 28px;
+      display: grid;
+      gap: 18px;
+    }
+    .board-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-block-end: 2px solid var(--ink);
+      padding-block-end: 14px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: 2.2rem;
+      margin: 4px 0 0;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+    .panel-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--orange);
+      margin-block: 0 12px;
+      text-transform: uppercase;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .swatch-box {
+      border: 1px solid var(--line);
+      padding: 8px;
+      background: var(--panel);
+    }
+    .swatch-color {
+      height: 40px;
+      margin-block-end: 6px;
+      border: 1px solid var(--line);
+    }
+    .type-ar {
+      font-family: "Cairo", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      direction: rtl;
+      text-align: start;
+      margin-block: 4px;
+    }
+    .type-en {
+      font-family: "Syne", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-block: 4px;
+    }
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .photo-strip img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .comp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-block-start: 10px;
+    }
+    .btn-demo-p {
+      background: var(--orange);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .btn-demo-cad {
+      background: var(--cad);
+      color: var(--steel);
+      border: 1px solid var(--steel);
+      padding: 8px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+    }
+    @media (max-width: 960px) {
+      .grid-3, .photo-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <header class="board-top">
+      <div>
+        <div class="mono">DESIGN SYSTEM BOARD // LANDING PROJECT 02 — CONCEPT PROJECT</div>
+        <h1>MIHWAR PERFORMANCE (<span dir="rtl" style="font-family: 'Cairo', sans-serif;">مِحور للأداء</span>)</h1>
+      </div>
+      <div class="mono">POLARITY: HONED CONCRETE DAYLIGHT ↔ CAD X-RAY CHAMBER</div>
+    </header>
+
+    <section class="grid-3">
+      <div class="panel">
+        <div class="panel-title">01 / Concrete &amp; Blueprint Color World</div>
+        <div class="swatches">
+          <div class="swatch-box">
+            <div class="swatch-color" style="background:#ECEEF0;"></div>
+            <div class="mono">#ECEEF0</div>
+            <small style="color:var(--muted)">Honed Concrete</small>
+          </div>
+          <div class="swatch-box">
+            <div class="swatch-color" style="background:#11151B;"></div>
+            <div class="mono">#11151B</div>
+            <small style="color:var(--muted)">Charcoal Ink</small>
+          </div>
+          <div class="swatch-box">
+            <div class="swatch-color" style="background:#D95D24;"></div>
+            <div class="mono">#D95D24</div>
+            <small style="color:var(--muted)">Brake Signal</small>
+          </div>
+          <div class="swatch-box">
+            <div class="swatch-color" style="background:#0C1016;"></div>
+            <div class="mono">#0C1016</div>
+            <small style="color:var(--muted)">CAD Chamber</small>
+          </div>
+          <div class="swatch-box">
+            <div class="swatch-color" style="background:#4A8FE7;"></div>
+            <div class="mono">#4A8FE7</div>
+            <small style="color:var(--muted)">Drafting Steel</small>
+          </div>
+          <div class="swatch-box">
+            <div class="swatch-color" style="background:#E58E26;"></div>
+            <div class="mono">#E58E26</div>
+            <small style="color:var(--muted)">Torque Amber</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">02 / Geometric Typography (Zero Serifs)</div>
+        <div class="type-ar">أرقام على الداينو، مو كلام تسويقي</div>
+        <p style="font-family:'IBM Plex Sans Arabic',sans-serif; direction:rtl; color:var(--muted); font-size:0.84rem; margin:0 0 8px;">
+          Cairo 800 + IBM Plex Sans Arabic (Zero letter-spacing)
+        </p>
+        <div class="type-en">Verified torque figures.</div>
+        <p style="color:var(--muted); font-size:0.8rem; margin:0;">
+          Syne 800 + Plus Jakarta Sans + JetBrains Mono (tabular-nums)
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">03 / Mechanical Signature Architecture</div>
+        <ul style="margin:0; padding-inline-start:18px; color:var(--muted); font-size:0.8rem;">
+          <li>Hero: Concrete Daylight + CSS 3D Perspective Wheel Stage</li>
+          <li>Chamber: Photoreal ↔ CAD X-Ray Caliper Slider (0–100%) + Hotspots</li>
+          <li>Bays: Horizontal 4-Bay Detent Rail + Live SVG Dyno Curves</li>
+          <li>Tooling: Concrete Daylight Return + Demo Torque Ledger</li>
+        </ul>
+        <div class="comp-row">
+          <span class="btn-demo-p">Book Diagnostic Bay</span>
+          <span class="btn-demo-cad">45% CAD X-RAY</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">04 / Canva Emblem &amp; 5 Motorsport Engineering Plates</div>
+      <div class="photo-strip">
+        <img src="../projects/landing-pages/premium-automotive-workshop/assets/images/canva-mihwar-emblem.webp" alt="Canva geometric engineering emblem" />
+        <img src="../projects/landing-pages/premium-automotive-workshop/assets/images/hero-bay-wheel.webp" alt="Forged wheel and carbon rotor" />
+        <img src="../projects/landing-pages/premium-automotive-workshop/assets/images/xray-brake-plate.webp" alt="Brake assembly X-Ray plate" />
+        <img src="../projects/landing-pages/premium-automotive-workshop/assets/images/bay-suspension-detail.webp" alt="Billet coilover macro" />
+        <img src="../projects/landing-pages/premium-automotive-workshop/assets/images/bay-tools-precision.webp" alt="Digital torque wrench flat-lay" />
+        <img src="../projects/landing-pages/premium-automotive-workshop/assets/images/workshop-architectural.webp" alt="Honed concrete workshop bay" />
+      </div>
+    </section>
+  </div>
+</body>
+</html>

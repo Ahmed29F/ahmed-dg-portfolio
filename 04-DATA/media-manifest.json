@@ -1,0 +1,445 @@
+{
+  "count": 88,
+  "media": [
+    {
+      "projectId": "lp-01",
+      "role": "thumbnail",
+      "path": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-01",
+      "role": "hero",
+      "path": "02-WORK/01-LANDING-PAGES/dar-al-qiyas/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-02",
+      "role": "thumbnail",
+      "path": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-02",
+      "role": "hero",
+      "path": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-03",
+      "role": "thumbnail",
+      "path": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-03",
+      "role": "hero",
+      "path": "02-WORK/01-LANDING-PAGES/suhad/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-04",
+      "role": "thumbnail",
+      "path": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-04",
+      "role": "hero",
+      "path": "02-WORK/01-LANDING-PAGES/waqd/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-05",
+      "role": "thumbnail",
+      "path": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp"
+    },
+    {
+      "projectId": "lp-05",
+      "role": "hero",
+      "path": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp"
+    },
+    {
+      "projectId": "lp-06",
+      "role": "thumbnail",
+      "path": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png"
+    },
+    {
+      "projectId": "lp-06",
+      "role": "hero",
+      "path": "02-WORK/01-LANDING-PAGES/nabr-m1/media/hero-desktop.png"
+    },
+    {
+      "projectId": "st-01",
+      "role": "thumbnail",
+      "path": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp"
+    },
+    {
+      "projectId": "st-01",
+      "role": "hero",
+      "path": "02-WORK/02-REAL-STORES/mukth-oud/media/desktop-hero.webp"
+    },
+    {
+      "projectId": "st-02",
+      "role": "thumbnail",
+      "path": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp"
+    },
+    {
+      "projectId": "st-02",
+      "role": "hero",
+      "path": "02-WORK/02-REAL-STORES/top-store/media/desktop-hero.webp"
+    },
+    {
+      "projectId": "st-04",
+      "role": "thumbnail",
+      "path": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp"
+    },
+    {
+      "projectId": "st-04",
+      "role": "hero",
+      "path": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp"
+    },
+    {
+      "projectId": "perfume-solith",
+      "role": "thumbnail",
+      "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/thumbnail/perfume-thumbnail.webp"
+    },
+    {
+      "projectId": "perfume-solith",
+      "role": "hero",
+      "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-hero.webp"
+    },
+    {
+      "projectId": "perfume-solith",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-hero.webp"
+    },
+    {
+      "projectId": "perfume-solith",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-detail.webp"
+    },
+    {
+      "projectId": "perfume-solith",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-atmosphere.webp"
+    },
+    {
+      "projectId": "perfume-solith",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/solith-luxury-perfume/optimized/perfume-campaign.webp"
+    },
+    {
+      "projectId": "headphones-koma-a1",
+      "role": "thumbnail",
+      "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/thumbnail/headphones-thumbnail.webp"
+    },
+    {
+      "projectId": "headphones-koma-a1",
+      "role": "hero",
+      "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-hero.webp"
+    },
+    {
+      "projectId": "headphones-koma-a1",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-hero.webp"
+    },
+    {
+      "projectId": "headphones-koma-a1",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-material-detail.webp"
+    },
+    {
+      "projectId": "headphones-koma-a1",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-side.webp"
+    },
+    {
+      "projectId": "headphones-koma-a1",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/koma-a1-premium-headphones/optimized/headphones-campaign.webp"
+    },
+    {
+      "projectId": "sneaker-vectra-09",
+      "role": "thumbnail",
+      "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/thumbnail/sneaker-thumbnail.webp"
+    },
+    {
+      "projectId": "sneaker-vectra-09",
+      "role": "hero",
+      "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-hero.webp"
+    },
+    {
+      "projectId": "sneaker-vectra-09",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-hero.webp"
+    },
+    {
+      "projectId": "sneaker-vectra-09",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-detail.webp"
+    },
+    {
+      "projectId": "sneaker-vectra-09",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-side.webp"
+    },
+    {
+      "projectId": "sneaker-vectra-09",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/vectra-09-premium-sneaker/optimized/sneaker-campaign.webp"
+    },
+    {
+      "projectId": "skincare-nura",
+      "role": "thumbnail",
+      "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/thumbnail/skincare-thumbnail.webp"
+    },
+    {
+      "projectId": "skincare-nura",
+      "role": "hero",
+      "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-hero.webp"
+    },
+    {
+      "projectId": "skincare-nura",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-hero.webp"
+    },
+    {
+      "projectId": "skincare-nura",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-detail.webp"
+    },
+    {
+      "projectId": "skincare-nura",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-texture.webp"
+    },
+    {
+      "projectId": "skincare-nura",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/nura-botanical-skincare/optimized/skincare-campaign.webp"
+    },
+    {
+      "projectId": "watch-verne",
+      "role": "thumbnail",
+      "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/thumbnail/watch-thumbnail.webp"
+    },
+    {
+      "projectId": "watch-verne",
+      "role": "hero",
+      "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-hero.webp"
+    },
+    {
+      "projectId": "watch-verne",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-hero.webp"
+    },
+    {
+      "projectId": "watch-verne",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-dial-macro.webp"
+    },
+    {
+      "projectId": "watch-verne",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-case-detail.webp"
+    },
+    {
+      "projectId": "watch-verne",
+      "role": "gallery",
+      "path": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-campaign.webp"
+    },
+    {
+      "projectId": "ad-perfume",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-perfume/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-perfume",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-perfume/media/poster.webp"
+    },
+    {
+      "projectId": "ad-perfume",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-perfume/video/final.mp4"
+    },
+    {
+      "projectId": "ad-watch",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-watch/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-watch",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-watch/media/poster.webp"
+    },
+    {
+      "projectId": "ad-watch",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-watch/video/final.mp4"
+    },
+    {
+      "projectId": "ad-headphones",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-headphones/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-headphones",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-headphones/media/poster.webp"
+    },
+    {
+      "projectId": "ad-headphones",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-headphones/video/final.mp4"
+    },
+    {
+      "projectId": "ad-shemagh",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-shemagh/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-shemagh",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-shemagh/media/poster.webp"
+    },
+    {
+      "projectId": "ad-shemagh",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-shemagh/video/final.mp4"
+    },
+    {
+      "projectId": "ad-burger",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-burger/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-burger",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-burger/media/poster.webp"
+    },
+    {
+      "projectId": "ad-burger",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-burger/video/final.mp4"
+    },
+    {
+      "projectId": "ad-sneaker",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-sneaker/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-sneaker",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-sneaker/media/poster.webp"
+    },
+    {
+      "projectId": "ad-sneaker",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-sneaker/video/final.mp4"
+    },
+    {
+      "projectId": "ad-skincare",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-skincare/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-skincare",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-skincare/media/poster.webp"
+    },
+    {
+      "projectId": "ad-skincare",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-skincare/video/final.mp4"
+    },
+    {
+      "projectId": "ad-dessert-cup",
+      "role": "thumbnail",
+      "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/thumbnail.webp"
+    },
+    {
+      "projectId": "ad-dessert-cup",
+      "role": "hero",
+      "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/media/poster.webp"
+    },
+    {
+      "projectId": "ad-dessert-cup",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/video/final.mp4"
+    },
+    {
+      "projectId": "ad-dessert-cup",
+      "role": "video",
+      "path": "02-WORK/04-ADVERTISING/ad-dessert-cup/video/ice-variant.mp4"
+    },
+    {
+      "projectId": "motion-instagram-social",
+      "role": "thumbnail",
+      "path": "02-WORK/05-MOTION/motion-instagram-social/media/thumbnail.webp"
+    },
+    {
+      "projectId": "motion-instagram-social",
+      "role": "hero",
+      "path": "02-WORK/05-MOTION/motion-instagram-social/media/poster.webp"
+    },
+    {
+      "projectId": "motion-instagram-social",
+      "role": "video",
+      "path": "02-WORK/05-MOTION/motion-instagram-social/video/final.mp4"
+    },
+    {
+      "projectId": "motion-digital-identity",
+      "role": "thumbnail",
+      "path": "02-WORK/05-MOTION/motion-digital-identity/media/thumbnail.webp"
+    },
+    {
+      "projectId": "motion-digital-identity",
+      "role": "hero",
+      "path": "02-WORK/05-MOTION/motion-digital-identity/media/poster.webp"
+    },
+    {
+      "projectId": "motion-digital-identity",
+      "role": "video",
+      "path": "02-WORK/05-MOTION/motion-digital-identity/video/final.mp4"
+    },
+    {
+      "projectId": "motion-furniture-moving",
+      "role": "thumbnail",
+      "path": "02-WORK/05-MOTION/motion-furniture-moving/media/thumbnail.webp"
+    },
+    {
+      "projectId": "motion-furniture-moving",
+      "role": "hero",
+      "path": "02-WORK/05-MOTION/motion-furniture-moving/media/poster.webp"
+    },
+    {
+      "projectId": "motion-furniture-moving",
+      "role": "video",
+      "path": "02-WORK/05-MOTION/motion-furniture-moving/video/final.mp4"
+    },
+    {
+      "projectId": "motion-salla-store",
+      "role": "thumbnail",
+      "path": "02-WORK/05-MOTION/motion-salla-store/media/thumbnail.webp"
+    },
+    {
+      "projectId": "motion-salla-store",
+      "role": "hero",
+      "path": "02-WORK/05-MOTION/motion-salla-store/media/poster.webp"
+    },
+    {
+      "projectId": "motion-salla-store",
+      "role": "video",
+      "path": "02-WORK/05-MOTION/motion-salla-store/video/final.mp4"
+    },
+    {
+      "projectId": "motion-chatgpt-plus",
+      "role": "thumbnail",
+      "path": "02-WORK/05-MOTION/motion-chatgpt-plus/media/thumbnail.webp"
+    },
+    {
+      "projectId": "motion-chatgpt-plus",
+      "role": "hero",
+      "path": "02-WORK/05-MOTION/motion-chatgpt-plus/media/poster.webp"
+    },
+    {
+      "projectId": "motion-chatgpt-plus",
+      "role": "video",
+      "path": "02-WORK/05-MOTION/motion-chatgpt-plus/video/final.mp4"
+    }
+  ]
+}

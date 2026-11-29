@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سُهاد — دار عطور عربية معاصرة | مشروع تصوّري</title>
+  <meta name="description" content="سُهاد: تجربة رقمية حسّية لدار عطور عربية فاخرة — مشروع تصوّري يجمع الضوء والزجاج وفصول الرائحة." />
+  <script>
+    (function () {
+      var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+      var params = new URLSearchParams(window.location.search);
+      var saved = '';
+      try { saved = localStorage.getItem('suhad_fragrance_lang') || ''; } catch (e) {}
+      var lang = (params.get('lang') || saved || 'ar').toLowerCase().slice(0, 2);
+      if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = RTL[lang] ? 'rtl' : 'ltr';
+      root.setAttribute('data-lang', lang);
+      if (params.get('capture') === 'stitch') {
+        root.setAttribute('data-capture', 'stitch');
+        root.classList.add('intro-done');
+      }
+      root.classList.add('js-ready');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Scheherazade+New:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <!-- Global Brass Horizon Progress Line -->
+  <div class="scent-progress-track" aria-hidden="true">
+    <div class="scent-progress-bar" id="scentProgressBar"></div>
+  </div>
+
+  <!-- Minimal Floating Translucent Bar (Unique Navigation Architecture) -->
+  <header class="floating-nav">
+    <a href="#act-hero" class="nav-wordmark" aria-label="سُهاد">
+      <span class="wordmark-script" data-i18n="brand.name">سُهاد</span>
+      <span class="wordmark-concept" data-i18n="brand.tag">مشروع تصوّري · دار عطور</span>
+    </a>
+
+    <div class="nav-controls">
+      <button type="button" class="glass-pill-btn" id="langToggle" aria-label="Switch to English">
+        <span class="bidi-ltr" id="langToggleLabel">EN</span>
+      </button>
+      <button type="button" class="glass-pill-btn" id="indexOpenBtn" aria-label="فهرس الفصول العطرية" aria-expanded="false" aria-controls="indexOverlay">
+        <span data-i18n="nav.indexBtn">الفهرس العطري</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Olfactory Index Overlay (Closed by Default) -->
+  <div class="index-overlay" id="indexOverlay" aria-hidden="true">
+    <div class="index-panel" role="dialog" aria-modal="true" aria-label="فهرس التجربة الحسية">
+      <div class="index-top">
+        <span class="kicker-line bidi-ltr" style="margin:0;">SUHAD // OLFACTORY INDEX</span>
+        <button type="button" class="glass-pill-btn" id="indexCloseBtn" aria-label="إغلاق الفهرس" data-close-index>
+          <span data-i18n="nav.close">إغلاق</span>
+        </button>
+      </div>
+      <nav class="index-links" aria-label="أقسام التجربة">
+        <a href="#act-hero" class="index-link" data-close-index>
+          <span data-i18n="nav.hero">عتبة الضوء والزجاج</span>
+          <span class="bidi-ltr">01</span>
+        </a>
+        <a href="#act-olfactory" class="index-link" data-close-index>
+          <span data-i18n="nav.olfactory">تدرّج الرائحة والانكسار</span>
+          <span class="bidi-ltr">02</span>
+        </a>
+        <a href="#act-macro" class="index-link" data-close-index>
+          <span data-i18n="nav.macro">تفاصيل القنينة والحجر</span>
+          <span class="bidi-ltr">03</span>
+        </a>
+        <a href="#act-statement" class="index-link" data-close-index>
+          <span data-i18n="nav.statement">فكرة الدار والتركيبات</span>
+          <span class="bidi-ltr">04</span>
+        </a>
+        <a href="#act-discover" class="index-link" data-close-index>
+          <span data-i18n="nav.discover">اكتشف الرائحة</span>
+          <span class="bidi-ltr">05</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- ACT 1: REFRACTIVE SMOKED-GLASS HERO (4-PHASE OPENING SEQUENCE) -->
+    <section id="act-hero" class="hero-chamber">
+      <div class="caustic-aura" id="causticAura" aria-hidden="true"></div>
+      <div class="refractive-veil" aria-hidden="true">
+        <div class="refractive-beam"></div>
+      </div>
+
+      <div class="container hero-stage-center">
+        <div class="hero-flacon-frame" id="heroFlaconFrame">
+          <picture>
+            <source media="(max-width: 640px)" srcset="./assets/images/mobile-hero-bottle.webp" />
+            <img
+              src="./assets/images/hero-bottle.webp"
+              alt="قنينة عطر سُهاد من الزجاج العنبري المدخّن وغطاء الحجر الطبيعي في شعاع ضوء مائل"
+              data-alt-ar="قنينة عطر سُهاد من الزجاج العنبري المدخّن وغطاء الحجر الطبيعي في شعاع ضوء مائل"
+              data-alt-en="Unbranded octagonal amber glass flacon crowned with travertine cap resting on plum stone beneath golden caustic light"
+              width="2304"
+              height="3056"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+
+        <div class="hero-typography">
+          <div class="hero-concept-kicker" data-i18n="hero.kicker">مشروع تصوّري · العطر بصفته ضوءاً وأثراً</div>
+          <h1 class="hero-title" data-i18n="hero.title">الضوء يعبر الزجاج قبل أن يبدأ العطر.</h1>
+          <p class="hero-sub" data-i18n="hero.subtitle">
+            دراسة حسّية في سكون الظل البرقوقي ودفء الحجر الجيري؛ تتبدّل درجات النغمات فيه مثل حركة شعاعٍ يعبر قارورة من الزجاج المدخّن.
+          </p>
+          <div class="hero-actions">
+            <a href="#act-olfactory" class="btn-brass" data-i18n="hero.ctaPrimary">تتبّع تدرّج النغمات</a>
+            <button type="button" class="btn-outline-bone" data-open-modal="scentModal" data-i18n="hero.ctaSecondary">اكتشف الرائحة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: SPATIAL OLFACTORY CHAPTERS & OPTICAL REFRACTION CONTROL -->
+    <section id="act-olfactory" class="olfactory-section" data-theme="top">
+      <div class="container">
+        <div class="section-header-editorial">
+          <div>
+            <div class="kicker-line bidi-ltr">02 // OLFACTORY CHAPTERS &amp; OPTICAL REFRACTION</div>
+            <h2 class="display-heading" data-i18n="olfactory.title">رحلة العطر عبر تبدّل الضوء والحرارة</h2>
+          </div>
+          <p class="section-lead" data-i18n="olfactory.lead">
+            حرّك زاوية انكسار الضوء أو انتقل بين الفصول الثلاثة لترى كيف يتغيّر مناخ الصفحة ونغمة التركيبة التصوّرية من إشراقة الافتتاحية إلى سكون القاعدة.
+          </p>
+        </div>
+
+        <div class="olfactory-grid">
+          <div class="optical-chamber">
+            <div class="refraction-controls-top">
+              <div class="chapter-tabs" id="chapterTabs" role="tablist" aria-label="فصول الرائحة">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <div class="refraction-slider-row">
+              <label for="refractionRange" class="sr-only" data-i18n="olfactory.sliderLabel">زاوية انكسار الضوء البصري</label>
+              <span class="kicker-line" data-i18n="olfactory.angleLabel" style="margin:0;">زاوية الضوء</span>
+              <input id="refractionRange" type="range" min="15" max="175" value="35" class="refraction-range" />
+              <span class="bidi-ltr" id="refractionAngleVal" style="color:var(--olf-accent); min-width:44px; text-align:end;">35°</span>
+            </div>
+
+            <div class="refraction-svg-box">
+              <svg viewBox="0 0 460 260" class="refraction-svg" direction="ltr" fill="none" role="img" aria-label="موجة الانتشار العطري وانكسار الضوء">
+                <defs>
+                  <radialGradient id="causticSpot" cx="35%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="rgba(200, 164, 112, 0.45)" />
+                    <stop offset="55%" stop-color="rgba(168, 132, 84, 0.14)" />
+                    <stop offset="100%" stop-color="transparent" />
+                  </radialGradient>
+                </defs>
+                <rect width="460" height="260" fill="url(#causticSpot)" />
+                <line id="refractRay" x1="60" y1="20" x2="230" y2="235" stroke="#C8A470" stroke-opacity="0.55" stroke-width="1.5" />
+                <circle id="auraRing1" cx="230" cy="130" r="42" stroke="rgba(244,239,232,0.22)" stroke-width="1" />
+                <circle id="auraRing2" cx="230" cy="130" r="76" stroke="rgba(200,164,112,0.34)" stroke-width="1" stroke-dasharray="4 6" />
+                <circle id="auraRing3" cx="230" cy="130" r="108" stroke="rgba(244,239,232,0.14)" stroke-width="1" />
+                <path id="scentWavePath" d="M 20 130 Q 115 35, 220 95 T 440 85" stroke="#C8A470" stroke-width="2.2" fill="none" />
+                <text id="waveBannerText" x="20" y="24" fill="rgba(244,239,232,0.72)" font-family="JetBrains Mono, monospace" font-size="11">OPTICAL SILLAGE WAVE // CONCEPT</text>
+                <text id="waveChapterCode" x="355" y="242" fill="#C8A470" font-family="JetBrains Mono, monospace" font-size="11">CHAPTER 01</text>
+              </svg>
+            </div>
+          </div>
+
+          <article class="olfactory-dossier" aria-live="polite">
+            <div class="dossier-chapter-meta">
+              <span id="chapterPhase">النوتات العليا — وميض الافتتاحية</span>
+              <span class="bidi-ltr" id="chapterIndex">CHAPTER 01</span>
+            </div>
+            <h3 class="dossier-chapter-title" id="chapterTitle">البرغموت الأبيض والزعفران المضيء</h3>
+            <p class="dossier-chapter-copy" id="chapterPoetic">
+              انفتاحٌ صافٍ يشبه ملامسة الضوء البارد لحواف الزجاج؛ انتعاشٌ جاف يتهيّأ فيه الفلفل الوردي مع خيوط الزعفران.
+            </p>
+            <div class="accord-pill-row" id="accordPills">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="kicker-line" id="chapterDensity" style="margin:0;">شفافية عليا · انكسار خفيف</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: MACRO CRAFTSMANSHIP & OPTICAL CLOSE-UPS -->
+    <section id="act-macro" class="macro-section">
+      <div class="container">
+        <div class="section-header-editorial">
+          <div>
+            <div class="kicker-line bidi-ltr">03 // GLASS, STONE &amp; BRASS MATERIALITY</div>
+            <h2 class="display-heading" data-i18n="macro.title">الحِرفة في سماكة الزجاج ومساحات الحجر</h2>
+          </div>
+          <p class="section-lead" data-i18n="macro.lead">
+            قراءة قريبة لتفاصيل القنينة التصوّرية: انكسار الحافة المضلّعة، مسام الترافرتين غير اللامع، وهالة الضوء الساقطة على السطح.
+          </p>
+        </div>
+
+        <div class="macro-triptych" id="macroTriptych">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: CONCISE CONCEPT STATEMENT & 3-STUDY ACCORD INDEX -->
+    <section id="act-statement" class="statement-section">
+      <div class="container">
+        <div class="statement-grid">
+          <div>
+            <div class="kicker-line bidi-ltr">04 // CONCEPT STATEMENT &amp; SCENT STUDIES</div>
+            <h2 class="statement-quote" data-i18n="statement.quote">
+              «دارُ سُهاد لا تصوغ عطراً يسبق حضورك، بل أثراً هادئاً يبقى بعد انطفاء الكلام.»
+            </h2>
+            <p class="section-lead" data-i18n="statement.body">
+              هذا المفهوم التصوّري يختبر التقاء الهندسة المعاصرة بالحس العربي الهادئ: قنينة واحدة بهوية مادية صافية، مع ثلاث دراسات تكوينية افتراضية تستكشف توازن الخشب والزهر والراتنج.
+            </p>
+
+            <div class="study-selector" id="studySelector" role="tablist" aria-label="الدراسات العطرية التصوّرية">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="study-card" aria-live="polite">
+              <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline;">
+                <strong id="studyName" style="font-family:var(--font-display); font-size:1.5rem;">سُهاد — أثر الضوء</strong>
+                <span class="bidi-ltr" id="studyCode" style="font-size:0.78rem; color:var(--brass);">SUHAD 01</span>
+              </div>
+              <div style="font-size:0.86rem; color:var(--ink-muted);" id="studyFamily">عنبر خشبي مضيء (تركيبة تصوّرية)</div>
+              <p style="margin:0; font-size:0.95rem;" id="studyNotes">
+                التكوين العطري الرئيسي: برغموت أبيض، بتلات ورد جافة، وعنبر مدخّن مستقر.
+              </p>
+
+              <div class="accord-bars">
+                <div class="bar-row">
+                  <div class="bar-head">
+                    <span data-i18n="statement.barWoody">الطابع الخشبي (تصوّري)</span>
+                    <span class="bidi-ltr" id="woodyPct">78%</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="woodyBar"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head">
+                    <span data-i18n="statement.barFloral">البُعد الزهري (تصوّري)</span>
+                    <span class="bidi-ltr" id="floralPct">46%</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="floralBar"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head">
+                    <span data-i18n="statement.barResinous">الراتنج والعنبر (تصوّري)</span>
+                    <span class="bidi-ltr" id="resinousPct">88%</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="resinousBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="study-media-col">
+            <div class="study-frame">
+              <img
+                id="studyImage"
+                src="./assets/images/atmosphere-composition.webp"
+                alt="قنينة سُهاد الأولى في ضوء مائل داخل ركن حجري برقوقي"
+                width="1680"
+                height="944"
+              />
+            </div>
+            <div class="still-life-frame">
+              <img
+                src="./assets/images/ingredient-still-life.webp"
+                alt="تكوين حسي لمكونات العطر التصورية من راتنج وبتلات وزعفران على حجر عاجي"
+                data-alt-ar="تكوين حسي لمكونات العطر التصورية من راتنج وبتلات وزعفران على حجر عاجي"
+                data-alt-en="Editorial botanical still life of frankincense tears, saffron threads, dark wood slivers, and muted rose petals on honed bone stone"
+                width="1456"
+                height="1088"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: WIDE CINEMATIC CLOSING CTA ("اكتشف الرائحة" / "DISCOVER THE SCENT") -->
+    <section id="act-discover" class="discover-section">
+      <div class="container">
+        <div class="discover-panel">
+          <div class="discover-media">
+            <img
+              src="./assets/images/wide-cinematic.webp"
+              alt="مشهد معماري واسع لقنينة سُهاد فوق دكة من الحجر العاجي"
+              data-alt-ar="مشهد معماري واسع لقنينة سُهاد فوق دكة من الحجر العاجي"
+              data-alt-en="Minimalist sunlit architectural limestone gallery bench with unbranded octagonal crystal fragrance bottle"
+              width="1680"
+              height="944"
+            />
+          </div>
+          <div class="discover-copy">
+            <div class="kicker-line bidi-ltr" style="color:var(--brass-bright); margin:0;">05 // PRIVATE SCENT INVITATION</div>
+            <h2 class="display-heading" style="font-size:clamp(1.9rem, 3.2vw, 2.75rem);" data-i18n="discover.title">
+              حين يصبح الصمت مساحةً للأثر.
+            </h2>
+            <p style="margin:0; color:rgba(244,239,232,0.78);" data-i18n="discover.lead">
+              جرّب نموذج الدعوة التصوّرية لاستكشاف عينة «سُهاد» واستعراض تدرّج النغمات في الهدوء.
+            </p>
+            <div>
+              <button type="button" class="btn-brass" data-open-modal="scentModal" data-i18n="discover.cta">
+                اكتشف الرائحة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong data-i18n="brand.name">سُهاد</strong>
+          <span> — </span>
+          <span data-i18n="footer.desc">عرض رقمي مفاهيمي لدار عطور عربية معاصرة</span>
+        </div>
+        <div class="concept-seal-pill">
+          <img src="./assets/images/canva-suhad-seal.webp" alt="ختم دار سُهاد المفاهيمي" class="suhad-seal-thumb" width="34" height="34" />
+          <span class="bidi-ltr">CONCEPT PROJECT // LP-03</span>
+          <span data-i18n="footer.conceptNote">مشروع تصوّري غير تجاري</span>
+        </div>
+      </div>
+      <p class="footer-provenance" data-i18n="footer.provenance">
+        النوتات العطرية والدراسات الثلاث وقراءات التوازن المعروضة هي مفاهيم فنية متخيّلة ضمن مشروع العرض التصوّري، ولا تمثل علامة تجارية قائمة أو ادعاءات مخبرية حقيقية.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Private Sensory Discovery Modal (Closed by Default) -->
+  <div class="scent-modal" id="scentModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="scentModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="scentModalTitle" data-i18n="modal.title">اكتشف الرائحة — دعوة معاينة تصوّرية</h2>
+          <p class="section-lead" data-i18n="modal.subtitle">نموذج تجريبي تفاعلي لتوثيق تجربة اختيار النغمة العطرية.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="إغلاق النافذة" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="scentForm" class="form-grid" novalidate>
+        <div>
+          <label for="guestName" class="field-label" data-i18n="modal.nameLabel">الاسم</label>
+          <input id="guestName" name="guestName" type="text" class="field-input" required placeholder="مثال: سارة المنصور" data-placeholder-ar="مثال: سارة المنصور" data-placeholder-en="e.g. Layla Al-Mansour" />
+        </div>
+        <div>
+          <label for="guestEmail" class="field-label" data-i18n="modal.emailLabel">البريد الإلكتروني</label>
+          <input id="guestEmail" name="guestEmail" type="email" class="field-input bidi-ltr" required placeholder="name@example.com" />
+        </div>
+        <div>
+          <label for="studyChoice" class="field-label" data-i18n="modal.studyLabel">الدراسة التصوّرية المفضلة</label>
+          <select id="studyChoice" name="studyChoice" class="field-select">
+            <option value="suhad-01" data-i18n="modal.opt1">SUHAD 01 — أثر الضوء (التركيبة الرئيسية)</option>
+            <option value="suhad-02" data-i18n="modal.opt2">SUHAD 02 — ظِلّ الرقّ (دراسة نهارية)</option>
+            <option value="suhad-03" data-i18n="modal.opt3">SUHAD 03 — سكون الحجر (دراسة مسائية)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-brass" data-i18n="modal.submit">
+          تسجيل الاهتمام التجريبي
+        </button>
+      </form>
+
+      <div id="scentFeedback" class="form-feedback" hidden role="status"></div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

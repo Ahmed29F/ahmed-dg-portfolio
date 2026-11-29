@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِحور للأداء — ورشة هندسة وضبط السيارات | مشروع تجريبي</title>
+  <meta name="description" content="مِحور للأداء: ورشة هندسة وفحص ميكانيكي متقدم للسيارات الرياضية — مشروع تجريبي ضمن مكتبة الأعمال." />
+  <script>
+    (function () {
+      var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+      var params = new URLSearchParams(window.location.search);
+      var saved = '';
+      try { saved = localStorage.getItem('mihwar_auto_lang') || ''; } catch (e) {}
+      var lang = (params.get('lang') || saved || 'ar').toLowerCase().slice(0, 2);
+      if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = RTL[lang] ? 'rtl' : 'ltr';
+      root.setAttribute('data-lang', lang);
+      if (params.get('capture') === 'stitch') root.setAttribute('data-capture', 'stitch');
+      root.classList.add('js-ready');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <!-- Global Caliper Scroll Progress Hairline -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Concrete Daylight Technical Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#act-hero" class="brand-lockup" aria-label="مِحور للأداء">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="5" stroke="#D95D24" stroke-width="1.75" />
+          <line x1="18" y1="2" x2="18" y2="10" stroke="currentColor" stroke-width="1.5" />
+          <line x1="18" y1="26" x2="18" y2="34" stroke="currentColor" stroke-width="1.5" />
+          <line x1="2" y1="18" x2="10" y2="18" stroke="currentColor" stroke-width="1.5" />
+          <line x1="26" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">مِحور للأداء</span>
+          <span class="brand-tag" data-i18n="brand.tag">هندسة وضبط السيارات — مشروع تجريبي</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="التنقل الرئيسي">
+        <a href="#act-xray" class="nav-link" data-i18n="nav.xray">مختبر الأشعة CAD</a>
+        <a href="#act-bays" class="nav-link" data-i18n="nav.bays">مسارات الورشة والداينو</a>
+        <a href="#act-garage" class="nav-link" data-i18n="nav.garage">المعدات والمعايرة</a>
+        <a href="#act-booking" class="nav-link" data-i18n="nav.booking">حجز الفحص</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to English">
+          <span class="bidi-ltr" id="langToggleLabel">EN</span>
+        </button>
+        <button type="button" class="btn-primary header-cta" data-open-modal="bookingModal" data-i18n="nav.cta">
+          احجز مسار الفحص
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Closed by Default) -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة الجوال">
+      <div class="drawer-header">
+        <span class="brand-name" data-i18n="brand.name">مِحور للأداء</span>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="إغلاق القائمة" data-close-drawer>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="روابط الجوال">
+        <a href="#act-xray" class="drawer-link" data-i18n="nav.xray" data-close-drawer>مختبر الأشعة CAD</a>
+        <a href="#act-bays" class="drawer-link" data-i18n="nav.bays" data-close-drawer>مسارات الورشة والداينو</a>
+        <a href="#act-garage" class="drawer-link" data-i18n="nav.garage" data-close-drawer>المعدات والمعايرة</a>
+        <a href="#act-booking" class="drawer-link" data-i18n="nav.booking" data-close-drawer>حجز الفحص</a>
+      </nav>
+      <button type="button" class="btn-primary" data-open-modal="bookingModal" data-close-drawer data-i18n="nav.cta">
+        احجز مسار الفحص
+      </button>
+    </aside>
+  </div>
+
+  <main>
+    <!-- ACT 1: CONCRETE DAYLIGHT ENGINEERING HERO -->
+    <section id="act-hero" class="hero-section">
+      <div class="container">
+        <div class="telemetry-strip">
+          <span class="bidi-ltr">BAY 01 // RIYADH // CONCEPT</span>
+          <span class="bidi-ltr">SIMULATED SPEC // ±0.02 MM</span>
+          <span class="bidi-ltr" data-i18n="hero.telemetryRight">CONCEPT PROJECT // DEMO TELEMETRY</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-tag">
+              <span class="signal-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.kicker">هندسة تعليق وفرامل وأداء — بدون تخمين</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleMain">أرقام على الداينو،</span>
+              <span class="hero-title-accent" data-i18n="hero.titleAccent">مو كلام تسويقي.</span>
+            </h1>
+
+            <p class="hero-sub" data-i18n="hero.subtitle">
+              في مِحور للأداء ما نبدّل قطع على العمياني؛ نقيس انحراف الأقراص بالملّي، نضبط زوايا المحاور بالليزر، ونختبر العزم الفعلي على الداينو تحت حمل مضبوط.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" data-open-modal="bookingModal" data-i18n="hero.ctaPrimary">
+                احجز جلسة فحص ومعايرة
+              </button>
+              <a href="#act-xray" class="btn-secondary" data-i18n="hero.ctaSecondary">
+                جرّب فحص أشعة الكاليبر
+              </a>
+            </div>
+
+            <div class="caliper-ruler" aria-hidden="true">
+              <span class="bidi-ltr">000 MM</span>
+              <span class="ruler-line"></span>
+              <span class="bidi-ltr">DEMO 135 N·m</span>
+              <span class="ruler-line"></span>
+              <span class="bidi-ltr">CONCEPT 390 MM</span>
+            </div>
+          </div>
+
+          <div class="hero-stage-3d" id="heroStage3d">
+            <div class="hero-card-3d" id="heroCard3d">
+              <img
+                src="./assets/images/hero-bay-wheel.webp"
+                alt="جنط رياضي مطروق وقرص فرامل كربون سيراميك مع كاليبر برتقالي داخل ورشة خرسانية"
+                data-alt-ar="جنط رياضي مطروق وقرص فرامل كربون سيراميك مع كاليبر برتقالي داخل ورشة خرسانية"
+                data-alt-en="Forged gunmetal wheel with cross-drilled carbon-ceramic brake rotor and burnt-orange 6-piston caliper inside honed concrete workshop bay"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+              />
+              <div class="stage-corner-hud bidi-ltr">
+                <span>CONCEPT DEMO // 6-PISTON</span>
+                <span>SIMULATED SPEC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: DARK CAD X-RAY DIAGNOSTIC CHAMBER -->
+    <section id="act-xray" class="xray-section">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <div class="mono-kicker bidi-ltr">02 // CAD X-RAY DIAGNOSTIC CHAMBER</div>
+            <h2 class="section-title" data-i18n="xray.title">اكشف الهندسة الداخلية بالمقياس الميكانيكي</h2>
+          </div>
+          <p class="section-lead" data-i18n="xray.lead">
+            اسحب شريط المعايرة أو اختر نقطة الفحص لمطابقة الهاردوير الحقيقي مع مخطط التفاوتات الهندسية (CAD).
+          </p>
+        </div>
+
+        <div class="xray-layout">
+          <div class="xray-viewport-col">
+            <div class="xray-controls-bar">
+              <div class="xray-presets">
+                <button type="button" class="preset-btn" data-xray-preset="0" data-i18n="xray.preset0">0% واقعي</button>
+                <button type="button" class="preset-btn is-active" data-xray-preset="45" data-i18n="xray.preset50">45% تشخيص</button>
+                <button type="button" class="preset-btn" data-xray-preset="100" data-i18n="xray.preset100">100% مخطط CAD</button>
+              </div>
+              <div class="xray-slider-wrap">
+                <label for="xrayRange" class="sr-only" data-i18n="xray.sliderLabel">نسبة الكشف بالأشعة السينية</label>
+                <input id="xrayRange" type="range" min="0" max="100" value="45" class="xray-range" />
+                <span class="bidi-ltr xray-pct" id="xrayPct">45%</span>
+              </div>
+            </div>
+
+            <div class="xray-stage" id="xrayStage" dir="ltr" style="--xray-split: 45%;">
+              <!-- Underlayer: Precision Inline CAD Wireframe Registered to Brake Hardware -->
+              <div class="xray-cad-layer" aria-hidden="true">
+                <svg viewBox="0 0 800 600" class="cad-svg" direction="ltr" fill="none">
+                  <defs>
+                    <pattern id="cadGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(74, 143, 231, 0.14)" stroke-width="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="800" height="600" fill="url(#cadGrid)" />
+                  <!-- Datum Outer Ring & Center Crosshairs matching plate optical center -->
+                  <circle cx="400" cy="300" r="252" stroke="rgba(74,143,231,0.3)" stroke-dasharray="4 6" stroke-width="1.2" />
+                  <line x1="274" y1="36" x2="274" y2="564" stroke="rgba(74,143,231,0.35)" stroke-dasharray="6 6" />
+                  <line x1="48" y1="300" x2="752" y2="300" stroke="rgba(74,143,231,0.35)" stroke-dasharray="6 6" />
+                  <!-- 3/4 Perspective Carbon-Ceramic Rotor Wireframe (cx=305, cy=300) -->
+                  <ellipse cx="305" cy="300" rx="112" ry="198" stroke="#4A8FE7" stroke-width="2" />
+                  <ellipse cx="305" cy="300" rx="100" ry="178" stroke="rgba(74,143,231,0.55)" stroke-dasharray="4 7" stroke-width="1.4" />
+                  <!-- Two-Piece Aluminum Bell Hat & Bobbin Ring (cx=282, cy=300) -->
+                  <ellipse cx="282" cy="300" rx="62" ry="112" stroke="#4A8FE7" stroke-width="1.6" />
+                  <ellipse cx="272" cy="300" rx="46" ry="86" stroke="#E58E26" stroke-width="1.6" />
+                  <!-- Splined Hub Center Bore -->
+                  <ellipse cx="266" cy="300" rx="18" ry="30" stroke="#4A8FE7" stroke-width="1.8" />
+                  <!-- 5-Lug Pattern -->
+                  <circle cx="275" cy="260" r="6" stroke="#E58E26" stroke-width="1.8" />
+                  <circle cx="292" cy="285" r="6" stroke="#E58E26" stroke-width="1.8" />
+                  <circle cx="286" cy="328" r="6" stroke="#E58E26" stroke-width="1.8" />
+                  <circle cx="256" cy="332" r="6" stroke="#E58E26" stroke-width="1.8" />
+                  <circle cx="247" cy="290" r="6" stroke="#E58E26" stroke-width="1.8" />
+                  <!-- Forged 6-Piston Monobloc Caliper Envelope -->
+                  <path d="M 358 134 C 415 130, 456 172, 468 238 L 474 368 C 460 426, 422 456, 368 456 L 340 430 C 350 385, 342 205, 336 164 Z" stroke="#E58E26" stroke-width="2" fill="rgba(229, 142, 38, 0.07)" />
+                  <rect x="385" y="236" width="54" height="124" rx="8" stroke="#E58E26" stroke-dasharray="4 4" stroke-width="1.5" />
+                  <!-- Braided Hydraulic Lines & CNC 7075-T6 Billet Upright -->
+                  <path d="M 472 268 C 500 205, 535 162, 598 175" stroke="#4A8FE7" stroke-width="1.8" stroke-dasharray="5 3" />
+                  <path d="M 474 328 C 502 415, 578 442, 608 355 C 618 310, 608 240, 602 214" stroke="#E58E26" stroke-width="1.8" stroke-dasharray="5 3" />
+                  <path d="M 488 228 L 584 185 L 605 136 L 642 138 L 650 472 L 605 470 L 585 415 L 486 372" stroke="#4A8FE7" stroke-width="1.8" />
+                  <!-- Left-side CAD Callouts (Visible in Default 45% Split) -->
+                  <text x="28" y="42" fill="#4A8FE7" font-family="JetBrains Mono, monospace" font-size="12">DEMO CAD // 390 MM SPEC</text>
+                  <text x="28" y="62" fill="#E58E26" font-family="JetBrains Mono, monospace" font-size="12">SIMULATED RUNOUT &lt;= 0.02 MM</text>
+                  <text x="28" y="556" fill="#E58E26" font-family="JetBrains Mono, monospace" font-size="12">DEMO TORQUE: 135 N·m</text>
+                  <text x="28" y="576" fill="rgba(238,243,248,0.72)" font-family="JetBrains Mono, monospace" font-size="11">CONCEPT AXIS X:274 Y:300</text>
+                  <!-- Right-side CAD Callouts (Exposed on 70–100% Sweep) -->
+                  <text x="500" y="42" fill="#4A8FE7" font-family="JetBrains Mono, monospace" font-size="12">DEMO UPRIGHT // BILLET</text>
+                  <text x="480" y="556" fill="#E58E26" font-family="JetBrains Mono, monospace" font-size="12">SIMULATED: 6-PISTON / 142 BAR</text>
+                </svg>
+              </div>
+
+              <!-- Overlayer: Photorealistic Brake Hardware Clipped by --xray-split -->
+              <div class="xray-photo-layer">
+                <img
+                  src="./assets/images/xray-brake-plate.webp"
+                  alt="لقطة هندسية مباشرة لقرص فرامل كربون سيراميك وكاليبر بستة مكابس"
+                  data-alt-ar="لقطة هندسية مباشرة لقرص فرامل كربون سيراميك وكاليبر بستة مكابس"
+                  data-alt-en="Orthogonal studio shot of carbon-ceramic brake rotor, 6-piston caliper, and billet upright"
+                  width="1200"
+                  height="896"
+                />
+              </div>
+
+              <!-- Vertical Caliper Scanline -->
+              <div class="xray-scanline" aria-hidden="true"></div>
+
+              <!-- 4 Clickable CAD Hotspots -->
+              <div class="xray-hotspots" id="xrayHotspots">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="xray-dossier" aria-live="polite">
+            <div class="dossier-head">
+              <span class="bidi-ltr dossier-code" id="hotspotCode">PT-01</span>
+              <span class="bidi-ltr dossier-spec" id="hotspotSpec">DEMO 390 × 36 MM</span>
+            </div>
+            <h3 class="dossier-title" id="hotspotTitle">قرص كربون-سيراميك مثقّب</h3>
+            <div class="dossier-metric-box">
+              <span class="metric-label" id="hotspotMetricLabel">قراءة تصوّرية للسماحية والانحراف</span>
+              <strong class="metric-value bidi-ltr" id="hotspotMetricVal">0.02 mm / 920 °C (DEMO)</strong>
+            </div>
+            <p class="dossier-detail" id="hotspotDetail">
+              فحص الانحراف السطحي بالميكرومتر الرقمي قبل تثبيت الإطار لضمان كبح خالٍ من الاهتزاز على السرعات العالية.
+            </p>
+            <div class="hotspot-pills" id="hotspotPills" role="tablist" aria-label="نقاط الفحص الهندسي">
+              <!-- Populated in place by app.js -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: HORIZONTAL 4-BAY RAIL + LIVE DYNO CALIBRATION LAB -->
+    <section id="act-bays" class="bays-section">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <div class="mono-kicker bidi-ltr">03 // HORIZONTAL BAY RAIL &amp; DYNO TELEMETRY</div>
+            <h2 class="section-title" data-i18n="bays.title">مسارات الورشة ومنحنى الأداء تحت الحمل</h2>
+          </div>
+          <div class="bay-controls">
+            <button type="button" class="detent-btn" id="bayPrevBtn" aria-label="المسار السابق">
+              <span class="bidi-ltr" id="bayPrevArrow">→</span>
+            </button>
+            <span class="bidi-ltr bay-counter" id="bayCounter">BAY 01 / 04</span>
+            <button type="button" class="detent-btn" id="bayNextBtn" aria-label="المسار التالي">
+              <span class="bidi-ltr" id="bayNextArrow">←</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Bay Track -->
+        <div class="bay-viewport">
+          <div class="bay-track" id="bayTrack">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="bay-tabs-row" id="bayTabsRow" role="tablist" aria-label="مسارات الورشة">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Live Dyno Calibration Lab -->
+        <div class="dyno-panel">
+          <div class="dyno-header">
+            <div>
+              <div class="mono-kicker bidi-ltr">DYNO CALIBRATION CURVE // SIMULATED LOAD SWEEP</div>
+              <h3 class="dyno-title" data-i18n="dyno.title">اختبر أنماط المعايرة على الداينو (محاكاة تفاعلية)</h3>
+            </div>
+            <div class="dyno-modes" id="dynoModes" role="tablist" aria-label="أوضاع معايرة الداينو">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="dyno-grid">
+            <div class="dyno-chart-box">
+              <svg viewBox="0 0 480 230" class="dyno-svg" direction="ltr" fill="none" role="img" aria-label="منحنى العزم والقوة على الداينو">
+                <defs>
+                  <pattern id="dynoGrid" width="48" height="46" patternUnits="userSpaceOnUse">
+                    <path d="M 48 0 L 0 0 0 46" fill="none" stroke="rgba(238, 243, 248, 0.09)" stroke-width="1" />
+                  </pattern>
+                  <mask id="dynoSweepMask">
+                    <rect id="dynoMaskRect" x="0" y="0" width="480" height="230" fill="#FFFFFF" />
+                  </mask>
+                </defs>
+                <rect width="480" height="230" fill="url(#dynoGrid)" />
+                <line x1="20" y1="208" x2="465" y2="208" stroke="rgba(238,243,248,0.28)" />
+                <line x1="20" y1="16" x2="20" y2="208" stroke="rgba(238,243,248,0.28)" />
+                <path id="dynoTorquePath" d="M 20 185 C 90 175, 130 95, 220 82 C 310 74, 380 86, 460 112" fill="none" stroke="#E58E26" stroke-width="3" class="dyno-curve" />
+                <path id="dynoPowerPath" d="M 20 205 C 120 185, 220 120, 320 72 C 390 44, 430 48, 460 58" fill="none" stroke="#4A8FE7" stroke-width="2.5" stroke-dasharray="6 4" mask="url(#dynoSweepMask)" class="dyno-curve" />
+                <text x="28" y="34" fill="#E58E26" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11">TORQUE (N·m)</text>
+                <text x="148" y="34" fill="#4A8FE7" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11">POWER (HP)</text>
+                <text x="340" y="222" fill="rgba(238,243,248,0.65)" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10">2000 — 7800 RPM</text>
+              </svg>
+            </div>
+
+            <div class="dyno-metrics">
+              <div class="dyno-stat-grid">
+                <div class="dyno-stat">
+                  <span class="stat-label" data-i18n="dyno.torqueLabel">أقصى عزم</span>
+                  <strong class="stat-val bidi-ltr" id="dynoTorqueVal">640 N·m</strong>
+                </div>
+                <div class="dyno-stat">
+                  <span class="stat-label" data-i18n="dyno.powerLabel">القوة عند العجل</span>
+                  <strong class="stat-val bidi-ltr" id="dynoPowerVal">520 HP</strong>
+                </div>
+                <div class="dyno-stat">
+                  <span class="stat-label" data-i18n="dyno.camberLabel">زاوية الكامبر</span>
+                  <strong class="stat-val bidi-ltr" id="dynoCamberVal">-1.2°</strong>
+                </div>
+                <div class="dyno-stat">
+                  <span class="stat-label" data-i18n="dyno.biasLabel">توزيع الكبح</span>
+                  <strong class="stat-val bidi-ltr" id="dynoBiasVal">66 / 34</strong>
+                </div>
+              </div>
+              <p class="dyno-note" id="dynoModeNote">
+                توصيل عزم سلس على الدورات المنخفضة مع زوايا تعليق تحافظ على عمر الإطارات في الاستخدام اليومي.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: CONCRETE DAYLIGHT TOOLING & GARAGE ARCHITECTURE -->
+    <section id="act-garage" class="garage-section">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <div class="mono-kicker bidi-ltr">04 // WORKSHOP ARCHITECTURE &amp; CALIBRATED TOOLING</div>
+            <h2 class="section-title" data-i18n="garage.title">بيئة خرسانية نظيفة وأدوات معايرة بالملّي</h2>
+          </div>
+          <p class="section-lead" data-i18n="garage.lead">
+            انضباط مساحة العمل ينعكس مباشرة على جودة التجميع: أرضيات مستوية لقياس الارتفاع، ومفاتيح عزم رقمية معتمدة لكل مسمار.
+          </p>
+        </div>
+
+        <div class="garage-grid">
+          <div class="garage-main-frame">
+            <img
+              src="./assets/images/workshop-architectural.webp"
+              alt="ورشة أداء سيارات بعمارة خرسانية نظيفة وإضاءة خطية ومنصة رفع"
+              data-alt-ar="ورشة أداء سيارات بعمارة خرسانية نظيفة وإضاءة خطية ومنصة رفع"
+              data-alt-en="Minimalist honed-concrete automotive performance workshop bay with overhead linear lighting and scissor lift"
+              width="1376"
+              height="768"
+            />
+          </div>
+
+          <div class="garage-side-stack">
+            <div class="tooling-frame">
+              <img
+                src="./assets/images/bay-tools-precision.webp"
+                alt="أدوات قياس دقيقة ومفك عزم رقمي وصواميل تيتانيوم"
+                data-alt-ar="أدوات قياس دقيقة ومفك عزم رقمي وصواميل تيتانيوم"
+                data-alt-en="Precision overhead flat-lay of digital torque wrench, micrometer, and titanium wheel lugs"
+                width="1200"
+                height="896"
+              />
+            </div>
+
+            <div class="spec-ledger" aria-label="معايير العرض التصوّري للورشة">
+              <div class="ledger-row">
+                <span class="ledger-key" data-i18n="garage.spec1Key">دقة استواء أرضية الميزان (تصوّري)</span>
+                <span class="ledger-val bidi-ltr">±0.5 MM / 6M (DEMO)</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key" data-i18n="garage.spec2Key">مرجع معايرة العزم (عرض تصوّري)</span>
+                <span class="ledger-val bidi-ltr">CONCEPT DEMO (±1%)</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key" data-i18n="garage.spec3Key">توثيق التسليم</span>
+                <span class="ledger-val" data-i18n="garage.spec3Val">تقرير قراءات تجريبي قبل وبعد الفحص</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: BAY RESERVATION & COLOPHON -->
+    <section id="act-booking" class="booking-section">
+      <div class="container">
+        <div class="booking-panel">
+          <div>
+            <div class="mono-kicker bidi-ltr">05 // PRIVATE BAY RESERVATION</div>
+            <h2 class="section-title" data-i18n="booking.title">جاهز تدخل سيارتك مسار الفحص الهندسي؟</h2>
+            <p class="section-lead" data-i18n="booking.lead">
+              احجز موعداً فردياً لمسار التعليق، فحص الفرامل الكربونية، أو جلسة معايرة كاملة على الداينو.
+            </p>
+          </div>
+          <div class="booking-action-col">
+            <div class="booking-meta-row">
+              <div>
+                <span class="stat-label" data-i18n="booking.locLabel">الموقع المفاهيمي</span>
+                <strong data-i18n="booking.locVal">الرياض — حي القيروان / منطقة الأداء</strong>
+              </div>
+              <div>
+                <span class="stat-label" data-i18n="booking.hoursLabel">ساعات العمل</span>
+                <strong data-i18n="booking.hoursVal">السبت – الخميس | ١٢:٠٠ ظهراً – ٩:٠٠ مساءً</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" data-open-modal="bookingModal" data-i18n="booking.cta">
+              طلب حجز مسار الفحص
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="brand.name">مِحور للأداء</strong>
+        <span> — </span>
+        <span data-i18n="footer.desc">عرض مفاهيمي لورشة هندسة وأداء سيارات فاخرة</span>
+      </div>
+      <div class="concept-badge">
+        <img src="./assets/images/canva-mihwar-emblem.webp" alt="شعار مِحور للأداء" class="canva-crest-thumb" width="24" height="24" />
+        <span class="bidi-ltr">CONCEPT PROJECT // LP-02</span>
+        <span data-i18n="footer.conceptNote">مشروع عرض غير تجاري</span>
+      </div>
+    </div>
+    <div class="container">
+      <p class="footer-provenance" data-i18n="footer.provenance">
+        البيانات الفنية والقياسات المعروضة جزء من المشروع التصوّري وليست قياسات لعميل حقيقي.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bay Reservation Modal (Closed by Default) -->
+  <div class="booking-modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modalTitle" data-i18n="modal.title">حجز مسار فحص ومعايرة</h2>
+          <p class="section-lead" data-i18n="modal.subtitle">نموذج تجريبي تفاعلي لمعاينة تجربة حجز الورشة.</p>
+        </div>
+        <button type="button" class="drawer-close-btn" aria-label="إغلاق النافذة" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="form-grid" novalidate>
+        <div>
+          <label for="vehicleModel" class="field-label" data-i18n="modal.carLabel">طراز السيارة والسنة</label>
+          <input id="vehicleModel" name="vehicleModel" type="text" class="field-input" required placeholder="مثال: كوبيه رياضية V8 — 2025" data-placeholder-ar="مثال: كوبيه رياضية V8 — 2025" data-placeholder-en="e.g. Performance GT Coupe 2025" />
+        </div>
+        <div>
+          <label for="ownerPhone" class="field-label" data-i18n="modal.phoneLabel">رقم الجوال</label>
+          <input id="ownerPhone" name="ownerPhone" type="tel" class="field-input bidi-ltr" required placeholder="+966 5X XXX XXXX" />
+        </div>
+        <div>
+          <label for="bayService" class="field-label" data-i18n="modal.bayLabel">المسار المطلوب</label>
+          <select id="bayService" name="bayService" class="field-select">
+            <option value="bay-01" data-i18n="modal.opt1">BAY 01 — وزنية الشاصي والمحاور بالليزر</option>
+            <option value="bay-02" data-i18n="modal.opt2">BAY 02 — فحص منظومة الفرامل الكربونية</option>
+            <option value="bay-03" data-i18n="modal.opt3">BAY 03 — معايرة المساعدات والتعليق</option>
+            <option value="bay-04" data-i18n="modal.opt4">BAY 04 — جلسة قياس العزم على الداينو</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" data-i18n="modal.submit">
+          تسجيل الطلب التجريبي
+        </button>
+      </form>
+
+      <div id="formFeedback" class="form-feedback" hidden role="status"></div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

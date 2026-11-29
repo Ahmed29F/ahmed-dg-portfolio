@@ -1,0 +1,70 @@
+---
+import { getCopy } from '../lib/i18n';
+import type { MediaImage, MediaVideo } from '../lib/projects';
+import { withBase, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+  videos: MediaVideo[];
+  poster: MediaImage;
+  title: string;
+  alt: string;
+  videoMeta?: {
+    width?: number;
+    height?: number;
+    duration?: number;
+    fps?: string;
+  } | null;
+}
+
+const { locale, videos, poster, title, alt, videoMeta } = Astro.props;
+const copy = getCopy(locale);
+const isMulti = videos.length > 1;
+const dimsLabel = videoMeta?.width && videoMeta?.height ? `${videoMeta.width}×${videoMeta.height}` : '1080×1920';
+const durLabel = videoMeta?.duration ? `${videoMeta.duration}s` : '';
+---
+
+<div class="media-section">
+  <h2 class="media-section-title">{copy.detail.videoTitle}</h2>
+
+  <div class={`video-stage-grid ${isMulti ? 'video-stage-grid--multi' : ''}`}>
+    {videos.map((vid) => (
+      <div class="video-cinema-card">
+        <div class="video-frame-9-16" data-video-frame>
+          <img
+            src={withBase(poster.out_rel)}
+            alt={alt}
+            width={poster.width}
+            height={poster.height}
+            loading="eager"
+            decoding="async"
+          />
+          <button
+            type="button"
+            class="video-play-overlay"
+            data-video-trigger
+            data-video-src={withBase(vid.out_rel)}
+            data-video-poster={withBase(poster.out_rel)}
+            aria-label={`${copy.detail.playVideo} — ${title}`}
+          >
+            <span class="video-play-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 3L13 8L4 13V3Z" fill="currentColor" />
+              </svg>
+              <span>{copy.detail.playVideo}</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="hero-stage-foot">
+          <span style="font-size:0.88rem;font-weight:600;">
+            {locale === 'ar' ? vid.label_ar : vid.label_en}
+          </span>
+          <span class="bidi-ltr" style="font-size:0.78rem;color:var(--text-muted);">
+            {dimsLabel}{durLabel ? ` · ${durLabel}` : ''} · {vid.mb} MB
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

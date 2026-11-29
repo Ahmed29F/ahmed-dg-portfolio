@@ -1,0 +1,308 @@
+{
+  "brand": {
+    "ar": "وَقْد",
+    "en": "WAQD",
+    "classification": "CONCEPT PROJECT"
+  },
+  "roastStages": [
+    {
+      "id": "green",
+      "index": "01",
+      "theme": "green",
+      "image": "./assets/images/green-bean-macro.webp",
+      "alt": {
+        "ar": "حبوب قهوة خضراء غير محمّصة على حجر داكن بإضاءة صباحية",
+        "en": "Raw unroasted green coffee beans spaced cleanly across dark slate stone"
+      },
+      "chipLabel": {
+        "ar": "01 خضراء",
+        "en": "01 GREEN"
+      },
+      "phaseLabel": {
+        "ar": "بداية التحوّل · الحبة الخضراء (عرض تصوّري)",
+        "en": "STAGE 01 · GREEN BEAN ENTRY (CONCEPT)"
+      },
+      "title": {
+        "ar": "برودة البذرة قبل ما تلمس النار",
+        "en": "Cool Dense Seed Before Drum Heat"
+      },
+      "copy": {
+        "ar": "هنا الحبة محتفظة بكامل رطوبتها وكثافتها العشبية. ما فيه كراميل ولا دخان؛ مجرد بداية صافية تنتظر أول دفقة حرارة جافة.",
+        "en": "Dense moisture holds tight inside pale cellular walls—clean botanical grip waiting to absorb the first dry charge of drum warmth."
+      },
+      "tempDisplay": "165°C ~ DEMO",
+      "timeDisplay": "01:40",
+      "dotCoords": { "x": 68, "y": 190 },
+      "curvePath": "M 24 198 C 90 198, 160 192, 230 164 C 310 132, 390 105, 456 88",
+      "notes": {
+        "ar": ["قوام كثيف (تصوّري)", "نضارة عشبية (تصوّري)", "حرارة ابتدائية"],
+        "en": ["High Density (Concept)", "Clean Botanical", "Charge Heat"]
+      }
+    },
+    {
+      "id": "yellowing",
+      "index": "02",
+      "theme": "yellowing",
+      "image": "./assets/images/roasting-heat-texture.webp",
+      "alt": {
+        "ar": "حبوب قهوة تتقلّب داخل صينية التبريد المعدنية المصقولة مع وهج نحاسي دافئ",
+        "en": "Coffee beans turning in brushed steel cooling drum tray bathed in copper ember light"
+      },
+      "chipLabel": {
+        "ar": "02 الاصفرار",
+        "en": "02 YELLOWING"
+      },
+      "phaseLabel": {
+        "ar": "تبخّر الرطوبة · مرحلة الاصفرار (عرض تصوّري)",
+        "en": "STAGE 02 · DRYING & MAILLARD SHIFT (CONCEPT)"
+      },
+      "title": {
+        "ar": "لما يتغيّر اللون وتطلع ريحة الخبز الدافي",
+        "en": "Moisture Leaves and Toasted Warmth Begins"
+      },
+      "copy": {
+        "ar": "الحبة تفقد بخارها وتتحول من الأخضر الباهت للذهبي المطفّى. تبدأ السكريات تتفكك بهدوء وتستعد لأول طقّة في الحمصة.",
+        "en": "Green fades through dry hay toward warm ambered gold as steam escapes and early toasted aromatics replace grassy resistance."
+      },
+      "tempDisplay": "184°C ~ DEMO",
+      "timeDisplay": "05:15",
+      "dotCoords": { "x": 185, "y": 162 },
+      "curvePath": "M 24 198 C 95 194, 155 178, 225 142 C 305 102, 388 86, 456 68",
+      "notes": {
+        "ar": ["لوز محمّص (تصوّري)", "خبز دافئ", "تبخّر متزن"],
+        "en": ["Toasted Almond (Concept)", "Warm Crust", "Dry Shift"]
+      }
+    },
+    {
+      "id": "first-crack",
+      "index": "03",
+      "theme": "first-crack",
+      "image": "./assets/images/first-crack-beans.webp",
+      "alt": {
+        "ar": "حبوب قهوة محمصة عند الطقّة الأولى تظهر عليها الشقوق الدقيقة وإضاءة نحاسية على صخر بركاني",
+        "en": "Medium-light roasted specialty beans fissuring at first crack under warm copper drum rim light"
+      },
+      "chipLabel": {
+        "ar": "03 الطقّة الأولى",
+        "en": "03 FIRST CRACK"
+      },
+      "phaseLabel": {
+        "ar": "انفتاح الألياف · الطقّة الأولى (عرض تصوّري)",
+        "en": "STAGE 03 · EXOTHERMIC FIRST CRACK (CONCEPT)"
+      },
+      "title": {
+        "ar": "اللحظة اللي ينكسر فيها صمت الحمصة",
+        "en": "Steam Pressure Opens the Cellular Seams"
+      },
+      "copy": {
+        "ar": "يرتفع الضغط الداخلي وتنفتح الحبة بصوت مسموع، فتتضح إيحاءات قشر الحمضيات والكرز المجفف مع توازن حموضة ناعمة.",
+        "en": "Built-up vapor releases through crisp audible fractures, lifting conceptual citrus peel clarity and dried cherry sweetness."
+      },
+      "tempDisplay": "198°C ~ DEMO",
+      "timeDisplay": "08:30",
+      "dotCoords": { "x": 318, "y": 106 },
+      "curvePath": "M 24 198 C 100 188, 175 156, 265 118 C 340 86, 404 64, 456 48",
+      "notes": {
+        "ar": ["قشر حمضيات (تصوّري)", "كرز مجفف (تصوّري)", "حلاوة متزنة"],
+        "en": ["Citrus Peel (Concept)", "Dried Cherry (Concept)", "Crisp Balance"]
+      }
+    },
+    {
+      "id": "development",
+      "index": "04",
+      "theme": "development",
+      "image": "./assets/images/roasted-bean-macro.webp",
+      "alt": {
+        "ar": "حبوب قهوة محمصة بلون داكن غير لامع فوق صخر بركاني بإضاءة نحاسية",
+        "en": "Matte medium-dark roasted coffee beans resting on porous volcanic charcoal stone"
+      },
+      "chipLabel": {
+        "ar": "04 التطوير",
+        "en": "04 DEVELOPMENT"
+      },
+      "phaseLabel": {
+        "ar": "اكتمال القوام · التطوير النهائي (عرض تصوّري)",
+        "en": "STAGE 04 · DEVELOPMENT & DROP (CONCEPT)"
+      },
+      "title": {
+        "ar": "ثبات الكاكاو والكرمل قبل التبريد المباشر",
+        "en": "Cocoa Body Locked Right Before the Cooling Drop"
+      },
+      "copy": {
+        "ar": "نوقف الحرارة قبل ما يظهر أي احتراق أو زيت سطحي؛ تبقى الحبة مطفّية وناضجة بطعم الكاكاو الداكن ونعومة تدوم.",
+        "en": "Dropped onto cool steel before harsh char or surface oil emerges—leaving dry matte texture anchored in cocoa nib and caramel depth."
+      },
+      "tempDisplay": "209°C ~ DEMO",
+      "timeDisplay": "10:15",
+      "dotCoords": { "x": 438, "y": 46 },
+      "curvePath": "M 24 198 C 104 185, 195 148, 290 96 C 355 62, 412 48, 456 42",
+      "notes": {
+        "ar": ["كاكاو داكن (تصوّري)", "كرمل ناعم (تصوّري)", "سطح جاف متوازن"],
+        "en": ["Cocoa Depth (Concept)", "Clean Caramel (Concept)", "Matte Finish"]
+      }
+    }
+  ],
+  "brewModes": [
+    {
+      "id": "espresso",
+      "label": {
+        "ar": "إسبريسو",
+        "en": "ESPRESSO"
+      },
+      "image": "./assets/images/extraction-closeup.webp",
+      "alt": {
+        "ar": "استخلاص إسبريسو بكريمة ذهبية متداخلة من بورتافلتر مكشوف في كوب سيراميك داكن",
+        "en": "Tiger-striped honey espresso extracting from naked steel portafilter into matte charcoal ceramic cup"
+      },
+      "title": {
+        "ar": "ضغط مركّز يطلع الكريمة على أصولها",
+        "en": "Compressed Honey Flow & Dense Crema"
+      },
+      "copy": {
+        "ar": "استخلاص قصير وكثيف ينزل بخيط عسلي متماسك، يركّز الكاكاو والكرمل في رشفة ثقيلة وموزونة داخل الفخار الداكن.",
+        "en": "Cohesive honeyed viscosity falling cleanly out of brushed steel mesh to concentrate cocoa density and velvety texture."
+      },
+      "ratio": "1:2 DEMO",
+      "pressure": "9 BAR DEMO",
+      "duration": "28s DEMO",
+      "flowWidth": 3.4,
+      "bodyScore": 92,
+      "clarityScore": 64,
+      "sweetnessScore": 86,
+      "wavePath": "M 20 38 C 130 38, 175 120, 230 165 C 285 205, 360 198, 440 202"
+    },
+    {
+      "id": "v60",
+      "label": {
+        "ar": "ترشيح مخروطي",
+        "en": "POUR-OVER"
+      },
+      "image": "./assets/images/steam-cup-atmosphere.webp",
+      "alt": {
+        "ar": "كوب سيراميك داكن بقهوة سوداء صافية يتصاعد منه بخار صباحي ناعم فوق حجر فاتح",
+        "en": "Matte dark stoneware cup filled with clear filter black coffee steaming on pale honed limestone"
+      },
+      "title": {
+        "ar": "صفاء الفلتر الورقي وإشراقة الفاكهة",
+        "en": "Paper-Filtered Clarity & Lifted Citrus"
+      },
+      "copy": {
+        "ar": "صبّ متقطع بالجاذبية عبر فلتر غير مبيّض يفصل الشوائب ويعطي كوب صافي يبين فيه قشر الحمضيات والكرز بوضوح.",
+        "en": "Gravity-led percolation across unbleached paper separating oils cleanly to reveal translucent stone fruit and toasted almond."
+      },
+      "ratio": "1:16 DEMO",
+      "pressure": "GRAVITY",
+      "duration": "02:45 DEMO",
+      "flowWidth": 1.9,
+      "bodyScore": 52,
+      "clarityScore": 94,
+      "sweetnessScore": 82,
+      "wavePath": "M 20 55 C 120 75, 195 100, 270 132 C 345 162, 405 170, 440 175"
+    },
+    {
+      "id": "cold-steep",
+      "label": {
+        "ar": "تخمير بارد",
+        "en": "COLD STEEP"
+      },
+      "image": "./assets/images/cold-steep-carafe.webp",
+      "alt": {
+        "ar": "إبريق زجاجي بارد بقهوة مخمرة على البارد بجانب كوب فخاري داكن على حجر جيري",
+        "en": "Chilled amber cold-steep brew inside unbranded glass carafe beside matte charcoal ceramic tasting cup"
+      },
+      "title": {
+        "ar": "نقع بارد بطيء بدون مرارة",
+        "en": "Unhurried Ambient Immersion Without Sharpness"
+      },
+      "copy": {
+        "ar": "استخلاص طويل بدرجة الغرفة يسحب الحلاوة والكرمل بهدوء ويترك المرارة برا الكوب، ناعم ومستقر في التقديم.",
+        "en": "Extended cool extraction drawing mellow cocoa sweetness with minimal sharp acidity for steady, clean pouring."
+      },
+      "ratio": "1:10 DEMO",
+      "pressure": "IMMERSION",
+      "duration": "14h DEMO",
+      "flowWidth": 2.6,
+      "bodyScore": 76,
+      "clarityScore": 78,
+      "sweetnessScore": 90,
+      "wavePath": "M 20 118 C 110 120, 210 130, 310 144 C 380 154, 415 156, 440 158"
+    }
+  ],
+  "releases": [
+    {
+      "id": "waqd-espresso",
+      "code": "WAQD 01",
+      "title": {
+        "ar": "وَقْد ٠١ — حمصة الإسبريسو",
+        "en": "WAQD 01 — Espresso Roast"
+      },
+      "tag": {
+        "ar": "إصدار تصوّري · قوام ممتلئ",
+        "en": "CONCEPT RELEASE · BALANCED CREMA"
+      },
+      "image": "./assets/images/roasted-bean-macro.webp",
+      "alt": {
+        "ar": "حبوب وَقد الأولى بحمصة متوسطة داكنة مطفّية فوق حجر أسود",
+        "en": "WAQD 01 matte medium-dark roasted coffee beans on dark basalt stone"
+      },
+      "summary": {
+        "ar": "حمص تصوّري موجّه للضغط العالي؛ كاكاو داكن، كرمل، ونهاية لوزية دافئة متماسكة في الكوب المفرد أو مع الحليب.",
+        "en": "Conceptual profile developed specifically for high-pressure extraction—cocoa body, caramel roundness, and a clean toasted almond tail."
+      },
+      "notes": {
+        "ar": ["كاكاو (تصوّري)", "كرمل", "لوز محمّص"],
+        "en": ["Cocoa (Concept)", "Caramel", "Toasted Almond"]
+      }
+    },
+    {
+      "id": "waqd-filter",
+      "code": "WAQD 02",
+      "title": {
+        "ar": "وَقْد ٠٢ — حمصة الترشيح",
+        "en": "WAQD 02 — Filter Roast"
+      },
+      "tag": {
+        "ar": "إصدار تصوّري · صفاء فاتح",
+        "en": "CONCEPT RELEASE · PAPER FILTER"
+      },
+      "image": "./assets/images/ceramic-cup-detail.webp",
+      "alt": {
+        "ar": "فنجان فخاري داكن بجوار ورق ترشيح أبيض طبيعي",
+        "en": "Matte dark ceramic cup paired with unbleached paper filter fold on warm stone"
+      },
+      "summary": {
+        "ar": "تطوير أخف بعد الطقّة الأولى لإبراز نقاوة قشر الحمضيات وحلاوة الكرز المجفف عبر الصبّ اليدوي.",
+        "en": "Stopped swiftly after first crack to keep paper-filtered clarity focused on citrus peel brightness and dried cherry sweetness."
+      },
+      "notes": {
+        "ar": ["قشر حمضيات (تصوّري)", "كرز مجفف", "حلاوة شاي"],
+        "en": ["Citrus Peel (Concept)", "Dried Cherry", "Crisp Tea Body"]
+      }
+    },
+    {
+      "id": "waqd-seasonal",
+      "code": "WAQD 03",
+      "title": {
+        "ar": "وَقْد ٠٣ — مفهوم موسمي هادئ",
+        "en": "WAQD 03 — Seasonal Concept"
+      },
+      "tag": {
+        "ar": "دراسة تصوّرية · تحميص تجريبي",
+        "en": "CONCEPT STUDY · DUAL PROFILE"
+      },
+      "image": "./assets/images/roasting-heat-texture.webp",
+      "alt": {
+        "ar": "حبوب قهوة موسمية تصورية في صينية التبريد المعدنية المصقولة",
+        "en": "Seasonal concept roasted coffee beans cooling on brushed perforated steel"
+      },
+      "summary": {
+        "ar": "توازن تجريبي يجمع نظافة الترشيح مع عمق القوام في القهوة السوداء أو التخمير البارد بدون تكلف.",
+        "en": "Experimental middle-point curve engineered in this concept study to cross gracefully from morning filter to quiet cold steep."
+      },
+      "notes": {
+        "ar": ["توازن مزدوج (تصوّري)", "فواكه داكنة", "قوام متوسط"],
+        "en": ["Dual Balance (Concept)", "Dark Orchard", "Silky Medium"]
+      }
+    }
+  ]
+}

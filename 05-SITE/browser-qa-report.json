@@ -1,0 +1,561 @@
+{
+  "viewports": [
+    {
+      "viewport": "320x568",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "320x568",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "360x800",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "360x800",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "375x812",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "375x812",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "390x844",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "390x844",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "412x915",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 412,
+      "clientWidth": 412,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "412x915",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 412,
+      "clientWidth": 412,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "430x932",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "430x932",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "768x1024",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "768x1024",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "1024x768",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "1024x768",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "1440x900",
+      "locale": "ar",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "viewport": "1440x900",
+      "locale": "en",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "headerHeight": 64,
+      "drawerClosedByDefault": true,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    }
+  ],
+  "interactions": {
+    "tomePagesVisible": 5,
+    "mobileDrawer": {
+      "opened": true,
+      "closedOnEscape": true
+    },
+    "langSwitch": {
+      "url": "http://127.0.0.1:60850/en/",
+      "ok": true
+    },
+    "mobileParity": {
+      "brandLiveVisible": true,
+      "railHiddenOnMobile": true,
+      "zCardsCount": 8,
+      "zOverlap": false,
+      "corridorLiveCount": 3,
+      "webglCanvasCount": 2,
+      "waHref": "https://wa.me/966507432678",
+      "mailHref": "mailto:ahmed.fathi.smaili2009@gmail.com"
+    },
+    "mobileWorkLive": {
+      "count": 6,
+      "overflow": false
+    },
+    "onDemandVideo": {
+      "beforeClick": 0,
+      "afterClick": 1
+    },
+    "lightbox": {
+      "lightboxOpened": true,
+      "lightboxClosedOnEsc": true
+    },
+    "commercialPurity": {
+      "spotlightCardsCount": 4,
+      "heroArtboardCardsCount": 4,
+      "leakedTerms": []
+    },
+    "cinemaAndDoF": {
+      "heroMonumentVisible": true,
+      "zCounter": "02 / 08",
+      "zThirdActive": true,
+      "flipCounter": "05 / 05",
+      "webglCanvasCount": 2
+    },
+    "workFilters": {
+      "allCount": 27,
+      "webCount": 6,
+      "storesCount": 3,
+      "pvCount": 5,
+      "adCount": 8,
+      "motionCount": 5
+    },
+    "reducedMotion": {
+      "hiddenSections": 0
+    },
+    "liveInspector": {
+      "desktop": {
+        "launchVisible": true,
+        "desktopIframeScale": "none",
+        "tabletVpActive": true,
+        "mobileVpActive": true,
+        "demoLangAfterToggle": "en",
+        "overflow": false
+      },
+      "mobile390": {
+        "launchVisible": true,
+        "desktopIframeScale": "matrix(0.2602, 0, 0, 0.2602, 0, 0)",
+        "tabletVpActive": true,
+        "mobileVpActive": true,
+        "demoLangAfterToggle": "en",
+        "overflow": false
+      },
+      "mobile375": {
+        "launchVisible": true,
+        "desktopIframeScale": "matrix(0.2492, 0, 0, 0.2492, 0, 0)",
+        "tabletVpActive": true,
+        "mobileVpActive": true,
+        "demoLangAfterToggle": "en",
+        "overflow": false
+      }
+    }
+  },
+  "errors": [],
+  "screenshots": [
+    "qa-screenshots/ar-mobile-home.png",
+    "qa-screenshots/ar-mobile-selected.png",
+    "qa-screenshots/ar-mobile-categories.png",
+    "qa-screenshots/ar-mobile-services.png",
+    "qa-screenshots/ar-mobile-contact.png",
+    "qa-screenshots/ar-mobile-menu.png",
+    "qa-screenshots/en-mobile-home.png",
+    "qa-screenshots/ar-mobile-work-live.png",
+    "qa-screenshots/ar-mobile-ad-detail.png",
+    "qa-screenshots/en-mobile-pv-detail.png",
+    "qa-screenshots/ar-desktop-home.png",
+    "qa-screenshots/en-desktop-home.png",
+    "qa-screenshots/en-desktop-corridor.png",
+    "qa-screenshots/en-desktop-categories.png",
+    "qa-screenshots/en-desktop-services.png",
+    "qa-screenshots/en-desktop-work.png",
+    "qa-screenshots/ar-mobile-lp-live.png",
+    "qa-screenshots/en-desktop-lp-live.png",
+    "qa-screenshots/ar-desktop-lp-inspector.png",
+    "qa-screenshots/ar-mobile-lp-inspector.png"
+  ],
+  "liveDemos": [
+    {
+      "slug": "saudi-luxury-tailor",
+      "viewport": "375x812",
+      "overflow": false,
+      "scrollWidth": 375,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "saudi-luxury-tailor",
+      "viewport": "390x844",
+      "overflow": false,
+      "scrollWidth": 390,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "saudi-luxury-tailor",
+      "viewport": "1440x900",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "premium-automotive-workshop",
+      "viewport": "375x812",
+      "overflow": false,
+      "scrollWidth": 375,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "premium-automotive-workshop",
+      "viewport": "390x844",
+      "overflow": false,
+      "scrollWidth": 390,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "premium-automotive-workshop",
+      "viewport": "1440x900",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "luxury-arabic-fragrance-house",
+      "viewport": "375x812",
+      "overflow": false,
+      "scrollWidth": 375,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "luxury-arabic-fragrance-house",
+      "viewport": "390x844",
+      "overflow": false,
+      "scrollWidth": 390,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "luxury-arabic-fragrance-house",
+      "viewport": "1440x900",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "specialty-coffee-brand",
+      "viewport": "375x812",
+      "overflow": false,
+      "scrollWidth": 375,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "specialty-coffee-brand",
+      "viewport": "390x844",
+      "overflow": false,
+      "scrollWidth": 390,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "specialty-coffee-brand",
+      "viewport": "1440x900",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "interior-furniture-studio",
+      "viewport": "375x812",
+      "overflow": false,
+      "scrollWidth": 375,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "interior-furniture-studio",
+      "viewport": "390x844",
+      "overflow": false,
+      "scrollWidth": 390,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "interior-furniture-studio",
+      "viewport": "1440x900",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "premium-technology-product",
+      "viewport": "375x812",
+      "overflow": false,
+      "scrollWidth": 375,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "premium-technology-product",
+      "viewport": "390x844",
+      "overflow": false,
+      "scrollWidth": 390,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    },
+    {
+      "slug": "premium-technology-product",
+      "viewport": "1440x900",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "brokenImgs": 0,
+      "consoleErrors": 0,
+      "canvasCount": 1,
+      "backPill": 1,
+      "mobileNav": 1,
+      "depthSections": 4,
+      "studioDock": 1
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Skill Trace — MIHWAR PERFORMANCE (`مِحور للأداء`) | Landing Page 02
+
+| Skill | Applied Capabilities | Verifiable Evidence in Project |
+| :--- | :--- | :--- |
+| **`e-c-d`** | 7-Part Directing Brain (`DESIGN.md`); Concrete Daylight + CAD X-Ray Blueprint polarity shift (`cinematic-scroll-storytelling.md` Section 7); CSS 3D `perspective(1200px)` (`3d-design-and-webgl-recipes.md`); zero-FOUC `<head>` script & logical CSS (`token-and-ltr-rtl-matrix.md`); `verify_ecd_build.py` audit & `.zip` | `DESIGN.md`, `index.html`, `assets/css/style.css`, `assets/js/app.js`, `exports/premium-automotive-workshop.zip` |
+| **`ui-ux-frontend-pro`** | Strict logical properties (`margin-inline`, `padding-inline`, `inset-inline`), keyboard-accessible range caliper, tabs, hotspots, and modal ARIA parity across `AR <-> EN` | `assets/css/style.css`, `assets/js/app.js`, `PORTFOLIO_QA_REPORT.md` |
+| **`visual-design-director`** | 5-pillar art direction across 5 crisp motorsport photography plates (forged wheel/caliper, orthogonal brake rotor profile, CNC coilover macro, overhead torque wrench flat-lay, concrete architectural bay) | `assets/images/*.webp`, `design-systems/automotive-design-system-board.html` |
+| **`human-creative-synthesizer`** | Evaluated 3 distinct territories and synthesized Hybrid Concept A+ (Concrete Bay + Photoreal-to-CAD X-Ray Caliper + Live Dyno Curve Lab), rejecting dark serif templates | `CREATIVE_CONCEPT.md` (5/5 Differentiation Test), `index.html` (`#act-xray`, `#act-bays`) |
+| **`conversion-copywriting-viral`** | Concrete engineering proof points (`390mm Carbon-Ceramic`, `±0.02mm laser alignment`, `135 N·m calibrated torque`) driving Bay Reservation CTA | `index.html`, `data/catalog.json`, `assets/js/app.js` |
+| **`humanizer-ar-sau`** | Natural, confident Saudi technical-commercial Arabic (`"أرقام على الداينو، مو كلام"`, `"قراءة العزم والانضغاط"`, `"احجز مسار الفحص"`) paired with native US motorsport English | `index.html`, `data/catalog.json`, `case-studies/premium-automotive-workshop.md` |
+| **`peak-output-refiner` & `fact-check-anti-hallucination`** | Concise technical copy, explicit `CONCEPT PROJECT` badge, zero fabricated client metrics or fake awards, honest Canva quota status logging | `CREATIVE_CONCEPT.md`, `assets/manifest.json`, `metadata/projects.json` |
+| **`zero-bug-autonomous-verifier`** | `verify_ecd_build.py` (`0` errors) + live Chromium Motion QA (`X-Ray`, `Dyno`, `Horizontal Bay`, `AR<->EN`, `375px–1440px`) + Adversarial Review | `PORTFOLIO_QA_REPORT.md`, `metadata/screenshot-manifest.json` |

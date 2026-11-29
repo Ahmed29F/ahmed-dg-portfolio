@@ -1,0 +1,137 @@
+{
+  "brand": {
+    "ar": "مَتْن",
+    "en": "MATN",
+    "classification": "CONCEPT PROJECT"
+  },
+  "materials": [
+    {
+      "id": "stone",
+      "polarity": "chalk",
+      "index": "01",
+      "code": "MAT 01 // HONED LIMESTONE",
+      "label": { "ar": "حجر جيري مصقول", "en": "HONED LIMESTONE" },
+      "image": "./assets/images/material-stone-macro.webp",
+      "alt": {
+        "ar": "ماكرو تلاقي الحجر الجيري المسامي الفاتح مع البلوط المدخّن وفاصل الظل المعدني",
+        "en": "Porous honed limestone architectural seam meeting dark smoked-oak cabinetry with brushed steel reveal"
+      },
+      "title": {
+        "ar": "كتلة حجرية هادئة تحتفظ بمسامها الطبيعية",
+        "en": "Quiet Porous Limestone Left Unvarnished"
+      },
+      "copy": {
+        "ar": "نترك سطح الحجر الجيري مطفياً بملمسه الترابي الطبيعي ليلتقط ضوء النهار القادم من الفتحات العالية بدون لمعان مزعج.",
+        "en": "Honed flat with open mineral pores intact so grazing afternoon daylight softens along walls and plinths without specular glare."
+      },
+      "joineryNote": {
+        "ar": "فاصل ظل بعرض موزون يفصل الكتلة الحجرية عن الخشب الداكن بوضوح معماري.",
+        "en": "Architectural shadow-gap seam separating solid stone faces cleanly from dark timber planes."
+      }
+    },
+    {
+      "id": "wood",
+      "polarity": "walnut",
+      "index": "02",
+      "code": "MAT 02 // SMOKED EUROPEAN OAK",
+      "label": { "ar": "بلوط أوروبي مدخّن", "en": "SMOKED OAK" },
+      "image": "./assets/images/material-wood-macro.webp",
+      "alt": {
+        "ar": "ماكرو تفاصيل البلوط الأوروبي المدخّن المصقول بالسلك المعدني ومفصل النجارة المعماري",
+        "en": "Wire-brushed smoked European oak knife-edge joinery detail with dark steel shadow gap"
+      },
+      "title": {
+        "ar": "تعشيق خشبي داكن بحواف حادة وملمس مفتوح",
+        "en": "Deep Smoked Timber with Open Brushed Grain"
+      },
+      "copy": {
+        "ar": "ألواح بلوط مدخّن بعمق لوني يمنح الغرفة ثباتاً بصرياً، مع تفريز دقيق يلتقي فيها الخشب بالستيل المصقول في خط واحد.",
+        "en": "Wire-brushed dark European oak planks anchored with recessed dark steel tension reveals along crisp knife-edge miters."
+      },
+      "joineryNote": {
+        "ar": "دراسة تصوّرية لتعشيق الحواف الخشبية بدون مسامير ظاهرة أو طلاء لامع.",
+        "en": "Conceptual timber joinery plate highlighting dry-matte oil finish and flush vertical alignment."
+      }
+    },
+    {
+      "id": "linen",
+      "polarity": "softgray",
+      "index": "03",
+      "code": "MAT 03 // RAW BELGIAN LINEN",
+      "label": { "ar": "كتّان خام غير مبيّض", "en": "RAW LINEN" },
+      "image": "./assets/images/textile-linen-detail.webp",
+      "alt": {
+        "ar": "ماكرو نسيج الكتّان البلجيكي الخام غير المبيّض مع الدرزة المستقيمة على حافة البلوط المدخّن",
+        "en": "Raw unbleached Belgian linen upholstery weave and tailored French seam meeting dark smoked oak"
+      },
+      "title": {
+        "ar": "نسج ثقيل يخفّف حدّة الحجر والخشب",
+        "en": "Heavy Unbleached Flax Softening Rigid Volumes"
+      },
+      "copy": {
+        "ar": "كتّان بلجيكي ثقيل بدرجة شوفان رمادية دافئة يوازن صرامة الحجر الجيري وعمق البلوط الداكن بدرزات مستقيمة هادئة.",
+        "en": "Heavy-gauge unbleached Belgian linen introducing organic fiber irregularity and calm textile warmth against monolithic timber frames."
+      },
+      "joineryNote": {
+        "ar": "درزة فرنسية مستقيمة تشد النسيج فوق الحافة الخشبية المدخّنة بدون طيّات فوضوية.",
+        "en": "Straight tailored French piping holding woven tension cleanly along the smoked oak border."
+      }
+    }
+  ],
+  "objectViews": [
+    {
+      "id": "form",
+      "index": "VIEW 01 // PROPORTION",
+      "label": { "ar": "01 الشكل الكلي", "en": "01 FORM" },
+      "image": "./assets/images/signature-furniture-piece.webp",
+      "alt": {
+        "ar": "مقعد وطاولة مَتْن المنحوتة من البلوط المدخّن على كتلتين من الحجر الجيري داخل قاعة هادئة",
+        "en": "Sculptural MATN monolithic smoked-oak bench resting across two honed limestone block plinths"
+      },
+      "title": {
+        "ar": "مقعد وطاولة منخفضة بامتداد أفقي هادئ",
+        "en": "Low Monolithic Plinth Bench in Two Balanced Volumes"
+      },
+      "copy": {
+        "ar": "قطعة نحتية منخفضة ترتكز على قاعدة حجر جيري مصقولة وتحمل لوحاً سميكاً من البلوط المدخّن بخطوط نظيفة بعيدة عن الزخرفة.",
+        "en": "Low architectural seating-and-display slab resting directly on honed stone blocks so structural gravity carries the entire composition."
+      }
+    },
+    {
+      "id": "joinery",
+      "index": "VIEW 02 // SHADOW-GAP JOINT",
+      "label": { "ar": "02 تفاصيل التعشيق", "en": "02 JOINERY" },
+      "image": "./assets/images/furniture-object-closeup.webp",
+      "alt": {
+        "ar": "لقطة مقربة لتلاقي لوح البلوط المدخّن السميك مع قاعدة الحجر الجيري عبر فاصل الظل المعدني",
+        "en": "Close-up of thick smoked-oak slab resting over honed limestone support via slim dark-steel shadow gap"
+      },
+      "title": {
+        "ar": "تلاقي الكتلتين عبر فجوة ظل معدنية دقيقة",
+        "en": "Recessed Steel Tolerance Reveal Beneath the Oak Deck"
+      },
+      "copy": {
+        "ar": "نظرة مقربة توضّح كيف يفصل شريط الفولاذ المصقول بين ثقل الحجر المسامي وليونة تعشيق البلوط المدخّن دون بروز بصري.",
+        "en": "Architectural inset joint separating carved stone support from cantilevered smoked-oak decking through a clean tactile shadow channel."
+      }
+    },
+    {
+      "id": "board",
+      "index": "VIEW 03 // MATERIAL TRIAD",
+      "label": { "ar": "03 لوحة الخامات", "en": "03 TRIAD" },
+      "image": "./assets/images/material-library-composition.webp",
+      "alt": {
+        "ar": "تكوين علوي لعيّنات الخامات الثلاثة: بلاطة الحجر الجيري، قطعة البلوط المدخّن، وقماش الكتّان الخام",
+        "en": "Overhead architectural flat-lay of travertine stone tile, smoked-oak plank, and folded raw Belgian linen"
+      },
+      "title": {
+        "ar": "ثلاثية الملمس الكاملة للغرفة الواحدة",
+        "en": "Honest Surface Pairings Across One Architectural Room"
+      },
+      "copy": {
+        "ar": "عينة المكتب المعماري التي تجمع شريحة الحجر الجيري، كتلة البلوط المدخّن، وقطعة الكتّان غير المبيّض في قراءة واحدة.",
+        "en": "Studio specification composition uniting porous stone, dark oak grain, and unbleached linen prior to custom fabrication."
+      }
+    }
+  ]
+}

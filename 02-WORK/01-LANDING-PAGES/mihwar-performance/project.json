@@ -1,0 +1,95 @@
+{
+  "id": "lp-02",
+  "slug": "premium-automotive-workshop",
+  "projectType": "landing-page",
+  "category": "WEB",
+  "industry": "Automotive Performance Workshop",
+  "realOrConcept": "CONCEPT PROJECT",
+  "year": 2026,
+  "featured": false,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "completed",
+  "order": 2,
+  "tools": [
+    "Canva MCP",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Studio AI Photography",
+    "Pillow WebP"
+  ],
+  "platform": "Static Bilingual Web Experience",
+  "sourceUrl": "./projects/landing-pages/premium-automotive-workshop/index.html",
+  "cover": "./optimized-assets/landing-pages/premium-automotive-workshop/hero-desktop.webp",
+  "desktopAssets": [
+    "./optimized-assets/landing-pages/premium-automotive-workshop/hero-desktop.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/fullpage-desktop.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/detail-01.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/detail-02.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/detail-03.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/detail-04.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/landing-pages/premium-automotive-workshop/hero-mobile.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/mobile-xray.webp"
+  ],
+  "galleryAssets": [
+    "./optimized-assets/landing-pages/premium-automotive-workshop/hero-bay-wheel.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/xray-brake-plate.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/bay-suspension-detail.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/bay-tools-precision.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/workshop-architectural.webp",
+    "./optimized-assets/landing-pages/premium-automotive-workshop/canva-mihwar-emblem.webp"
+  ],
+  "videoAssets": [],
+  "designSystemAssets": [
+    "./design-systems/automotive-design-system.webp",
+    "./design-systems/automotive-design-system-board.html"
+  ],
+  "qaScore": {
+    "artDirection": 9.5,
+    "originality": 9.5,
+    "typography": 9.5,
+    "layout": 9.5,
+    "composition": 9.5,
+    "imageQuality": 9.5,
+    "mobileQuality": 9.5,
+    "storytelling": 9.5,
+    "portfolioValue": 10.0,
+    "commercialAppeal": 9.5
+  },
+  "title": {
+    "ar": "مِحور للأداء — ورشة هندسة وضبط السيارات",
+    "en": "MIHWAR PERFORMANCE — Motorsport Engineering & Dyno Lab"
+  },
+  "summary": {
+    "ar": "تجربة هندسية ثنائية اللغة لورشة أداء سيارات فاخرة تفتح بضوء الخرسانة النهاري وتغوص في مختبر أشعة CAD ومسارات الورشة الأفقية ومنحنيات الداينو.",
+    "en": "Bilingual motorsport engineering flagship pairing a sunlit honed-concrete bay hero with an interactive Photoreal-to-CAD X-Ray brake caliper, horizontal 4-bay rail, and live SVG dyno telemetry."
+  },
+  "creativeDirection": {
+    "ar": "ثنائية الخرسانة النهارية الفاتحة (#ECEEF0) والبرتقالي الميكانيكي (#D95D24) مع غرفة الأشعة المظلمة (#0C1016) وخطوط هندسية خالية من السيريف.",
+    "en": "Honed Concrete Daylight (#ECEEF0 + #D95D24) dropping into Dark CAD Blueprint Chamber (#0C1016 + #4A8FE7) with 100% geometric typography."
+  },
+  "scope": {
+    "ar": "مشروع تجريبي متكامل: استكشاف ٣ توجهات إبداعية، التصوير الهندسي، نظام التصميم، التطوير المتجاوب التفاعلي، ودراسة الحالة.",
+    "en": "End-to-end concept build: 3-concept evaluation, studio hardware photography, CAD/Dyno interactions, bilingual engineering, and Level 3 case study."
+  },
+  "challenge": {
+    "ar": "تقديم ورشة سيارات رياضية بتجربة هندسية مقنعة تختلف جذرياً عن قوالب المعارض والواجهات الداكنة المتكررة.",
+    "en": "Designing a credible precision automotive engineering experience structurally distinct from both dealership templates and Dar Al-Qiyas."
+  },
+  "solution": {
+    "ar": "بناء فحص الكاليبر بالأشعة السينية CAD مع نقاط قياس التفاوتات، مسار الورش الأفقي، ومحول أوضاع الداينو التفاعلي.",
+    "en": "Built an interactive Photoreal-to-CAD X-Ray caliper split with 4 tolerance pins, a horizontal 4-bay detent rail, and live dyno profile switching."
+  },
+  "alt": {
+    "ar": "واجهة سطح المكتب لمشروع مِحور للأداء الهندسي للسيارات",
+    "en": "Desktop hero presentation for MIHWAR PERFORMANCE automotive engineering concept"
+  },
+  "notes": "CONCEPT PROJECT — Landing Page 02 V2 Standard (5/5 Differentiation Test PASS).",
+  "canonicalPath": "02-WORK/01-LANDING-PAGES/mihwar-performance",
+  "sourceType": "concept-project",
+  "siteCategory": "web",
+  "hero": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png",
+  "thumbnail": "02-WORK/01-LANDING-PAGES/mihwar-performance/media/hero-desktop.png"
+}

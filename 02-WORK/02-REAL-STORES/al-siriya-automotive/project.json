@@ -1,0 +1,67 @@
+{
+  "id": "st-04",
+  "slug": "al-siriya-automotive",
+  "projectType": "ecommerce-store",
+  "category": "STORES",
+  "industry": "Automotive Lighting & Accessories",
+  "realOrConcept": "REAL PROJECT",
+  "year": 2026,
+  "featured": false,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "portfolio-ready",
+  "order": 16,
+  "tools": [
+    "Salla Raed Theme",
+    "Canva",
+    "Live Browser Capture",
+    "Pillow WebP"
+  ],
+  "platform": "Salla (Basic Plan / Raed Theme, Freelance FL-496765071)",
+  "sourceUrl": "https://salla.sa/f55cec89-b569-47fc-8fb9-8e6ef8cf34f3",
+  "cover": "./optimized-assets/ecommerce-stores/al-siriya-automotive/desktop-hero-trust.webp",
+  "desktopAssets": [
+    "./optimized-assets/ecommerce-stores/al-siriya-automotive/desktop-hero.webp",
+    "./optimized-assets/ecommerce-stores/al-siriya-automotive/desktop-hero-trust.webp",
+    "./optimized-assets/ecommerce-stores/al-siriya-automotive/presentation-board.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/ecommerce-stores/al-siriya-automotive/mobile-hero.webp"
+  ],
+  "galleryAssets": [],
+  "videoAssets": [],
+  "designSystemAssets": [],
+  "title": {
+    "ar": "متجر السرية للسيارات",
+    "en": "Al-Siriya Automotive Store"
+  },
+  "summary": {
+    "ar": "متجر سعودي حقيقي لإكسسوارات وإضاءات السيارات مبني على سلة بثيم رائد وهوية ورقية فاتحة.",
+    "en": "Real Saudi automotive lighting and accessories store built on Salla Raed theme with a light architectural palette."
+  },
+  "creativeDirection": {
+    "ar": "خلفية ورقية فاتحة (#FAFAF8) ولمسة تيل عميق (#2A5C5A) مع عرض منظم للمزايا والتصنيفات والمنتجات.",
+    "en": "Light architectural paper palette (#FAFAF8) with deep slate teal (#2A5C5A) accent under native Salla dashboard constraints."
+  },
+  "scope": {
+    "ar": "تخصيص الواجهة عبر محرر سلة وثيم رائد، تصميم الشعار والبانر وبطاقات المنتجات الموحدة.",
+    "en": "Native Salla Raed theme configuration, transparent logo, compact hero banner, and unified product card visuals."
+  },
+  "challenge": {
+    "ar": "تحقيق مظهر بصري متماسك وعالي الجودة ضمن قيود باقة سلة الأساسية بدون حقن CSS أو HTML مخصص.",
+    "en": "Achieving visual cohesion without custom CSS/HTML injection under Salla Basic Plan constraints."
+  },
+  "solution": {
+    "ar": "الاعتماد على ثيم رائد، ترتيب الأقسام بذكاء، وتوحيد خلفية بطاقات المنتجات عبر Canva.",
+    "en": "Leveraging Raed theme structure, deliberate section ordering, and uniform light product cards."
+  },
+  "alt": {
+    "ar": "واجهة متجر السرية للسيارات على منصة سلة",
+    "en": "Al-Siriya Automotive Store live Salla storefront hero"
+  },
+  "notes": "REAL PROJECT — Verified clean public URL without temporary signature parameters works HTTP 200; headless audit hit api.salla.dev 403 CORS on product feed.",
+  "canonicalPath": "02-WORK/02-REAL-STORES/al-siriya-automotive",
+  "sourceType": "real-store",
+  "siteCategory": "stores",
+  "hero": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp",
+  "thumbnail": "02-WORK/02-REAL-STORES/al-siriya-automotive/media/desktop-hero.webp"
+}

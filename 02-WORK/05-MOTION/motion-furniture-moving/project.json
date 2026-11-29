@@ -1,0 +1,38 @@
+{
+  "id": "motion-furniture-moving",
+  "slug": "motion-furniture-moving",
+  "title": {
+    "ar": "موشن نقل الأثاث",
+    "en": "Furniture Moving Motion"
+  },
+  "category": "MOTION",
+  "siteCategory": "motion",
+  "status": "completed",
+  "year": 2026,
+  "conceptProject": true,
+  "featured": false,
+  "editorialScore": 8.1,
+  "canonicalPath": "02-WORK/05-MOTION/motion-furniture-moving",
+  "thumbnail": "02-WORK/05-MOTION/motion-furniture-moving/media/thumbnail.webp",
+  "hero": "02-WORK/05-MOTION/motion-furniture-moving/media/poster.webp",
+  "videos": [
+    "02-WORK/05-MOTION/motion-furniture-moving/video/final.mp4"
+  ],
+  "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 30.0,
+    "fps": "30/1"
+  },
+  "role": [
+    "Art Direction",
+    "Motion Design",
+    "Advertising"
+  ],
+  "tags": [
+    "motion",
+    "vertical-video",
+    "social",
+    "1080x1920"
+  ]
+}

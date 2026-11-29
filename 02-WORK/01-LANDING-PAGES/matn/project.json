@@ -1,0 +1,103 @@
+{
+  "id": "lp-05",
+  "slug": "interior-furniture-studio",
+  "projectType": "landing-page",
+  "category": "WEB",
+  "industry": "Interior Design & Furniture",
+  "realOrConcept": "CONCEPT PROJECT",
+  "year": 2026,
+  "featured": true,
+  "caseStudyLevel": "LEVEL 3",
+  "status": "completed",
+  "order": 5,
+  "tools": [
+    "Canva MCP",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Image-Generator WebP",
+    "Pillow WebP"
+  ],
+  "platform": "Static Bilingual Web Experience",
+  "sourceUrl": "./projects/landing-pages/interior-furniture-studio/index.html",
+  "cover": "./optimized-assets/landing-pages/interior-furniture-studio/hero-desktop.webp",
+  "desktopAssets": [
+    "./optimized-assets/landing-pages/interior-furniture-studio/hero-desktop.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/fullpage-desktop.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/detail-01-materials.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/detail-02-walkthrough.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/detail-03-object.webp"
+  ],
+  "mobileAssets": [
+    "./optimized-assets/landing-pages/interior-furniture-studio/hero-mobile.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/mobile-materials.webp"
+  ],
+  "galleryAssets": [
+    "./optimized-assets/landing-pages/interior-furniture-studio/hero-interior.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/material-stone-macro.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/material-wood-macro.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/textile-linen-detail.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/architectural-light-study.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/wide-room-composition.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/mobile-vertical-room.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/signature-furniture-piece.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/furniture-object-closeup.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/material-library-composition.webp",
+    "./optimized-assets/landing-pages/interior-furniture-studio/canva-matn-mark.webp"
+  ],
+  "videoAssets": [],
+  "designSystemAssets": [
+    "./design-systems/interior-design-system.webp",
+    "./design-systems/interior-design-system-board.html"
+  ],
+  "qaScore": {
+    "artDirection": 9.3,
+    "originality": 8.9,
+    "typography": 9.2,
+    "layout": 9.3,
+    "imageQuality": 9.4,
+    "motion": 8.7,
+    "storytelling": 8.9,
+    "mobileQuality": 9.1,
+    "localization": 9.3,
+    "commercialAppeal": 8.8,
+    "portfolioValue": 9.2,
+    "technicalQuality": 9.2,
+    "weightedFinal": 9.11,
+    "verdict": "PASS"
+  },
+  "title": {
+    "ar": "مَتْن — استوديو العمارة الداخلية والأثاث النحتي",
+    "en": "MATN — Interior Architecture & Sculpted Objects"
+  },
+  "summary": {
+    "ar": "تجربة رقمية تصوّرية ثنائية اللغة لعمارة المكان والأثاث المنحوت تجمع الحجر الجيري والبلوط المدخّن والكتّان الخام عبر 11 لوحة استوديو ومبدّل خامات حيّ.",
+    "en": "Bilingual architectural monograph and bespoke object studio pairing honed limestone, wire-brushed smoked oak, and Belgian linen across a live polarity-shifting Material Library, walkthrough parallax, and 3-view monolith inspector."
+  },
+  "creativeDirection": {
+    "ar": "طباشيري معماري (#F4F3EF)، رمادي ناعم (#E6E5E0)، زيتوني داكن (#2C332B)، وجوز مدخّن (#3B2E26) مع خطوط الكوفي العربي/تجوّل وNewsreader/Manrope.",
+    "en": "Gallery Chalk (#F4F3EF), Architectural Soft Gray (#E6E5E0), Deep Olive-Slate (#2C332B), and Smoked Walnut (#3B2E26) paired with Noto Kufi Arabic/Tajawal and Newsreader/Manrope."
+  },
+  "scope": {
+    "ar": "مشروع تصوّري مكتمل (النسخة الثانية): شعار Canva مع 10 مشاهد وملمس موحّدة، مبدّل خامات حيّ، مسار ضوء، مستكشف القطعة النحتية، فحص 7 مقاسات، وحزمة .zip جاهزة.",
+    "en": "End-to-end Concept Flagship 05 (V2 Standard): Canva architectural mark + 10 cohesive studio scenes, live Chalk/Walnut/SoftGray Material Library, multi-plane parallax, 7-viewport QA, design system board, Level 3 case study, and export zip."
+  },
+  "challenge": {
+    "ar": "تقديم استوديو عمارة داخلية وأثاث نحتي يبتعد تماماً عن قوالب البيج التقليدية مع الحفاظ على سكينة النسب ومصداقية الخامات في اللغتين.",
+    "en": "Establish an architectural monograph that avoids beige furniture-catalog clichés while harmonizing spatial light, dark smoked-oak grain, and accessible RTL/LTR interaction."
+  },
+  "solution": {
+    "ar": "عتبة فضاء كاملة مع افتتاحية 4 مراحل، ومكتبة خامات تغيّر قطبية القسم بالكامل، ومسار ضوء ببارالاكس موزون، ومستكشف ثلاثي الزوايا مع حوار استشارة مقفل التركيز.",
+    "en": "Delivered a 4-phase threshold reveal, interactive Chalk/Walnut/SoftGray Material Library switcher, matched-height walkthrough planes, CSS 3D pointer-only Monolith Inspector, and accessible modal brief."
+  },
+  "alt": {
+    "ar": "واجهة سطح المكتب لمشروع مَتْن للعمارة الداخلية والأثاث النحتي",
+    "en": "Desktop hero presentation for MATN interior architecture and sculpted furniture studio concept"
+  },
+  "notes": "CONCEPT PROJECT — Landing Page 05 V2 Standard (11/11 studio assets verified; 7/7 Differentiation Test PASS; Critical Reviewer 9.11/10 PASS; exports/interior-furniture-studio.zip).",
+  "canonicalPath": "02-WORK/01-LANDING-PAGES/matn",
+  "sourceType": "concept-project",
+  "siteCategory": "web",
+  "hero": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp",
+  "thumbnail": "02-WORK/01-LANDING-PAGES/matn/media/hero-desktop.webp"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "watch-verne",
+  "slug": "verne-luxury-watch",
+  "title_ar": "فيرن — ساعة ميكانيكية فاخرة بدقة معمارية",
+  "title_en": "VERNE — Minimalist Mechanical Chronometer",
+  "category": "Luxury Watch",
+  "year": 2026,
+  "conceptProject": true,
+  "shortDescription_ar": "توجيه بصري وتصوير ساعات فاخرة لساعة فيرن (VERNE) الميكانيكية المفهومية من التيتانيوم المصقول وميناء أزرق بروسي ليلي وإضاءة جانبية دقيقة تبرز حرفية الصنع.",
+  "shortDescription_en": "Low-key horological product direction for VERNE, an original Grade-5 titanium mechanical watch study showcasing precision casework, faceted rhodium hands, and dramatic grazing studio light.",
+  "thumbnail": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/thumbnail/watch-thumbnail.webp",
+  "hero": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-hero.webp",
+  "presentationBoard": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/presentation/presentation-board.webp",
+  "gallery": [
+    "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-hero.webp",
+    "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-dial-macro.webp",
+    "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-case-detail.webp",
+    "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch/optimized/watch-campaign.webp"
+  ],
+  "services": [
+    "Horological Art Direction",
+    "Luxury Macro Visualization",
+    "Low-Key Lighting Systems",
+    "Case & Dial Precision QA",
+    "Campaign Composition"
+  ],
+  "tags": [
+    "watch",
+    "horology",
+    "luxury",
+    "titanium",
+    "low-key",
+    "macro",
+    "concept"
+  ],
+  "status": "completed",
+  "sourceType": "concept-project",
+  "siteCategory": "product-visuals",
+  "canonicalPath": "02-WORK/03-PRODUCT-VISUALS/verne-luxury-watch",
+  "featured": true
+}

@@ -1,0 +1,187 @@
+{
+  "project": {
+    "id": "lp-02",
+    "slug": "premium-automotive-workshop",
+    "classification": "CONCEPT PROJECT",
+    "brandName": {
+      "ar": "مِحور للأداء",
+      "en": "MIHWAR PERFORMANCE"
+    }
+  },
+  "xrayHotspots": [
+    {
+      "id": "hs-rotor",
+      "code": "PT-01",
+      "x": 34,
+      "y": 24,
+      "spec": "DEMO 390 × 36 MM",
+      "title": {
+        "ar": "قرص كربون-سيراميك مثقّب",
+        "en": "Cross-Drilled Carbon-Ceramic Rotor (Concept)"
+      },
+      "metricLabel": {
+        "ar": "قراءة تصوّرية للسماحية والانحراف",
+        "en": "Simulated Tolerance & Runout"
+      },
+      "metricValue": "0.02 mm / 920 °C (DEMO)",
+      "detail": {
+        "ar": "فحص الانحراف السطحي بالميكرومتر الرقمي قبل تثبيت الإطار لضمان كبح خالٍ من الاهتزاز على السرعات العالية.",
+        "en": "Dial-indicator face runout example tolerance demonstrated prior to wheel mounting for vibration-free braking."
+      }
+    },
+    {
+      "id": "hs-caliper",
+      "code": "PT-02",
+      "x": 50,
+      "y": 50,
+      "spec": "DEMO 6-PISTON",
+      "title": {
+        "ar": "كاليبر أحادي الكتلة بستة مكابس",
+        "en": "Forged 6-Piston Monobloc Caliper"
+      },
+      "metricLabel": {
+        "ar": "بيانات ضغط افتراضية للعرض",
+        "en": "Simulated Hydraulic Benchmark"
+      },
+      "metricValue": "142 BAR / DOT 5.1 (DEMO)",
+      "detail": {
+        "ar": "معايرة توازن الضغط بين المكابس الستة واستبدال سائل الفرامل تحت تفريغ آلي لمنع أي فقاعات هواء.",
+        "en": "Concept demonstration of vacuum-assisted high-boiling bleed cycle verifying equal piston retraction."
+      }
+    },
+    {
+      "id": "hs-lugs",
+      "code": "PT-03",
+      "x": 34,
+      "y": 50,
+      "spec": "DEMO 135 N·m TI",
+      "title": {
+        "ar": "صواميل تيتانيوم بعزم معاير",
+        "en": "Titanium Hub Bolts — Demo Spec"
+      },
+      "metricLabel": {
+        "ar": "العزم التصوّري للعرض",
+        "en": "Concept Reference Torque"
+      },
+      "metricValue": "135.0 N·m (DEMO)",
+      "detail": {
+        "ar": "ربط نجمي على مرحلتين بمفك عزم رقمي معاير يحمي فلنجة الهوب من الإجهاد غير المتكافئ.",
+        "en": "Concept illustration of two-stage star-pattern tightening protecting hub flange concentricity."
+      }
+    },
+    {
+      "id": "hs-upright",
+      "code": "PT-04",
+      "x": 74,
+      "y": 51,
+      "spec": "DEMO BILLET 7075",
+      "title": {
+        "ar": "حامل تعليق ألمنيوم مُشكّل بالـ CNC",
+        "en": "CNC Billet Upright & Link"
+      },
+      "metricLabel": {
+        "ar": "نطاق افتراضي للكامبر والتوازي",
+        "en": "Simulated Camber & Toe Spec"
+      },
+      "metricValue": "-2.10° / 0.04° (DEMO)",
+      "detail": {
+        "ar": "ضبط زوايا المحور بالليزر مع توزيع وزن الزوايا الأربع للحصول على استجابة توجيه حادة.",
+        "en": "Conceptual demonstration of laser-indexed suspension alignment paired with corner balance calibration."
+      }
+    }
+  ],
+  "bays": [
+    {
+      "code": "BAY 01",
+      "image": "./assets/images/workshop-architectural.webp",
+      "tag": { "ar": "الميزان بالليزر", "en": "LASER CHASSIS BAY" },
+      "title": { "ar": "وزنية الشاصي والمحاور بالليزر", "en": "Laser Chassis & Corner Weighting" },
+      "metric": "±0.02° CAMBER (DEMO)",
+      "detail": {
+        "ar": "أرضية مستوية بالملّي مع موازين زوايا لاسلكية لضبط الكامبر والتو حسب أسلوب قيادتك.",
+        "en": "Flush optical bay floor paired with wireless corner scales to dial in camber, caster, and cross-weight balance."
+      },
+      "alt": { "ar": "مسار الفحص المعماري في الورشة بأرضية خرسانية وإضاءة خطية", "en": "Minimalist honed concrete performance workshop bay" }
+    },
+    {
+      "code": "BAY 02",
+      "image": "./assets/images/xray-brake-plate.webp",
+      "tag": { "ar": "منظومة الكبح", "en": "CARBON BRAKE LAB" },
+      "title": { "ar": "فحص وهندسة منظومة الفرامل", "en": "Carbon-Ceramic & Hydraulic Calibration" },
+      "metric": "DEMO 135 N·m / 0.02 MM",
+      "detail": {
+        "ar": "قياس انحراف الأقراص، فحص خطوط الستانلس، وتبديل السوائل عالية التحمل لضمان ثبات الكبح.",
+        "en": "Rotor runout gauging, braided line inspection, and high-temp vacuum fluid bleeding for repeatable pedal feel."
+      },
+      "alt": { "ar": "قرص فرامل كربون سيراميك وكاليبر بستة مكابس", "en": "Orthogonal studio view of carbon-ceramic rotor and 6-piston caliper" }
+    },
+    {
+      "code": "BAY 03",
+      "image": "./assets/images/bay-suspension-detail.webp",
+      "tag": { "ar": "نظام التعليق", "en": "COILOVER & DAMPER BENCH" },
+      "title": { "ar": "تعديل ومعايرة المساعدات الرياضية", "en": "Billet Coilover & Valving Setup" },
+      "metric": "24-CLICK REBOUND",
+      "detail": {
+        "ar": "ضبط ارتفاع المركبة ومعدل الارتداد والضغط على طاولة التجميع قبل التجربة الميدانية.",
+        "en": "Pre-load, ride height, and 24-click compression/rebound indexing calibrated to road or circuit surface."
+      },
+      "alt": { "ar": "مساعد رياضي ألمنيوم مُخرط بدقة على طاولة فولاذية", "en": "CNC billet aluminum coilover damper and titanium collar macro" }
+    },
+    {
+      "code": "BAY 04",
+      "image": "./assets/images/bay-tools-precision.webp",
+      "tag": { "ar": "الداينو والقياس", "en": "DYNO & TELEMETRY CELL" },
+      "title": { "ar": "قياس العزم وتحليل القراءات الحية", "en": "Load-Cell Dyno & ECU Telemetry" },
+      "metric": "0.1 MS LOGGING",
+      "detail": {
+        "ar": "رصد نسبة الخليط، حرارة السحب، ومنحنى العزم الفعلي تحت الحمل المتدرج للتحقق من السلامة والأداء.",
+        "en": "Synchronized AFR, intake temperature, and wheel-torque logging under controlled load sweeps."
+      },
+      "alt": { "ar": "مفك عزم رقمي وميكرومتر وصواميل تيتانيوم", "en": "Calibrated digital torque wrench, micrometer, and titanium lugs" }
+    }
+  ],
+  "dynoModes": [
+    {
+      "id": "street",
+      "label": { "ar": "معايرة الطريق (STREET)", "en": "STREET SPEC" },
+      "torque": "640 N·m",
+      "power": "520 HP",
+      "camber": "-1.2°",
+      "bias": "66 / 34",
+      "torquePath": "M 20 185 C 90 175, 130 95, 220 82 C 310 74, 380 86, 460 112",
+      "powerPath": "M 20 205 C 120 185, 220 120, 320 72 C 390 44, 430 48, 460 58",
+      "note": {
+        "ar": "توصيل عزم سلس على الدورات المنخفضة مع زوايا تعليق تحافظ على عمر الإطارات في الاستخدام اليومي.",
+        "en": "Smooth low-RPM torque delivery paired with conservative camber for daily tire longevity and compliant ride."
+      }
+    },
+    {
+      "id": "track",
+      "label": { "ar": "معايرة الحلبة (TRACK)", "en": "TRACK SPEC" },
+      "torque": "745 N·m",
+      "power": "635 HP",
+      "camber": "-2.6°",
+      "bias": "70 / 30",
+      "torquePath": "M 20 182 C 85 150, 140 62, 240 48 C 330 42, 400 54, 460 76",
+      "powerPath": "M 20 204 C 110 170, 210 92, 330 40 C 395 22, 435 24, 460 32",
+      "note": {
+        "ar": "استجابة فورية في الخروج من المنعطفات مع كامبر هجومي وتوزيع كبح أمامي حاد لتحمل الكبح المتكرر.",
+        "en": "Sharp mid-range torque shelf with aggressive negative camber and forward brake bias for late-braking stability."
+      }
+    },
+    {
+      "id": "endurance",
+      "label": { "ar": "معايرة التحمل (ENDURANCE)", "en": "ENDURANCE" },
+      "torque": "695 N·m",
+      "power": "590 HP",
+      "camber": "-2.0°",
+      "bias": "68 / 32",
+      "torquePath": "M 20 184 C 95 160, 145 76, 235 64 C 335 58, 405 64, 460 88",
+      "powerPath": "M 20 204 C 115 178, 220 108, 335 54 C 395 34, 435 36, 460 44",
+      "note": {
+        "ar": "منحنى عزم مسطّح يحافظ على ثبات حرارة الزيت والفرامل خلال الجولات الطويلة وأجواء المملكة الحارة.",
+        "en": "Flat thermal-safe torque plateau tuned to protect oil and rotor temperatures across extended high-ambient sessions."
+      }
+    }
+  ]
+}

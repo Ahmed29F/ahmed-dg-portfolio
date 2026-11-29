@@ -1,0 +1,189 @@
+{
+  "brand": {
+    "ar": "نَبْر",
+    "en": "NABR",
+    "model": "NABR M1",
+    "classification": "CONCEPT PROJECT"
+  },
+  "assemblyPresets": [
+    {
+      "id": "sealed",
+      "pct": 0,
+      "index": "01",
+      "label": { "ar": "01 مُغلق · 0%", "en": "01 SEALED · 0%" },
+      "title": {
+        "ar": "تطابق الهيكل عند نقطة التجميع",
+        "en": "Flush Seam Tolerance at Rest"
+      },
+      "copy": {
+        "ar": "في الوضع المغلق تلتقي الشبكة المنسوجة مع إطار الألمنيوم وقاعدة العزل في كتلة واحدة بفاصل سطحي منعدم.",
+        "en": "In its sealed resting geometry, woven grille, machined shell, and weighted isolation plinth sit flush along a single unbroken datum."
+      },
+      "offsetMm": "0.0 mm ~ DEMO",
+      "layerNote": {
+        "ar": "حالة مرجعية: تلامس محيطي كامل بدون مسامير ظاهرة.",
+        "en": "Concept Baseline: perimeter contact lock with zero exposed fasteners."
+      }
+    },
+    {
+      "id": "core",
+      "pct": 50,
+      "index": "02",
+      "label": { "ar": "02 النواة · 50%", "en": "02 CORE · 50%" },
+      "title": {
+        "ar": "انفصال الحاجز عن الغلاف المصقول",
+        "en": "Chassis Separation & Acoustic Chamber"
+      },
+      "copy": {
+        "ar": "عند منتصف المسار تنفتح الفجوة بين الواجهة المنسوجة وهيكل الألمنيوم المسفوع بالرمل لتوضيح الحجرة الداخلية.",
+        "en": "Mid-stroke separation opens clean architectural daylight between the front acoustic textile and bead-blasted enclosures."
+      },
+      "offsetMm": "9.0 mm ~ DEMO",
+      "layerNote": {
+        "ar": "مسار وسطي: موازنة الكتلة الداخلية مع فتحات التهوية الخلفية.",
+        "en": "Mid Span: balanced mass distribution along the isolated aluminum core."
+      }
+    },
+    {
+      "id": "exploded",
+      "pct": 100,
+      "index": "03",
+      "label": { "ar": "03 مُفكّك · 100%", "en": "03 EXPLODED · 100%" },
+      "title": {
+        "ar": "تفكيك كامل للطبقات الثلاث على محور واحد",
+        "en": "Full Three-Tier Datum Separation"
+      },
+      "copy": {
+        "ar": "تباعد كامل يكشف ترتيب المكونات التصوّري: شبكة صوتية أمامية، جسم ألمنيوم أحادي القطعة، وقرص ارتكاز سفلي.",
+        "en": "Full displacement reveals the conceptual hardware stack: tensioned front textile, monoblock shell, and weighted elastomer base."
+      },
+      "offsetMm": "18.0 mm ~ DEMO",
+      "layerNote": {
+        "ar": "تفكيك تام: رؤية صريحة لتسلسل التجميع الميكانيكي على محور واحد.",
+        "en": "Full Stack: axial separation exposing machined grille, aluminum cavity, and weighted plinth."
+      }
+    }
+  ],
+  "acousticModes": [
+    {
+      "id": "near-field",
+      "label": { "ar": "نطاق المكتب", "en": "NEAR-FIELD" },
+      "slotImage": "./assets/images/signal-visual.webp",
+      "slotId": "RENDER 09 // SIGNAL-VISUAL",
+      "alt": {
+        "ar": "دراسة إضاءة استوديو وبعد قريب لنطاق المكتب أمام جهاز نَبْر M1 على خلفية أردوازية داكنة",
+        "en": "Near-field three-quarter acoustic presence study of NABR M1 framed against subtle radial studio lighting falloff"
+      },
+      "title": {
+        "ar": "تركيز مباشر نحو مساحة العمل",
+        "en": "Focused Dispersion Across Desk Reach"
+      },
+      "copy": {
+        "ar": "توجيه متوازن يحصر انتشار الموجة في مدى الجلوس القريب بدون انعكاسات مشتّتة على الجدران الجانبية.",
+        "en": "Tight propagation profile concentrating tonal coherence at arm's reach without energizing empty room corners."
+      },
+      "radii": [34, 62, 88],
+      "strokeWidth": 2.4,
+      "spanTag": "ARC 45° ~ DEMO"
+    },
+    {
+      "id": "open-room",
+      "label": { "ar": "المساحة المفتوحة", "en": "OPEN ROOM" },
+      "slotImage": "./assets/images/wide-cinematic.webp",
+      "slotId": "RENDER 07 // WIDE-CINEMATIC",
+      "alt": {
+        "ar": "مشهد معماري واسع لجهاز نَبْر M1 على سطح حجري مطفّى في استوديو نهاري هادئ",
+        "en": "Wide architectural desk view of NABR M1 resting cleanly on a honed stone studio table under calm daylight"
+      },
+      "title": {
+        "ar": "اتساع متجانس بدون تضخيم مصطنع",
+        "en": "Even Room Fill Without Boomy Exaggeration"
+      },
+      "copy": {
+        "ar": "انفتاح تدريجي في الموجة الصادرة يملأ المكان بهدوء متساوٍ حتى عند الابتعاد عن سطح المكتب.",
+        "en": "Expanded radial envelope sustaining balanced presence across shared architectural spaces without artificial low-end bloat."
+      },
+      "radii": [42, 74, 102],
+      "strokeWidth": 2.0,
+      "spanTag": "ARC 110° ~ DEMO"
+    },
+    {
+      "id": "quiet-night",
+      "label": { "ar": "سكون الليل", "en": "QUIET NIGHT" },
+      "slotImage": "./assets/images/product-side.webp",
+      "slotId": "RENDER 02 // PRODUCT-SIDE",
+      "alt": {
+        "ar": "المنظور الجانبي لحواف الألمنيوم المشطوفة وقاعدة العزل الداكنة في نَبْر M1",
+        "en": "NABR M1 side profile elevation showcasing 4mm chamfered anodized shell and dark elastomer plinth"
+      },
+      "title": {
+        "ar": "وضوح منخفض الصوت بدون إجهاد",
+        "en": "Low-Volume Detail Preserved at Night"
+      },
+      "copy": {
+        "ar": "تخفيف حدة الأطراف عند المستويات الهادئة لتبقى التفاصيل الصوتية واضحة ومريحة للسمع المتواصل.",
+        "en": "Restrained low-output contour preserving subtle midrange clarity comfortably during quiet evening work."
+      },
+      "radii": [26, 48, 70],
+      "strokeWidth": 1.6,
+      "spanTag": "CONTOUR LOW ~ DEMO"
+    }
+  ],
+  "materials": [
+    {
+      "id": "aluminum",
+      "label": { "ar": "ألمنيوم مؤكسد", "en": "ANODIZED ALUMINUM" },
+      "slotImage": "./assets/images/material-detail.webp",
+      "alt": {
+        "ar": "تفاصيل معدن الألمنيوم المسفوع بالرمل والزاوية المشطوفة مع قاعدة البوليمر العازلة",
+        "en": "Bead-blasted anodized aluminum chamfer meeting the matte dark elastomer base collar seam"
+      },
+      "code": "SPEC MAT-01 // CONCEPT",
+      "title": {
+        "ar": "قشرة ألمنيوم مطفّية مسفوعة بدقة",
+        "en": "Bead-Blasted Matte Alloy Shell"
+      },
+      "copy": {
+        "ar": "معالجة سطحية غير عاكسة تقاوم البصمات وتمنح الجهاز ملمساً بارداً ومتزناً على الطاولة.",
+        "en": "Fine mineral blasting diffuses ambient desk glare into an even satin gray texture that wears gracefully over years."
+      }
+    },
+    {
+      "id": "textile",
+      "label": { "ar": "نسيج صوتي", "en": "ACOUSTIC TEXTILE" },
+      "slotImage": "./assets/images/product-macro.webp",
+      "alt": {
+        "ar": "ماكرو النسيج الصوتي الداكن المنسوج بدقة في الواجهة الأمامية لجهاز نَبْر M1",
+        "en": "Macro view of multi-ply dark charcoal woven acoustic textile tucked into the beveled aluminum chamfer"
+      },
+      "code": "SPEC MAT-02 // CONCEPT",
+      "title": {
+        "ar": "نسيج محبوك يسمح بمرور الموجة بحرية",
+        "en": "Open-Weave Tensioned Acoustic Fabric"
+      },
+      "copy": {
+        "ar": "خيوط متداخلة تخفّف الانعكاس السطحي وتندمج لونياً مع الجرافيت الداكن بدون شبكات معدنية قاسية.",
+        "en": "Precision multi-ply weave eliminating harsh front diffraction while softening the transition into dark slate trim."
+      }
+    },
+    {
+      "id": "polymer",
+      "label": { "ar": "بوليمر ومطّاط عازل", "en": "MATTE POLYMER" },
+      "slotImage": "./assets/images/object-study.webp",
+      "slotId": "RENDER 10 // OBJECT-STUDY",
+      "alt": {
+        "ar": "لقطة ماكرو للالتقاء السفلي بين الألمنيوم المشطوف وهيكل البوليمر المطفّى وقاعدة العزل الداكنة",
+        "en": "Low macro detail of NABR M1 lower chamfer seam, matte slate polymer sub-chassis, anodized alignment pin, and elastomer base"
+      },
+      "code": "SPEC MAT-03 // CONCEPT",
+      "title": {
+        "ar": "عزل اهتزازي مدمج في القاعدة",
+        "en": "Damped Elastomer & Polymer Base Ring"
+      },
+      "copy": {
+        "ar": "قاعدة عازلة ناعمة الملمس تفصل هيكل الجهاز عن سطح المكتب الخشبي أو المعدني وتمنع انتقال الرنين.",
+        "en": "Soft-durometer isolation foot ring mechanically decouples enclosure resonance from solid wood or metal desks."
+      }
+    }
+  ]
+}

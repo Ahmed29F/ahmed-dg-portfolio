@@ -1,0 +1,171 @@
+{
+  "pipeline": "image-generator-studio-renders-verified",
+  "canva_connected": true,
+  "status": "completed",
+  "visual_completion_status": "COMPLETE_10_OF_10_STUDIO_RENDERS",
+  "ready_assets_count": 10,
+  "pending_assets_count": 0,
+  "notes": "All 10 bespoke NABR M1 studio industrial hardware renders verified visually at locked aspect ratios under ./assets/images/*.webp with high-res JPG masters archived under ./source-assets/landing-pages/premium-technology-product/.",
+  "assets": [
+    {
+      "id": "hero-product",
+      "type": "primary-hero-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/hero-product.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/hero-product.webp",
+      "webPath": "./assets/images/hero-product.webp",
+      "expectedAspectRatio": "16:10",
+      "dimensions": { "width": 1264, "height": 790 },
+      "alt": {
+        "ar": "الواجهة الأمامية ثلاثية الأبعاد لمكبر المكتب الهندسي نَبْر M1 بالألمنيوم المؤكسد والواجهة المنسوجة الداكنة",
+        "en": "NABR M1 monolithic anodized silver-aluminum desk acoustic monitor with dark charcoal woven grille"
+      }
+    },
+    {
+      "id": "product-side",
+      "type": "profile-elevation-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/product-side.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/product-side.webp",
+      "webPath": "./assets/images/product-side.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "alt": {
+        "ar": "المنظور الجانبي لحواف الألمنيوم المشطوفة وقاعدة العزل الداكنة في نَبْر M1",
+        "en": "NABR M1 side profile elevation showcasing 4mm chamfered anodized shell and dark elastomer plinth"
+      }
+    },
+    {
+      "id": "product-macro",
+      "type": "mesh-macro-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/product-macro.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/product-macro.webp",
+      "webPath": "./assets/images/product-macro.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "alt": {
+        "ar": "ماكرو النسيج الصوتي الداكن المنسوج وتداخله مع الإطار الألمنيوم المشطوف بدقة",
+        "en": "Macro view of multi-ply dark charcoal woven acoustic textile tucked into the beveled aluminum chamfer"
+      }
+    },
+    {
+      "id": "material-detail",
+      "type": "surface-specimen-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/material-detail.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/material-detail.webp",
+      "webPath": "./assets/images/material-detail.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "alt": {
+        "ar": "تفاصيل معدن الألمنيوم المسفوع بالرمل والزاوية المشطوفة مع قاعدة البوليمر العازلة",
+        "en": "Bead-blasted anodized aluminum chamfer meeting the matte dark elastomer base collar seam"
+      }
+    },
+    {
+      "id": "exploded-view",
+      "type": "exploded-assembly-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/exploded-view.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/exploded-view.webp",
+      "webPath": "./assets/images/exploded-view.webp",
+      "expectedAspectRatio": "16:10",
+      "dimensions": { "width": 1280, "height": 800 },
+      "alt": {
+        "ar": "تفكيك هندسي ثلاثي الطبقات يظهر الشبكة المنسوجة وهيكل الألمنيوم الداخلي المصمت واللوح الخلفي لجهاز نَبْر M1",
+        "en": "NABR M1 precision three-tier exploded assembly revealing woven grille, CNC-milled unibody cavity, and brushed backplate"
+      }
+    },
+    {
+      "id": "control-detail",
+      "type": "tactile-dial-macro",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/control-detail.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/control-detail.webp",
+      "webPath": "./assets/images/control-detail.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 896 },
+      "alt": {
+        "ar": "لقطة مقربة لقرص التحكّم الميكانيكي المخرّش مع نقطة التوجيه الزرقاء المطفيّة",
+        "en": "Precision diamond-knurled anodized aluminum rotary control dial with single muted signal-blue index dot"
+      }
+    },
+    {
+      "id": "wide-cinematic",
+      "type": "wide-desk-context-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/wide-cinematic.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/wide-cinematic.webp",
+      "webPath": "./assets/images/wide-cinematic.webp",
+      "expectedAspectRatio": "16:9",
+      "dimensions": { "width": 1440, "height": 810 },
+      "alt": {
+        "ar": "مشهد معماري واسع لجهاز نَبْر M1 على سطح حجري مطفّى في استوديو نهاري هادئ",
+        "en": "Wide architectural desk view of NABR M1 resting cleanly on a honed stone studio table under calm daylight"
+      }
+    },
+    {
+      "id": "mobile-product",
+      "type": "portrait-mobile-hero-render",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/mobile-product.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/mobile-product.webp",
+      "webPath": "./assets/images/mobile-product.webp",
+      "expectedAspectRatio": "4:5",
+      "dimensions": { "width": 800, "height": 1000 },
+      "alt": {
+        "ar": "لقطة عمودية بارتفاع متوازن لجهاز نَبْر M1 بالهيكل المشطوف والقرص الميكانيكي لمتصفح الجوال",
+        "en": "Portrait elevation of NABR M1 chamfered anodized enclosure and knurled dial framed cleanly for mobile viewports"
+      }
+    },
+    {
+      "id": "signal-visual",
+      "type": "acoustic-dispersion-study",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/signal-visual.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/signal-visual.webp",
+      "webPath": "./assets/images/signal-visual.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 900 },
+      "alt": {
+        "ar": "دراسة إضاءة استوديو وبعد قريب لنطاق المكتب أمام جهاز نَبْر M1 على خلفية أردوازية داكنة",
+        "en": "Near-field three-quarter acoustic presence study of NABR M1 framed against subtle radial studio lighting falloff"
+      }
+    },
+    {
+      "id": "object-study",
+      "type": "isolated-monolith-study",
+      "status": "READY",
+      "visuallyVerified": true,
+      "source": "image-generator-verified",
+      "sourcePath": "./source-assets/landing-pages/premium-technology-product/object-study.jpg",
+      "optimizedPath": "./optimized-assets/landing-pages/premium-technology-product/object-study.webp",
+      "webPath": "./assets/images/object-study.webp",
+      "expectedAspectRatio": "4:3",
+      "dimensions": { "width": 1200, "height": 900 },
+      "alt": {
+        "ar": "لقطة ماكرو للالتقاء السفلي بين الألمنيوم المشطوف وهيكل البوليمر المطفّى وقاعدة العزل الداكنة",
+        "en": "Low macro detail of NABR M1 lower chamfer seam, matte slate polymer sub-chassis, anodized alignment pin, and elastomer base"
+      }
+    }
+  ]
+}

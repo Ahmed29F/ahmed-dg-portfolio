@@ -1,0 +1,27 @@
+[
+  {
+    "id": "web",
+    "title_ar": "ويب وتجارب رقمية",
+    "title_en": "Web & Digital Experiences"
+  },
+  {
+    "id": "stores",
+    "title_ar": "متاجر حقيقية",
+    "title_en": "Real Stores"
+  },
+  {
+    "id": "product-visuals",
+    "title_ar": "مرئيات المنتجات",
+    "title_en": "Product Visuals"
+  },
+  {
+    "id": "advertising",
+    "title_ar": "إعلانات",
+    "title_en": "Advertising"
+  },
+  {
+    "id": "motion",
+    "title_ar": "موشن",
+    "title_en": "Motion"
+  }
+]
