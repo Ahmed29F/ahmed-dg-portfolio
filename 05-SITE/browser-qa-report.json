@@ -218,20 +218,34 @@
     }
   ],
   "interactions": {
-    "tomePagesVisible": 5,
+    "mobileCorridor3d": {
+      "stickyPosition": "sticky",
+      "hudVisible": true,
+      "ghostVisible": true,
+      "zCounter": "02 / 08",
+      "has3dTransform": true,
+      "fitsViewport": true
+    },
+    "mobileTome3d": {
+      "stickyPosition": "sticky",
+      "pillsVisible": true,
+      "flipCounter": "04 / 05",
+      "transformedPages": 5
+    },
     "mobileDrawer": {
       "opened": true,
       "closedOnEscape": true
     },
     "langSwitch": {
-      "url": "http://127.0.0.1:60850/en/",
+      "url": "http://127.0.0.1:64621/en/",
       "ok": true
     },
     "mobileParity": {
       "brandLiveVisible": true,
-      "railHiddenOnMobile": true,
+      "railVisibleOnMobile": true,
       "zCardsCount": 8,
-      "zOverlap": false,
+      "zCardsAbsolute": true,
+      "flipPagesAbsolute": true,
       "corridorLiveCount": 3,
       "webglCanvasCount": 2,
       "waHref": "https://wa.me/966507432678",
@@ -258,7 +272,7 @@
       "heroMonumentVisible": true,
       "zCounter": "02 / 08",
       "zThirdActive": true,
-      "flipCounter": "05 / 05",
+      "flipCounter": "04 / 05",
       "webglCanvasCount": 2
     },
     "workFilters": {

@@ -198,17 +198,68 @@ async function main() {
       await page.screenshot({ path: path.join(SHOT_DIR, 'ar-mobile-selected.png'), fullPage: false });
       report.screenshots.push('qa-screenshots/ar-mobile-selected.png');
 
-      await page.locator('#worlds').scrollIntoViewIfNeeded();
-      await page.waitForTimeout(450);
-      const tomePagesVisible = await page.locator('[data-flip-page]').evaluateAll((els) =>
-        els.filter((el) => getComputedStyle(el).position === 'relative' && getComputedStyle(el).visibility === 'visible').length
-      );
+      await page.click('[data-z-pill]:nth-child(2)');
+      await page.waitForTimeout(750);
+      const mobileCorridorCheck = await page.evaluate(() => {
+        const sticky = document.querySelector('.corridor-sticky');
+        const hud = document.querySelector('.corridor-hud-bottom');
+        const ghost = document.querySelector('.corridor-ghost-word');
+        const counter = document.querySelector('[data-z-counter]');
+        const activeCard = document.querySelectorAll('[data-z-card]')[1];
+        const cardStyle = activeCard ? getComputedStyle(activeCard) : null;
+        const rect = activeCard ? activeCard.getBoundingClientRect() : null;
+        return {
+          stickyPosition: sticky ? getComputedStyle(sticky).position : '',
+          hudVisible: hud ? getComputedStyle(hud).display !== 'none' : false,
+          ghostVisible: ghost ? getComputedStyle(ghost).display !== 'none' : false,
+          zCounter: counter ? counter.textContent.trim() : '',
+          has3dTransform: cardStyle ? cardStyle.transform !== 'none' && cardStyle.transform.includes('matrix') : false,
+          fitsViewport: rect ? rect.left >= -24 && rect.right <= window.innerWidth + 24 : false,
+        };
+      });
+      report.interactions.mobileCorridor3d = mobileCorridorCheck;
+      if (
+        mobileCorridorCheck.stickyPosition !== 'sticky' ||
+        !mobileCorridorCheck.hudVisible ||
+        !mobileCorridorCheck.ghostVisible ||
+        mobileCorridorCheck.zCounter !== '02 / 08' ||
+        !mobileCorridorCheck.has3dTransform
+      ) {
+        report.errors.push({ viewport: '390x844', locale: 'ar', issue: 'Mobile 3D Z-Corridor parity check failed', mobileCorridorCheck });
+      }
+
+      await page.evaluate(() => {
+        const tome = document.querySelector('[data-flip-tome]');
+        if (tome) window.scrollTo(0, tome.offsetTop + tome.offsetHeight * 0.42);
+      });
+      await page.waitForTimeout(750);
+      const mobileTomeCheck = await page.evaluate(() => {
+        const sticky = document.querySelector('.tome-sticky');
+        const pills = document.querySelector('.tome-pills');
+        const counter = document.querySelector('[data-flip-counter]');
+        const pages = Array.from(document.querySelectorAll('[data-flip-page]'));
+        const transformedPages = pages.filter((el) => {
+          const s = getComputedStyle(el);
+          return s.position === 'absolute' && s.transform && s.transform !== 'none';
+        }).length;
+        return {
+          stickyPosition: sticky ? getComputedStyle(sticky).position : '',
+          pillsVisible: pills ? getComputedStyle(pills).display !== 'none' : false,
+          flipCounter: counter ? counter.textContent.trim() : '',
+          transformedPages,
+        };
+      });
       await page.screenshot({ path: path.join(SHOT_DIR, 'ar-mobile-categories.png'), fullPage: false });
       report.screenshots.push('qa-screenshots/ar-mobile-categories.png');
-      if (tomePagesVisible !== 5) {
-        report.errors.push({ viewport: '390x844', locale: 'ar', issue: `Expected 5 relative visible tome pages on mobile, got ${tomePagesVisible}` });
+      if (
+        mobileTomeCheck.stickyPosition !== 'sticky' ||
+        !mobileTomeCheck.pillsVisible ||
+        mobileTomeCheck.transformedPages !== 5 ||
+        mobileTomeCheck.flipCounter === '01 / 05'
+      ) {
+        report.errors.push({ viewport: '390x844', locale: 'ar', issue: 'Mobile 3D Tome page-flip parity check failed', mobileTomeCheck });
       }
-      report.interactions.tomePagesVisible = tomePagesVisible;
+      report.interactions.mobileTome3d = mobileTomeCheck;
 
       await page.locator('#services').scrollIntoViewIfNeeded();
       await page.waitForTimeout(350);
@@ -242,24 +293,20 @@ async function main() {
       report.screenshots.push('qa-screenshots/en-mobile-home.png');
       report.interactions.langSwitch = { url: switchedUrl, ok: switchedUrl.endsWith('/en/') };
 
-      // Mobile Parity: Check Live Launch buttons, stacked z-cards (0 overlap), hidden chapter rail, and direct WhatsApp + Email
+      // Mobile Parity: Check Live Launch buttons, pinned 3D stages, visible chapter rail, and direct WhatsApp + Email
       const mobileParity = await page.evaluate(() => {
         const brandLive = document.querySelector('.brand-live-sub');
         const rail = document.querySelector('[data-chapter-rail]');
         const zCards = Array.from(document.querySelectorAll('[data-z-card]'));
-        let zOverlap = false;
-        for (let i = 1; i < zCards.length; i++) {
-          const prev = zCards[i - 1].getBoundingClientRect();
-          const cur = zCards[i].getBoundingClientRect();
-          if (cur.top < prev.bottom - 2) zOverlap = true;
-        }
+        const flipPages = Array.from(document.querySelectorAll('[data-flip-page]'));
         const waEl = document.querySelector('[data-contact-whatsapp]');
         const mailEl = document.querySelector('[data-contact-email]');
         return {
           brandLiveVisible: brandLive ? getComputedStyle(brandLive).display !== 'none' : false,
-          railHiddenOnMobile: rail ? getComputedStyle(rail).display === 'none' : true,
+          railVisibleOnMobile: rail ? getComputedStyle(rail).display === 'flex' : false,
           zCardsCount: zCards.length,
-          zOverlap,
+          zCardsAbsolute: zCards.every((el) => getComputedStyle(el).position === 'absolute'),
+          flipPagesAbsolute: flipPages.every((el) => getComputedStyle(el).position === 'absolute'),
           corridorLiveCount: document.querySelectorAll('[data-corridor-live-launch]').length,
           webglCanvasCount: document.querySelectorAll('#hero-3d-canvas canvas, #finale-3d-globe canvas').length,
           waHref: waEl ? waEl.getAttribute('href') : '',
@@ -269,9 +316,10 @@ async function main() {
       report.interactions.mobileParity = mobileParity;
       if (
         !mobileParity.brandLiveVisible ||
-        !mobileParity.railHiddenOnMobile ||
+        !mobileParity.railVisibleOnMobile ||
         mobileParity.zCardsCount !== 8 ||
-        mobileParity.zOverlap ||
+        !mobileParity.zCardsAbsolute ||
+        !mobileParity.flipPagesAbsolute ||
         mobileParity.corridorLiveCount !== 3 ||
         mobileParity.webglCanvasCount !== 2 ||
         mobileParity.waHref !== 'https://wa.me/966507432678' ||

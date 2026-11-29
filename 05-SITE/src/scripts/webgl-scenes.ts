@@ -37,7 +37,7 @@ function initHeroMonolith3D(selector: string): void {
       new ResizeObserver(resize).observe(container);
     }
 
-    const starCount = isMobile ? 55 : 95;
+    const starCount = isMobile ? 85 : 95;
     const starX = new Float32Array(starCount);
     const starY = new Float32Array(starCount);
     const starZ = new Float32Array(starCount);
@@ -56,7 +56,8 @@ function initHeroMonolith3D(selector: string): void {
     let ty = 0;
     let smoothTx = 0;
     let smoothTy = 0;
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer) {
       window.addEventListener(
         'pointermove',
         (ev) => {
@@ -70,8 +71,8 @@ function initHeroMonolith3D(selector: string): void {
         'touchmove',
         (ev) => {
           if (ev.touches && ev.touches[0]) {
-            tx = (ev.touches[0].clientX / (window.innerWidth || 1) - 0.5) * 0.6;
-            ty = (ev.touches[0].clientY / (window.innerHeight || 1) - 0.5) * 0.35;
+            tx = (ev.touches[0].clientX / (window.innerWidth || 1) - 0.5) * 0.72;
+            ty = (ev.touches[0].clientY / (window.innerHeight || 1) - 0.5) * 0.42;
           }
         },
         { passive: true }
@@ -142,8 +143,10 @@ function initHeroMonolith3D(selector: string): void {
       wavePhase += dt * (0.78 + passEnergy * 1.35);
 
       const damp = 1 - Math.exp(-5.0 * dt);
-      smoothTx += (tx - smoothTx) * damp;
-      smoothTy += (ty - smoothTy) * damp;
+      const autoX = !finePointer ? Math.sin(elapsed * 0.65) * 0.38 : 0;
+      const autoY = !finePointer ? Math.cos(elapsed * 0.48) * 0.24 : 0;
+      smoothTx += (tx + autoX - smoothTx) * damp;
+      smoothTy += (ty + autoY - smoothTy) * damp;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -188,7 +191,7 @@ function initHeroMonolith3D(selector: string): void {
         Math.max(48, Math.abs(ringRadiusY)),
         -0.24 + smoothTx * 0.12,
         elapsed * (0.22 + passEnergy * 0.35),
-        'rgba(212, 175, 122, 0.22)',
+        isMobile ? 'rgba(212, 175, 122, 0.28)' : 'rgba(212, 175, 122, 0.22)',
         'rgba(212, 175, 122, 0.85)',
         3
       );
@@ -199,7 +202,7 @@ function initHeroMonolith3D(selector: string): void {
         Math.max(42, Math.abs(ringRadiusY * 1.18)),
         0.34 - smoothTx * 0.1,
         -elapsed * (0.17 + passEnergy * 0.28) + 1.1,
-        'rgba(157, 122, 255, 0.2)',
+        isMobile ? 'rgba(157, 122, 255, 0.26)' : 'rgba(157, 122, 255, 0.2)',
         'rgba(45, 212, 191, 0.78)',
         2
       );
@@ -210,13 +213,13 @@ function initHeroMonolith3D(selector: string): void {
         Math.max(32, Math.abs(ringRadiusY * 0.92)),
         -0.52 + smoothTy * 0.1,
         elapsed * (0.31 + passEnergy * 0.4) + 2.2,
-        'rgba(45, 212, 191, 0.15)',
+        isMobile ? 'rgba(45, 212, 191, 0.22)' : 'rgba(45, 212, 191, 0.15)',
         'rgba(246, 230, 200, 0.72)',
         2
       );
 
       // Layer A: 3D Perspective Harmonic Silk Ribbons (Upper & Lower Stage Perimeters — keeps H1 zone deep obsidian)
-      const ribbonCount = isMobile ? 7 : 11;
+      const ribbonCount = isMobile ? 9 : 11;
       const stepX = isMobile ? 22 : 24;
       const ampBoost = 1 + passEnergy * 0.42;
 

@@ -224,35 +224,30 @@
 
   function renderOverture(p, drift, t) {
     if (heroMonument) {
-      heroMonument.style.opacity = '1';
+      var fadeOut = p > 0.65 ? Math.max(0.25, 1 - (p - 0.65) * 1.4) : 1;
+      heroMonument.style.opacity = fadeOut.toFixed(3);
     }
     if (!heroArtboard) return;
     var eased = smoothstep(Math.min(1, p));
-    var floatY = Math.sin(t * 1.35) * 4.5 * drift * (1 - p);
-    var offsetY = -eased * 22 + floatY;
-    heroArtboard.style.transform = 'translate3d(0, ' + offsetY.toFixed(1) + 'px, 0)';
+    var floatY = Math.sin(t * 1.35) * 5.2 * drift * (1 - p);
+    var offsetY = -eased * 26 + floatY;
+    var tiltX = eased * 4.5 + Math.cos(t * 1.05) * 1.2 * drift;
+    heroArtboard.style.transform =
+      'perspective(950px) translate3d(0, ' +
+      offsetY.toFixed(1) +
+      'px, 0) rotateX(' +
+      tiltX.toFixed(2) +
+      'deg)';
   }
 
   function renderCorridor(p, drift, t) {
     if (zCards.length === 0) return;
-    if (window.innerWidth <= 860) {
-      zCards.forEach(function (card) {
-        if (card.style.transform || card.style.opacity || card.style.visibility) {
-          card.style.transform = '';
-          card.style.opacity = '';
-          card.style.visibility = '';
-          card.style.pointerEvents = '';
-          card.style.zIndex = '';
-        }
-      });
-      return;
-    }
     var count = zCards.length;
     var camPos = p * (count - 1);
     var activeIdx = Math.min(count - 1, Math.max(0, Math.round(camPos)));
-    var isSmall = window.innerWidth < 768;
-    var xSpread = isSmall ? 24 : 175;
-    var yawScale = isSmall ? 3.2 : 7.0;
+    var isSmall = window.innerWidth <= 860;
+    var xSpread = isSmall ? 32 : 175;
+    var yawScale = isSmall ? 6.5 : 7.0;
 
     zCards.forEach(function (card, i) {
       var rel = i - camPos;
@@ -265,30 +260,32 @@
       }
 
       card.style.visibility = 'visible';
-      var z = -rel * 580;
+      var z = rel < 0 ? -rel * (isSmall ? 340 : 580) : -rel * (isSmall ? 420 : 580);
       var x;
       var y;
       var scale;
       var alpha;
+      var yaw;
       var floatRoll = 0;
 
       if (rel < 0) {
-        x = rel * (isSmall ? 140 : 260) * dirSign;
-        y = rel * -24;
+        x = rel * (isSmall ? 175 : 260) * dirSign;
+        y = rel * (isSmall ? -30 : -24);
         scale = 1 + Math.abs(rel) * 0.16;
-        alpha = Math.max(0, 1 - Math.pow(Math.abs(rel) / 0.52, 1.35));
+        alpha = Math.max(0, 1 - Math.pow(Math.abs(rel) / 0.42, 1.45));
+        yaw = -rel * (isSmall ? 12.5 : 7.0) * dirSign;
       } else {
-        var floatX = Math.cos(t * 1.0 + i * 0.85) * 3.2 * drift;
-        var floatY = Math.sin(t * 1.4 + i * 1.15) * 5.0 * drift;
-        floatRoll = Math.sin(t * 0.88 + i) * 0.4 * drift;
+        var floatX = Math.cos(t * 1.0 + i * 0.85) * 3.6 * drift;
+        var floatY = Math.sin(t * 1.4 + i * 1.15) * 5.2 * drift;
+        floatRoll = Math.sin(t * 0.88 + i) * 0.48 * drift;
         x = rel * xSpread * dirSign + floatX;
-        y = (isSmall ? -rel * 36 : -rel * 22) + floatY;
-        scale = isSmall ? Math.max(0.68, 1 - rel * 0.11) : Math.max(0.56, 1 - rel * 0.19);
-        alpha = rel <= 0.34 ? 1 : Math.max(0, 1 - (rel - 0.34) * 0.62);
+        y = (isSmall ? -rel * 28 : -rel * 22) + floatY;
+        scale = isSmall ? Math.max(0.68, 1 - rel * 0.14) : Math.max(0.56, 1 - rel * 0.19);
+        alpha = rel <= 0.45 ? 1 : Math.max(0, 1 - (rel - 0.45) * 0.72);
+        yaw = -rel * yawScale * dirSign;
       }
 
-      var yaw = -rel * yawScale * dirSign;
-      var pitch = state.signedVel * 4.2 * Math.max(0, 1 - Math.abs(rel));
+      var pitch = state.signedVel * 4.5 * Math.max(0, 1 - Math.abs(rel));
 
       card.style.transform =
         'translate3d(' +
@@ -333,22 +330,11 @@
 
   function renderTome(p, drift, t) {
     if (flipPages.length === 0) return;
-    if (window.innerWidth <= 860) {
-      flipPages.forEach(function (page) {
-        if (page.style.transform || page.style.opacity || page.style.visibility) {
-          page.style.transform = '';
-          page.style.opacity = '';
-          page.style.visibility = '';
-          page.style.pointerEvents = '';
-          page.style.boxShadow = '';
-        }
-      });
-      return;
-    }
     var count = flipPages.length;
     var turns = count - 1;
     var progress = smoothstep(p) * turns;
     var activeIdx = Math.min(count - 1, Math.max(0, Math.floor(progress + 0.35)));
+    var isSmall = window.innerWidth <= 860;
 
     flipPages.forEach(function (page, i) {
       if (i === count - 1) {
@@ -366,18 +352,19 @@
         page.style.visibility = 'hidden';
         page.style.pointerEvents = 'none';
         page.style.boxShadow = 'none';
-        page.style.transform = 'translate3d(0, -108%, 0) rotateX(96deg)';
+        page.style.transform = 'translate3d(0, -32%, 0) rotateX(104deg)';
         return;
       }
       page.style.visibility = 'visible';
-      var deg = local * 92;
-      var restFloat = local < 0.06 ? Math.sin(t * 1.25 + i) * 4.2 * drift : 0;
-      var peelPct = -local * 104;
-      var liftZ = Math.sin(local * Math.PI) * 48;
-      var alpha = local < 0.56 ? 1 : Math.max(0, 1 - (local - 0.56) / 0.4);
-      var shadowAlpha = local > 0.02 ? Math.sin(local * Math.PI) * 0.22 : 0;
+      var deg = local * 96;
+      var restFloat = local < 0.06 ? Math.sin(t * 1.25 + i) * 3.2 * drift : 0;
+      var peelPct = -local * 3;
+      var liftZ = Math.sin(local * Math.PI) * (isSmall ? 16 : 26);
+      var swingScale = 1 - Math.sin(local * Math.PI) * 0.05;
+      var alpha = local < 0.58 ? 1 : Math.max(0, 1 - (local - 0.58) / 0.36);
+      var shadowAlpha = local > 0.02 ? Math.sin(local * Math.PI) * 0.52 : 0;
       page.style.boxShadow =
-        shadowAlpha > 0.01 ? '0 24px 48px rgba(18, 14, 10, ' + shadowAlpha.toFixed(3) + ')' : 'none';
+        shadowAlpha > 0.01 ? '0 28px 56px rgba(0, 0, 0, ' + shadowAlpha.toFixed(3) + ')' : 'none';
       page.style.transform =
         'translate3d(0, calc(' +
         peelPct.toFixed(2) +
@@ -387,7 +374,9 @@
         liftZ.toFixed(1) +
         'px) rotateX(' +
         deg.toFixed(2) +
-        'deg)';
+        'deg) scale(' +
+        swingScale.toFixed(3) +
+        ')';
       page.style.opacity = alpha.toFixed(3);
       page.style.pointerEvents = local < 0.32 && Math.abs(progress - i) < 0.6 ? 'auto' : 'none';
     });
@@ -489,8 +478,21 @@
 
     if (!reducedMotion) {
       if (stageVisible.overture) renderOverture(state.overtureP, driftEnv, state.elapsed);
-      if (stageVisible.corridor) renderCorridor(state.corridorP, driftEnv, state.elapsed);
-      if (stageVisible.tome) renderTome(state.tomeP, driftEnv, state.elapsed);
+      if (stageVisible.corridor || (rawCorridor > 0 && rawCorridor < 1) || Math.abs(targetCorridor - state.corridorP) > 0.001) {
+        renderCorridor(state.corridorP, driftEnv, state.elapsed);
+      }
+      if (stageVisible.tome || (rawTome > 0 && rawTome < 1) || Math.abs(targetTome - state.tomeP) > 0.001) {
+        renderTome(state.tomeP, driftEnv, state.elapsed);
+      }
+    }
+
+    if (isTouch && !reducedMotion && Math.abs(rawDy) > 0.25) {
+      var sweepX = (50 + Math.sin(y * 0.008) * 34).toFixed(1) + '%';
+      var sweepY = (45 + Math.cos(y * 0.006) * 26).toFixed(1) + '%';
+      document.querySelectorAll('.is-touch-lit').forEach(function (litCard) {
+        litCard.style.setProperty('--spot-x', sweepX);
+        litCard.style.setProperty('--spot-y', sweepY);
+      });
     }
 
     var springMoving =
@@ -607,6 +609,26 @@
         { threshold: 0.02 }
       ).observe(panoStage);
     }
+
+    var panoTouchX = null;
+    panoStage.addEventListener(
+      'touchstart',
+      function (ev) {
+        if (ev.touches && ev.touches[0]) panoTouchX = ev.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    panoStage.addEventListener(
+      'touchmove',
+      function (ev) {
+        if (panoTouchX === null || !ev.touches || !ev.touches[0]) return;
+        var dx = ev.touches[0].clientX - panoTouchX;
+        panoTouchX = ev.touches[0].clientX;
+        state.panoBoost = Math.min(2.5, Math.max(state.panoBoost, Math.abs(dx) * 0.06));
+        state.signedVel = Math.max(-1, Math.min(1, dx * 0.03));
+      },
+      { passive: true }
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -847,11 +869,11 @@
           }
         });
       },
-      { threshold: 0.01, rootMargin: '80px 0px 40px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px -8% 0px' }
     );
     reveals.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 1.05) {
+      if (rect.top < window.innerHeight * 0.86) {
         el.classList.add('is-visible');
       } else {
         io.observe(el);
