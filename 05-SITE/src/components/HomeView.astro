@@ -1,8 +1,8 @@
 ---
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { getFeaturedProjects, getProjectById } from '../lib/projects';
-import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl, formatOfferPrice } from '../lib/services';
+import { getProjectBySlug } from '../lib/projects';
+import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl } from '../lib/services';
 import rawLiveCms from '../data/live-cms.json';
 
 interface Props {
@@ -12,29 +12,59 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const homeOverride = (rawLiveCms as any)?.home?.[locale] || null;
-const heroTitle = homeOverride?.title || copy.home.heroTitle;
 const heroLead = homeOverride?.lead || copy.home.heroLead;
-const heroPrimaryCta = homeOverride?.cta || copy.home.heroPrimaryCta;
-const heroPrimaryDraft = homeOverride?.draft || copy.home.heroPrimaryDraft;
 const heroCustomBlocks = Array.isArray(homeOverride?.body) ? homeOverride.body : [];
-const heroProject = getProjectById('lp-03');
-const heroImg = heroProject ? withBase(heroProject.media.hero.out_rel) : withBase('media/luxury-arabic-fragrance-house/hero.webp');
-const featured = getFeaturedProjects().slice(0, 4);
-const heroWaHref = buildWaUrl(heroPrimaryDraft);
-const contactWaHref = buildWaUrl(copy.home.contactDraft);
+
+// Chapter 1: Commissioned flagship (real client work FIRST!)
+const flagship = getProjectBySlug('mukth-oud');
+const flagshipImg = flagship ? withBase(flagship.media.hero.out_rel) : withBase('media/mukth-oud/hero.webp');
+
+// Chapter 2: Interactive desktop/mobile exhibit (SUHAD concept)
+const suhad = getProjectBySlug('luxury-arabic-fragrance-house');
+const suhadDesktop = suhad ? withBase(suhad.media.hero.out_rel) : withBase('media/luxury-arabic-fragrance-house/hero.webp');
+const suhadMobile = suhad?.media.mobile?.[0] ? withBase(suhad.media.mobile[0].out_rel) : withBase('media/luxury-arabic-fragrance-house/mobile-01-hero-mobile.webp');
+
+// Chapter 3: Commissioned storefronts
+const stores = ['mukth-oud', 'top-store', 'al-siriya-automotive']
+  .map((s) => getProjectBySlug(s))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// Chapter 4: Web experiences
+const webWorks = ['saudi-luxury-tailor', 'interior-furniture-studio', 'specialty-coffee-brand']
+  .map((s) => getProjectBySlug(s))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// Chapter 5: Screening Room — real playable product film
+const filmPerfume = getProjectBySlug('ad-perfume');
+const filmPoster = filmPerfume ? withBase(filmPerfume.media.hero.out_rel) : withBase('media/ad-perfume/hero.webp');
+const filmSrc = filmPerfume?.media.videos?.[0] ? withBase(filmPerfume.media.videos[0].out_rel) : withBase('media/ad-perfume/final.mp4');
+const filmWatch = getProjectBySlug('ad-watch');
+const watchPoster = filmWatch ? withBase(filmWatch.media.hero.out_rel) : withBase('media/ad-watch/hero.webp');
+
+// Chapter 6: Product visuals
+const visuals = ['verne-luxury-watch', 'solith-luxury-perfume', 'koma-a1-premium-headphones']
+  .map((s) => getProjectBySlug(s))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const generalWaHref = buildWaUrl(copy.home.heroPrimaryDraft);
 const workHref = localeHref(locale, 'work/');
 ---
 
-<section class="hero-section">
-  <div class="container hero-grid">
+<!-- Chapter 1: A — The Cut (Personal Digital Identity + Commissioned Flagship) -->
+<section class="hero-section v5-cut-hero">
+  <div class="container v5-cut-grid">
     <div class="hero-copy">
-      <h1>{heroTitle}</h1>
+      <h1 class="v5-identity-title">
+        <span class="v5-phrase" data-dg-phrase>{copy.home.phrase1}</span>{' '}
+        <span class="v5-phrase" data-dg-phrase>{copy.home.phrase2}</span>{' '}
+        <span class="v5-phrase" data-dg-phrase>{copy.home.phrase3}</span>
+      </h1>
       <p class="hero-lead">{heroLead}</p>
       <div class="hero-actions">
-        <a class="btn-primary" href={heroWaHref} target="_blank" rel="noopener noreferrer">
-          {heroPrimaryCta}
+        <a class="btn-primary btn-ink" href={workHref}>
+          {copy.home.heroPrimaryCta}
         </a>
-        <a class="btn-plain" href={workHref}>
+        <a class="btn-plain" href={generalWaHref} target="_blank" rel="noopener noreferrer">
           {copy.home.heroSecondaryCta}
         </a>
       </div>
@@ -45,76 +75,76 @@ const workHref = localeHref(locale, 'work/');
       )}
     </div>
 
-    <figure class="hero-figure">
-      <img
-        src={heroImg}
-        alt={heroProject ? heroProject.alt[locale] : copy.home.heroCaption}
-        width="1024"
-        height="640"
-        fetchpriority="high"
-        decoding="async"
-      />
+    <figure class="v5-plate-figure" data-dg-plate>
+      <div class="v5-plate-frame">
+        <img
+          class="v5-client-shot"
+          src={flagshipImg}
+          alt={flagship ? flagship.alt[locale] : copy.home.heroCaption}
+          width="1024"
+          height="640"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
       <figcaption>{copy.home.heroCaption}</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section" id="services">
+<!-- Chapter 2: Interactive Desktop / Mobile Switcher -->
+<section class="section">
   <div class="container">
-    <div class="section-head">
-      <h2>{copy.home.servicesHeading}</h2>
-      <p class="section-lead">{copy.home.servicesLead}</p>
+    <div class="section-head v5-head-split">
+      <div>
+        <h2 data-dg-heading>{copy.home.switcherHeading}</h2>
+        <p class="section-lead">{copy.home.switcherLead}</p>
+      </div>
+      <div class="v5-switch-controls" role="group" aria-label={copy.home.switcherHeading}>
+        <button type="button" class="filter-btn" data-exhibit-mode="desktop" aria-pressed="true">{copy.home.desktopLabel}</button>
+        <button type="button" class="filter-btn" data-exhibit-mode="mobile" aria-pressed="false">{copy.home.mobileLabel}</button>
+      </div>
     </div>
 
-    <div class="cards-grid-3">
-      {ALL_SERVICES.map((svc) => {
-        const loc = svc[locale];
-        return (
-          <article class="editorial-card">
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="card-meta-row">
-                <span class="meta-tag">{svc.platform}</span>
-              </div>
-              <h3>{loc.shortName}</h3>
-              <p>{loc.description}</p>
-              <p style="font-size:14px;color:var(--ink);">
-                <strong>{copy.servicesPage.offerModeLabel}:</strong> {formatOfferPrice(svc.offer, locale)}
-              </p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn-secondary" href={localeHref(locale, `services/${svc.slug}/`)}>
-                {copy.home.viewService}
-              </a>
-            </div>
-          </article>
-        );
-      })}
+    <div class="v5-exhibit-stage">
+      <div data-exhibit-view="desktop">
+        <figure class="v5-plate-figure">
+          <div class="v5-plate-frame">
+            <img src={suhadDesktop} alt={suhad ? suhad.alt[locale] : 'SUHAD desktop'} width="1024" height="640" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>{suhad ? `${suhad.title[locale]} — ${copy.home.desktopLabel} (${copy.workPage.conceptLabel})` : ''}</figcaption>
+        </figure>
+      </div>
+      <div data-exhibit-view="mobile" hidden>
+        <figure class="v5-plate-figure v5-mobile-frame">
+          <div class="v5-plate-frame">
+            <img src={suhadMobile} alt={suhad ? suhad.alt[locale] : 'SUHAD mobile'} width="390" height="844" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>{suhad ? `${suhad.title[locale]} — ${copy.home.mobileLabel} (${copy.workPage.conceptLabel})` : ''}</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- Chapter 3: Commissioned Storefronts (Real Client Work) -->
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2>{copy.home.workHeading}</h2>
-      <p class="section-lead">{copy.home.workLead}</p>
+      <h2 data-dg-heading>{copy.home.storesHeading}</h2>
+      <p class="section-lead">{copy.home.storesLead}</p>
     </div>
 
-    <div class="cards-grid-2">
-      {featured.map((p) => (
-        <a class="work-card" href={localeHref(locale, `work/${p.slug}/`)}>
-          <img
-            src={withBase(p.media.hero.out_rel)}
-            alt={p.alt[locale]}
-            width={p.media.hero.width || 1024}
-            height={p.media.hero.height || 640}
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="work-card-body">
+    <div class="v5-editorial-rows">
+      {stores.map((p, idx) => (
+        <a class={`v5-editorial-row ${idx % 2 === 1 ? 'v5-editorial-row--flip' : ''}`} href={localeHref(locale, `work/${p.slug}/`)}>
+          <div class="v5-row-media v5-plate-frame">
+            <img class={p.slug === 'mukth-oud' ? 'v5-client-shot' : undefined} src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.hero.width || 1024} height={p.media.hero.height || 640} loading="lazy" decoding="async" />
+          </div>
+          <div class="v5-row-copy">
             <div class="card-meta-row">
-              <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
-              <span>{p.platform}</span>
+              <span class="meta-tag">{copy.workPage.clientLabel}</span>
+              <span>{p.platform.split('(')[0].trim()}</span>
             </div>
             <h3>{p.title[locale]}</h3>
             <p>{p.summary[locale]}</p>
@@ -122,17 +152,119 @@ const workHref = localeHref(locale, 'work/');
         </a>
       ))}
     </div>
+  </div>
+</section>
 
+<!-- Chapter 4: Web & Digital Experiences -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-dg-heading>{copy.home.webHeading}</h2>
+      <p class="section-lead">{copy.home.webLead}</p>
+    </div>
+    <div class="cards-grid-3">
+      {webWorks.map((p) => (
+        <a class="work-card" href={localeHref(locale, `work/${p.slug}/`)}>
+          <img src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.hero.width || 1024} height={p.media.hero.height || 640} loading="lazy" decoding="async" />
+          <div class="work-card-body">
+            <div class="card-meta-row">
+              <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+            </div>
+            <h3>{p.title[locale]}</h3>
+            <p>{p.summary[locale]}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Chapter 5: B — The Screening Room (Charcoal Film & Storyboard Band) -->
+<section class="v5-screening-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-dg-heading style="color:#F5F4EE;">{copy.home.filmHeading}</h2>
+      <p class="section-lead" style="color:#B8B9B2;">{copy.home.filmLead}</p>
+    </div>
+
+    <div class="v5-film-grid">
+      <figure class="v5-film-player">
+        <video controls preload="none" poster={filmPoster} playsinline width="1024" height="576">
+          <source src={filmSrc} type="video/mp4" />
+        </video>
+        <figcaption>{filmPerfume ? `${filmPerfume.title[locale]} (${copy.workPage.conceptLabel})` : ''}</figcaption>
+      </figure>
+
+      <div class="v5-film-aside">
+        <figure class="v5-film-still">
+          <img src={watchPoster} alt={filmWatch ? filmWatch.alt[locale] : 'Product film still'} width="1024" height="576" loading="lazy" decoding="async" />
+          <figcaption>{filmWatch ? `${filmWatch.title[locale]} (${copy.workPage.conceptLabel})` : ''}</figcaption>
+        </figure>
+        {filmPerfume && (
+          <a class="btn-secondary v5-btn-ivory" href={localeHref(locale, `work/${filmPerfume.slug}/`)}>
+            {copy.workPage.discussSimilar}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chapter 6: Product Visuals (Varied Proportions) -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-dg-heading>{copy.home.visualsHeading}</h2>
+      <p class="section-lead">{copy.home.visualsLead}</p>
+    </div>
+    <div class="v5-visuals-grid">
+      {visuals.map((p, idx) => (
+        <a class={`work-card ${idx === 0 ? 'v5-visual-lead' : ''}`} href={localeHref(locale, `work/${p.slug}/`)}>
+          <img src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.hero.width || 1024} height={p.media.hero.height || 640} loading="lazy" decoding="async" />
+          <div class="work-card-body">
+            <div class="card-meta-row">
+              <span class="meta-tag">{copy.workPage.conceptLabel}</span>
+            </div>
+            <h3>{p.title[locale]}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
     <div style="margin-block-start:28px;">
       <a class="btn-secondary" href={workHref}>{copy.home.viewAllWork}</a>
     </div>
   </div>
 </section>
 
+<!-- Chapter 7: Compact Independent Services Directory -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-dg-heading>{copy.home.servicesHeading}</h2>
+      <p class="section-lead">{copy.home.servicesLead}</p>
+    </div>
+    <ul class="v5-service-directory">
+      {ALL_SERVICES.map((svc) => (
+        <li class="v5-service-row">
+          <div class="v5-service-meta">
+            <h3>{svc[locale].shortName}</h3>
+            <p>{svc[locale].description}</p>
+          </div>
+          <a class="btn-plain" href={localeHref(locale, `services/${svc.slug}/`)}>
+            {copy.home.viewService}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- Chapter 8: Personal Note & Working Process -->
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2>{copy.home.processHeading}</h2>
+      <h2 data-dg-heading>{copy.home.aboutHeading}</h2>
+      <p class="section-lead">{copy.home.aboutNote}</p>
     </div>
     <div class="cards-grid-3">
       {copy.home.processPoints.map((pt) => (
@@ -142,25 +274,26 @@ const workHref = localeHref(locale, 'work/');
         </article>
       ))}
     </div>
-  </div>
-</section>
-
-<section class="contact-band" id="contact">
-  <div class="container">
     {heroCustomBlocks.length > 0 && (
-      <div class="gallery-stack" data-home-builder-sections style="margin-block-end:32px;">
+      <div class="gallery-stack" data-home-builder-sections style="margin-block-start:28px;">
         {heroCustomBlocks.map((blk: any) => (
           <article class="info-panel" data-block-type={blk.type}>
-            {blk.type === 'heading' ? <h2>{blk.text}</h2> : blk.type === 'cta' ? <a class="btn-primary" href={heroWaHref} target="_blank" rel="noopener noreferrer">{blk.text}</a> : <p style="font-size:16px;color:var(--ink-quiet);">{blk.text}</p>}
+            {blk.type === 'heading' ? <h3>{blk.text}</h3> : blk.type === 'cta' ? <a class="btn-primary" href={generalWaHref} target="_blank" rel="noopener noreferrer">{blk.text}</a> : <p style="font-size:16px;color:var(--ink-quiet);">{blk.text}</p>}
           </article>
         ))}
       </div>
     )}
+  </div>
+</section>
+
+<!-- Chapter 9: General Contact & Closing Invitation -->
+<section class="contact-band" id="contact">
+  <div class="container">
     <div class="contact-box">
-      <h2>{copy.home.contactHeading}</h2>
+      <h2 data-dg-heading>{copy.home.contactHeading}</h2>
       <p class="section-lead">{copy.home.contactLead}</p>
       <div class="hero-actions">
-        <a class="btn-primary" href={contactWaHref} target="_blank" rel="noopener noreferrer">
+        <a class="btn-primary btn-ink" href={generalWaHref} target="_blank" rel="noopener noreferrer">
           {copy.home.contactCta}
         </a>
         <a class="btn-secondary bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>
@@ -173,3 +306,17 @@ const workHref = localeHref(locale, 'work/');
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('[data-exhibit-mode]');
+    var views = document.querySelectorAll('[data-exhibit-view]');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-exhibit-mode');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        views.forEach(function (v) { v.hidden = v.getAttribute('data-exhibit-view') !== mode; });
+      });
+    });
+  })();
+</script>

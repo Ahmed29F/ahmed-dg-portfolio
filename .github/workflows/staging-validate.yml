@@ -59,69 +59,22 @@ jobs:
           node --input-type=module -e "
             import crypto from 'node:crypto';
             import fs from 'node:fs';
+            import { execFileSync } from 'node:child_process';
             const rid = process.env.RELEASE_ID;
             const secret = process.env.CALLBACK_SECRET;
-            if (!secret) { console.log('CALLBACK_SECRET not set; skipping snapshot fetch'); process.exit(0); }
+            if (!secret) throw new Error('CALLBACK_SECRET missing for dispatched release');
             const sig = crypto.createHmac('sha256', secret).update(rid).digest('hex');
             const res = await fetch(process.env.SUPABASE_FUNCTION_URL + '?release_id=' + encodeURIComponent(rid), {
               headers: { 'x-dg-signature': sig }
             });
             if (!res.ok) throw new Error('Snapshot fetch failed: ' + res.status);
             const data = await res.json();
-            if (process.env.EXPECTED_SHA && data.snapshot_sha256 !== process.env.EXPECTED_SHA) {
-              throw new Error('Snapshot SHA mismatch');
+            if (!process.env.EXPECTED_SHA || data.snapshot_sha256 !== process.env.EXPECTED_SHA) {
+              throw new Error('Snapshot SHA verification failed');
             }
-            const snap = data.snapshot_payload;
-            // Normalize ahmed-dg-v4-snapshot into live-cms.json shape consumed by Astro
-            const histIds = new Set(JSON.parse(fs.readFileSync('05-SITE/src/data/normalized-projects.json', 'utf8')).map(p => p.id));
-            const out = { categories: snap.categories || [], navigation: { ar: [], en: [] }, home: { ar: null, en: null }, extraProjects: [], projectOverrides: {}, serviceOverrides: {} };
-            const catMap = new Map((snap.categories || []).map(c => [c.id, c]));
-            let nextIdx = histIds.size + 1;
-            for (const e of (snap.entities || [])) {
-              if (e.entity_kind === 'page' && e.legacy_id === 'page-home') {
-                if (e.ar) out.home.ar = { title: e.ar.title, lead: e.ar.description, cta: e.ar.cta_text, draft: e.ar.whatsapp_template, body: e.ar.body || [] };
-                if (e.en) out.home.en = { title: e.en.title, lead: e.en.description, cta: e.en.cta_text, draft: e.en.whatsapp_template, body: e.en.body || [] };
-              } else if (e.entity_kind === 'project') {
-                if (histIds.has(e.legacy_id)) {
-                  const ov = {};
-                  if (e.ar) ov.ar = { title: e.ar.title, summary: e.ar.description, body: e.ar.body || [] };
-                  if (e.en) ov.en = { title: e.en.title, summary: e.en.description, body: e.en.body || [] };
-                  if (Object.keys(ov).length) out.projectOverrides[e.legacy_id] = ov;
-                } else if (e.ar && e.en) {
-                  const heroUrl = e.ar.hero?.imageUrl || e.en.hero?.imageUrl || '/media/luxury-arabic-fragrance-house/hero.webp';
-                  const catObj = e.category_id ? catMap.get(e.category_id) : null;
-                  out.extraProjects.push({
-                    index: nextIdx++, id: e.legacy_id || e.id, slug: e.ar.slug, siteCategory: e.site_category || 'stores',
-                    categoryPath: catObj ? { ar: catObj.title_ar, en: catObj.title_en, slug: catObj.slug } : null,
-                    featured: Boolean(e.factual_proof?.featured), featuredOrder: null, isConcept: Boolean(e.is_concept),
-                    classification: e.is_concept ? { ar: 'نموذج مفهومي', en: 'Concept study' } : { ar: 'عمل عميل', en: 'Client work' },
-                    year: 2026, industry: e.site_category || 'stores', platform: e.platform || 'Salla', liveUrl: e.live_url || '',
-                    title: { ar: e.ar.title, en: e.en.title }, summary: { ar: e.ar.description, en: e.en.description },
-                    creativeDirection: { ar: e.ar.description, en: e.en.description }, scope: { ar: e.ar.description, en: e.en.description },
-                    challenge: { ar: e.ar.description, en: e.en.description }, solution: { ar: e.ar.description, en: e.en.description },
-                    alt: { ar: e.ar.alt_text || e.ar.title, en: e.en.alt_text || e.en.title },
-                    bodyBlocks: { ar: e.ar.body || [], en: e.en.body || [] },
-                    tools: [], services: [], tags: [], videoMeta: null,
-                    atmosphere: { rgb: '23,58,86', accent: '#173A56', label: 'editorial' },
-                    media: {
-                      hero: { src_rel: heroUrl, out_rel: heroUrl, width: 1024, height: 640, orig_width: 1024, orig_height: 640, orig_bytes: 0, out_bytes: 0 },
-                      thumbnail: { src_rel: heroUrl, out_rel: heroUrl, width: 720, height: 450, orig_width: 720, orig_height: 450, orig_bytes: 0, out_bytes: 0 },
-                      desktop: [], mobile: [], gallery: [], boards: [], videos: []
-                    },
-                    canonicalPath: '/ar/work/' + e.ar.slug + '/'
-                  });
-                }
-              } else if (e.entity_kind === 'service' && e.legacy_id) {
-                const arOffer = (snap.offers || []).find(o => o.entity_id === e.id && o.locale === 'ar' && o.approved) || null;
-                const enOffer = (snap.offers || []).find(o => o.entity_id === e.id && o.locale === 'en' && o.approved) || null;
-                out.serviceOverrides[e.legacy_id] = {
-                  ar: e.ar ? { title: e.ar.title, description: e.ar.description, ctaText: e.ar.cta_text, whatsappDraft: e.ar.whatsapp_template, body: e.ar.body || [], offer: arOffer } : null,
-                  en: e.en ? { title: e.en.title, description: e.en.description, ctaText: e.en.cta_text, whatsappDraft: e.en.whatsapp_template, body: e.en.body || [], offer: enOffer } : null
-                };
-              }
-            }
-            fs.writeFileSync('05-SITE/src/data/live-cms.json', JSON.stringify(out, null, 2));
-            console.log('Verified immutable snapshot:', data.snapshot_sha256, 'extraProjects:', out.extraProjects.length);
+            fs.writeFileSync('/tmp/dg-snapshot.json', JSON.stringify(data.snapshot_payload));
+            execFileSync('node', ['05-SITE/scripts/project-snapshot.mjs', '/tmp/dg-snapshot.json', '05-SITE/src/data/live-cms.json'], { stdio: 'inherit' });
+            console.log('Verified immutable snapshot:', data.snapshot_sha256);
           "
 
       - name: Run V4 pure contract tests
@@ -159,7 +112,7 @@ jobs:
         run: |
           node --input-type=module -e "
             import crypto from 'node:crypto';
-            if (!process.env.CALLBACK_SECRET) { console.log('CALLBACK_SECRET not set; skipping callback'); process.exit(0); }
+            if (!process.env.CALLBACK_SECRET) throw new Error('CALLBACK_SECRET missing for dispatched callback');
             const ts = String(Math.floor(Date.now() / 1000));
             const body = JSON.stringify({
               release_id: process.env.RELEASE_ID,

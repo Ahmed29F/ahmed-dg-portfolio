@@ -259,5 +259,155 @@
         }
       ]
     }
+  },
+  {
+    "id": "svc-web-design",
+    "slug": "web-design",
+    "platform": "Web / Astro / HTML",
+    "siteCategory": "web",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["luxury-arabic-fragrance-house", "saudi-luxury-tailor", "interior-furniture-studio"],
+    "ar": {
+      "title": "تصميم مواقع وصفحات هبوط عربية وإنجليزية",
+      "shortName": "تصميم مواقع وصفحات",
+      "heroLead": "موقع سريع وواضح يعبّر عن هويتك ويقود الزائر للخطوة المطلوبة على الجوال وسطح المكتب.",
+      "description": "تصميم وتطوير مواقع تعريفية وصفحات هبوط عربية وإنجليزية متقنة الإيقاع والطباعة وأداء الجوال مع ملكية كاملة للشيفرة.",
+      "ctaText": "ناقش مشروع موقعك",
+      "whatsappDraft": "مرحباً أحمد، أرغب في تصميم موقع تعريفي أو صفحة هبوط جديدة. مجال العمل:",
+      "scope": "بناء الواجهة، التجاوب الكامل، تهيئة SEO الأساسية، وملكية كاملة للملفات.",
+      "inclusions": [
+        "تصميم مخصص على نظام ألوان وخطوط واضح بدون قوالب مزدحمة",
+        "تجاوب دقيق من 320px حتى الشاشات الواسعة",
+        "تهيئة عربية RTL وإنجليزية LTR منفصلتين عند الطلب",
+        "جولتان مراجعة معتمدتان قبل التسليم"
+      ],
+      "exclusions": [
+        "استضافة النطاق أو خدمات الطرف الثالث المدفوعة",
+        "تطوير أنظمة خلفية معقدة إلا بنطاق منفصل"
+      ],
+      "thirdPartyFees": "النطاق والاستضافة تُسجل باسم العميل وتُدفع مباشرة لمزود الخدمة.",
+      "ownershipNote": "تستلم كامل ملفات الموقع وتبقى الملكية بالكامل لك.",
+      "timeline": "تُحدد بعد مراجعة عدد الصفحات واللغات المطلوبة.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان بعد النسخة التجريبية.",
+      "clientInputs": [
+        "نبذة عن النشاط والهدف الأساسي للموقع",
+        "النصوص والصور المتوفرة لديك",
+        "هل تحتاج لغة عربية فقط أم عربية وإنجليزية"
+      ],
+      "faq": [
+        { "q": "هل يمكن تعديل النصوص لاحقاً دون كود؟", "a": "نعم، يمكن ربط الموقع بلوحة إدارة ثنائية اللغة متى احتجت ذلك ضمن النطاق." },
+        { "q": "هل المواقع متوافقة مع الجوال وسرعة التحميل؟", "a": "نعم، تُبنى أولاً للجوال مع فحوصات أداء فعلية قبل التسليم." }
+      ]
+    },
+    "en": {
+      "title": "Bilingual Web Design & Landing Pages",
+      "shortName": "Web Design & Pages",
+      "heroLead": "Fast, editorial websites and landing pages engineered for typography, clarity, and mobile conversion.",
+      "description": "Custom bilingual Arabic and English websites and landing pages designed with deliberate pacing, calm contrast, and full source ownership.",
+      "ctaText": "Discuss my website",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss a new website or landing page project:",
+      "scope": "Editorial UI design, responsive engineering, core SEO setup, and clean code handover.",
+      "inclusions": [
+        "Custom visual direction built around your brand material",
+        "Responsive layout verified from 320px to desktop",
+        "Independent Arabic RTL and English LTR editions when needed",
+        "Two structured review rounds before handover"
+      ],
+      "exclusions": [
+        "Domain registration and ongoing hosting bills",
+        "Complex custom backend software unless scoped separately"
+      ],
+      "thirdPartyFees": "Domains and hosting are registered directly under your account.",
+      "ownershipNote": "You receive full ownership of the codebase and delivered visual assets.",
+      "timeline": "Confirmed after reviewing page count and language scope.",
+      "revisionPolicy": "Two structured review rounds included.",
+      "clientInputs": [
+        "Short project brief and primary visitor goal",
+        "Available copy, brand marks, and imagery",
+        "Single-language or bilingual AR/EN requirement"
+      ],
+      "faq": [
+        { "q": "Can we edit content without code later?", "a": "Yes, a bilingual headless admin setup can be wired when required in scope." },
+        { "q": "Are sites tested on mobile performance?", "a": "Yes, every release is built mobile-first and checked with Lighthouse and Core Web Vitals." }
+      ]
+    }
+  },
+  {
+    "id": "svc-product-visuals",
+    "slug": "product-visuals",
+    "platform": "Stills / Campaigns",
+    "siteCategory": "product-visuals",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["verne-luxury-watch", "solith-luxury-perfume", "koma-a1-premium-headphones"],
+    "ar": {
+      "title": "تصوير ومرئيات المنتجات والإعلانات",
+      "shortName": "مرئيات المنتجات",
+      "heroLead": "لقطات منتجات متزنة الإضاءة والتكوين ترفع قيمة المنتج في متجرك وحملاتك الإعلانية.",
+      "description": "إخراج بصري احترافي لصور المنتجات وتصاميم الحملات الرقمية بأبعاد متنوعة جاهزة للمتجر والمنصات الاجتماعية.",
+      "ctaText": "اطلب مرئيات لمنتجي",
+      "whatsappDraft": "مرحباً أحمد، أرغب في تجهيز صور أو مرئيات إعلانية لمنتجاتي. نوع المنتج:",
+      "scope": "إخراج التكوين، توحيد الإضاءة والهوية، وتسليم مقاسات الويب والتواصل الاجتماعي.",
+      "inclusions": [
+        "مقاسات متعددة مناسبة للمتجر والإعلانات",
+        "معالجة لونية نظيفة تبرز خامة المنتج الحقيقية",
+        "ملفات WebP/PNG جاهزة للنشر بسرعة تحميل عالية",
+        "جولتان مراجعة على اللقطات المعتمدة"
+      ],
+      "exclusions": [
+        "تكاليف شحن منتجات فعلية أو استوديو خارجي إلا بترتيب مستقل",
+        "طباعة المواد التسويقية"
+      ],
+      "thirdPartyFees": "أي تراخيص خطوط أو خامات خارجية تُعرض عليك قبل الشراء.",
+      "ownershipNote": "حقوق الاستخدام التجاري للصور المسلمة تعود بالكامل لك.",
+      "timeline": "حسب عدد المنتجات واللقطات المطلوبة.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان لكل مجموعة.",
+      "clientInputs": [
+        "نوع المنتج واللقطات المرجعية إن وجدت",
+        "الاستخدام الأساسي (متجر، إعلان، سوشيال ميديا)",
+        "الألوان أو الإحساس البصري الأقرب لهوية علامتك"
+      ],
+      "faq": [
+        { "q": "ما صيغ الملفات المستلمة؟", "a": "ملفات PNG عالية الدقة بالإضافة إلى نسخ WebP محسّنة لسرعة المتاجر الإلكترونية." },
+        { "q": "هل يمكن طلب مقاسات خاصة للإعلانات؟", "a": "نعم، تُجهَّز المقاسات المطلوبة ضمن نفس النطاق المتفق عليه." }
+      ]
+    },
+    "en": {
+      "title": "Product Visuals & Campaign Imagery",
+      "shortName": "Product Visuals",
+      "heroLead": "Studio-directed product stills and campaign compositions built to elevate perceived craft across stores and ads.",
+      "description": "Cohesive art direction for product visuals and digital campaign stills delivered in web-ready and social aspect ratios.",
+      "ctaText": "Request product visuals",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss product visuals or campaign imagery:",
+      "scope": "Art direction, lighting cohesion, multi-ratio exports, and web-optimized assets.",
+      "inclusions": [
+        "Aspect ratios tailored for storefronts and social campaigns",
+        "Balanced lighting and color fidelity highlighting real materials",
+        "Optimized WebP and high-res PNG deliverables",
+        "Two focused review rounds on approved frames"
+      ],
+      "exclusions": [
+        "Physical product shipping or studio rental unless scoped separately",
+        "Print production costs"
+      ],
+      "thirdPartyFees": "Any external stock or license fees are approved beforehand.",
+      "ownershipNote": "Full commercial usage rights transfer to your brand on final delivery.",
+      "timeline": "Confirmed based on SKU count and shot list.",
+      "revisionPolicy": "Two review rounds per delivered set.",
+      "clientInputs": [
+        "Product category and reference photos if available",
+        "Primary placement (storefront, paid ads, launch page)",
+        "Desired visual tone aligned with your brand"
+      ],
+      "faq": [
+        { "q": "What file formats are included?", "a": "High-resolution PNG masters alongside fast-loading WebP derivatives for web stores." },
+        { "q": "Can you deliver vertical ad ratios?", "a": "Yes, 9:16, 4:5, and 16:9 cuts can be included in scope." }
+      ]
+    }
   }
 ]

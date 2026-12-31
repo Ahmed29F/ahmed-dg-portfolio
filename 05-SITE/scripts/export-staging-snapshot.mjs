@@ -152,22 +152,22 @@ if (!snapshotOnly) {
 
 const allProjects = [...historicalProjects, ...liveCms.extraProjects];
 const arCopyText = {
-  siteTitle: 'AHMED DG — تصميم متاجر سلة وواجهات عربية وإنجليزية',
+  siteTitle: 'AHMED DG — أحمد | مواقع، متاجر، وأفلام منتجات',
   siteDescription:
-    'عندك متجر سلة وتبي ترتّب واجهته؟ نصمم واجهات متاجر سلة واضحة على الجوال وفيديوهات إطلاق منتجات بنطاق عمل مكتوب وملكية كاملة.',
+    'أنا أحمد. أصمّم مواقع ومتاجر إلكترونية وأصنع أفلامًا قصيرة للمنتجات. عمل فردي مستقل بالعربية والإنجليزية مع نطاق واضح وملكية كاملة.',
   workTitle: 'معرض الأعمال الكامل',
-  workDesc: `${allProjects.length} عملاً موثقاً تشمل مواقع وصفحات هبوط ومتاجر وتصوير منتجات وإعلانات وموشن جرافيك.`,
+  workDesc: `${allProjects.length} عملًا موثّقًا تشمل مواقع وصفحات هبوط ومتاجر وتصوير منتجات وإعلانات وموشن جرافيك.`,
   servicesTitle: 'الخدمات ونطاق العمل',
-  servicesDesc: 'خدمات متاجر سلة والواجهات ثنائية اللغة وفيديوهات إطلاق المنتجات مع سياسة تسعير واضحة.',
+  servicesDesc: 'خمس خدمات مستقلة تشمل المواقع، متاجر سلة، إعادة التصميم، أفلام المنتجات، والمرئيات التجارية.',
 };
 const enCopyText = {
-  siteTitle: 'AHMED DG — Bilingual Storefronts & Product Launch Design',
+  siteTitle: 'AHMED DG — Websites, Storefronts & Product Films',
   siteDescription:
-    'A storefront that works in Arabic and English. Mobile-first Salla redesigns, bilingual web delivery, and product launch videos with clear scope and full ownership.',
+    'I’m Ahmed. I build websites and stores, and make product films. Independent Arabic and English design craft with clear scope and full ownership.',
   workTitle: 'Complete Work Archive',
   workDesc: `${allProjects.length} documented works spanning web experiences, storefronts, product visuals, advertising, and motion.`,
   servicesTitle: 'Services & Scope',
-  servicesDesc: 'Salla store builds, Arabic RTL storefront redesigns, and product launch videos with explicit scope and ownership terms.',
+  servicesDesc: 'Five independent service pages covering web design, Salla stores, storefront redesign, product films, and product visuals.',
 };
 
 const expected = [];
@@ -181,8 +181,8 @@ function addPage(id, locale, relPath, title, description, draft = undefined) {
   expected.push(row);
 }
 
-addPage('home', 'ar', 'ar/', arCopyText.siteTitle, arCopyText.siteDescription, 'مرحباً أحمد، عندي متجر سلة وأرغب في ترتيب واجهته (الرابط اختياري):');
-addPage('home', 'en', 'en/', enCopyText.siteTitle, enCopyText.siteDescription, 'Hi Ahmed, I would like to discuss a bilingual or RTL storefront project:');
+addPage('home', 'ar', 'ar/', arCopyText.siteTitle, arCopyText.siteDescription, 'مرحبًا أحمد، شاهدت معرض أعمالك وأود مناقشة مشروع جديد.');
+addPage('home', 'en', 'en/', enCopyText.siteTitle, enCopyText.siteDescription, 'Hi Ahmed, I viewed your portfolio and would like to discuss a project.');
 addPage('services-hub', 'ar', 'ar/services/', `${arCopyText.servicesTitle} — AHMED DG`, arCopyText.servicesDesc);
 addPage('services-hub', 'en', 'en/services/', `${enCopyText.servicesTitle} — AHMED DG`, enCopyText.servicesDesc);
 for (const s of services) {
