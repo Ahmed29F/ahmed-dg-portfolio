@@ -3,6 +3,7 @@ import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
 import { getFeaturedProjects, getProjectById } from '../lib/projects';
 import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl, formatOfferPrice } from '../lib/services';
+import rawLiveCms from '../data/live-cms.json';
 
 interface Props {
   locale: Locale;
@@ -10,10 +11,16 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = getCopy(locale);
+const homeOverride = (rawLiveCms as any)?.home?.[locale] || null;
+const heroTitle = homeOverride?.title || copy.home.heroTitle;
+const heroLead = homeOverride?.lead || copy.home.heroLead;
+const heroPrimaryCta = homeOverride?.cta || copy.home.heroPrimaryCta;
+const heroPrimaryDraft = homeOverride?.draft || copy.home.heroPrimaryDraft;
+const heroCustomBlocks = Array.isArray(homeOverride?.body) ? homeOverride.body : [];
 const heroProject = getProjectById('lp-03');
 const heroImg = heroProject ? withBase(heroProject.media.hero.out_rel) : withBase('media/luxury-arabic-fragrance-house/hero.webp');
 const featured = getFeaturedProjects().slice(0, 4);
-const heroWaHref = buildWaUrl(copy.home.heroPrimaryDraft);
+const heroWaHref = buildWaUrl(heroPrimaryDraft);
 const contactWaHref = buildWaUrl(copy.home.contactDraft);
 const workHref = localeHref(locale, 'work/');
 ---
@@ -21,11 +28,11 @@ const workHref = localeHref(locale, 'work/');
 <section class="hero-section">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1>{copy.home.heroTitle}</h1>
-      <p class="hero-lead">{copy.home.heroLead}</p>
+      <h1>{heroTitle}</h1>
+      <p class="hero-lead">{heroLead}</p>
       <div class="hero-actions">
         <a class="btn-primary" href={heroWaHref} target="_blank" rel="noopener noreferrer">
-          {copy.home.heroPrimaryCta}
+          {heroPrimaryCta}
         </a>
         <a class="btn-plain" href={workHref}>
           {copy.home.heroSecondaryCta}
@@ -140,6 +147,15 @@ const workHref = localeHref(locale, 'work/');
 
 <section class="contact-band" id="contact">
   <div class="container">
+    {heroCustomBlocks.length > 0 && (
+      <div class="gallery-stack" data-home-builder-sections style="margin-block-end:32px;">
+        {heroCustomBlocks.map((blk: any) => (
+          <article class="info-panel" data-block-type={blk.type}>
+            {blk.type === 'heading' ? <h2>{blk.text}</h2> : blk.type === 'cta' ? <a class="btn-primary" href={heroWaHref} target="_blank" rel="noopener noreferrer">{blk.text}</a> : <p style="font-size:16px;color:var(--ink-quiet);">{blk.text}</p>}
+          </article>
+        ))}
+      </div>
+    )}
     <div class="contact-box">
       <h2>{copy.home.contactHeading}</h2>
       <p class="section-lead">{copy.home.contactLead}</p>

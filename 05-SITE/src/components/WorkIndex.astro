@@ -1,7 +1,7 @@
 ---
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { ALL_PROJECTS, SITE_CONTENT } from '../lib/projects';
+import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT } from '../lib/projects';
 
 interface Props {
   locale: Locale;
@@ -10,6 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const cats = SITE_CONTENT.categories;
+const nestedOnly = NESTED_CATEGORIES.filter((c) => c.parent_id !== null);
 ---
 
 <section class="section">
@@ -28,6 +29,14 @@ const cats = SITE_CONTENT.categories;
         return (
           <button type="button" class="filter-btn" data-filter={c.id} aria-pressed="false">
             {locale === 'ar' ? c.title_ar : c.title_en} ({count})
+          </button>
+        );
+      })}
+      {nestedOnly.map((nc) => {
+        const count = ALL_PROJECTS.filter((p) => p.siteCategory === nc.slug).length;
+        return (
+          <button type="button" class="filter-btn" data-filter={nc.slug} aria-pressed="false">
+            ↳ {locale === 'ar' ? nc.title_ar : nc.title_en} ({count})
           </button>
         );
       })}

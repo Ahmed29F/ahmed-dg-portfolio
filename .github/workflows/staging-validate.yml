@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       release_id:
-        description: Release ID from dg_releases
+        description: Immutable release UUID from dg_releases
         required: false
         default: manual-push
+        type: string
+      snapshot_sha256:
+        description: Expected SHA-256 digest of approved release snapshot
+        required: false
+        default: ''
         type: string
       locales:
         description: Comma-separated locales (ar,en)
@@ -27,6 +32,8 @@ concurrency:
 jobs:
   validate-preview:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_FUNCTION_URL: https://hyrbjhgkmarybtedcujt.supabase.co/functions/v1/dispatch-staging
     steps:
       - name: Checkout trusted revision
         uses: actions/checkout@v4
@@ -42,6 +49,81 @@ jobs:
         working-directory: 05-SITE
         run: npm ci --no-audit --no-fund
 
+      - name: Fetch exact approved immutable snapshot (when dispatched)
+        if: ${{ inputs.release_id != '' && inputs.release_id != 'manual-push' }}
+        env:
+          CALLBACK_SECRET: ${{ secrets.CALLBACK_SECRET }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          EXPECTED_SHA: ${{ inputs.snapshot_sha256 }}
+        run: |
+          node --input-type=module -e "
+            import crypto from 'node:crypto';
+            import fs from 'node:fs';
+            const rid = process.env.RELEASE_ID;
+            const secret = process.env.CALLBACK_SECRET;
+            if (!secret) { console.log('CALLBACK_SECRET not set; skipping snapshot fetch'); process.exit(0); }
+            const sig = crypto.createHmac('sha256', secret).update(rid).digest('hex');
+            const res = await fetch(process.env.SUPABASE_FUNCTION_URL + '?release_id=' + encodeURIComponent(rid), {
+              headers: { 'x-dg-signature': sig }
+            });
+            if (!res.ok) throw new Error('Snapshot fetch failed: ' + res.status);
+            const data = await res.json();
+            if (process.env.EXPECTED_SHA && data.snapshot_sha256 !== process.env.EXPECTED_SHA) {
+              throw new Error('Snapshot SHA mismatch');
+            }
+            const snap = data.snapshot_payload;
+            // Normalize ahmed-dg-v4-snapshot into live-cms.json shape consumed by Astro
+            const histIds = new Set(JSON.parse(fs.readFileSync('05-SITE/src/data/normalized-projects.json', 'utf8')).map(p => p.id));
+            const out = { categories: snap.categories || [], navigation: { ar: [], en: [] }, home: { ar: null, en: null }, extraProjects: [], projectOverrides: {}, serviceOverrides: {} };
+            const catMap = new Map((snap.categories || []).map(c => [c.id, c]));
+            let nextIdx = histIds.size + 1;
+            for (const e of (snap.entities || [])) {
+              if (e.entity_kind === 'page' && e.legacy_id === 'page-home') {
+                if (e.ar) out.home.ar = { title: e.ar.title, lead: e.ar.description, cta: e.ar.cta_text, draft: e.ar.whatsapp_template, body: e.ar.body || [] };
+                if (e.en) out.home.en = { title: e.en.title, lead: e.en.description, cta: e.en.cta_text, draft: e.en.whatsapp_template, body: e.en.body || [] };
+              } else if (e.entity_kind === 'project') {
+                if (histIds.has(e.legacy_id)) {
+                  const ov = {};
+                  if (e.ar) ov.ar = { title: e.ar.title, summary: e.ar.description, body: e.ar.body || [] };
+                  if (e.en) ov.en = { title: e.en.title, summary: e.en.description, body: e.en.body || [] };
+                  if (Object.keys(ov).length) out.projectOverrides[e.legacy_id] = ov;
+                } else if (e.ar && e.en) {
+                  const heroUrl = e.ar.hero?.imageUrl || e.en.hero?.imageUrl || '/media/luxury-arabic-fragrance-house/hero.webp';
+                  const catObj = e.category_id ? catMap.get(e.category_id) : null;
+                  out.extraProjects.push({
+                    index: nextIdx++, id: e.legacy_id || e.id, slug: e.ar.slug, siteCategory: e.site_category || 'stores',
+                    categoryPath: catObj ? { ar: catObj.title_ar, en: catObj.title_en, slug: catObj.slug } : null,
+                    featured: Boolean(e.factual_proof?.featured), featuredOrder: null, isConcept: Boolean(e.is_concept),
+                    classification: e.is_concept ? { ar: 'نموذج مفهومي', en: 'Concept study' } : { ar: 'عمل عميل', en: 'Client work' },
+                    year: 2026, industry: e.site_category || 'stores', platform: e.platform || 'Salla', liveUrl: e.live_url || '',
+                    title: { ar: e.ar.title, en: e.en.title }, summary: { ar: e.ar.description, en: e.en.description },
+                    creativeDirection: { ar: e.ar.description, en: e.en.description }, scope: { ar: e.ar.description, en: e.en.description },
+                    challenge: { ar: e.ar.description, en: e.en.description }, solution: { ar: e.ar.description, en: e.en.description },
+                    alt: { ar: e.ar.alt_text || e.ar.title, en: e.en.alt_text || e.en.title },
+                    bodyBlocks: { ar: e.ar.body || [], en: e.en.body || [] },
+                    tools: [], services: [], tags: [], videoMeta: null,
+                    atmosphere: { rgb: '23,58,86', accent: '#173A56', label: 'editorial' },
+                    media: {
+                      hero: { src_rel: heroUrl, out_rel: heroUrl, width: 1024, height: 640, orig_width: 1024, orig_height: 640, orig_bytes: 0, out_bytes: 0 },
+                      thumbnail: { src_rel: heroUrl, out_rel: heroUrl, width: 720, height: 450, orig_width: 720, orig_height: 450, orig_bytes: 0, out_bytes: 0 },
+                      desktop: [], mobile: [], gallery: [], boards: [], videos: []
+                    },
+                    canonicalPath: '/ar/work/' + e.ar.slug + '/'
+                  });
+                }
+              } else if (e.entity_kind === 'service' && e.legacy_id) {
+                const arOffer = (snap.offers || []).find(o => o.entity_id === e.id && o.locale === 'ar' && o.approved) || null;
+                const enOffer = (snap.offers || []).find(o => o.entity_id === e.id && o.locale === 'en' && o.approved) || null;
+                out.serviceOverrides[e.legacy_id] = {
+                  ar: e.ar ? { title: e.ar.title, description: e.ar.description, ctaText: e.ar.cta_text, whatsappDraft: e.ar.whatsapp_template, body: e.ar.body || [], offer: arOffer } : null,
+                  en: e.en ? { title: e.en.title, description: e.en.description, ctaText: e.en.cta_text, whatsappDraft: e.en.whatsapp_template, body: e.en.body || [], offer: enOffer } : null
+                };
+              }
+            }
+            fs.writeFileSync('05-SITE/src/data/live-cms.json', JSON.stringify(out, null, 2));
+            console.log('Verified immutable snapshot:', data.snapshot_sha256, 'extraProjects:', out.extraProjects.length);
+          "
+
       - name: Run V4 pure contract tests
         working-directory: 05-SITE
         run: node --test tests/markets-contract.test.mjs
@@ -53,9 +135,45 @@ jobs:
           BASE_PATH: /ahmed-dg-portfolio/
         run: npm run build
 
+      - name: Validate built AR/EN HTML routes
+        run: |
+          test -f 05-SITE/dist/ar/index.html
+          test -f 05-SITE/dist/en/index.html
+          test -f 05-SITE/dist/ar/services/salla-store-redesign/index.html
+          test -f 05-SITE/dist/en/services/salla-store-redesign/index.html
+          test -f 05-SITE/dist/sitemap.xml
+
       - name: Upload isolated preview artifact (never deploys live Pages)
         uses: actions/upload-artifact@v4
         with:
           name: ahmed-dg-staging-${{ inputs.release_id || github.run_id }}
           path: 05-SITE/dist
           retention-days: 7
+
+      - name: Send authenticated HMAC callback to Supabase (when dispatched)
+        if: ${{ always() && inputs.release_id != '' && inputs.release_id != 'manual-push' }}
+        env:
+          CALLBACK_SECRET: ${{ secrets.CALLBACK_SECRET }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          node --input-type=module -e "
+            import crypto from 'node:crypto';
+            if (!process.env.CALLBACK_SECRET) { console.log('CALLBACK_SECRET not set; skipping callback'); process.exit(0); }
+            const ts = String(Math.floor(Date.now() / 1000));
+            const body = JSON.stringify({
+              release_id: process.env.RELEASE_ID,
+              status: process.env.JOB_STATUS === 'success' ? 'succeeded' : 'failed',
+              github_run_id: Number('${{ github.run_id }}'),
+              github_run_url: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}',
+              git_sha: '${{ github.sha }}',
+              artifact_digest: 'ahmed-dg-staging-' + process.env.RELEASE_ID
+            });
+            const sig = crypto.createHmac('sha256', process.env.CALLBACK_SECRET).update(ts + '.' + body).digest('hex');
+            const res = await fetch(process.env.SUPABASE_FUNCTION_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-dg-timestamp': ts, 'x-dg-signature': sig },
+              body
+            });
+            console.log('Callback status:', res.status);
+          "

@@ -23,6 +23,8 @@ const related = service.relatedProjectSlugs
   .map((slug) => getProjectBySlug(slug))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 const otherServices = ALL_SERVICES.filter((s) => s.slug !== service.slug);
+const customBlocks = ((service as any)?.bodyBlocks?.[locale] || []) as Array<{ type: string; text: string }>;
+const activeOffer = (loc as any)?.offer || service.offer;
 ---
 
 <section class="hero-section">
@@ -30,7 +32,7 @@ const otherServices = ALL_SERVICES.filter((s) => s.slug !== service.slug);
     <div style="max-width:760px;display:flex;flex-direction:column;gap:16px;">
       <div class="card-meta-row">
         <span class="meta-tag">{service.platform}</span>
-        <span>{formatOfferPrice(service.offer, locale)}</span>
+        <span>{formatOfferPrice(activeOffer, locale)}</span>
       </div>
       <h1>{loc.title}</h1>
       <p class="hero-lead">{loc.heroLead}</p>
@@ -80,6 +82,15 @@ const otherServices = ALL_SERVICES.filter((s) => s.slug !== service.slug);
         <p style="color:var(--ink-quiet);font-size:16px;">{loc.revisionPolicy}</p>
       </article>
     </div>
+    {customBlocks.length > 0 && (
+      <div class="gallery-stack" data-service-builder-sections style="margin-block-start:24px;">
+        {customBlocks.map((blk) => (
+          <article class="info-panel" data-block-type={blk.type}>
+            {blk.type === 'heading' ? <h2>{blk.text}</h2> : blk.type === 'cta' ? <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">{blk.text}</a> : <p style="font-size:16px;color:var(--ink-quiet);">{blk.text}</p>}
+          </article>
+        ))}
+      </div>
+    )}
   </div>
 </section>
 

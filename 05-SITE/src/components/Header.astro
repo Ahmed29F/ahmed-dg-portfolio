@@ -2,6 +2,7 @@
 import { getCopy } from '../lib/i18n';
 import { localeHref, switchLocalePath, type Locale } from '../lib/paths';
 import { buildWaUrl } from '../lib/services';
+import rawLiveCms from '../data/live-cms.json';
 
 interface Props {
   locale: Locale;
@@ -20,6 +21,19 @@ const switchHref = switchLocalePath(currentPath, activeOtherLocale);
 const isWorkActive = currentPath.includes('/work');
 const isServicesActive = currentPath.includes('/services');
 const waHref = buildWaUrl(copy.home.contactDraft);
+const cmsNav = (rawLiveCms as any)?.navigation?.[locale];
+const navItems: Array<{ label: string; href: string; current?: boolean }> =
+  Array.isArray(cmsNav) && cmsNav.length > 0
+    ? cmsNav.map((n: any) => ({
+        label: n.label,
+        href: localeHref(locale, n.path || ''),
+        current: n.path ? currentPath.includes(n.path) : false,
+      }))
+    : [
+        { label: copy.nav.services, href: servicesHref, current: isServicesActive },
+        { label: copy.nav.work, href: workHref, current: isWorkActive },
+        { label: copy.nav.contact, href: contactHref, current: false },
+      ];
 ---
 
 <header class="site-header">
@@ -29,15 +43,11 @@ const waHref = buildWaUrl(copy.home.contactDraft);
     </a>
 
     <nav class="desktop-nav" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
-      <a class="nav-link" href={servicesHref} aria-current={isServicesActive ? 'page' : undefined}>
-        {copy.nav.services}
-      </a>
-      <a class="nav-link" href={workHref} aria-current={isWorkActive ? 'page' : undefined}>
-        {copy.nav.work}
-      </a>
-      <a class="nav-link" href={contactHref}>
-        {copy.nav.contact}
-      </a>
+      {navItems.map((item) => (
+        <a class="nav-link" href={item.href} aria-current={item.current ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     <div class="header-actions">
