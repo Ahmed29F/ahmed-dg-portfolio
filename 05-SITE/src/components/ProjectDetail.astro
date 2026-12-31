@@ -6,13 +6,17 @@ import { OFFICIAL_EMAIL, buildWaUrl } from '../lib/services';
 
 interface Props {
   locale: Locale;
-  project: NormalizedProject;
+  project: NormalizedProject & {
+    bodyBlocks?: { ar: Array<{ type: string; text: string }>; en: Array<{ type: string; text: string }> };
+    categoryPath?: { ar: string; en: string; slug: string } | null;
+  };
 }
 
 const { locale, project } = Astro.props;
 const copy = getCopy(locale);
 const { prev, next } = getAdjacentProjects(project.index);
 const demoRel = getProjectLiveDemoRel(project);
+const customBlocks = project.bodyBlocks?.[locale] || [];
 const waDraft =
   locale === 'ar'
     ? `مرحباً أحمد، شاهدت عمل "${project.title.ar}" وأود مناقشة مشروع مشابه.`
@@ -70,6 +74,22 @@ const waHref = buildWaUrl(waDraft);
         <p style="font-size:16px;color:var(--ink-quiet);">{project.solution[locale]}</p>
       </article>
     </div>
+
+    {customBlocks.length > 0 && (
+      <div class="gallery-stack" data-builder-sections style="margin-block-end:32px;">
+        {customBlocks.map((blk) => (
+          <article class="info-panel" data-block-type={blk.type}>
+            {blk.type === 'heading' ? (
+              <h2>{blk.text}</h2>
+            ) : blk.type === 'cta' ? (
+              <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">{blk.text}</a>
+            ) : (
+              <p style="font-size:16px;color:var(--ink-quiet);">{blk.text}</p>
+            )}
+          </article>
+        ))}
+      </div>
+    )}
 
     {project.media.videos.length > 0 && (
       <div class="gallery-stack" style="margin-block-end:32px;">

@@ -1,5 +1,6 @@
 import rawProjects from '../data/normalized-projects.json';
 import rawSiteContent from '../data/site-content.json';
+import rawLiveCms from '../data/live-cms.json';
 
 export interface MediaImage {
   src_rel: string;
@@ -94,8 +95,36 @@ export interface SiteContent {
   };
 }
 
-export const ALL_PROJECTS = rawProjects as NormalizedProject[];
+export interface BodyBlock {
+  type: 'heading' | 'paragraph' | 'proof' | 'cta';
+  text: string;
+}
+
+interface LiveCmsData {
+  categories: Array<{ id: string; parent_id: string | null; slug: string; title_ar: string; title_en: string; sort_order: number }>;
+  extraProjects: NormalizedProject[];
+  projectOverrides: Record<string, { ar?: { title?: string; summary?: string; body?: BodyBlock[] }; en?: { title?: string; summary?: string; body?: BodyBlock[] } }>;
+}
+
+const LIVE_CMS = (rawLiveCms || { categories: [], extraProjects: [], projectOverrides: {} }) as unknown as LiveCmsData;
+
+const MERGED_HISTORICAL = (rawProjects as NormalizedProject[]).map((p) => {
+  const ov = LIVE_CMS.projectOverrides?.[p.id];
+  if (!ov) return p;
+  return {
+    ...p,
+    title: { ar: ov.ar?.title || p.title.ar, en: ov.en?.title || p.title.en },
+    summary: { ar: ov.ar?.summary || p.summary.ar, en: ov.en?.summary || p.summary.en },
+    bodyBlocks: { ar: ov.ar?.body || [], en: ov.en?.body || [] },
+  } as NormalizedProject & { bodyBlocks?: { ar: BodyBlock[]; en: BodyBlock[] } };
+});
+
+export const ALL_PROJECTS: Array<NormalizedProject & { bodyBlocks?: { ar: BodyBlock[]; en: BodyBlock[] }; categoryPath?: { ar: string; en: string; slug: string } | null }> = [
+  ...MERGED_HISTORICAL,
+  ...(LIVE_CMS.extraProjects || []),
+];
 export const SITE_CONTENT = rawSiteContent as SiteContent;
+export const NESTED_CATEGORIES = LIVE_CMS.categories || [];
 
 export function getFeaturedProjects(): NormalizedProject[] {
   const byId = new Map(ALL_PROJECTS.map((p) => [p.id, p]));
