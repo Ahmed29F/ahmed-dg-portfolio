@@ -1,0 +1,152 @@
+---
+import { getCopy } from '../lib/i18n';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+import { getProjectBySlug } from '../lib/projects';
+import {
+  ALL_SERVICES,
+  OFFICIAL_EMAIL,
+  buildWaUrl,
+  formatOfferPrice,
+  type ServiceItem,
+} from '../lib/services';
+
+interface Props {
+  locale: Locale;
+  service: ServiceItem;
+}
+
+const { locale, service } = Astro.props;
+const copy = getCopy(locale);
+const loc = service[locale];
+const waHref = buildWaUrl(loc.whatsappDraft);
+const related = service.relatedProjectSlugs
+  .map((slug) => getProjectBySlug(slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const otherServices = ALL_SERVICES.filter((s) => s.slug !== service.slug);
+---
+
+<section class="hero-section">
+  <div class="container">
+    <div style="max-width:760px;display:flex;flex-direction:column;gap:16px;">
+      <div class="card-meta-row">
+        <span class="meta-tag">{service.platform}</span>
+        <span>{formatOfferPrice(service.offer, locale)}</span>
+      </div>
+      <h1>{loc.title}</h1>
+      <p class="hero-lead">{loc.heroLead}</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">
+          {loc.ctaText}
+        </a>
+        {locale === 'en' && (
+          <a class="btn-secondary bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(loc.title)}`}>
+            {OFFICIAL_EMAIL}
+          </a>
+        )}
+      </div>
+      <p style="font-size:16px;color:var(--ink-quiet);">{loc.scope}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="info-grid">
+      <article class="info-panel">
+        <h2>{copy.servicesPage.inclusionsLabel}</h2>
+        <ul class="clean-list">
+          {loc.inclusions.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+
+      <article class="info-panel">
+        <h2>{copy.servicesPage.exclusionsLabel}</h2>
+        <ul class="clean-list">
+          {loc.exclusions.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+
+      <article class="info-panel">
+        <h3>{copy.servicesPage.feesLabel}</h3>
+        <p style="color:var(--ink-quiet);font-size:16px;">{loc.thirdPartyFees}</p>
+        <h3 style="margin-block-start:12px;">{copy.servicesPage.ownershipLabel}</h3>
+        <p style="color:var(--ink-quiet);font-size:16px;">{loc.ownershipNote}</p>
+      </article>
+
+      <article class="info-panel">
+        <h3>{copy.servicesPage.timelineLabel}</h3>
+        <p style="color:var(--ink-quiet);font-size:16px;">{loc.timeline}</p>
+        <h3 style="margin-block-start:12px;">{copy.servicesPage.revisionsLabel}</h3>
+        <p style="color:var(--ink-quiet);font-size:16px;">{loc.revisionPolicy}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{copy.servicesPage.inputsLabel}</h2>
+    </div>
+    <ul class="clean-list" style="max-width:680px;">
+      {loc.clientInputs.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+{related.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{copy.servicesPage.proofLabel}</h2>
+      </div>
+      <div class="cards-grid-3">
+        {related.map((p) => (
+          <a class="work-card" href={localeHref(locale, `work/${p.slug}/`)}>
+            <img
+              src={withBase(p.media.hero.out_rel)}
+              alt={p.alt[locale]}
+              width={p.media.hero.width || 1024}
+              height={p.media.hero.height || 640}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="work-card-body">
+              <div class="card-meta-row">
+                <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+                <span>{p.platform}</span>
+              </div>
+              <h3>{p.title[locale]}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{copy.servicesPage.faqLabel}</h2>
+    </div>
+    <div class="faq-list" style="max-width:780px;">
+      {loc.faq.map((f) => (
+        <details class="faq-item" open>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <div style="margin-block-start:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+      <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">
+        {loc.ctaText}
+      </a>
+      {otherServices.map((s) => (
+        <a class="btn-plain" href={localeHref(locale, `services/${s.slug}/`)}>
+          {s[locale].shortName}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

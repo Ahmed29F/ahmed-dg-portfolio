@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "ref": "hyrbjhgkmarybtedcujt",
+    "entity_count": 30,
+    "live_pointer_count": 60,
+    "exported_at": "2026-12-31T18:46:10.334Z"
+  },
+  "entities_count": 30,
+  "pointers": [
+    {
+      "entity_id": "0d20fda5-6738-4756-96f9-a5d4c24ac41a",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "8bf0247ec9096a51174af2759d0218cf506d54b8bb172c9cfc6ccc268f11bda1"
+    },
+    {
+      "entity_id": "0d20fda5-6738-4756-96f9-a5d4c24ac41a",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "9289b5ca7a9ad7b7e2c4cbdd3cdb6114d7e6d8bfd8ff8f58f35580e2224178a0"
+    },
+    {
+      "entity_id": "e69f615b-68b5-4731-9456-db7dc2ed0fa0",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "1c8126fa4815d4e35bdec44233d8b79b6df5a27fdd9062d57ff7a42a822d97c9"
+    },
+    {
+      "entity_id": "e69f615b-68b5-4731-9456-db7dc2ed0fa0",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "39f306a89eeeee8fd998fd094d4ad594c0e6ae7dcca4d56e47cea65bf7af6472"
+    },
+    {
+      "entity_id": "223e9d2d-2c8e-4eb1-bf36-0ce72c333255",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "e5125f77c208bc53f8e483d0147038991817df7352b7b52944fe01eb798121ec"
+    },
+    {
+      "entity_id": "223e9d2d-2c8e-4eb1-bf36-0ce72c333255",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "9be2458e7d36eefce4e9baf5d4a55659aa6b9170d9607304dfa337d0599e79ce"
+    },
+    {
+      "entity_id": "8d08722e-39b0-4c89-9b3e-232c885f9328",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "d84792f1bae8cdb3b4e9403b208fdb9b9bd1348c59991193815821c239e7ec91"
+    },
+    {
+      "entity_id": "8d08722e-39b0-4c89-9b3e-232c885f9328",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "7c0995ff35937f6e9c6e869d22269fc9f69f4b111875e4eae2d3279b2d787bc5"
+    },
+    {
+      "entity_id": "11b678e6-99f6-4138-8515-418f455bbef4",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "94e336993b3add0dfffad81d560798612bf5a096e7b5d8128128af7f3a0d400e"
+    },
+    {
+      "entity_id": "11b678e6-99f6-4138-8515-418f455bbef4",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "d434ddab622c9ba35a119fdb49b4bf3c7c5e112c7b070eed590c2647d0050eb9"
+    },
+    {
+      "entity_id": "fa8c5a9e-9e51-40dc-808f-a074a282adb7",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "53be4885caef07ec2ebb9e829366ba86f65accfc297c6d8a507a5dffbfaac060"
+    },
+    {
+      "entity_id": "fa8c5a9e-9e51-40dc-808f-a074a282adb7",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "766d348f221943d7c20a58a1149fc11714b400d5691388fd977a3257631f6de2"
+    },
+    {
+      "entity_id": "9064b180-39f7-4a85-967f-505ad2709c99",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "0f4d4bc1179d551976dba689e8db3119066c17af8be7f00a8587f398f2ce47e8"
+    },
+    {
+      "entity_id": "9064b180-39f7-4a85-967f-505ad2709c99",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "f5bec20d4ace4d2cc02ec9497ae26ad5f586957d13c641198a628f0c4d98e684"
+    },
+    {
+      "entity_id": "8b3d728e-4e8a-4200-852e-6fe88d9ddd23",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "b16023e59845e84aa3e39039ec6b876ff2fb90db5d59465fa0c12f916e55897c"
+    },
+    {
+      "entity_id": "8b3d728e-4e8a-4200-852e-6fe88d9ddd23",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "068b33bfc665dc53bb6d51a63e2c33bcdeff9429a7454fc28c8b072afa5d746d"
+    },
+    {
+      "entity_id": "75b4c199-8b8a-40f8-a71e-9136f2cd4d1b",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "7ffeae1646f59c171c666adcd2bfc44559645f3fcf5ce0dd4a2b6bd7fa555c0d"
+    },
+    {
+      "entity_id": "75b4c199-8b8a-40f8-a71e-9136f2cd4d1b",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "5bbf6b52fd190a3d1211ca8aae06c76d4b2896756045d4f04aa22e92b18f207e"
+    },
+    {
+      "entity_id": "9a23c912-5bbd-423e-ba48-20a09f377991",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "a45c91349b53ca41c12d2aa5bdba2149d1984addf47dc86c7ac8fd0403cdc959"
+    },
+    {
+      "entity_id": "9a23c912-5bbd-423e-ba48-20a09f377991",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "666d821a1442f2423b92f2c4a945a9564d7d80ac66a427dbdd67577c821477d1"
+    },
+    {
+      "entity_id": "439916f4-5698-45bc-9d80-3359763af2c6",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "f3cb14c1aba65429eb35a54e237965e8d408fa0ac7bb25197d5c422e4a8c0e30"
+    },
+    {
+      "entity_id": "439916f4-5698-45bc-9d80-3359763af2c6",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "d6568572dafb7a2495fc8e41f2512c775ddffaaff9ea3488809cb6ac957d7c7e"
+    },
+    {
+      "entity_id": "36cc3141-d633-4252-9bb6-d4f5ef08ecc2",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "023bdba594ebf014decfd3e5e50620d2d6892f3cdaf5311aa2611e0b5c204805"
+    },
+    {
+      "entity_id": "36cc3141-d633-4252-9bb6-d4f5ef08ecc2",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "2b43301d42de5e0737780a9c89bc8fc761f65e7b78b32f97471a5bbf61e06f7c"
+    },
+    {
+      "entity_id": "05c744a6-da23-4353-9638-fe60f5350eee",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "8ca283c12cd049ae258c881bebd8255aaebaeef548e0f578f747ad9e3fe9534b"
+    },
+    {
+      "entity_id": "05c744a6-da23-4353-9638-fe60f5350eee",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "bc8147e0acd9bb694e2d2d45cd71458c5fe2f633817a79814c5c9bfc0512021d"
+    },
+    {
+      "entity_id": "0836a2b9-7636-4061-80e7-da7b20aeb1ec",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "5879b6a98c0b61ac6458a88cdb02f464712d77181c6ef2abeecca597c3f7d96a"
+    },
+    {
+      "entity_id": "0836a2b9-7636-4061-80e7-da7b20aeb1ec",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "9462e7ac53f65a39971f1909930560fe89a101d9c6fc153c57cc8a742c9a41fe"
+    },
+    {
+      "entity_id": "92711857-e6e5-4d45-982d-76667cc30d33",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "bf25260acd3a8e5b595c1861d6d6d44e31e488dbca9b6905b6e62055250df9c8"
+    },
+    {
+      "entity_id": "92711857-e6e5-4d45-982d-76667cc30d33",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "59bd722c53f8edeb6d33cefb32d944e5ed2fedd2139a0e2fae17ce2c31ec54f2"
+    },
+    {
+      "entity_id": "738ca20d-4d46-4cd1-88d8-d6304afeb550",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "aa3e44e374b181ff005c6f0024445204313ba34584327689ac57428d98b8ac6f"
+    },
+    {
+      "entity_id": "738ca20d-4d46-4cd1-88d8-d6304afeb550",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "dc44e1091ef6726b758a3c7860d6254340d1c2dd3862fff9a2f6648f58be449b"
+    },
+    {
+      "entity_id": "b292fbfe-6c93-4dc5-a81d-f994d522995c",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "075b96028f36d159cc85d79605103339366a4b1b1e202c0f4cf9b46c2cc21d82"
+    },
+    {
+      "entity_id": "b292fbfe-6c93-4dc5-a81d-f994d522995c",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "0221783b40b08a11c516f8df4cb1bae821cafdf628fb0f1676d7ce5d5bb1ee04"
+    },
+    {
+      "entity_id": "26a1c2db-434a-46fe-aeb6-78eb6f637976",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "baa55b5d6ba45607b44f71f6a47befdeaf1b31d5a371ed05f6d9b5c2d2ba0f54"
+    },
+    {
+      "entity_id": "26a1c2db-434a-46fe-aeb6-78eb6f637976",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "64e5358d19e0cc63bb99dfc9a2f0c1fa400bbfbe4cd4606be06a94ecf5c1ad67"
+    },
+    {
+      "entity_id": "f283a555-4611-412f-8fbf-988fd79b1595",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "9b4f1eac9bd101fea113803dbfd4000331eb118bcb9953b2ba20f149deb97093"
+    },
+    {
+      "entity_id": "f283a555-4611-412f-8fbf-988fd79b1595",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "9a90bfd6f2b6a8c597168240016557bff9ef7e06891f003ed371fbc0581a29de"
+    },
+    {
+      "entity_id": "7dbb6a53-fe9d-4202-a496-854cb698efbf",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "0bc754e0606cbae4a11b6d4499f9957d0e789d61bcbba967146a800b790da7bc"
+    },
+    {
+      "entity_id": "7dbb6a53-fe9d-4202-a496-854cb698efbf",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "8db5122cdaa5654b5fb5a8ffeb42978d11e574fab2b110c0c213b69806c5096f"
+    },
+    {
+      "entity_id": "47673733-2438-4373-9064-f37d02085dc6",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "63f779a7e8c367885b9400dd4344a8e9d5eb05770da8129b2f73207e12b88cfc"
+    },
+    {
+      "entity_id": "47673733-2438-4373-9064-f37d02085dc6",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "5b7b3aef57e7e925a83b1fb5b3d25480c624eb7368a495aa16be638426206000"
+    },
+    {
+      "entity_id": "34a60027-f8e2-4a0d-894f-43573925dbec",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "f78df12002ce5a8e2d2e6afef2d58b5092d55ae749539f0f1a349de6d99c67f6"
+    },
+    {
+      "entity_id": "34a60027-f8e2-4a0d-894f-43573925dbec",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "068fe7ae5b4f93c278cb4cc1e65ef654faf05c83d25ff8de90e387fce7640b32"
+    },
+    {
+      "entity_id": "2c39b977-6cc6-4990-93cf-92376c7a0950",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "0c381fda6b6161e617e5238163e24e3b9b2a34dea03be3d0ce9db218c6e3b08b"
+    },
+    {
+      "entity_id": "2c39b977-6cc6-4990-93cf-92376c7a0950",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "d1e41e7e92937556a1035e277b1c76fcf3571d2c4756f830ba9af4565d7f07ab"
+    },
+    {
+      "entity_id": "c50972c7-249b-4c1f-a5fe-d2a44da66082",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "e686de7f8c3898e47f214c95dee2bb3e9fbfaff80e8ebdce99c0775956c01889"
+    },
+    {
+      "entity_id": "c50972c7-249b-4c1f-a5fe-d2a44da66082",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "b68f72057fac774f9e3f0c4d6d9b426bd572ad485a50832fc53c9ee305f452ae"
+    },
+    {
+      "entity_id": "72160f68-d5d1-4f30-ba4e-264f7cc2ed5f",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "b5590337e085e24374cec0af94b2afac1557e1746c7dafd2c6524b57821ce53e"
+    },
+    {
+      "entity_id": "72160f68-d5d1-4f30-ba4e-264f7cc2ed5f",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "4f054215ec07f95c2dea242a81a13e6efb55f6cf48b232e1f728b5158a403f04"
+    },
+    {
+      "entity_id": "41b98d4f-f1e0-4577-9bce-dc765b3d5688",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "6c9c03e3ace5d50e5c93d7a7fb8afb034a847fba64be6c5885eb08e54c9be9ef"
+    },
+    {
+      "entity_id": "41b98d4f-f1e0-4577-9bce-dc765b3d5688",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "feb0d51b81dbfcb82ad7e46a7d3d48bd61027771e068a797eecf68b7ac27a1f5"
+    },
+    {
+      "entity_id": "2dc3ccfe-0e31-48d2-96b6-ea8a4b4656ae",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "249e1ef5d6b0d27e312f44541c7f4a7fbf0c2041cbce96fa80a16e9f1dca5707"
+    },
+    {
+      "entity_id": "2dc3ccfe-0e31-48d2-96b6-ea8a4b4656ae",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "ad7ee0b70ca6186344e381a36864aa64797301dd0ee06c927d03070505a7db6c"
+    },
+    {
+      "entity_id": "6050a850-c0eb-4492-ac62-b29ae61490d1",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "39350d765afe8ec0c010a4adf096fd986004c160a87b15630d0ee0775cff6f22"
+    },
+    {
+      "entity_id": "6050a850-c0eb-4492-ac62-b29ae61490d1",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "3f86cf1bb67319d6bab60b48ac1a7b42126c83954f5bdb913a14cbf80268e509"
+    },
+    {
+      "entity_id": "92fe9d53-b3c7-4408-8a7f-e12e89475c8c",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "a2f687d36a7f71d757575ba7a289b97eaa938a0795bdd972daf3511db6f4cd9b"
+    },
+    {
+      "entity_id": "92fe9d53-b3c7-4408-8a7f-e12e89475c8c",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "a1e76c683e6209e03ec43886f1de053eb4281e99f60cdd7446938322dc14009c"
+    },
+    {
+      "entity_id": "04d12b03-9095-4a8f-b73a-376649703d59",
+      "locale": "ar",
+      "published_revision": 1,
+      "parent_hash": "92c3b9b1265ee3c47056b1c591d8c038b9ff33df32c4f487afc54975ece1807d"
+    },
+    {
+      "entity_id": "04d12b03-9095-4a8f-b73a-376649703d59",
+      "locale": "en",
+      "published_revision": 1,
+      "parent_hash": "845aa3026db0458178a63b3f41def16994540206014a0157f3b8d004316217ca"
+    }
+  ]
+}

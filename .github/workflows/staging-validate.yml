@@ -1,0 +1,57 @@
+name: Staging Validate (No Live Deploy)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Release ID from dg_releases
+        required: true
+        type: string
+      locales:
+        description: Comma-separated locales (ar,en)
+        required: false
+        default: ar,en
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-validate
+  cancel-in-progress: false
+
+jobs:
+  validate-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted revision
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 05-SITE/package-lock.json
+
+      - name: Install locked dependencies
+        working-directory: 05-SITE
+        run: npm ci --no-audit --no-fund
+
+      - name: Run V4 pure contract tests
+        working-directory: 05-SITE
+        run: node --test tests/markets-contract.test.mjs
+
+      - name: Build isolated preview artifact (subpath base)
+        working-directory: 05-SITE
+        env:
+          SITE_URL: https://ahmed29f.github.io
+          BASE_PATH: /ahmed-dg-portfolio/
+        run: npm run build
+
+      - name: Upload isolated preview artifact (never deploys live Pages)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ahmed-dg-staging-${{ inputs.release_id }}
+          path: 05-SITE/dist
+          retention-days: 7

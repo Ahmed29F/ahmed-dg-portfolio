@@ -1,7 +1,7 @@
 ---
 import { getCopy } from '../lib/i18n';
-import { SITE_CONTENT } from '../lib/projects';
-import { localeHref, switchLocalePath, type Locale } from '../lib/paths';
+import { localeHref, switchLocalePath, withBase, type Locale } from '../lib/paths';
+import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl } from '../lib/services';
 
 interface Props {
   locale: Locale;
@@ -11,29 +11,29 @@ interface Props {
 const { locale, currentPath } = Astro.props;
 const copy = getCopy(locale);
 const otherLocale: Locale = locale === 'ar' ? 'en' : 'ar';
-const workHref = localeHref(locale, 'work/');
 const homeHref = localeHref(locale);
+const servicesHref = localeHref(locale, 'services/');
+const workHref = localeHref(locale, 'work/');
 const switchHref = switchLocalePath(currentPath, otherLocale);
-const emailAddr = SITE_CONTENT.contact.email || 'ahmed.fathi.smaili2009@gmail.com';
-const waDisplay = SITE_CONTENT.contact.whatsappDisplay || '+966 50 743 2678';
-const waHref = SITE_CONTENT.contact.whatsappUrl || 'https://wa.me/966507432678';
+const waHref = buildWaUrl(copy.home.contactDraft);
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-top">
       <div style="display:flex;flex-direction:column;gap:6px;">
-        <span class="wordmark">AHMED DG</span>
-        <span class={locale === 'ar' ? 'ar-copy' : ''} style="font-size:0.88rem;color:var(--text-secondary);">
+        <span class="brand-link" style="min-height:auto;">AHMED DG</span>
+        <span style="font-size:16px;color:var(--ink-quiet);max-width:46ch;">
           {copy.footer.tagline}
         </span>
       </div>
 
       <div class="footer-links">
-        <a class="nav-link" href={homeHref}>{locale === 'ar' ? 'الرئيسية' : 'Home'}</a>
+        <a class="nav-link" href={homeHref}>{copy.nav.home}</a>
+        <a class="nav-link" href={servicesHref}>{copy.nav.services}</a>
         <a class="nav-link" href={workHref}>{copy.nav.work}</a>
         <a class="nav-link" href={switchHref} data-set-locale={otherLocale}>
-          {copy.nav.langSwitchLabel}
+          {copy.nav.langSwitchShort}
         </a>
         <button type="button" class="nav-link" data-scroll-top>
           {copy.footer.backToTop} ↑
@@ -42,25 +42,21 @@ const waHref = SITE_CONTENT.contact.whatsappUrl || 'https://wa.me/966507432678';
     </div>
 
     <div class="footer-contact-strip">
-      <a
-        class="footer-contact-pill footer-contact-pill--wa"
-        href={waHref}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="hero-live-dot" aria-hidden="true"></span>
-        <span>{locale === 'ar' ? 'واتساب:' : 'WhatsApp:'}</span>
-        <span class="bidi-ltr">{waDisplay}</span>
+      <a href={waHref} target="_blank" rel="noopener noreferrer">
+        <span>{copy.footer.whatsappLabel}</span>
+        <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span>
       </a>
-      <a class="footer-contact-pill footer-contact-pill--mail" href={`mailto:${emailAddr}`}>
-        <span>{locale === 'ar' ? 'البريد:' : 'Email:'}</span>
-        <span class="bidi-ltr">{emailAddr}</span>
+      <a href={`mailto:${OFFICIAL_EMAIL}`}>
+        <span>{copy.footer.emailLabel}</span>
+        <span class="bidi-ltr">{OFFICIAL_EMAIL}</span>
+      </a>
+      <a href={withBase('admin/')} rel="nofollow">
+        {copy.footer.adminLabel}
       </a>
     </div>
 
     <div class="footer-bottom">
-      <span class={locale === 'ar' ? 'ar-copy' : ''}>{copy.footer.rightsNote}</span>
-      <span class="bidi-ltr">27 CANONICAL WORKS · STATIC SSG</span>
+      <span>{copy.footer.rightsNote}</span>
     </div>
   </div>
 </footer>

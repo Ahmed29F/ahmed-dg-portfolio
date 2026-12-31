@@ -1,0 +1,194 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { withBase } from '../../lib/paths';
+
+const supaUrl = import.meta.env.PUBLIC_SUPABASE_URL || 'https://hyrbjhgkmarybtedcujt.supabase.co';
+const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#F8F7F4" />
+    <title>لوحة إدارة AHMED DG — الإدارة الثنائية</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <style>
+      .admin-shell { max-width: 1240px; margin-inline: auto; padding: 24px clamp(16px, 4vw, 32px) 64px; }
+      .admin-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block-end: 18px; border-block-end: 1px solid var(--line); margin-block-end: 24px; }
+      .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 24px; }
+      .tab-btn { min-height: 44px; padding-inline: 16px; font-size: 16px; font-weight: 600; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font-family: inherit; }
+      .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .panel { background: var(--surface); border: 1px solid var(--line); padding: clamp(18px, 3vw, 28px); margin-block-end: 20px; }
+      .field-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 760px) { .field-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+      label { display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600; }
+      input, textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
+      textarea { min-height: 92px; resize: vertical; }
+      .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
+      .btn { min-height: 44px; padding-inline: 18px; font: inherit; font-size: 16px; font-weight: 600; border-radius: 4px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .status-banner { padding: 12px 16px; border: 1px solid var(--line); background: var(--surface-muted); font-size: 16px; margin-block-end: 16px; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 16px; }
+      th, td { text-align: start; padding: 10px 12px; border-block-end: 1px solid var(--line); }
+      .hidden { display: none !important; }
+      .badge { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; background: var(--surface-muted); }
+    </style>
+  </head>
+  <body data-supabase-url={supaUrl} data-supabase-anon={supaAnon}>
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <h1 style="font-size:clamp(1.4rem,2.5vw,1.9rem);">لوحة إدارة AHMED DG</h1>
+          <p style="font-size:16px;color:var(--ink-quiet);">تسجيل دخول واحد — إدارة منفصلة تماماً للعربية والإنجليزية (SEO، التسعير، العروض، والنشر).</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn" href={withBase('ar/')} style="display:inline-flex;align-items:center;text-decoration:none;">الموقع العربي</a>
+          <a class="btn" href={withBase('en/')} style="display:inline-flex;align-items:center;text-decoration:none;">English Site</a>
+          <span id="role-badge" class="badge hidden"></span>
+          <button type="button" id="logout-btn" class="btn hidden">تسجيل خروج</button>
+        </div>
+      </header>
+
+      <div id="status-msg" class="status-banner" role="status" aria-live="polite">
+        الوضع الحالي: جاهز لتسجيل الدخول إلى بيئة Supabase Staging (`hyrbjhgkmarybtedcujt`).
+      </div>
+
+      <section id="auth-view" class="panel" style="max-width:560px;">
+        <h2 style="font-size:1.35rem;margin-block-end:14px;">تسجيل الدخول المحمي</h2>
+        <form id="login-form" class="field-grid">
+          <label>
+            البريد الإلكتروني
+            <input type="email" id="login-email" required autocomplete="username" />
+          </label>
+          <label>
+            كلمة المرور
+            <input type="password" id="login-password" required autocomplete="current-password" />
+          </label>
+          <label id="anon-key-wrap">
+            مفتاح Supabase العام (Anon / Publishable فقط — لا تضع Service Role)
+            <input type="text" id="login-anon" class="bidi-ltr" placeholder="sb_publishable_... / eyJ..." value={supaAnon} />
+          </label>
+          <button type="submit" class="btn btn-accent">دخول إلى لوحة الإدارة</button>
+        </form>
+        <p style="font-size:14px;color:var(--ink-quiet);margin-block-start:12px;">
+          تُطبَّق الصلاحيات من خادم Supabase عبر سياسات RLS. تُمسح جميع الجلسات الخاصة فور تسجيل الخروج.
+        </p>
+      </section>
+
+      <main id="app-view" class="hidden">
+        <div class="admin-tabs" role="tablist" aria-label="أقسام الإدارة">
+          <button type="button" class="tab-btn" role="tab" data-tab="ar" aria-selected="true">النسخة العربية (AR)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="en" aria-selected="false">English Edition (EN)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="shared" aria-selected="false">المشتركات والأعمال</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="offers" aria-selected="false">التسعير والعروض</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="seo" aria-selected="false">SEO و Sitemaps</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="publish" aria-selected="false">التحليلات والنشر</button>
+        </div>
+
+        <section class="panel" data-panel="ar">
+          <h2 style="font-size:1.3rem;margin-block-end:14px;">تحرير النسخة العربية (معزولة عن الإنجليزية)</h2>
+          <div class="field-grid field-grid-2">
+            <label>الكيان (مشروع أو خدمة) <select id="ar-entity"></select></label>
+            <label>الرابط المختصر (Slug) <input id="ar-slug" class="bidi-ltr" /></label>
+          </div>
+          <div class="field-grid" style="margin-block-start:14px;">
+            <label>العنوان العربي <input id="ar-title" /></label>
+            <label>الوصف المختصر <textarea id="ar-desc"></textarea></label>
+            <label>نص زر الدعوة (CTA) <input id="ar-cta" /></label>
+            <label>مسودة رسالة واتساب <textarea id="ar-wa"></textarea></label>
+            <p style="font-size:14px;color:var(--ink-quiet);">معاينة رابط واتساب: <span id="ar-wa-preview" class="bidi-ltr"></span></p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn" id="ar-save-draft">حفظ كمسودة جديدة (AR)</button>
+            <button type="button" class="btn" id="ar-approve">اعتماد المراجعة (Reviewer/Owner)</button>
+            <button type="button" class="btn btn-accent" id="ar-publish">نشر العربية فقط (Owner)</button>
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="en" dir="ltr">
+          <h2 style="font-size:1.3rem;margin-block-end:14px;">English Edition Editor (Isolated from Arabic)</h2>
+          <div class="field-grid field-grid-2">
+            <label>Entity <select id="en-entity"></select></label>
+            <label>Slug <input id="en-slug" /></label>
+          </div>
+          <div class="field-grid" style="margin-block-start:14px;">
+            <label>English Title <input id="en-title" /></label>
+            <label>Description <textarea id="en-desc"></textarea></label>
+            <label>CTA Label <input id="en-cta" /></label>
+            <label>WhatsApp Draft Template <textarea id="en-wa"></textarea></label>
+            <p style="font-size:14px;color:var(--ink-quiet);">Preview link: <span id="en-wa-preview"></span></p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn" id="en-save-draft">Save Draft Revision (EN)</button>
+            <button type="button" class="btn" id="en-approve">Approve (Reviewer/Owner)</button>
+            <button type="button" class="btn btn-accent" id="en-publish">Publish EN Only (Owner)</button>
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="shared">
+          <h2 style="font-size:1.3rem;margin-block-end:14px;">الكيانات المشتركة والحقائق المعتمدة</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>المعرّف</th><th>النوع</th><th>الفئة</th><th>المنصة</th><th>التصنيف</th></tr>
+              </thead>
+              <tbody id="shared-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="offers">
+          <h2 style="font-size:1.3rem;margin-block-end:14px;">التسعير والعروض (SAR / USD بدون تحويل تلقائي)</h2>
+          <p style="font-size:16px;color:var(--ink-quiet);margin-block-end:14px;">أي سعر غير معتمد من المالك يظهر للزائر بصيغة "عرض سعر حسب النطاق المكتوب".</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>الخدمة</th><th>اللغة</th><th>النمط</th><th>العملة</th><th>الوحدات الصغرى</th><th>معتمد</th></tr>
+              </thead>
+              <tbody id="offers-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="seo">
+          <h2 style="font-size:1.3rem;margin-block-end:14px;">موجز SEO الخاص لكل لغة (لا يُعرض كـ Meta Keywords)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>المسار الأساسي</th><th>اللغة</th><th>نية البحث</th><th>قابل للفهرسة</th></tr>
+              </thead>
+              <tbody id="seo-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="publish">
+          <h2 style="font-size:1.3rem;margin-block-end:14px;">التحليلات حسب اللغة والعملة + النشر لبيئة Staging</h2>
+          <p style="font-size:16px;color:var(--ink-quiet);margin-block-end:14px;">
+            بيانات Search Console والتحليلات الخارجية غير مربوطة في هذه الجلسة؛ تُعرض القيم غير المتوفرة كـ <strong>غير متاح (Unknown)</strong> بدلاً من 0%. لا تُجمع العملات المختلفة معاً.
+          </p>
+          <div class="table-wrap" style="margin-block-end:20px;">
+            <table>
+              <thead>
+                <tr><th>الخدمة</th><th>اللغة</th><th>الجلسات المؤهلة</th><th>نقرات واتساب</th><th>جهات اتصال مؤكدة</th><th>الإيراد</th></tr>
+              </thead>
+              <tbody id="funnel-tbody"></tbody>
+            </table>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-accent" id="refresh-data-btn">تحديث البيانات من Staging</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      import '../../scripts/admin-app.js';
+    </script>
+  </body>
+</html>

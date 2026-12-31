@@ -1,0 +1,263 @@
+[
+  {
+    "id": "svc-salla-store-design",
+    "slug": "salla-store-design",
+    "platform": "Salla",
+    "siteCategory": "stores",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["mukth-oud", "top-store", "luxury-arabic-fragrance-house"],
+    "ar": {
+      "title": "تصميم متجر سلة جاهز للبيع على الجوال",
+      "shortName": "تصميم متجر سلة",
+      "heroLead": "متجر سلة مرتّب على الجوال من أول زيارة، مع فصل واضح بين أجر التصميم ورسوم المنصة.",
+      "description": "تأسيس وتجهيز واجهة متجر سلة واضحة وسريعة على الجوال مع ملكية كاملة للحساب وفصل رسوم المنصة عن أجر التصميم.",
+      "ctaText": "ابدأ متجري في سلة",
+      "whatsappDraft": "مرحباً أحمد، أرغب في تصميم متجر سلة جديد. هذا نوع نشاطي:",
+      "scope": "هيكلة الصفحة الرئيسية، التصنيفات، صفحة المنتج، وضبط تجربة الجوال.",
+      "inclusions": [
+        "هيكلة الصفحة الرئيسية وتدفق الأقسام للجوال أولاً",
+        "تنظيم التصنيفات وقائمة التنقل والبحث",
+        "تهيئة صفحة المنتج وعرض السعر والخيارات بوضوح",
+        "جولتان مراجعة معتمدتان قبل التسليم النهائي"
+      ],
+      "exclusions": [
+        "كتابة محتوى ضخم لمئات المنتجات أو التصوير الفوتوغرافي الميداني",
+        "برمجة تطبيقات خاصة خارج إمكانات منصة سلة"
+      ],
+      "thirdPartyFees": "رسوم اشتراك سلة والقوالب والبوابات تُدفع مباشرة من العميل للمنصة.",
+      "ownershipNote": "الحساب والنطاق وجميع التصميمات المسلمة تبقى ملكاً كاملاً للعميل.",
+      "timeline": "حسب حجم المتجر والنطاق المكتوب بعد استلام المواد الأساسية.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان ضمن النطاق المتفق عليه.",
+      "clientInputs": [
+        "نوع النشاط ورابط المتجر أو الحساب (اختياري قبل بدء المحادثة)",
+        "الشعار والصور الأساسية للمنتجات إن وجدت",
+        "أهم هدف للبيع خلال الإطلاق الأول"
+      ],
+      "faq": [
+        {
+          "q": "هل السعر يشمل اشتراك سلة أو القالب؟",
+          "a": "لا. اشتراك منصة سلة والقوالب المدفوعة وبوابات الدفع تُدفع مباشرة منك للمنصة حتى تبقى ملكيتك واضحة ومستقلة."
+        },
+        {
+          "q": "هل أحتاج إرسال كلمة مرور الحساب عبر واتساب؟",
+          "a": "أبداً. لا يُطلب إرسال كلمات المرور في الدردشة؛ يتم التنسيق عبر صلاحيات فريق العمل الرسمية بعد الاتفاق."
+        }
+      ]
+    },
+    "en": {
+      "title": "Mobile-First Salla Store Design",
+      "shortName": "Salla Store Design",
+      "heroLead": "A clean, mobile-first Salla storefront with full client ownership and transparent fee separation.",
+      "description": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
+      "ctaText": "Discuss my storefront",
+      "whatsappDraft": "Hi Ahmed, I want to launch a new Salla storefront. Here is my business:",
+      "scope": "Homepage layout, collection navigation, product page clarity, and mobile QA.",
+      "inclusions": [
+        "Mobile-first homepage structure and clear offer framing",
+        "Structured categories, navigation menu, and search clarity",
+        "Product detail layout tuned for quick reading on 390px screens",
+        "Two structured review rounds prior to handover"
+      ],
+      "exclusions": [
+        "Bulk catalog copywriting for hundreds of SKUs or on-site photography",
+        "Custom backend apps outside Salla platform capabilities"
+      ],
+      "thirdPartyFees": "Salla subscription, theme licenses, and payment gateways are billed directly to the client.",
+      "ownershipNote": "You retain full ownership of your Salla account, domain, and final delivered assets.",
+      "timeline": "Confirmed in writing based on catalog size and receipt of core assets.",
+      "revisionPolicy": "Two structured review rounds included.",
+      "clientInputs": [
+        "Business overview and current URL if live (optional before chatting)",
+        "Brand logo and available product photos",
+        "Primary conversion goal for launch"
+      ],
+      "faq": [
+        {
+          "q": "Does the quote include Salla subscription or theme fees?",
+          "a": "No. Platform plans, paid themes, and gateway fees are paid directly by you so account ownership stays fully yours."
+        },
+        {
+          "q": "Do I need to share account passwords over chat?",
+          "a": "Never. Access is coordinated safely through official collaborator permissions only after scope agreement."
+        }
+      ]
+    }
+  },
+  {
+    "id": "svc-salla-store-redesign",
+    "slug": "salla-store-redesign",
+    "platform": "Salla",
+    "siteCategory": "stores",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["al-siriya-automotive", "saudi-luxury-tailor", "interior-furniture-studio"],
+    "ar": {
+      "title": "إعادة تصميم متجر سلة",
+      "shortName": "إعادة تصميم سلة",
+      "heroLead": "عندك متجر سلة وتبي ترتّب واجهته؟ نعيد بناء التسلسل البصري وتصفح المنتجات على الجوال بدون خسارة بياناتك.",
+      "description": "عندك متجر سلة وتبي ترتّب واجهته؟ نعيد تنظيم التسلسل البصري وتصفح المنتجات على الجوال لتسهيل وصول العميل للطلب دون إرباك.",
+      "ctaText": "أرسل رابط متجري لأحمد",
+      "whatsappDraft": "مرحباً أحمد، عندي متجر سلة وأرغب في ترتيب واجهته وإعادة تصميمه. (يمكنني إرسال الرابط هنا اختيارياً)",
+      "scope": "مراجعة تجربة الجوال الحالية، تحسين العرض الأول، ترتيب الأقسام وصفحة المنتج.",
+      "inclusions": [
+        "تشخيص مشاكل العرض الأول والخطوط والتباين على الجوال",
+        "إعادة ترتيب الأقسام وبطاقات المنتجات والانتقال للطلب",
+        "ضبط المسافات العربية والاتجاه RTL بدون عناصر مزعجة",
+        "جولتان مراجعة معتمدتان بعد النسخة الأولى"
+      ],
+      "exclusions": [
+        "نقل قاعدة بيانات من منصة خارجية إلا باتفاق مستقل",
+        "أي وعود تسويقية بنسبة مبيعات أو حملات إعلانية ممولة"
+      ],
+      "thirdPartyFees": "أي إضافات أو قوالب مدفوعة يوافق عليها العميل مسبقاً.",
+      "ownershipNote": "تبقى جميع بيانات المتجر ومنتجاته وروابطه السابقة محفوظة بالكامل.",
+      "timeline": "يُحدد بعد معاينة المتجر الحالي ونوع القالب المستخدم.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان بعد التسليم الأول.",
+      "clientInputs": [
+        "رابط متجرك الحالي (اختياري — يمكنك البدء بوصف سريع فقط)",
+        "أبرز نقطة تزعجك أو تزعج عملاءك في الواجهة الحالية",
+        "إن كان المتجر يحتاج لغة إنجليزية أيضاً"
+      ],
+      "faq": [
+        {
+          "q": "هل لازم أرسل رابط متجري قبل فتح واتساب؟",
+          "a": "لا، الرابط اختياري تماماً. يمكنك البدء بمحادثة سريعة تشرح فيها نوع المتجر وسأرد عليك بالخطوة الأنسب."
+        },
+        {
+          "q": "هل سأفقد المنتجات أو الروابط الحالية عند الترتيب؟",
+          "a": "لا. نعمل على ترتيب الواجهة مع الحفاظ على بنية المنتجات والروابط القائمة قدر ما يسمح القالب."
+        }
+      ]
+    },
+    "en": {
+      "title": "Arabic RTL Storefront Redesign",
+      "shortName": "Storefront Redesign",
+      "heroLead": "A storefront that works in Arabic and English — clearer hierarchy, calm typography, and zero mobile clutter.",
+      "description": "A storefront that works in Arabic and English. Fix cramped mobile layouts, broken RTL hierarchy, and unclear purchase paths without losing your existing data.",
+      "ctaText": "Discuss my storefront",
+      "whatsappDraft": "Hi Ahmed, I want to redesign my existing Salla/Arabic RTL storefront. URL (optional):",
+      "scope": "UX audit, mobile hierarchy cleanup, RTL/LTR spacing parity, and cleaner product pages.",
+      "inclusions": [
+        "Focused audit of above-the-fold clarity, type size, and contrast on mobile",
+        "Rebuilt section hierarchy and navigation rhythm for Arabic RTL & English LTR",
+        "Refined product card framing and checkout entry clarity",
+        "Two structured review rounds after the first staging preview"
+      ],
+      "exclusions": [
+        "Full cross-platform migrations unless scoped separately",
+        "Paid ad management or guaranteed revenue promises"
+      ],
+      "thirdPartyFees": "Paid themes or third-party apps require prior client approval.",
+      "ownershipNote": "All existing catalog data, routes, and brand accounts remain under your ownership.",
+      "timeline": "Quoted after reviewing current storefront and active theme constraints.",
+      "revisionPolicy": "Two focused review rounds included.",
+      "clientInputs": [
+        "Storefront URL (optional — you may open chat with a brief note first)",
+        "The top friction point buyers report today",
+        "Whether you need independent Arabic and English editions"
+      ],
+      "faq": [
+        {
+          "q": "Who handles the work and how is handover done?",
+          "a": "Work is executed directly by Ahmed with documented review rounds, clean staging preview, and full owner handover."
+        },
+        {
+          "q": "Can we keep our existing Arabic and English URLs?",
+          "a": "Yes. Existing routes are mapped first and preserved with explicit redirects only when necessary."
+        }
+      ]
+    }
+  },
+  {
+    "id": "svc-product-launch-video",
+    "slug": "product-launch-video",
+    "platform": "Reels / 9:16",
+    "siteCategory": "motion",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["ad-perfume", "ad-watch", "motion-salla-store"],
+    "ar": {
+      "title": "فيديو إعلاني لمنتج وإطلاق حملات",
+      "shortName": "فيديو إعلاني لمنتج",
+      "heroLead": "فيديو ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ وجاهز للنشر على إنستغرام وتيك توك.",
+      "description": "إنتاج فيديو إعلاني ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ مع تسليم جاهز للنشر على إنستغرام وتيك توك.",
+      "ctaText": "اطلب فيديو لمنتجي",
+      "whatsappDraft": "مرحباً أحمد، أرغب في فيديو إعلاني لمنتجي بمقاس ريلز. نوع المنتج:",
+      "scope": "إخراج الإيقاع، نصوص واضحة، ومخرجات جاهزة للنشر.",
+      "inclusions": [
+        "صياغة خطاف بصري مناسب لأول ثوانٍ من المشاهدة",
+        "مقاس عمودي 9:16 (مع خيار 16:9 أو مربع عند الاتفاق)",
+        "نصوص عربية واضحة داخل المناطق الآمنة للجوال",
+        "جولتان تعديل على المونتاج والإيقاع ضمن السيناريو المعتمد"
+      ],
+      "exclusions": [
+        "التصوير الميداني أو شراء منتجات فعلية إلا بترتيب مستقل",
+        "تراخيص موسيقى تجارية مدفوعة دون موافقة العميل المسبقة"
+      ],
+      "thirdPartyFees": "تُوضح أي تكاليف تراخيص صوت/لقطات مسبقاً إن لزم الأمر.",
+      "ownershipNote": "تحصل على النسخ النهائية الجاهزة للنشر للاستخدام التجاري الكامل.",
+      "timeline": "حسب مدة الفيديو والمواد المتوفرة من العميل.",
+      "revisionPolicy": "جولتان تعديل على المونتاج والإيقاع ضمن السيناريو المعتمد.",
+      "clientInputs": [
+        "صور أو لقطات المنتج المتوفرة لديك",
+        "مدة الفيديو المطلوبة والمنصة المستهدفة",
+        "المعلومة الأساسية التي يجب أن يتذكرها المشاهد"
+      ],
+      "faq": [
+        {
+          "q": "ما هي المقاسات التي أستلمها؟",
+          "a": "المقاس الأساسي هو 9:16 لمنصات ريلز وتيك توك، ويمكن إضافة نسخة أفقية 16:9 أو مربعة ضمن النطاق المتفق عليه."
+        },
+        {
+          "q": "كم جولة تعديل مشمولة؟",
+          "a": "جولتان تعديل على الإيقاع والنصوص داخل نفس الفكرة المعتمدة."
+        }
+      ]
+    },
+    "en": {
+      "title": "Product Launch & Ad Video",
+      "shortName": "Product Launch Video",
+      "heroLead": "Focused vertical (9:16) and widescreen (16:9) launch videos built to highlight your product within seconds.",
+      "description": "High-clarity vertical (9:16) and widescreen (16:9) product launch videos engineered to showcase craft and product value in the opening seconds.",
+      "ctaText": "Request a launch video",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss a product launch video. Product category:",
+      "scope": "Visual pacing, concise on-screen captions, and ready-to-publish exports.",
+      "inclusions": [
+        "Clear opening visual hook tailored to mobile feeds",
+        "Vertical 9:16 master export (16:9 optional within agreed scope)",
+        "Readable bilingual/Arabic/English captions within safe zones",
+        "Two focused edit rounds within the approved storyboard"
+      ],
+      "exclusions": [
+        "Physical studio shoots or product shipping unless arranged separately",
+        "Paid third-party audio/stock licenses without prior approval"
+      ],
+      "thirdPartyFees": "Any licensed music or stock assets are confirmed before purchase.",
+      "ownershipNote": "Final rendered deliverables are yours for commercial publication across your channels.",
+      "timeline": "Based on runtime and client-supplied footage.",
+      "revisionPolicy": "Two edit rounds included within approved storyboard.",
+      "clientInputs": [
+        "Available product photos, renders, or raw footage",
+        "Target platform and desired runtime",
+        "The single takeaway viewers should remember"
+      ],
+      "faq": [
+        {
+          "q": "Which aspect ratios are delivered?",
+          "a": "Vertical 9:16 is standard for Reels and TikTok. A 16:9 launch cut can be added in the agreed scope."
+        },
+        {
+          "q": "How are revisions structured?",
+          "a": "Two edit rounds covering pacing, captions, and visual polish inside the agreed concept."
+        }
+      ]
+    }
+  }
+]

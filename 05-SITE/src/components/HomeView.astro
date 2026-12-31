@@ -1,0 +1,159 @@
+---
+import { getCopy } from '../lib/i18n';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+import { getFeaturedProjects, getProjectById } from '../lib/projects';
+import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl, formatOfferPrice } from '../lib/services';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const heroProject = getProjectById('lp-03');
+const heroImg = heroProject ? withBase(heroProject.media.hero.out_rel) : withBase('media/luxury-arabic-fragrance-house/hero.webp');
+const featured = getFeaturedProjects().slice(0, 4);
+const heroWaHref = buildWaUrl(copy.home.heroPrimaryDraft);
+const contactWaHref = buildWaUrl(copy.home.contactDraft);
+const workHref = localeHref(locale, 'work/');
+---
+
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>{copy.home.heroTitle}</h1>
+      <p class="hero-lead">{copy.home.heroLead}</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href={heroWaHref} target="_blank" rel="noopener noreferrer">
+          {copy.home.heroPrimaryCta}
+        </a>
+        <a class="btn-plain" href={workHref}>
+          {copy.home.heroSecondaryCta}
+        </a>
+      </div>
+      {locale === 'en' && (
+        <p class="hero-contact-alt">
+          Or email directly: <a class="bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
+        </p>
+      )}
+    </div>
+
+    <figure class="hero-figure">
+      <img
+        src={heroImg}
+        alt={heroProject ? heroProject.alt[locale] : copy.home.heroCaption}
+        width="1024"
+        height="640"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>{copy.home.heroCaption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>{copy.home.servicesHeading}</h2>
+      <p class="section-lead">{copy.home.servicesLead}</p>
+    </div>
+
+    <div class="cards-grid-3">
+      {ALL_SERVICES.map((svc) => {
+        const loc = svc[locale];
+        return (
+          <article class="editorial-card">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-meta-row">
+                <span class="meta-tag">{svc.platform}</span>
+              </div>
+              <h3>{loc.shortName}</h3>
+              <p>{loc.description}</p>
+              <p style="font-size:14px;color:var(--ink);">
+                <strong>{copy.servicesPage.offerModeLabel}:</strong> {formatOfferPrice(svc.offer, locale)}
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <a class="btn-secondary" href={localeHref(locale, `services/${svc.slug}/`)}>
+                {copy.home.viewService}
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{copy.home.workHeading}</h2>
+      <p class="section-lead">{copy.home.workLead}</p>
+    </div>
+
+    <div class="cards-grid-2">
+      {featured.map((p) => (
+        <a class="work-card" href={localeHref(locale, `work/${p.slug}/`)}>
+          <img
+            src={withBase(p.media.hero.out_rel)}
+            alt={p.alt[locale]}
+            width={p.media.hero.width || 1024}
+            height={p.media.hero.height || 640}
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="work-card-body">
+            <div class="card-meta-row">
+              <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+              <span>{p.platform}</span>
+            </div>
+            <h3>{p.title[locale]}</h3>
+            <p>{p.summary[locale]}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div style="margin-block-start:28px;">
+      <a class="btn-secondary" href={workHref}>{copy.home.viewAllWork}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{copy.home.processHeading}</h2>
+    </div>
+    <div class="cards-grid-3">
+      {copy.home.processPoints.map((pt) => (
+        <article class="editorial-card" style="justify-content:flex-start;">
+          <h3>{pt.title}</h3>
+          <p>{pt.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="contact-band" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>{copy.home.contactHeading}</h2>
+      <p class="section-lead">{copy.home.contactLead}</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href={contactWaHref} target="_blank" rel="noopener noreferrer">
+          {copy.home.contactCta}
+        </a>
+        <a class="btn-secondary bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>
+          {OFFICIAL_EMAIL}
+        </a>
+      </div>
+      <p style="font-size:14px;color:var(--ink-quiet);">
+        <span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span>
+      </p>
+    </div>
+  </div>
+</section>
