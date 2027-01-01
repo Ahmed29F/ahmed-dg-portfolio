@@ -318,33 +318,25 @@ export function mountDgHero3D(rootEl) {
     if (renderedFrames === 1) revealCanvasOnce();
   }
 
-  let lastIdleDraw = 0;
   function frame(now) {
     rafId = 0;
     if (disposed || document.hidden || !inView) return;
-    const isOpening = now < activeUntil;
-    const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
-    const idleAllowed = !testMode && config.speed > 0;
-    // After 4.5s opening sequence, pace continuous calm breathing idle drift to ~30fps
-    // so the sculpture stays visibly alive forever without burning CPU or battery.
-    if (!isOpening && !needSettle && idleAllowed && (now - lastIdleDraw) < 34) {
-      rafId = requestAnimationFrame(frame);
-      return;
-    }
     const dt = Math.min(85, Math.max(0, now - last));
     last = now;
-    lastIdleDraw = now;
     if (!testMode && quality > 0.5) {
       slow = dt > 37 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 7) { quality *= 0.74; slow = 0; resize(); }
     }
-    if (idleAllowed) {
+    // Opening 4.5s sequence plays smoothly at full motion, then settles calmly (0% idle CPU)
+    // and wakes immediately on any pointer/touch interaction (matching 427453a efficiency).
+    const canAdvance = testMode ? false : (now < activeUntil && config.speed > 0);
+    if (canAdvance) {
       autoElapsed += dt;
-      const mult = isOpening ? 1.0 : 0.38;
-      time.value += (dt / 1000) * config.speed * mult;
+      time.value += (dt / 1000) * config.speed;
     }
+    const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
     draw();
-    if (idleAllowed || needSettle) rafId = requestAnimationFrame(frame);
+    if (canAdvance || needSettle) rafId = requestAnimationFrame(frame);
   }
 
   function wake(extendMs = 1200) {
