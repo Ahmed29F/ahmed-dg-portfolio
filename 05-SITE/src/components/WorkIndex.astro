@@ -1,5 +1,7 @@
 ---
-// AHMED DG V7 — Dedicated Portfolio Index (Featured Work from CMS featuredIds, ALL root+nested categories, live search, URL sync)
+// AHMED DG V8.1 — Dedicated Portfolio Index
+// Bilingual normalized search (tashkeel/tatweel/alef/ta-marbuta/ya), editable synonym map,
+// hides featured section while searching, clear button, helpful empty state, URL sync & scroll restore.
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
 import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT, getFeaturedProjects } from '../lib/projects';
@@ -10,7 +12,6 @@ const { locale } = Astro.props;
 const copy = getCopy(locale);
 const featured = getFeaturedProjects().slice(0, 6);
 
-// Merge base categories + ALL CMS categories (both root AND nested!) — fixes V6-BUG-05
 const baseSlugs = new Set(SITE_CONTENT.categories.map((c) => c.id));
 const cmsExtraCats = NESTED_CATEGORIES.filter((c) => !baseSlugs.has(c.slug));
 
@@ -49,6 +50,16 @@ function cleanPlatform(raw: string): string {
   if (/custom/i.test(cleaned)) return locale === 'ar' ? 'تطوير مخصص' : 'Custom Build';
   return cleaned;
 }
+
+function buildSearchHaystack(p: (typeof ALL_PROJECTS)[number]): string {
+  const parts = [
+    p.title.ar, p.title.en,
+    p.summary.ar, p.summary.en,
+    p.platform, p.industry, p.siteCategory,
+    ...(p.tags || []), ...(p.services || []),
+  ];
+  return parts.join(' ').toLowerCase();
+}
 ---
 
 <section class="v7-band">
@@ -59,7 +70,7 @@ function cleanPlatform(raw: string): string {
     </div>
 
     {featured.length > 0 && (
-      <div style="margin-block-end:44px;" data-featured-portfolio>
+      <div id="work-featured-wrap" style="margin-block-end:44px;" data-featured-portfolio>
         <h2 style="font-size:1.35rem;margin-block-end:16px;">{locale === 'ar' ? 'أعمال مختارة' : 'Featured Work'}</h2>
         <div class="cards-grid-3">
           {featured.slice(0, 3).map((p) => (
@@ -78,11 +89,12 @@ function cleanPlatform(raw: string): string {
       </div>
     )}
 
-    <div class="v6-work-toolbar">
-      <label class="v6-search-label">
+    <div class="v6-work-toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block-end:16px;">
+      <label class="v6-search-label" style="flex:1 1 280px;">
         <span class="sr-only">{copy.workPage.searchPlaceholder}</span>
         <input type="search" id="work-search" class="v6-search-input" placeholder={copy.workPage.searchPlaceholder} autocomplete="off" />
       </label>
+      <button type="button" id="work-clear-btn" class="filter-btn" hidden>{locale === 'ar' ? 'مسح البحث' : 'Clear'}</button>
       <p id="work-result-count" class="v6-result-count" aria-live="polite">{ALL_PROJECTS.length} / {ALL_PROJECTS.length}</p>
     </div>
 
@@ -100,13 +112,28 @@ function cleanPlatform(raw: string): string {
       ))}
     </div>
 
+    <div id="work-empty-state" class="v7-panel" hidden style="margin-block:24px;text-align:center;align-items:center;">
+      <h2 style="font-size:1.3rem;">{locale === 'ar' ? 'ما لقينا عمل مطابق لهذه الكلمة' : 'No matching projects found'}</h2>
+      <p class="v7-muted" id="work-empty-hint">
+        {locale === 'ar'
+          ? 'جرّب كلمات مثل: سلة، عطور، موقع، إعلان، موشن — أو اطّلع مباشرة على صفحة الخدمة المناسبة.'
+          : 'Try searching: Salla, perfume, website, reels, motion — or explore the matching service directly.'}
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px;">
+        <button type="button" id="work-empty-clear" class="v7-btn-ghost">{locale === 'ar' ? 'عرض جميع الأعمال' : 'Show all projects'}</button>
+        <a class="v7-btn-ivory" id="work-empty-service-link" href={localeHref(locale, 'services/programming-tools/')}>
+          {locale === 'ar' ? 'استكشف خدمات البرمجة والأدوات' : 'Explore programming & tools'}
+        </a>
+      </div>
+    </div>
+
     <div class="cards-grid-3" data-work-grid>
       {ALL_PROJECTS.map((p) => (
         <a
           class="work-card"
           href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}
           data-cat={projectCatAttr(p)}
-          data-search={`${p.title.ar} ${p.title.en} ${p.platform} ${p.siteCategory}`.toLowerCase()}
+          data-search={buildSearchHaystack(p)}
         >
           <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.thumbnail.width || 720} height={p.media.thumbnail.height || 450} loading="lazy" decoding="async" />
           <div class="work-card-body">
@@ -123,33 +150,105 @@ function cleanPlatform(raw: string): string {
   </div>
 </section>
 
-<script is:inline>
+<script is:inline define:vars={{ locale, progHref: localeHref(locale, 'services/programming-tools/'), svcHref: localeHref(locale, 'services/') }}>
   (function () {
+    // Editable bilingual synonym dictionary (V8.1 req 02-03)
+    var SYNONYMS = [
+      ['سلة', 'سله', 'salla'],
+      ['ووردبريس', 'وردبريس', 'wordpress', 'wp'],
+      ['ووكومرس', 'woocommerce', 'woo'],
+      ['عطور', 'عطر', 'عود', 'fragrance', 'perfume', 'oud', 'scent'],
+      ['برمجة', 'برمجه', 'أتمتة', 'اتمته', 'programming', 'software', 'automation', 'backend', 'dashboard'],
+      ['موشن', 'motion', 'animation'],
+      ['اعلان', 'إعلان', 'اعلانات', 'فيديو', 'ريلز', 'ad', 'ads', 'video', 'reels', 'film'],
+      ['سيارات', 'سيارة', 'auto', 'automotive', 'car'],
+      ['متجر', 'متاجر', 'store', 'storefront', 'ecommerce', 'shop'],
+    ];
+
+    function norm(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // strip diacritics & tatweel
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .trim();
+    }
+
+    function expandTerms(qNorm) {
+      if (!qNorm) return [];
+      var out = [qNorm];
+      for (var i = 0; i < SYNONYMS.length; i++) {
+        var grp = SYNONYMS[i].map(norm);
+        if (grp.indexOf(qNorm) >= 0) {
+          grp.forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); });
+        }
+      }
+      return out;
+    }
+
     var btns = Array.from(document.querySelectorAll('[data-filter]'));
     var cards = Array.from(document.querySelectorAll('[data-work-grid] [data-cat]'));
     var searchInput = document.getElementById('work-search');
+    var clearBtn = document.getElementById('work-clear-btn');
+    var emptyState = document.getElementById('work-empty-state');
+    var emptyClear = document.getElementById('work-empty-clear');
+    var emptySvcLink = document.getElementById('work-empty-service-link');
+    var featuredWrap = document.getElementById('work-featured-wrap');
     var countEl = document.getElementById('work-result-count');
     var activeFilter = 'all';
 
+    // Pre-normalize haystacks once
+    cards.forEach(function (c) {
+      c.dataset.searchNorm = norm(c.getAttribute('data-search') || '');
+    });
+
     function applyFilter(pushUrl) {
-      var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var rawQ = searchInput ? searchInput.value.trim() : '';
+      var qNorm = norm(rawQ);
+      var terms = expandTerms(qNorm);
       var visible = 0;
+
+      // Hide featured showcase while actively searching or filtering
+      if (featuredWrap) featuredWrap.hidden = Boolean(qNorm || activeFilter !== 'all');
+      if (clearBtn) clearBtn.hidden = !Boolean(qNorm || activeFilter !== 'all');
+
       cards.forEach(function (c) {
         var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
-        var hay = c.getAttribute('data-search') || '';
-        var show = (activeFilter === 'all' || cats.indexOf(activeFilter) >= 0) && (!q || hay.indexOf(q) >= 0);
+        var hay = c.dataset.searchNorm || '';
+        var catOk = activeFilter === 'all' || cats.indexOf(activeFilter) >= 0;
+        var qOk = !terms.length || terms.some(function (t) { return hay.indexOf(t) >= 0; });
+        var show = catOk && qOk;
         c.style.display = show ? '' : 'none';
         if (show) visible++;
       });
+
+      if (emptyState) {
+        emptyState.hidden = visible > 0;
+        if (emptySvcLink) {
+          var isProg = /برمج|اتمت|develop|program|auto|code/.test(qNorm);
+          emptySvcLink.href = isProg ? progHref : svcHref;
+          emptySvcLink.textContent = isProg
+            ? (locale === 'ar' ? 'اطّلع على خدمة البرمجة والأدوات' : 'Explore programming & tools')
+            : (locale === 'ar' ? 'تصفّح دليل الخدمات' : 'Browse services directory');
+        }
+      }
+
       btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
       if (countEl) countEl.textContent = visible + ' / ' + cards.length;
       if (pushUrl && history.replaceState) {
         var params = new URLSearchParams(location.search);
         if (activeFilter === 'all') params.delete('cat'); else params.set('cat', activeFilter);
-        if (!q) params.delete('q'); else params.set('q', q);
+        if (!rawQ) params.delete('q'); else params.set('q', rawQ);
         var qs = params.toString();
         history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
       }
+    }
+
+    function clearAll() {
+      activeFilter = 'all';
+      if (searchInput) searchInput.value = '';
+      applyFilter(true);
     }
 
     var initParams = new URLSearchParams(location.search);
@@ -158,6 +257,8 @@ function cleanPlatform(raw: string): string {
     applyFilter(false);
     btns.forEach(function (btn) { btn.addEventListener('click', function () { activeFilter = btn.getAttribute('data-filter') || 'all'; applyFilter(true); }); });
     if (searchInput) searchInput.addEventListener('input', function () { applyFilter(true); });
+    if (clearBtn) clearBtn.addEventListener('click', clearAll);
+    if (emptyClear) emptyClear.addEventListener('click', clearAll);
     try {
       var key = 'ahmed_dg_work_scroll_' + location.pathname;
       var saved = sessionStorage.getItem(key);

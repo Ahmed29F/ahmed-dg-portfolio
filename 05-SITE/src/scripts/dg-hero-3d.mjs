@@ -1,315 +1,357 @@
-// AHMED DG V7 — Fullscreen Sculpted Petroleum Crystal & Brushed Metal DG Scene
-// Shared single WebGL context, deferred post-paint init, discreet nav/settings motion control,
-// scroll-linked 20-35deg rotation & subtle scale, offscreen pause, .dispose() & context recovery.
+// AHMED DG V8.1 — Faithful Extraction of refs/DG-scene.js.txt (Palette A Metallic Silver/Teal)
+// Uses local three ^0.187.0 import, deterministic seed 827, OrthographicCamera,
+// dual ExtrudeGeometry DG sculpture, 7 octahedron shards, 2 silk shader ribbons, 350 particles.
+// Approved V8.1 deviation: auto-motion settles gently after 4.5s (no pause/play UI clutter)
+// and responds briefly to pointer/touch interaction. Test mode (?v8test=1) locks seed/clock.
 
-const STORAGE_KEY = 'ahmed_dg_motion_paused';
+import * as T from 'three';
 
 export function mountDgHero3D(rootEl) {
   if (!rootEl) return () => {};
   const canvas = rootEl.querySelector('[data-dg-3d-canvas]');
   const fallback = rootEl.querySelector('[data-dg-3d-fallback]');
-  const toggleBtns = Array.from(document.querySelectorAll('[data-dg-motion-toggle]'));
+  const spaceEl = document.getElementById('dg-space') || rootEl;
   if (!canvas || !fallback) return () => {};
-
-  let config = { enabled: true, lightIntensity: 1.24, speed: 1.0, scrollTurnDeg: 26 };
-  try {
-    const raw = rootEl.getAttribute('data-dg-3d-config');
-    if (raw) config = { ...config, ...JSON.parse(raw) };
-  } catch (_) {}
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  const weakDevice = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+  const testMode = new URLSearchParams(window.location.search).has('v8test');
 
-  let userPaused = false;
-  try { userPaused = window.localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) {}
-
-  let disposed = false;
-  let paused = !config.enabled || reduced.matches || saveData || weakDevice || userPaused;
-  let inView = true;
-  let rafId = 0;
-  let cleanupThree = null;
-  let io = null;
-
-  function syncToggleUI() {
-    const isAr = document.documentElement.lang === 'ar';
-    document.documentElement.dataset.motion = paused ? 'off' : 'on';
-    toggleBtns.forEach((btn) => {
-      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      btn.setAttribute('aria-label', isAr ? (paused ? 'تشغيل الحركة' : 'إيقاف الحركة') : (paused ? 'Enable motion' : 'Pause motion'));
-      const txt = btn.querySelector('[data-motion-label]');
-      if (txt) txt.textContent = isAr ? (paused ? 'الحركة: متوقفة' : 'الحركة: مفعّلة') : (paused ? 'Motion: off' : 'Motion: on');
-    });
-  }
-
-  async function initScene() {
-    if (disposed || cleanupThree || paused) return;
-    let THREE;
-    try {
-      THREE = await import('three');
-    } catch (_) {
-      canvas.hidden = true;
-      fallback.hidden = false;
-      return;
-    }
-    if (disposed || paused) return;
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    } catch (_) {
-      canvas.hidden = true;
-      fallback.hidden = false;
-      return;
-    }
-
-    const maxDpr = window.innerWidth < 768 ? 1.5 : 2.0;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = Math.max(0.85, Math.min(1.65, Number(config.lightIntensity) || 1.24));
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
-
-    function applyCameraFit() {
-      const r = rootEl.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / Math.max(r.height, 1);
-      const z = camera.aspect < 0.72 ? 17.8 : camera.aspect < 1.0 ? 14.2 : camera.aspect < 1.35 ? 11.4 : 10.2;
-      camera.position.set(0, 0.08, z);
-      camera.updateProjectionMatrix();
-    }
-    applyCameraFit();
-
-    // Offline studio HDR rig via PMREMGenerator (zero remote HDR fetches)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color('#091116');
-    const addPanel = (col, int, pos, scale) => {
-      const m = new THREE.Mesh(
-        new THREE.PlaneGeometry(scale[0], scale[1]),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(int), side: THREE.DoubleSide })
-      );
-      m.position.set(...pos);
-      m.lookAt(0, 0, 0);
-      envScene.add(m);
-    };
-    addPanel('#F3F4F1', 3.8, [6, 5, 5], [10, 3.6]);
-    addPanel('#73BBB5', 4.6, [-7, 1.5, 4], [5.5, 9]);
-    addPanel('#286A70', 3.2, [0, -6, 3], [14, 5]);
-    const envRT = pmrem.fromScene(envScene, 0.03);
-    scene.environment = envRT.texture;
-    pmrem.dispose();
-
-    function makeD() {
-      const s = new THREE.Shape();
-      s.moveTo(-1.05, -1.28); s.lineTo(-0.08, -1.28);
-      s.bezierCurveTo(1.16, -1.28, 1.38, -0.52, 1.38, 0);
-      s.bezierCurveTo(1.38, 0.56, 1.16, 1.28, -0.08, 1.28);
-      s.lineTo(-1.05, 1.28); s.closePath();
-      const h = new THREE.Path();
-      h.moveTo(-0.56, -0.8); h.lineTo(-0.08, -0.8);
-      h.bezierCurveTo(0.68, -0.8, 0.85, -0.36, 0.85, 0);
-      h.bezierCurveTo(0.85, 0.36, 0.68, 0.8, -0.08, 0.8);
-      h.lineTo(-0.56, 0.8); h.closePath();
-      s.holes.push(h);
-      return s;
-    }
-
-    function makeG() {
-      const s = new THREE.Shape();
-      s.moveTo(1.15, 0.8); s.bezierCurveTo(0.82, 1.25, 0.22, 1.34, -0.28, 1.3);
-      s.bezierCurveTo(-1.18, 1.22, -1.38, 0.46, -1.38, 0);
-      s.bezierCurveTo(-1.38, -0.56, -1.08, -1.3, -0.1, -1.3);
-      s.bezierCurveTo(0.76, -1.3, 1.28, -0.84, 1.3, -0.08);
-      s.lineTo(1.3, 0.24); s.lineTo(0.06, 0.24); s.lineTo(0.06, -0.22); s.lineTo(0.78, -0.22);
-      s.bezierCurveTo(0.7, -0.64, 0.36, -0.84, -0.08, -0.84);
-      s.bezierCurveTo(-0.64, -0.84, -0.86, -0.46, -0.86, 0);
-      s.bezierCurveTo(-0.86, 0.44, -0.64, 0.84, -0.08, 0.84);
-      s.bezierCurveTo(0.32, 0.84, 0.62, 0.68, 0.78, 0.44);
-      s.closePath();
-      return s;
-    }
-
-    const crystalMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#133B42'),
-      emissive: new THREE.Color('#0A272D'),
-      emissiveIntensity: 0.46,
-      metalness: 0.18,
-      roughness: 0.12,
-      transmission: 0.42,
-      thickness: 1.35,
-      ior: 1.52,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      envMapIntensity: 2.35,
-    });
-    const metalMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#B2C5CA'),
-      metalness: 0.96,
-      roughness: 0.24,
-      envMapIntensity: 2.0,
-    });
-
-    const coreOpts = { depth: 0.56, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.085, bevelSegments: 5, curveSegments: 28 };
-    const rimOpts = { depth: 0.12, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.11, bevelSegments: 3, curveSegments: 28 };
-
-    const group = new THREE.Group();
-    const dShape = makeD();
-    const gShape = makeG();
-    const dCoreGeo = new THREE.ExtrudeGeometry(dShape, coreOpts);
-    const gCoreGeo = new THREE.ExtrudeGeometry(gShape, coreOpts);
-    const dRimGeo = new THREE.ExtrudeGeometry(dShape, rimOpts);
-    const gRimGeo = new THREE.ExtrudeGeometry(gShape, rimOpts);
-
-    const dCore = new THREE.Mesh(dCoreGeo, crystalMat);
-    const gCore = new THREE.Mesh(gCoreGeo, crystalMat);
-    const dRim = new THREE.Mesh(dRimGeo, metalMat);
-    const gRim = new THREE.Mesh(gRimGeo, metalMat);
-    dCore.position.set(-1.62, 0, -0.28); dRim.position.set(-1.62, 0, -0.34);
-    gCore.position.set(1.56, 0, -0.18); gRim.position.set(1.56, 0, -0.24);
-    group.add(dCore, dRim, gCore, gRim);
-    scene.add(group);
-
-    // Subtle atmospheric wave plane far beneath the sculpture
-    const waveGeo = new THREE.PlaneGeometry(36, 18, 36, 20);
-    const waveMat = new THREE.MeshBasicMaterial({ color: '#286A70', wireframe: true, transparent: true, opacity: 0.14 });
-    const wave = new THREE.Mesh(waveGeo, waveMat);
-    wave.rotation.x = -Math.PI / 2.25;
-    wave.position.set(0, -3.2, -3.6);
-    scene.add(wave);
-    const baseVerts = Float32Array.from(waveGeo.attributes.position.array);
-
-    const key = new THREE.DirectionalLight('#F3F4F1', 2.9);
-    key.position.set(5, 4, 6);
-    const rim = new THREE.DirectionalLight('#73BBB5', 3.9);
-    rim.position.set(-6, 2, 1);
-    scene.add(key, rim);
-
-    const maxRad = ((Math.max(20, Math.min(35, Number(config.scrollTurnDeg) || 26))) * Math.PI) / 180;
-    const speed = Math.max(0.4, Math.min(1.8, Number(config.speed) || 1.0));
-    const t0 = performance.now();
-
-    function renderFrame(now) {
-      if (disposed || paused || !inView || document.hidden) { rafId = 0; return; }
-      const s = ((now - t0) / 1000) * speed;
-      const sr = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight, 600)));
-      group.rotation.y = -0.22 + sr * maxRad + Math.sin(s * 0.72) * 0.22;
-      group.rotation.x = 0.06 + sr * 0.1 + Math.cos(s * 0.56) * 0.07;
-      group.scale.setScalar(1.0 + sr * 0.08);
-      rim.position.x = -6 + Math.sin(s * 0.85) * 4.5;
-
-      const pos = waveGeo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const x = baseVerts[i * 3];
-        const y = baseVerts[i * 3 + 1];
-        pos.setZ(i, Math.sin(x * 0.35 + s * 0.9) * 0.26 + Math.cos(y * 0.42 + s * 0.65) * 0.18);
-      }
-      pos.needsUpdate = true;
-
-      renderer.render(scene, camera);
-      rafId = requestAnimationFrame(renderFrame);
-    }
-
-    function wake() {
-      if (!rafId && !disposed && !paused && inView && !document.hidden) {
-        rafId = requestAnimationFrame(renderFrame);
-      }
-    }
-
-    function onLost(e) {
-      e.preventDefault();
-      canvas.hidden = true;
-      fallback.hidden = false;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    }
-    function onRestored() {
-      canvas.hidden = false;
-      fallback.hidden = true;
-      wake();
-    }
-
-    canvas.hidden = false;
-    fallback.hidden = true;
-    renderer.render(scene, camera);
-    rootEl.setAttribute('data-dg-3d-ready', 'true');
-    wake();
-
-    window.addEventListener('resize', applyCameraFit, { passive: true });
-    window.addEventListener('scroll', wake, { passive: true });
-    document.addEventListener('visibilitychange', wake);
-    canvas.addEventListener('webglcontextlost', onLost);
-    canvas.addEventListener('webglcontextrestored', onRestored);
-
-    io = new IntersectionObserver((entries) => {
-      inView = entries.some((x) => x.isIntersecting);
-      if (inView) wake();
-      else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    }, { threshold: 0.04 });
-    io.observe(rootEl);
-
-    cleanupThree = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      io?.disconnect();
-      window.removeEventListener('resize', applyCameraFit);
-      window.removeEventListener('scroll', wake);
-      document.removeEventListener('visibilitychange', wake);
-      canvas.removeEventListener('webglcontextlost', onLost);
-      canvas.removeEventListener('webglcontextrestored', onRestored);
-      dCoreGeo.dispose(); gCoreGeo.dispose(); dRimGeo.dispose(); gRimGeo.dispose(); waveGeo.dispose();
-      crystalMat.dispose(); metalMat.dispose(); waveMat.dispose(); envRT.dispose();
-      renderer.dispose();
-    };
-  }
-
-  function handleToggle() {
-    paused = !paused;
-    try { window.localStorage.setItem(STORAGE_KEY, paused ? '1' : '0'); } catch (_) {}
-    syncToggleUI();
-    if (paused) {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      canvas.hidden = true;
-      fallback.hidden = false;
-    } else if (cleanupThree) {
-      canvas.hidden = false;
-      fallback.hidden = true;
-      initScene();
-    } else {
-      initScene();
-    }
-  }
-
-  function onReduced() {
-    if (reduced.matches) {
-      paused = true;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      canvas.hidden = true;
-      fallback.hidden = false;
-      syncToggleUI();
-    }
-  }
-
-  syncToggleUI();
-  toggleBtns.forEach((b) => b.addEventListener('click', handleToggle));
-  reduced.addEventListener('change', onReduced);
-
-  if (!paused) {
-    const schedule = () => {
-      if ('requestIdleCallback' in window) window.requestIdleCallback(() => { if (!disposed && !paused) initScene(); }, { timeout: 1200 });
-      else window.setTimeout(() => { if (!disposed && !paused) initScene(); }, 500);
-    };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
-  } else {
+  if (!testMode && (reduced.matches || saveData)) {
     canvas.hidden = true;
     fallback.hidden = false;
+    document.documentElement.dataset.motion = 'reduced';
+    return () => {};
   }
+
+  let renderer;
+  try {
+    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  } catch (_) {
+    canvas.hidden = true;
+    fallback.hidden = false;
+    return () => {};
+  }
+
+  const scene = new T.Scene();
+  const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 5000);
+  camera.position.z = 1600;
+
+  const time = { value: testMode ? 0.85 : 0 };
+  const mouse = { value: new T.Vector2() };
+  const aspect = { value: 1 };
+  const uniforms = { time, mouse, aspect };
+
+  const body = new T.Group();
+  scene.add(body);
+
+  // Palette A cool metallic silver + petroleum-green rim shader (same math/bands as DG-scene.js.txt)
+  const material = new T.ShaderMaterial({
+    uniforms,
+    vertexShader: `
+      varying vec3 N; varying vec3 P;
+      void main() { N = normalMatrix * normal; P = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      varying vec3 N; varying vec3 P; uniform float time;
+      float band(float x, float s) { return exp(-abs(x) * s); }
+      void main() {
+        vec3 n = normalize(N); float t = time;
+        vec3 v = normalize(vec3(0.1, -0.05, 1.0)); vec3 R = reflect(-v, n);
+        float rim = pow(1.0 - abs(n.z), 1.15);
+        float a = R.x * 0.82 + R.y * 0.74 + P.x * 0.31 - P.y * 0.26 + 0.08 * sin(t * 1.23);
+        float u = R.y + 0.35 * P.y + 0.12 * P.x + 0.13 * sin(t + P.x);
+        vec3 accent = vec3(0.55, 0.78, 0.76);
+        vec3 iv = vec3(0.96, 0.97, 0.98);
+        vec3 c = vec3(0.08, 0.10, 0.12) + iv * (0.20 + 0.15 * cos(7.0 * a + 2.0 * u));
+        c += iv * (0.58 * band(a + 0.48, 3.0) + 0.48 * band(u - 0.35, 8.0));
+        c += accent * (0.52 * band(a - 0.66, 6.0) + 0.30 * band(u + 0.6, 4.0));
+        c *= 0.52 + 0.48 * smoothstep(0.005, 0.23, abs(0.28 * sin(a * 4.0) + u - 0.15));
+        float h = R.y + 0.45 * sin(3.0 * R.x + 0.53 * t);
+        vec3 side = vec3(0.07, 0.11, 0.13) + accent * 0.46 * band(h + 0.26, 3.0) + iv * 0.90 * band(h - 0.5, 6.0) + iv * 0.70 * band(R.x + 0.17, 12.0);
+        c = mix(c, side, smoothstep(0.009, 0.42, 1.0 - abs(n.z)));
+        c += iv * (band(abs(n.z) - 0.83, 19.0) + 0.64 * band(abs(n.z) - 0.31, 14.0)) + 0.42 * accent * rim;
+        c += iv * band(a + 0.49, 65.0) * 0.22;
+        gl_FragColor = vec4(c, 1.0);
+      }
+    `,
+  });
+
+  // Exact D & G Bezier/Arc ExtrudeGeometry from DG-scene.js.txt
+  const dShape = new T.Shape();
+  dShape.moveTo(-2.12, -1); dShape.lineTo(-2.12, 1); dShape.lineTo(-1.17, 1);
+  dShape.bezierCurveTo(0.24, 1, 0.24, -1, -1.17, -1); dShape.closePath();
+  const hole = new T.Path();
+  hole.moveTo(-1.66, -0.57); hole.lineTo(-1.2, -0.57);
+  hole.bezierCurveTo(-0.42, -0.57, -0.42, 0.57, -1.2, 0.57);
+  hole.lineTo(-1.66, 0.57); hole.closePath();
+  dShape.holes.push(hole);
+
+  const gShape = new T.Shape();
+  const gx = 1.06;
+  gShape.absarc(gx, 0, 1.035, 0.69, Math.PI * 2 - 0.01, false);
+  gShape.lineTo(gx + 0.02, -0.01); gShape.lineTo(gx + 0.02, -0.36); gShape.lineTo(gx + 0.5, -0.36);
+  gShape.absarc(gx, 0, 0.62, 2 * Math.PI - 0.62, 0.69, true); gShape.closePath();
+
+  const geoms = [];
+  for (const s of [dShape, gShape]) {
+    const g = new T.ExtrudeGeometry(s, { depth: 0.34, bevelSize: 0.039, bevelThickness: 0.052, bevelSegments: 6, curveSegments: 56 });
+    g.translate(0, 0, -0.17);
+    geoms.push(g);
+    body.add(new T.Mesh(g, material));
+  }
+
+  // Deterministic PRNG seed 827
+  let seed = 827;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  const octGeo = new T.OctahedronGeometry(1, 0);
+  geoms.push(octGeo);
+  const pieces = [];
+  for (const [u, v, size] of [[0.17,0.42,23],[0.29,0.202,10],[0.765,0.248,18],[0.88,0.37,11],[0.107,0.65,10],[0.818,0.79,20],[0.23,0.88,12]]) {
+    const a = new T.Mesh(octGeo, material);
+    a.scale.set(size * 0.46, size, size * 0.32);
+    a.rotation.set(rand() * 3, rand() * 2, rand() * 5);
+    scene.add(a);
+    pieces.push({ a, u, v, size, k: rand() * 6.28 });
+  }
+
+  // Two sweeping silk ribbons matching DG-scene.js.txt
+  const silkGeo = new T.PlaneGeometry(2, 2, 72, 48);
+  geoms.push(silkGeo);
+  const silkMats = [];
+  for (let i = 0; i < 2; i++) {
+    const silk = new T.ShaderMaterial({
+      uniforms: { ...uniforms, sideID: { value: i } },
+      side: T.DoubleSide,
+      transparent: true,
+      vertexShader: `
+        uniform float time, aspect, sideID; uniform vec2 mouse; varying vec2 V; varying vec3 P;
+        void main() {
+          float u = uv.x, v = uv.y, t = time * 0.42 + sideID * 3.1;
+          float twist = 3.9 * u + 1.5 + 1.1 * sin(5.0 * u + t * 0.63) + sideID * 0.48;
+          float q = (v - 0.5) * 2.0;
+          float a = twist + q * 0.92;
+          float x = 0.28 + 1.28 * pow(abs(u - 0.53) * 1.95, 1.48) + 0.165 * sin(7.0 * u + t * 0.5) + 0.065 * sin(t);
+          float y = 2.75 * u - 1.38;
+          float z = 0.35 * cos(5.0 * u + t);
+          x += q * 0.39 * cos(a) + 0.19 * sin(t * 0.68 + u * 5.0);
+          z += q * 0.46 * sin(a);
+          y += 0.27 * q * sin(twist * 0.9) + 0.1 * sin(t + u * 5.0);
+          x += 0.018 * sin(14.0 * v + 5.0 * u + t) * sin(a);
+          float mobile = 1.0 - smoothstep(0.62, 1.4, aspect);
+          float side = sideID < 0.5 ? -1.0 : 1.0;
+          y *= side;
+          float py = y - (0.37 + 0.04 * sin(t));
+          float spread = 0.08 * sin(t + 3.0 * y);
+          float px = 0.93 + 0.195 * sin(3.5 * y + side * 0.83 + 0.62 * sin(t)) + 0.235 * q * cos(a) + 0.08 * q + spread;
+          float mx = 0.825 + 0.29 * pow(abs(py), 1.5) + 0.26 * q * cos(a) + 0.08 * q + 0.142 * sin(7.0 * y + side + t);
+          mx -= 0.135 * exp(-(py - 0.14) * (py - 0.14) * 9.0);
+          x = mix(px, mx, mobile);
+          float limit = mix(0.555, 0.865, mobile) - 0.235 * smoothstep(0.02, 0.57, y) - 0.08 * smoothstep(0.27, 0.7, -y) + 0.017 * cos(t + 10.0 * u);
+          x = (limit + x + sqrt((x - limit) * (x - limit) + 0.007)) * 0.5 * side;
+          P = vec3(x * aspect, y, z);
+          P.xy += 0.06 * mouse * (0.6 + z);
+          V = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(P.xy * 500.0, P.z * 185.0 - 320.0, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 V; varying vec3 P; uniform float time, sideID;
+        float band(float a, float b) { return exp(-abs(a) * b); }
+        void main() {
+          vec3 N = normalize(cross(dFdx(P), dFdy(P)));
+          vec3 R = reflect(vec3(0.0, 0.0, -1.0), N);
+          float u = V.x, v = V.y, t = time * 0.4;
+          float h = 0.87 * R.x + 0.4 * R.y + 0.11 * sin(12.0 * u + t);
+          float e = pow(1.0 - abs(N.z), 2.0);
+          float w = abs(fract(v * 123.0) - 0.5) / max(0.001, fwidth(v * 123.0));
+          float lines = 1.0 - smoothstep(0.0, 1.0, w);
+          float g = 0.35 * band(h - 0.09, 4.0) + 0.62 * band(h - 0.12, 12.0) + 0.24 * band(h + 0.7, 8.0) + 0.24 * band(R.y - 0.12, 5.0);
+          float edge = exp(-min(v, 1.0 - v) * 128.0);
+          vec3 teal = vec3(0.45, 0.74, 0.72), pearl = vec3(0.90, 0.96, 0.97);
+          vec3 c = vec3(0.05, 0.07, 0.09) + teal * (0.06 + 0.08 * sin(v * 12.0 + u * 7.0) + 0.30 * e + g * 0.75);
+          c += pearl * (pow(g, 3.0) * 0.50 + 0.40 * edge + 0.28 * e);
+          c *= 0.78 + 0.22 * lines;
+          c *= 0.54 + 0.46 * smoothstep(-0.6, 0.36, P.z);
+          c += 0.05 * teal * lines;
+          gl_FragColor = vec4(c, 0.92);
+        }
+      `,
+    });
+    silkMats.push(silk);
+    const mesh = new T.Mesh(silkGeo, silk);
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+  }
+
+  // 350 silver particles (seed 827)
+  const ptGeo = new T.BufferGeometry();
+  geoms.push(ptGeo);
+  const arr = [];
+  for (let i = 0; i < 350; i++) arr.push(rand() * 2 - 1, rand() * 2 - 1, rand());
+  ptGeo.setAttribute('position', new T.Float32BufferAttribute(arr, 3));
+  const dustMat = new T.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    vertexShader: `
+      uniform float time; uniform vec2 mouse; varying float k;
+      void main() {
+        vec2 p = position.xy; float z = position.z;
+        p.x += 0.028 * sin(time * 0.45 + z * 38.0) + mouse.x * z * 0.042;
+        p.y = mod(p.y + 1.0 + time * (0.009 + z * 0.026) + mouse.y * z * 0.06, 2.0) - 1.0;
+        vec2 q = p - mouse; p += q * exp(-dot(q, q) * 22.0) * 0.45;
+        gl_Position = vec4(p, 0.19, 1.0); gl_PointSize = 1.2 + pow(z, 5.0) * 3.4;
+        k = (0.34 + 0.24 * sin(z * 312.0 + time * 1.9) + 0.24 * z) * (0.15 + 0.85 * smoothstep(0.12, 0.62, abs(p.x) + max(0.0, p.y) * 0.6));
+      }
+    `,
+    fragmentShader: `
+      varying float k;
+      void main() {
+        float a = 1.0 - smoothstep(0.02, 0.5, length(gl_PointCoord - 0.5));
+        gl_FragColor = vec4(0.84, 0.93, 0.94, a * k * 0.78);
+      }
+    `,
+  });
+  const dust = new T.Points(ptGeo, dustMat);
+  dust.frustumCulled = false;
+  scene.add(dust);
+
+  let yCenter = 180, quality = 1, w = 1, h = 1, small = false, tx = 0, ty = 0;
+  let disposed = false, rafId = 0, last = 0, slow = 0, autoElapsed = 0, activeUntil = 4500, inView = true;
+
+  function resize() {
+    if (disposed) return;
+    w = Math.max(1, rootEl.clientWidth);
+    h = Math.max(1, rootEl.clientHeight);
+    small = w < 700;
+    aspect.value = w / h;
+    camera.left = -500 * w / h;
+    camera.right = 500 * w / h;
+    camera.top = 500;
+    camera.bottom = -500;
+    camera.updateProjectionMatrix();
+    const dpr = testMode ? 1 : quality * Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.35, Math.sqrt(2400000 / (w * h)));
+    renderer.setPixelRatio(Math.max(1, dpr));
+    renderer.setSize(w, h, false);
+    const zone = spaceEl.getBoundingClientRect();
+    const base = rootEl.getBoundingClientRect();
+    yCenter = 500 - (zone.top - base.top + zone.height * 0.48) * 1000 / h;
+    body.scale.setScalar(Math.min(zone.height * 315 / h, (w / h) * 122));
+    draw();
+  }
+
+  function draw() {
+    const t = time.value;
+    const m = mouse.value;
+    m.x += (tx - m.x) * 0.07;
+    m.y += (ty - m.y) * 0.07;
+    body.rotation.set(-0.10 + Math.sin(t * 0.84) * 0.065 - m.y * 0.13, -0.25 + Math.sin(t * 0.8) * 0.25 + m.x * 0.26, 0.073 + Math.sin(t * 0.57) * 0.033);
+    body.position.set(9 * m.x, yCenter + Math.sin(t * 1.26) * 7 + 7 * m.y, 0);
+    for (const { a, u, v, k, size } of pieces) {
+      a.visible = !small || v < 0.4 || v > 0.80;
+      a.position.set(((u - 0.5) * 1000 + Math.cos(t * 0.42 + k) * 14) * w / h + size * m.x, (0.5 - v) * 1000 + Math.sin(t * 0.75 + k) * 21 + size * m.y, -28 + size);
+      a.rotation.y = t * (0.32 + 0.08 * k) + k;
+      a.rotation.x = k + 0.25 * Math.sin(t + k);
+      a.rotation.z = k + 0.34 * Math.sin(t * 0.57 + k);
+      a.scale.setScalar(size * (small ? 0.62 : 1));
+      a.scale.x *= 0.29;
+      a.scale.z *= 0.21;
+    }
+    renderer.render(scene, camera);
+  }
+
+  function frame(now) {
+    rafId = 0;
+    if (disposed || document.hidden || !inView) return;
+    const dt = Math.min(85, Math.max(0, now - last));
+    last = now;
+    if (!testMode && quality > 0.5) {
+      slow = dt > 37 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 7) { quality *= 0.74; slow = 0; resize(); }
+    }
+    // Settle calmly after 4.5s (unless briefly woken by gesture or testMode)
+    const canAdvance = testMode ? false : (now < activeUntil);
+    if (canAdvance) {
+      autoElapsed += dt;
+      time.value += dt / 1000;
+    }
+    const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
+    draw();
+    if (canAdvance || needSettle) rafId = requestAnimationFrame(frame);
+  }
+
+  function wake(extendMs = 1200) {
+    if (disposed || document.hidden || !inView) return;
+    const now = performance.now();
+    if (autoElapsed < 4500) activeUntil = Math.max(activeUntil, now + 1000);
+    else activeUntil = Math.max(activeUntil, now + extendMs);
+    if (!rafId) { last = now; rafId = requestAnimationFrame(frame); }
+  }
+
+  function onPointer(e) {
+    tx = (2 * e.clientX) / Math.max(1, window.innerWidth) - 1;
+    ty = 1 - (2 * e.clientY) / Math.max(1, window.innerHeight);
+    if (testMode) {
+      // instant test-mode render without violating damping formula
+      for (let i = 0; i < 6; i++) draw();
+    } else {
+      wake(900);
+    }
+  }
+  function onPointerUp(e) { if (e.pointerType === 'touch') { tx = 0; ty = 0; wake(700); } }
+
+  // Public test hook for MATCH.md verification
+  window.__dgV8Debug = () => ({
+    time: time.value,
+    mouse: { x: mouse.value.x, y: mouse.value.y },
+    rotation: { x: body.rotation.x, y: body.rotation.y, z: body.rotation.z },
+    position: { x: body.position.x, y: body.position.y },
+    small,
+    quality,
+    autoSettled: autoElapsed >= 4500,
+  });
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(rootEl); ro.observe(spaceEl);
+  const io = new IntersectionObserver((ents) => {
+    inView = Boolean(ents[0]?.isIntersecting);
+    if (inView) wake(600);
+  }, { threshold: 0.05 });
+  io.observe(rootEl);
+
+  const onVis = () => { if (!document.hidden) wake(600); };
+  window.addEventListener('pointermove', onPointer, { passive: true });
+  window.addEventListener('pointerdown', onPointer, { passive: true });
+  window.addEventListener('pointerup', onPointerUp, { passive: true });
+  document.addEventListener('visibilitychange', onVis);
+
+  const onLost = (ev) => { ev.preventDefault(); canvas.hidden = true; fallback.hidden = false; };
+  const onRestored = () => { canvas.hidden = false; fallback.hidden = true; resize(); wake(800); };
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
+
+  resize();
+  canvas.hidden = false;
+  fallback.hidden = true;
+  document.documentElement.dataset.motion = 'on';
+  activeUntil = performance.now() + 4500;
+  if (!testMode) { last = performance.now(); rafId = requestAnimationFrame(frame); }
 
   return () => {
     disposed = true;
-    cleanupThree?.();
-    toggleBtns.forEach((b) => b.removeEventListener('click', handleToggle));
-    reduced.removeEventListener('change', onReduced);
+    if (rafId) cancelAnimationFrame(rafId);
+    ro.disconnect(); io.disconnect();
+    window.removeEventListener('pointermove', onPointer);
+    window.removeEventListener('pointerdown', onPointer);
+    window.removeEventListener('pointerup', onPointerUp);
+    document.removeEventListener('visibilitychange', onVis);
+    canvas.removeEventListener('webglcontextlost', onLost);
+    canvas.removeEventListener('webglcontextrestored', onRestored);
+    geoms.forEach((g) => g.dispose());
+    material.dispose(); dustMat.dispose(); silkMats.forEach((m) => m.dispose());
+    renderer.dispose();
   };
 }

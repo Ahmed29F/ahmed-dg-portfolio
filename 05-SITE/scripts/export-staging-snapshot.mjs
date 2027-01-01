@@ -157,7 +157,8 @@ for (const s of allServices) {
   const enSlug = s.slugs?.en || s.slug;
   const arOv = liveCms.serviceOverrides?.[s.id]?.ar;
   const enOv = liveCms.serviceOverrides?.[s.id]?.en;
-  addPage(s.id, 'ar', `ar/services/${arSlug}/`, `${arOv?.title || s.ar.title} — AHMED DG`, arOv?.description || s.ar.description, arOv?.whatsappDraft || s.ar.whatsappDraft);
+  const cleanArDraft = (arOv?.whatsappDraft && !arOv.whatsappDraft.includes('اختيارياً')) ? arOv.whatsappDraft : s.ar.whatsappDraft;
+  addPage(s.id, 'ar', `ar/services/${arSlug}/`, `${arOv?.title || s.ar.title} — AHMED DG`, arOv?.description || s.ar.description, cleanArDraft);
   addPage(s.id, 'en', `en/services/${enSlug}/`, `${enOv?.title || s.en.title} — AHMED DG`, enOv?.description || s.en.description, enOv?.whatsappDraft || s.en.whatsappDraft);
 }
 addPage('work-hub', 'ar', 'ar/work/', 'معرض الأعمال — AHMED DG', 'استكشف الأعمال المصمَّمة والمنفّذة حسب المجال أو المنصة — مواقع، متاجر، إعلانات، موشن جرافيك، ومرئيات منتجات.');

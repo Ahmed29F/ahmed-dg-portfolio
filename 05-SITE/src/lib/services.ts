@@ -56,8 +56,8 @@ const MERGED_BASE: ServiceItem[] = (rawServices as ServiceItem[]).map((s) => {
           title: ov.ar.title || s.ar.title,
           shortName: ov.ar.shortName || s.ar.shortName,
           description: ov.ar.description || s.ar.description,
-          ctaText: ov.ar.ctaText || s.ar.ctaText,
-          whatsappDraft: ov.ar.whatsappDraft || s.ar.whatsappDraft,
+          ctaText: (ov.ar.ctaText && ov.ar.ctaText !== 'أرسل رابط متجري لأحمد') ? ov.ar.ctaText : s.ar.ctaText,
+          whatsappDraft: (ov.ar.whatsappDraft && !ov.ar.whatsappDraft.includes('اختيارياً')) ? ov.ar.whatsappDraft : s.ar.whatsappDraft,
           offer: ov.ar.offer?.approved
             ? { mode: ov.ar.offer.mode, currency: ov.ar.offer.currency, minor: ov.ar.offer.minor_units, approved: true }
             : s.offer,

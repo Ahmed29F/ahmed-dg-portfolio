@@ -65,7 +65,7 @@ const closingTopics = locale === 'ar'
           <div class="v7-hero-bg" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
             <img
               data-dg-3d-fallback
-              src={withBase('media/dg-hero-poster.svg')}
+              src={withBase('media/dg-hero-poster.webp')}
               alt="AHMED DG"
               width="1280"
               height="720"
@@ -76,14 +76,21 @@ const closingTopics = locale === 'ar'
           </div>
           <div class="v7-hero-scrim" aria-hidden="true"></div>
           <div class="v7-hero-fg">
+            <div id="dg-space" aria-hidden="true"></div>
             <h1 class="v7-hero-title">
-              <span class="v7-hero-phrase" data-dg-phrase>{blk.text ? blk.text : copy.home.heroLine1}</span>
-              {!blk.text && <span class="v7-hero-phrase" data-dg-phrase>{copy.home.heroLine2}</span>}
+              {blk.text ? (
+                <span class="v7-hero-phrase" data-dg-phrase>{blk.text}</span>
+              ) : (
+                <>
+                  <span class="v7-hero-phrase" data-dg-phrase>{copy.home.heroLine1}</span>
+                  <span class="v7-hero-phrase" data-dg-phrase>{copy.home.heroLine2}</span>
+                </>
+              )}
             </h1>
             <p class="v7-hero-lead" data-dg-hero-sub>{hSub}</p>
             <div class="v7-hero-actions" data-dg-hero-sub>
-              <a class="v7-btn-ivory" href={localeHref(locale, 'services/')}>{pCta}</a>
-              <a class="v7-btn-ghost" href={generalWaHref} target="_blank" rel="noopener noreferrer">{sCta}</a>
+              <a class="v7-btn-ivory" href={generalWaHref} target="_blank" rel="noopener noreferrer">{sCta}</a>
+              <a class="v7-btn-ghost" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
             </div>
           </div>
         </section>
@@ -290,8 +297,8 @@ const closingTopics = locale === 'ar'
         chips.forEach(function (c) { c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
         var topic = ch.getAttribute('data-topic-chip') || '';
         var msg = locale === 'ar'
-          ? 'هلا أحمد، أرغب بتنفيذ (' + topic + ') لنشاطي. ممكن توضح لي التفاصيل والتكلفة؟'
-          : 'Hi Ahmed, I’m interested in (' + topic + '). Could you share the expected scope, timeline and quotation?';
+          ? 'هلا أحمد، أبي أستفسر عن ' + topic + ' لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟'
+          : 'Hi Ahmed, I would like to discuss ' + topic + ' for my business. What do you need from me to estimate scope, timeline and cost?';
         if (waEl) waEl.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg));
       });
     });

@@ -17,10 +17,11 @@ const copy = getCopy(locale);
 const { prev, next } = getAdjacentProjects(project.index);
 const demoRel = getProjectLiveDemoRel(project);
 const customBlocks = project.bodyBlocks?.[locale] || [];
-const cleanPlatform = (project.platform || '').split('(')[0].trim();
+const cleanPlatform = (project.platform || '').split('(')[0].replace(/\s+\d+(\.\d+)+/g, '').trim();
 const hasChallenge = Boolean(project.challenge?.[locale]?.trim());
 const hasSolution = Boolean(project.solution?.[locale]?.trim());
 const hasDirection = Boolean(project.creativeDirection?.[locale]?.trim());
+const hasScope = Boolean(project.scope?.[locale]?.trim());
 const waDraft = buildProjectWaDraft(locale, project.title[locale]);
 const waHref = buildWaUrl(waDraft);
 ---
@@ -53,7 +54,7 @@ const waHref = buildWaUrl(waDraft);
       </div>
     </div>
 
-    <figure class="hero-figure" style="margin-block-end:32px;">
+    <figure class="hero-figure" style="margin-block-end:24px;">
       <img
         src={withBase(project.media.hero.out_rel)}
         alt={project.alt[locale]}
@@ -64,6 +65,13 @@ const waHref = buildWaUrl(waDraft);
       />
       {hasDirection && <figcaption>{project.creativeDirection[locale]}</figcaption>}
     </figure>
+
+    {hasScope && (
+      <div class="info-panel" style="margin-block-end:28px;border-inline-start:3px solid var(--v8-accent);">
+        <h2 style="font-size:1.1rem;margin-block-end:6px;">{locale === 'ar' ? 'دوري في هذا المشروع ونطاق التنفيذ' : 'My role and executed scope'}</h2>
+        <p style="font-size:16px;color:var(--v8-ink-2);margin:0;">{project.scope[locale]}</p>
+      </div>
+    )}
 
     {(hasChallenge || hasSolution) && (
       <div class="info-grid" style="margin-block-end:32px;">

@@ -69,7 +69,7 @@ export const SERVICE_FAMILIES = [
 ];
 
 export const DEFAULT_HOME_BLOCKS_AR = [
-  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: 'أنا أحمد — أصمّم وأبرمج وأصنع تجارب رقمية.', subtext: 'مواقع ومتاجر وأدوات برمجية وإعلانات، من الفكرة إلى التنفيذ.', primaryCta: 'استكشف خدماتي', secondaryCta: 'ابدأ مشروعك' },
+  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'أنا أحمد. أصمّم وأبرمج المواقع والمتاجر، وأصنع إعلانات تُظهر قيمة منتجك.', primaryCta: 'استكشف خدماتي', secondaryCta: 'ناقش مشروعك' },
   { id: 'blk-pos', type: 'positioning', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'صانع مستقل يجمع التصميم والبرمجة والإنتاج المرئي في مسار واحد.' },
   { id: 'blk-cap', type: 'capabilities', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'استكشف التخصصات' },
   { id: 'blk-sol', type: 'solutions', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'وش النتيجة اللي تحتاجها؟' },
@@ -90,7 +90,7 @@ export const DEFAULT_HOME_BLOCKS_AR = [
 ];
 
 export const DEFAULT_HOME_BLOCKS_EN = [
-  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'Websites, storefronts, custom tools, and product advertising — from idea to launch.', primaryCta: 'Explore services', secondaryCta: 'Start a project' },
+  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'I’m Ahmed. I design and build websites and storefronts, and produce product ads that clarify value.', primaryCta: 'Explore services', secondaryCta: 'Discuss your project' },
   { id: 'blk-pos', type: 'positioning', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'One independent creator unifying design, engineering, and visual production.' },
   { id: 'blk-cap', type: 'capabilities', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'Explore Capabilities' },
   { id: 'blk-sol', type: 'solutions', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'Choose by Outcome' },

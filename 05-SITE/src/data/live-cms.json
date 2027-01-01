@@ -116,7 +116,7 @@
       "en": "Ahmed — Websites, storefronts, tools, and product films."
     },
     "socials": [],
-    "updated_by": null,
+    "updated_by": "7860c27a-212d-447b-a705-ed51b3a6d84d",
     "updated_at": "2026-12-31T20:18:13.185684+00:00"
   },
   "featuredIds": null,
@@ -1188,15 +1188,6 @@
       "indexable": true
     },
     {
-      "entity_id": "6050a850-c0eb-4492-ac62-b29ae61490d1",
-      "locale": "en",
-      "primary_intent": "bilingual website design",
-      "canonical_path": "/en/services/salla-store-design/",
-      "seo_title": "Mobile-First Salla Store Design",
-      "seo_description": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
-      "indexable": true
-    },
-    {
       "entity_id": "92fe9d53-b3c7-4408-8a7f-e12e89475c8c",
       "locale": "ar",
       "primary_intent": "إعادة تصميم متجر سلة",
@@ -1230,6 +1221,15 @@
       "canonical_path": "/en/services/product-launch-video/",
       "seo_title": "Product Launch & Ad Video",
       "seo_description": "High-clarity vertical (9:16) and widescreen (16:9) product launch videos engineered to showcase craft and product value in the opening seconds.",
+      "indexable": true
+    },
+    {
+      "entity_id": "6050a850-c0eb-4492-ac62-b29ae61490d1",
+      "locale": "en",
+      "primary_intent": "bilingual website design",
+      "canonical_path": "/en/services/salla-store-design/",
+      "seo_title": "Mobile-First Salla Store Design",
+      "seo_description": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
       "indexable": true
     }
   ]

@@ -141,8 +141,11 @@ export const MEDIA_ASSETS = Array.isArray(LIVE_CMS.mediaAssets) ? LIVE_CMS.media
 export function getFeaturedProjects(): NormalizedProject[] {
   const byKey = new Map<string, NormalizedProject>();
   for (const p of ALL_PROJECTS) { byKey.set(p.id, p); byKey.set(p.slug, p); }
-  const sourceIds = FEATURED_IDS && FEATURED_IDS.length > 0 ? FEATURED_IDS : SITE_CONTENT.featuredIds;
-  return sourceIds.map((id) => byKey.get(id)).filter((p): p is NormalizedProject => Boolean(p));
+  // Distinguish explicitly empty [] from unset null/undefined (V8.1 req 02-04)
+  if (Array.isArray(FEATURED_IDS)) {
+    return FEATURED_IDS.map((id) => byKey.get(id)).filter((p): p is NormalizedProject => Boolean(p));
+  }
+  return SITE_CONTENT.featuredIds.map((id) => byKey.get(id)).filter((p): p is NormalizedProject => Boolean(p));
 }
 
 export function getProjectBySlug(slug: string): NormalizedProject | undefined {

@@ -58,7 +58,7 @@ const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
 <header class={`site-header v7-header ${overlay ? 'v7-header--overlay' : ''}`}>
   <div class="container header-inner">
     <a class="brand-link" href={homeHref} aria-label={brandName}>
-      <span dir="ltr">{brandName}</span>
+      <span dir="ltr">AHMED <b>DG</b></span>
     </a>
 
     <nav class="desktop-nav" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
@@ -70,16 +70,6 @@ const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
     </nav>
 
     <div class="header-actions">
-      <button
-        type="button"
-        class="v7-motion-nav-btn v7-motion-nav-btn--desk"
-        data-dg-motion-toggle
-        aria-pressed="false"
-        aria-label={locale === 'ar' ? 'إيقاف الحركة' : 'Pause motion'}
-      >
-        <span data-motion-label>{locale === 'ar' ? 'الحركة: مفعّلة' : 'Motion: on'}</span>
-      </button>
-
       <a
         class="lang-switch"
         href={switchHref}
@@ -87,7 +77,10 @@ const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
         data-set-locale={activeOtherLocale}
         aria-label={`${copy.nav.langSwitchShort} — ${copy.nav.langSwitchLabel}`}
       >
-        {copy.nav.langSwitchShort}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.7" ry="10"/><path d="M2 12H22"/>
+        </svg>
+        <span>{copy.nav.langSwitchShort}</span>
       </a>
 
       <button
@@ -137,9 +130,6 @@ const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
     </div>
 
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <button type="button" class="v7-motion-nav-btn" data-dg-motion-toggle aria-pressed="false" style="width:100%;">
-        <span data-motion-label>{locale === 'ar' ? 'الحركة: مفعّلة' : 'Motion: on'}</span>
-      </button>
       <a class="v7-btn-ivory" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
       <a class="v7-btn-ghost" href={switchHref} data-set-locale={activeOtherLocale}>{copy.nav.langSwitchLabel}</a>
     </div>

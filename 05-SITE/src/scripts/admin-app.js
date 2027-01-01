@@ -2,10 +2,22 @@
 // Strictly public anon key + Supabase Auth JWT + server-enforced RLS.
 import { createBuilderController } from './admin-builder.js';
 import { SAFE_PALETTES, checkCategoryCycle, validateSlug } from '../lib/cms-schema.mjs';
+import {
+  clearSensitiveFormInputs,
+  normalizeDigits,
+  playCheckingState,
+  playOtpErrorShake,
+  playOtpSuccessSequence,
+  resetCheckingState,
+} from './admin-auth-v8.js';
 
 const WA_PHONE = '966507432678';
 const SUPA_URL = document.body.dataset.supabaseUrl || 'https://hyrbjhgkmarybtedcujt.supabase.co';
-let anonKey = document.body.dataset.supabaseAnon || '';
+const anonKey = (document.body.dataset.supabaseAnon || '').trim();
+const LOGOUT_KEY = 'ahmed_dg_admin_logout_ts';
+let pendingMfa = null;
+let otpCode = '';
+let otpBusy = false;
 let uiLang = 'ar';
 let session = null;
 let role = null;
@@ -42,15 +54,52 @@ async function api(route, opts = {}) {
   return text ? JSON.parse(text) : null;
 }
 
-function clearSession() {
-  session = null; role = null; entities = []; translations = []; pointers = [];
+async function clearSession({ notifyRemote = true } = {}) {
+  const token = session?.access_token || null;
+  let remoteConfirmed = false;
+  let remoteErr = '';
+  // Always wipe in-memory state and form inputs FIRST (safe even if offline)
+  session = null; pendingMfa = null; otpCode = ''; otpBusy = false; role = null;
+  entities = []; translations = []; pointers = [];
   categories = []; offers = []; campaigns = []; seoBriefs = []; releases = [];
   builders.ar.setItems([]); builders.en.setItems([]);
+  clearSensitiveFormInputs();
+
+  document.body.classList.add('auth-mode');
+  const loginSec = $('login-section'); const verifySec = $('verify');
+  if (loginSec) loginSec.hidden = false;
+  if (verifySec) { verifySec.hidden = true; verifySec.classList.remove('success'); }
   $('app-view').classList.add('hidden');
   $('auth-view').classList.remove('hidden');
   $('logout-btn').classList.add('hidden');
   $('role-badge').classList.add('hidden');
-  setStatus('تم تسجيل الخروج ومسح البيانات الخاصة.');
+  resetCheckingState($('go'), uiLang);
+
+  try { localStorage.setItem(LOGOUT_KEY, String(Date.now())); } catch (_) {}
+
+  if (notifyRemote && token && anonKey) {
+    try {
+      const r = await fetch(`${SUPA_URL}/auth/v1/logout`, {
+        method: 'POST',
+        headers: { apikey: anonKey, Authorization: `Bearer ${token}` },
+      });
+      remoteConfirmed = r.ok;
+      if (!r.ok) remoteErr = `HTTP ${r.status}`;
+    } catch (err) {
+      remoteErr = err?.message || 'network';
+    }
+  }
+  const errEl = $('auth-error');
+  if (errEl) {
+    if (notifyRemote && token && !remoteConfirmed) {
+      errEl.textContent = uiLang === 'ar'
+        ? `تم إغلاق الواجهة ومسح الحقول محليًا، لكن لم يتأكد إنهاء الجلسة البعيدة (${remoteErr}).`
+        : `Signed out locally, but remote session termination was not confirmed (${remoteErr}).`;
+    } else {
+      errEl.textContent = '';
+    }
+  }
+  setStatus(remoteConfirmed ? 'تم تسجيل الخروج من الخادم ومسح جميع البيانات.' : 'تم إغلاق الجلسة محليًا ومسح البيانات الخاصة.');
 }
 
 async function loadAll() {
@@ -288,38 +337,140 @@ async function rollbackLocale(locale) {
 }
 
 // UI Language Toggle (independent from content locale!)
-$('ui-lang-toggle').addEventListener('click', () => {
+function toggleUiLang() {
   uiLang = uiLang === 'ar' ? 'en' : 'ar';
   const html = $('admin-html');
   html.lang = uiLang; html.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
-  $('ui-lang-toggle').textContent = uiLang === 'ar' ? 'EN UI' : 'AR UI';
+  const label = uiLang === 'ar' ? 'EN UI' : 'AR UI';
+  if ($('ui-lang-toggle')) $('ui-lang-toggle').textContent = label;
+  if ($('auth-lang-toggle')) $('auth-lang-toggle').textContent = label;
   document.querySelectorAll('[data-ui-ar]').forEach((el) => {
     el.textContent = el.getAttribute(`data-ui-${uiLang}`) || el.textContent;
   });
+}
+$('ui-lang-toggle')?.addEventListener('click', toggleUiLang);
+$('auth-lang-toggle')?.addEventListener('click', toggleUiLang);
+
+// Password eye toggle without layout shift
+$('eye')?.addEventListener('click', () => {
+  const pw = $('login-password');
+  if (!pw) return;
+  pw.type = pw.type === 'password' ? 'text' : 'password';
 });
 
-// Login & Tabs
+// Cross-tab logout sync
+window.addEventListener('storage', (ev) => {
+  if (ev.key === LOGOUT_KEY && session) clearSession({ notifyRemote: false });
+});
+
+async function enterWorkspace(activeSession) {
+  session = activeSession;
+  clearSensitiveFormInputs();
+  document.body.classList.remove('auth-mode');
+  $('auth-view').classList.add('hidden');
+  $('app-view').classList.remove('hidden');
+  $('logout-btn').classList.remove('hidden');
+  await loadAll();
+}
+
+function renderOtpCells() {
+  const cells = Array.from(document.querySelectorAll('#boxes .cell'));
+  cells.forEach((c, i) => {
+    c.classList.toggle('hot', i === otpCode.length);
+    const ch = otpCode[i] || '';
+    if (c.textContent !== ch) c.innerHTML = ch ? `<span>${ch}</span>` : '';
+  });
+}
+
+async function submitOtpCode() {
+  if (!pendingMfa || otpBusy || otpCode.length !== 6) return;
+  otpBusy = true;
+  const box = $('boxes'); const card = $('verify'); const copy = $('copy'); const errEl = $('otp-error');
+  if (box) box.classList.add('scanning');
+  if (errEl) errEl.textContent = '';
+  try {
+    const chRes = await fetch(`${SUPA_URL}/auth/v1/factors/${pendingMfa.factorId}/challenge`, {
+      method: 'POST',
+      headers: { apikey: anonKey, Authorization: `Bearer ${pendingMfa.token}`, 'Content-Type': 'application/json' },
+    });
+    const chData = await chRes.json();
+    if (!chRes.ok) throw new Error('challenge_failed');
+    const vfRes = await fetch(`${SUPA_URL}/auth/v1/factors/${pendingMfa.factorId}/verify`, {
+      method: 'POST',
+      headers: { apikey: anonKey, Authorization: `Bearer ${pendingMfa.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ challenge_id: chData.id, code: otpCode }),
+    });
+    const vfData = await vfRes.json();
+    if (!vfRes.ok) throw new Error('invalid_code');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cells = Array.from(document.querySelectorAll('#boxes .cell'));
+    playOtpSuccessSequence({
+      cardEl: card, boxEl: box, copyEl: copy, cells, reduced, lang: uiLang,
+      onComplete: () => { enterWorkspace(vfData.session || { access_token: vfData.access_token, user: vfData.user || pendingMfa.user }); },
+    });
+  } catch (_) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    playOtpErrorShake(box, reduced);
+    if (errEl) errEl.textContent = uiLang === 'ar' ? 'الرمز غير صحيح أو منتهي الصلاحية.' : 'Invalid or expired code.';
+    setTimeout(() => { otpBusy = false; otpCode = ''; if ($('otp-hidden-input')) $('otp-hidden-input').value = ''; renderOtpCells(); box?.classList.remove('scanning'); }, 520);
+  }
+}
+
+$('boxes')?.addEventListener('click', () => $('otp-hidden-input')?.focus());
+$('otp-hidden-input')?.addEventListener('input', (e) => {
+  otpCode = normalizeDigits(e.target.value).slice(0, 6);
+  e.target.value = otpCode;
+  renderOtpCells();
+  if (otpCode.length === 6) submitOtpCode();
+});
+$('otp-back')?.addEventListener('click', () => { clearSession({ notifyRemote: true }); });
+
+// Real Password Login + TOTP Factor Discovery (NEVER leaks account existence; NO anon key box)
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  anonKey = $('login-anon').value.trim();
-  if (!anonKey) { setStatus('أدخل مفتاح Supabase العام أولًا.'); return; }
+  const goBtn = $('go'); const errEl = $('auth-error');
+  if (errEl) errEl.textContent = '';
+  if (!anonKey) {
+    if (errEl) errEl.textContent = uiLang === 'ar' ? 'إعداد الخادم غير مكتمل في هذا البناء.' : 'Public client key missing in this build.';
+    return;
+  }
+  const email = $('login-email').value.trim();
+  const password = $('login-password').value;
+  if (!email || !password) return;
+  playCheckingState(goBtn, 'جاري التحقق', 'Verifying', uiLang);
   try {
     const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=password`, {
       method: 'POST',
       headers: { apikey: anonKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('login-email').value.trim(), password: $('login-password').value }),
+      body: JSON.stringify({ email, password }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error_description || data.msg || 'فشل تسجيل الدخول');
-    session = data;
-    $('auth-view').classList.add('hidden');
-    $('app-view').classList.remove('hidden');
-    $('logout-btn').classList.remove('hidden');
-    await loadAll();
-  } catch (err) { setStatus(`خطأ دخول: ${err.message}`); }
+    if (!res.ok) throw new Error('auth_failed');
+
+    // Clear password immediately once authenticated
+    $('login-password').value = '';
+
+    // Check real enrolled MFA TOTP factors on server
+    const totpFactor = (data.user?.factors || []).find((f) => f.factor_type === 'totp' && f.status === 'verified');
+    if (totpFactor) {
+      pendingMfa = { factorId: totpFactor.id, token: data.access_token, user: data.user };
+      otpCode = ''; otpBusy = false;
+      $('login-section').hidden = true;
+      $('verify').hidden = false;
+      renderOtpCells();
+      $('otp-hidden-input')?.focus();
+      resetCheckingState(goBtn, uiLang);
+      return;
+    }
+    resetCheckingState(goBtn, uiLang);
+    await enterWorkspace(data);
+  } catch (_) {
+    resetCheckingState(goBtn, uiLang);
+    if (errEl) errEl.textContent = uiLang === 'ar' ? 'بيانات الدخول غير صحيحة أو تعذّر الاتصال.' : 'Invalid credentials or connection failed.';
+  }
 });
 
-$('logout-btn').addEventListener('click', clearSession);
+$('logout-btn').addEventListener('click', () => { clearSession({ notifyRemote: true }); });
 $('refresh-data-btn').addEventListener('click', () => loadAll().catch((err) => setStatus(err.message)));
 
 document.querySelectorAll('[data-tab]').forEach((btn) => {
@@ -358,7 +509,7 @@ $('brand-form').addEventListener('submit', async (e) => {
       body: JSON.stringify({
         brand_name: $('set-brand-name').value.trim() || 'AHMED DG',
         logo_text: $('set-logo-text').value.trim() || 'DG',
-        palette: SAFE_PALETTES[palKey] || SAFE_PALETTES.petrol,
+        palette: SAFE_PALETTES[palKey] || SAFE_PALETTES.petrolDark,
         typography: { ar: 'IBM Plex Sans Arabic', en: 'Plus Jakarta Sans', baseSizePx: Number($('set-font-size').value) || 17 },
         hero_3d_config: {
           enabled: $('set-3d-enabled').checked, model: 'crystal-metal-dg',
