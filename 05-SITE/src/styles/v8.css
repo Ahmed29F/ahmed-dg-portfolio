@@ -194,12 +194,14 @@ html[dir="ltr"] .v7-hero-title { line-height: 1.1; }
 }
 @keyframes v8Down { from { transform: translateY(-14px); opacity: 0.68; } to { transform: translateY(0); opacity: 1; } }
 
-/* Short desktop laptop (1365x612 / 1280x720) safe sizing */
-@media (max-height: 680px) and (min-width: 700px) {
-  .v7-hero { min-height: 100svh; padding-block: 64px 28px; }
-  #dg-space { height: clamp(118px, 23svh, 175px); }
-  .v7-hero-title { font-size: clamp(2rem, 4.4vw, 3.3rem); }
-  .v7-hero-lead { margin: 10px auto 18px; }
+/* Short viewport (incl. 605x607 & 1365x612) safe sizing — zero DG/headline overlap & zero clipped portfolio link */
+@media (max-height: 680px) {
+  .v7-hero { min-height: 100svh; padding-block: 58px 20px; }
+  #dg-space { height: clamp(138px, 26svh, 178px); margin-block-end: 12px; }
+  .v7-hero-bg picture img { object-position: center 8%; }
+  .v7-hero-title { font-size: clamp(1.72rem, 4.1vw, 3.1rem); }
+  .v7-hero-lead { font-size: clamp(14.5px, 1.3vw, 17px); margin: 8px auto 14px; line-height: 1.56; }
+  .v7-hero-portfolio-link { margin-block-start: 8px; min-height: 32px; }
 }
 
 /* Buttons (Hero Dark & Body Light) */
@@ -306,7 +308,12 @@ html[dir="ltr"] .v7-hero-title { line-height: 1.1; }
 
 .v7-dir-list { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--v8-line); }
 .v7-dir-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-block: 18px; border-block-end: 1px solid var(--v8-line); }
-.v7-faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 78ch; margin-block-start: 20px; }
+.v7-faq-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 100%; margin-block-start: 20px; }
+@media (min-width: 900px) { .v7-faq-list { grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start; } }
+.v7-svc-solo { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
+@media (min-width: 860px) { .v7-svc-solo { grid-template-columns: 1.25fr 0.9fr; gap: 28px; } }
+.v7-svc-solo-meta { padding: 16px 18px; background: var(--v8-bg); border: 1px solid var(--v8-line); border-radius: 6px; }
+[data-work-grid] .work-card { content-visibility: auto; contain-intrinsic-size: 360px 340px; }
 .v7-faq-item { background: var(--v8-card); border: 1px solid var(--v8-line); border-radius: 8px; padding: 16px 20px; }
 .v7-faq-item summary { font-size: 17px; font-weight: 600; cursor: pointer; min-height: 36px; list-style: none; color: var(--v8-ink); }
 .v7-faq-item p { margin-block-start: 10px; color: var(--v8-ink-2); font-size: 16px; }

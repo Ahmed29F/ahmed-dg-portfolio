@@ -32,18 +32,35 @@ function familyFor(s: any): string {
                 <span class="v7-step-num">{fam.num}</span>
                 <h2 style="font-size:1.5rem;">{fam.en}</h2>
               </div>
-              <div class="v7-grid-3">
-                {items.map((svc) => (
-                  <article class="v7-panel">
-                    <h3>{svc.en.shortName}</h3>
-                    <p class="v7-muted">{svc.en.description}</p>
-                    <div class="hero-actions" style="margin-block-start:auto;padding-block-start:8px;">
-                      <a class="v7-btn-ivory" href={localeHref('en', `services/${getServiceSlug(svc, 'en')}/`)} style="min-height:44px;padding-inline:16px;font-size:15px;">View scope</a>
-                      <a class="v7-btn-ghost" href={buildWaUrl(svc.en.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:16px;font-size:15px;">Request quote</a>
+              {items.length === 1 ? (
+                <article class="v7-panel v7-svc-solo">
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <h3>{items[0].en.shortName}</h3>
+                    <p class="v7-muted">{items[0].en.description}</p>
+                    <div class="hero-actions" style="padding-block-start:6px;">
+                      <a class="v7-btn-ivory" href={localeHref('en', `services/${getServiceSlug(items[0], 'en')}/`)} style="min-height:44px;padding-inline:18px;font-size:15px;">View scope</a>
+                      <a class="v7-btn-ghost" href={buildWaUrl(items[0].en.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:18px;font-size:15px;">Request quote</a>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                  <div class="v7-svc-solo-meta">
+                    <p class="v7-muted" style="margin:0;font-size:14.5px;"><strong>Key deliverables:</strong> {items[0].en.inclusions.slice(0, 2).join(' • ')}</p>
+                    <p class="v7-muted" style="margin:8px 0 0;font-size:14.5px;"><strong>Typical timeline:</strong> {items[0].en.timeline}</p>
+                  </div>
+                </article>
+              ) : (
+                <div class="v7-grid-3">
+                  {items.map((svc) => (
+                    <article class="v7-panel">
+                      <h3>{svc.en.shortName}</h3>
+                      <p class="v7-muted">{svc.en.description}</p>
+                      <div class="hero-actions" style="margin-block-start:auto;padding-block-start:8px;">
+                        <a class="v7-btn-ivory" href={localeHref('en', `services/${getServiceSlug(svc, 'en')}/`)} style="min-height:44px;padding-inline:16px;font-size:15px;">View scope</a>
+                        <a class="v7-btn-ghost" href={buildWaUrl(svc.en.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:16px;font-size:15px;">Request quote</a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </section>
           ) : null;
         })}

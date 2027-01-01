@@ -32,18 +32,35 @@ function familyFor(s: any): string {
                 <span class="v7-step-num">{fam.num}</span>
                 <h2 style="font-size:1.5rem;">{fam.ar}</h2>
               </div>
-              <div class="v7-grid-3">
-                {items.map((svc) => (
-                  <article class="v7-panel">
-                    <h3>{svc.ar.shortName}</h3>
-                    <p class="v7-muted">{svc.ar.description}</p>
-                    <div class="hero-actions" style="margin-block-start:auto;padding-block-start:8px;">
-                      <a class="v7-btn-ivory" href={localeHref('ar', `services/${getServiceSlug(svc, 'ar')}/`)} style="min-height:44px;padding-inline:16px;font-size:15px;">تفاصيل الخدمة</a>
-                      <a class="v7-btn-ghost" href={buildWaUrl(svc.ar.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:16px;font-size:15px;">اطلب الآن</a>
+              {items.length === 1 ? (
+                <article class="v7-panel v7-svc-solo">
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <h3>{items[0].ar.shortName}</h3>
+                    <p class="v7-muted">{items[0].ar.description}</p>
+                    <div class="hero-actions" style="padding-block-start:6px;">
+                      <a class="v7-btn-ivory" href={localeHref('ar', `services/${getServiceSlug(items[0], 'ar')}/`)} style="min-height:44px;padding-inline:18px;font-size:15px;">تفاصيل الخدمة</a>
+                      <a class="v7-btn-ghost" href={buildWaUrl(items[0].ar.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:18px;font-size:15px;">اطلب الآن</a>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                  <div class="v7-svc-solo-meta">
+                    <p class="v7-muted" style="margin:0;font-size:14.5px;"><strong>أبرز المخرجات:</strong> {items[0].ar.inclusions.slice(0, 2).join(' • ')}</p>
+                    <p class="v7-muted" style="margin:8px 0 0;font-size:14.5px;"><strong>المدة المتوقعة:</strong> {items[0].ar.timeline}</p>
+                  </div>
+                </article>
+              ) : (
+                <div class="v7-grid-3">
+                  {items.map((svc) => (
+                    <article class="v7-panel">
+                      <h3>{svc.ar.shortName}</h3>
+                      <p class="v7-muted">{svc.ar.description}</p>
+                      <div class="hero-actions" style="margin-block-start:auto;padding-block-start:8px;">
+                        <a class="v7-btn-ivory" href={localeHref('ar', `services/${getServiceSlug(svc, 'ar')}/`)} style="min-height:44px;padding-inline:16px;font-size:15px;">تفاصيل الخدمة</a>
+                        <a class="v7-btn-ghost" href={buildWaUrl(svc.ar.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:16px;font-size:15px;">اطلب الآن</a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </section>
           ) : null;
         })}

@@ -65,7 +65,7 @@ const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopic
         <section class="v7-hero" id="top" data-block-id={blk.id} data-block-type="hero">
           <div class="v7-hero-bg" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
             <picture data-dg-3d-fallback>
-              <source media="(max-width: 699px)" srcset={withBase('media/dg-hero-poster-mobile-v82.webp')} />
+              <source media="(max-width: 699px) and (max-aspect-ratio: 4/5)" srcset={withBase('media/dg-hero-poster-mobile-v82.webp')} />
               <img
                 src={withBase('media/dg-hero-poster-desktop-v82.webp')}
                 alt="AHMED DG"
@@ -292,6 +292,25 @@ const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopic
       (window as any).__dgV8Debug = () => ({ enabled: cfg.enabled !== false, skipped: true, threeLoaded: false, reason: cfg.enabled === false ? 'config_disabled' : 'reduced_or_savedata', config: cfg });
     } else {
       const start = () => {
+        // W3C standard performance-caveat pre-probe (zero UA sniffing, zero console error!):
+        // Skip fetching the 561KB Three.js bundle on software-only GPUs that would freeze the main thread.
+        if (!(testMode || force3d)) {
+          try {
+            const probe = document.createElement('canvas');
+            const gl = probe.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) || probe.getContext('webgl', { failIfMajorPerformanceCaveat: true });
+            if (!gl) {
+              document.documentElement.dataset.motion = 'fallback';
+              (window as any).__dgV8Debug = () => ({ enabled: true, skipped: true, threeLoaded: false, fallbackReason: 'major_performance_caveat', config: cfg });
+              return;
+            }
+            const ext = gl.getExtension('WEBGL_lose_context');
+            if (ext) ext.loseContext();
+          } catch (_) {
+            document.documentElement.dataset.motion = 'fallback';
+            (window as any).__dgV8Debug = () => ({ enabled: true, skipped: true, threeLoaded: false, fallbackReason: 'webgl_unavailable', config: cfg });
+            return;
+          }
+        }
         import('../scripts/dg-hero-3d.mjs').then(({ mountDgHero3D }) => mountDgHero3D(heroRoot)).catch(() => {});
       };
       if (testMode || force3d) {

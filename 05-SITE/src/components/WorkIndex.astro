@@ -66,26 +66,6 @@ function fieldText(parts: Array<string | undefined>): string {
       <p class="v7-lead">{copy.workPage.subtitle}</p>
     </div>
 
-    {featured.length > 0 && (
-      <div id="work-featured-wrap" style="margin-block-end:44px;" data-featured-portfolio>
-        <h2 style="font-size:1.35rem;margin-block-end:16px;">{locale === 'ar' ? 'أعمال مختارة' : 'Featured Work'}</h2>
-        <div class="cards-grid-3">
-          {featured.slice(0, 3).map((p) => (
-            <a class="work-card" href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
-              <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt[locale]} width="720" height="450" loading="eager" decoding="async" />
-              <div class="work-card-body">
-                <div class="card-meta-row">
-                  <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
-                  {cleanPlatform(p.platform) && <span>{cleanPlatform(p.platform)}</span>}
-                </div>
-                <h3 style="font-size:1.1rem;">{p.title[locale]}</h3>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
-
     <div class="v6-work-toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block-end:16px;">
       <label class="v6-search-label" style="flex:1 1 280px;">
         <span class="sr-only">{copy.workPage.searchPlaceholder}</span>
@@ -95,7 +75,7 @@ function fieldText(parts: Array<string | undefined>): string {
       <p id="work-result-count" class="v6-result-count" aria-live="polite">{ALL_PROJECTS.length} / {ALL_PROJECTS.length}</p>
     </div>
 
-    <div class="filter-bar" role="group" aria-label={locale === 'ar' ? 'تصفية الأعمال' : 'Filter projects'}>
+    <div class="filter-bar" role="group" aria-label={locale === 'ar' ? 'تصفية الأعمال' : 'Filter projects'} style="margin-block-end:28px;">
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">{copy.workPage.allFilter} ({ALL_PROJECTS.length})</button>
       {SITE_CONTENT.categories.map((c) => (
         <button type="button" class="filter-btn" data-filter={c.id} aria-pressed="false">
@@ -108,6 +88,34 @@ function fieldText(parts: Array<string | undefined>): string {
         </button>
       ))}
     </div>
+
+    {featured.length > 0 && (
+      <div id="work-featured-wrap" style="margin-block-end:44px;" data-featured-portfolio>
+        <h2 style="font-size:1.35rem;margin-block-end:16px;">{locale === 'ar' ? 'أعمال مختارة' : 'Featured Work'}</h2>
+        <div class="cards-grid-3">
+          {featured.slice(0, 3).map((p, fIdx) => (
+            <a class="work-card" href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
+              <img
+                src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)}
+                alt={p.alt[locale]}
+                width={p.media.thumbnail.width || 720}
+                height={p.media.thumbnail.height || 450}
+                loading={fIdx === 0 ? 'eager' : 'lazy'}
+                fetchpriority={fIdx === 0 ? 'high' : undefined}
+                decoding="async"
+              />
+              <div class="work-card-body">
+                <div class="card-meta-row">
+                  <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+                  {cleanPlatform(p.platform) && <span>{cleanPlatform(p.platform)}</span>}
+                </div>
+                <h3 style="font-size:1.1rem;">{p.title[locale]}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
 
     <div id="work-empty-state" class="v7-panel" hidden style="margin-block:24px;text-align:center;align-items:center;">
       <h2 style="font-size:1.3rem;">{locale === 'ar' ? 'ما لقينا عمل مطابق لهذه الكلمة' : 'No matching projects found'}</h2>
