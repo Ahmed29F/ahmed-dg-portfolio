@@ -14,16 +14,19 @@ const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
         <p class="v7-lead">{copy.aboutPage.subtitle}</p>
         <p class="v7-muted" style="font-size:17px;">{copy.aboutPage.intro}</p>
         <div class="hero-actions" style="margin-block-start:8px;">
-          <a class="v7-btn-ivory" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
-          <a class="v7-btn-ghost" href={localeHref('en', 'work/')}>{copy.home.explorePortfolio}</a>
+          <a class="v7-btn-ivory" href={localeHref('en', 'services/')}>{copy.home.heroSecondaryCta}</a>
+          <a class="v7-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.heroPrimaryCta}</a>
+          <a class="btn-plain" href={localeHref('en', 'work/')}>{copy.home.explorePortfolio}</a>
         </div>
       </div>
-      <div style="border:1px solid var(--v8-line);border-radius:8px;padding:28px;background:var(--v8-card);display:flex;flex-direction:column;gap:14px;">
-        <svg class="v8-signature-stroke" viewBox="0 0 260 68" fill="none" stroke="var(--v8-accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="width:210px;height:auto;">
-          <path d="M12 52 C32 10, 56 12, 46 50 C44 58, 76 18, 92 48 C108 18, 128 18, 134 46 C142 36, 168 28, 186 44 C202 32, 224 34, 248 42" />
-        </svg>
-        <h2 style="font-size:1.15rem;margin:0;">Anonymized handover example</h2>
-        <p class="v7-muted" style="margin:0;">1) Short WhatsApp brief outlining goal → 2) Written scope (deliverables, two review rounds, separate platform fees) → 3) Live staging preview → 4) Approval and full account/file handover.</p>
+      <div style="border:1px solid var(--v8-line);border-radius:10px;padding:24px 26px;background:var(--v8-card);display:flex;flex-direction:column;gap:14px;">
+        <h2 style="font-size:1.18rem;margin:0;color:var(--v8-ink);">How we work step by step</h2>
+        <ol style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:10px;color:var(--v8-ink-2);font-size:15.5px;line-height:1.65;">
+          <li><strong style="color:var(--v8-ink);">Quick WhatsApp brief:</strong> Share your business and goal with zero obligation.</li>
+          <li><strong style="color:var(--v8-ink);">Written scope first:</strong> Deliverables, timeline, cost, and two review rounds locked before starting.</li>
+          <li><strong style="color:var(--v8-ink);">Staging preview:</strong> Review the work on a test link and request adjustments clearly.</li>
+          <li><strong style="color:var(--v8-ink);">Full ownership handover:</strong> Accounts, domain, files, and source code remain yours.</li>
+        </ol>
       </div>
     </div>
   </section>

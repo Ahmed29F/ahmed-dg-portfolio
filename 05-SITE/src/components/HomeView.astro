@@ -221,6 +221,15 @@ const homePlacements = resolvePlacementsForPage(SITE_PLACEMENTS, 'home', locale,
     }
 
     if (blk.type === 'trust-proof') {
+      const trustCards = locale === 'ar' ? [
+        { title: 'وضوح قبل أي التزام', body: 'تستفسر وتفهم النطاق والمدة والتكلفة كتابياً قبل ما تقرر البدء.' },
+        { title: 'أمان حساباتك أولاً', body: 'ما نطلب كلمة مرورك في واتساب — العمل يتم عبر صلاحيات رسمية أو تسليم الملفات لك.' },
+        { title: 'تحكّم كامل بعد التسليم', body: 'موقعك ومتجرك وملفاتك تبقى باسمك وملكك بالكامل بدون احتكار.' },
+      ] : [
+        { title: 'Clarity before commitment', body: 'Scope, timeline, and quotation are confirmed in writing before you decide.' },
+        { title: 'Account safety first', body: 'Passwords are never requested over chat — access uses official collaborator roles.' },
+        { title: 'Full ownership at handover', body: 'Your website, storefront, domain, and files stay completely under your control.' },
+      ];
       return (
         <section class="v7-band" id="trust" data-block-id={blk.id} data-block-type="trust-proof">
           <div class="container">
@@ -228,9 +237,17 @@ const homePlacements = resolvePlacementsForPage(SITE_PLACEMENTS, 'home', locale,
               <h2 data-dg-heading>{blk.text || copy.home.trustHeading}</h2>
               <p class="v7-lead">{blk.subtext || copy.home.trustLead}</p>
             </div>
+            <div class="v7-grid-3" style="margin-block-end:28px;">
+              {trustCards.map((tc) => (
+                <article class="v7-panel" data-dg-reveal>
+                  <h3>{tc.title}</h3>
+                  <p class="v7-muted">{tc.body}</p>
+                </article>
+              ))}
+            </div>
             <div class="hero-actions">
               <a class="v7-btn-ivory" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
-              <a class="v7-btn-ghost" href={localeHref(locale, 'services/')}>{copy.home.heroPrimaryCta}</a>
+              <a class="v7-btn-ghost" href={localeHref(locale, 'services/')}>{copy.home.heroSecondaryCta}</a>
             </div>
           </div>
         </section>

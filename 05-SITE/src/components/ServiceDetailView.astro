@@ -26,6 +26,16 @@ const related = service.relatedProjectSlugs
 const otherServices = ALL_SERVICES.filter((s) => s.slug !== service.slug);
 const customBlocks = ((service as any)?.bodyBlocks?.[locale] || []) as Array<{ type: string; text: string }>;
 const activeOffer = (loc as any)?.offer || service.offer;
+function formatPlatformLabel(raw: string): string {
+  const clean = (raw || '').split('(')[0].replace(/\s+\d+(\.\d+)+/g, '').trim();
+  if (/static bilingual web/i.test(clean)) return locale === 'ar' ? 'موقع ثنائي اللغة' : 'Bilingual Website';
+  if (/custom/i.test(clean)) return locale === 'ar' ? 'تطوير مخصص' : 'Custom Build';
+  return clean;
+}
+const extraAgreementFaq = locale === 'ar'
+  ? { q: 'كيف يتم الاتفاق وتثبيت الطلب قبل البدء؟', a: 'نحدد أولاً المخرجات والمدة والتكلفة وجولات التعديل كتابياً عبر المحادثة. بعد موافقتك الواضحة يبدأ التنفيذ، وتراجع نسخة معاينة فعلية قبل التسليم النهائي.' }
+  : { q: 'How do we agree on scope before starting?', a: 'Deliverables, timeline, quotation, and revision rounds are confirmed in writing first. Work begins only after your clear approval, with a staging preview before final handover.' };
+const fullFaq = [...loc.faq, extraAgreementFaq];
 ---
 
 <section class="hero-section">
@@ -48,6 +58,11 @@ const activeOffer = (loc as any)?.offer || service.offer;
         )}
       </div>
       <p style="font-size:16px;color:var(--ink-quiet);">{loc.scope}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;color:var(--v8-ink-2);padding-block-start:4px;">
+        <span>✓ {locale === 'ar' ? 'نطاق مكتوب قبل أي التزام' : 'Written scope first'}</span>
+        <span>✓ {locale === 'ar' ? 'لا نطلب كلمة مرورك أبداً' : 'No passwords over chat'}</span>
+        <span>✓ {locale === 'ar' ? 'ملكية كاملة للعميل عند التسليم' : 'Full client ownership'}</span>
+      </div>
     </div>
   </div>
 </section>
@@ -120,13 +135,13 @@ const activeOffer = (loc as any)?.offer || service.offer;
               alt={p.alt[locale]}
               width={p.media.hero.width || 1024}
               height={p.media.hero.height || 640}
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
             <div class="work-card-body">
               <div class="card-meta-row">
                 <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
-                <span>{(p.platform || '').split('(')[0].trim()}</span>
+                <span>{formatPlatformLabel(p.platform)}</span>
               </div>
               <h3>{p.title[locale]}</h3>
             </div>
@@ -143,7 +158,7 @@ const activeOffer = (loc as any)?.offer || service.offer;
       <h2>{copy.servicesPage.faqLabel}</h2>
     </div>
     <div class="faq-list" style="max-width:780px;">
-      {loc.faq.map((f) => (
+      {fullFaq.map((f) => (
         <details class="faq-item" open>
           <summary>{f.q}</summary>
           <p>{f.a}</p>
