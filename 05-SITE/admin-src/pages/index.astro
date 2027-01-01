@@ -1,4 +1,6 @@
 ---
+// AHMED DG V8.5 — Redesigned Private Admin Studio (12-Destination Sidebar/Drawer CMS)
+// Fixes D01–D10, D16, D18. Built separately into dist-admin/ and delivered ONLY via owner+AAL2 Edge Function.
 import '../../src/styles/tokens.css';
 import '../../src/styles/base.css';
 import { withBase } from '../../src/lib/paths';
@@ -13,551 +15,617 @@ const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#06080b" />
-    <title>لوحة إدارة AHMED DG — V8</title>
+    <meta name="theme-color" content="#101B20" />
+    <title>استوديو إدارة AHMED DG — V8.5</title>
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <style>
-      /* Exact Login + OTP v4 Dark Glass Aesthetics (from refs/AHMED_DG_Login_OTP_v4.html) */
-      * { box-sizing: border-box; }
-      body.admin-v8 { margin: 0; min-height: 100svh; background: #F5F2EB; color: #202829; font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, Arial, sans-serif; }
+      /* V8.5 Zero-Overflow Admin Design System (D01, D02, D03, D04) */
+      *, *::before, *::after { box-sizing: border-box; }
+      :root {
+        --ad-ink: #101B20;
+        --ad-muted: #465454;
+        --ad-bg: #EEECE5;
+        --ad-card: #FAF9F6;
+        --ad-side: #101B20;
+        --ad-side-ink: #FAF9F6;
+        --ad-accent: #28695F;
+        --ad-accent-h: #1C4F47;
+        --ad-line: rgba(16, 27, 32, 0.14);
+        --ad-gold: #B49A76;
+      }
+      html, body { max-width: 100%; overflow-x: clip; }
+      body.admin-v8 { margin: 0; min-height: 100svh; background: var(--ad-bg); color: var(--ad-ink); font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, Arial, sans-serif; }
       body.admin-v8.auth-mode { background: radial-gradient(ellipse at 50% 15%, #19232b, transparent 58%), #06080b; color: #fff; color-scheme: dark; }
+      .hidden { display: none !important; }
 
+      /* Auth Stage (Standalone local fallback — exact Login + OTP v4 aesthetics) */
       .auth-stage { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; }
       .auth-wrap { width: min(92vw, 412px); text-align: center; }
       .auth-brand { font: 700 22px "Plus Jakarta Sans", Arial, sans-serif; letter-spacing: -0.02em; margin-bottom: 24px; color: #fff; }
       .auth-brand span { font-weight: 400; color: #b1bac8; }
-
-      .auth-card {
-        background: radial-gradient(ellipse at 50% 0, #263844, transparent 42%), linear-gradient(155deg, #141a20, #0f1115 70%);
-        box-shadow: inset 0 0 0 1px rgba(182, 218, 250, 0.14), 0 28px 72px rgba(0, 0, 0, 0.45);
-        border-radius: 28px;
-        width: 100%;
-        position: relative;
-        overflow: hidden;
-      }
-      .auth-section { padding: 30px 8% 30px; position: relative; animation: v8Enter .38s ease-out; }
-      .auth-section h1 { font-size: 23px; font-weight: 600; margin: 10px 0 4px; color: #fff; }
-      .auth-section p { color: #aba8af; margin: 0 auto; font-size: 13.5px; line-height: 1.65; }
-
-      #print { width: 60px; height: 60px; stroke: #c2dfef; stroke-width: 1.8; stroke-linecap: round; fill: none; filter: drop-shadow(0 0 7px rgba(138, 207, 255, 0.45)); }
-      #print path { stroke-dasharray: 155; animation: v8Trace 1.45s ease-out both; }
-      #print g { animation: v8Scan 1.3s ease-in-out 3 alternate; }
-      @keyframes v8Trace { from { stroke-dashoffset: 155; } }
-      @keyframes v8Scan { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(56px); } }
-
-      .v8-field {
-        display: flex; align-items: center; gap: 10px; position: relative; height: 54px; margin: 38px 0 0;
-        padding: 0 14px; background: rgba(9, 14, 20, 0.7); border-radius: 12px;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); transition: box-shadow .32s, background-color .32s;
-      }
-      .v8-field:focus-within, .v8-field.active { box-shadow: inset 0 0 0 1px #a3ccdf, 0 0 20px rgba(142, 215, 255, 0.08); }
-      .v8-field svg { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.65; width: 22px; height: 22px; flex-shrink: 0; color: #9896a0; }
-      .v8-field:focus-within svg { color: #cbdff6; }
-      .v8-field label { position: absolute; top: -27px; inset-inline-start: 2px; font-size: 13px; color: #dee5eb; font-weight: 500; pointer-events: none; }
-      .v8-field input {
-        width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff;
-        font: 15.5px "Plus Jakarta Sans", Arial, sans-serif; direction: ltr; text-align: left; padding: 0; min-height: 44px;
-      }
-      .lid { transform-origin: center; transition: transform .4s; }
-      .v8-field:focus-within .lid { transform: translateY(-4px) scaleY(-0.7); }
-      .shackle { transition: transform .38s; }
-      .v8-field:focus-within .shackle { transform: translateY(-3px) rotate(-9deg); transform-origin: 8px 11px; }
-      #eye { border: 0; background: none; display: grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0; cursor: pointer; color: #9896a0; flex-shrink: 0; }
-      #eye:hover { color: #cbdff6; }
-
-      #go {
-        border: 0; background: linear-gradient(110deg, #eef5fb, #b8d4e5); color: #13151a;
-        width: 100%; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15.5px;
-        margin-top: 24px; height: 52px; cursor: pointer; transition: transform .22s;
-      }
-      #go:active { transform: scale(.97); }
-      #go.checking {
-        position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px;
-        color: #10232d; background: linear-gradient(105deg, #a6cada, #f3fcff, #9cc5db); animation: v8Charge 1.55s ease both;
-      }
-      #go.checking:before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.86) 48%, transparent 65%); animation: v8Sweep 1.35s ease both; }
-      #go.checking strong { position: relative; font-size: 16px; font-weight: 650; }
-      #go.checking b { display: flex; gap: 3px; align-items: center; position: relative; height: 22px; }
-      #go.checking em { background: #234453; border-radius: 5px; width: 3px; height: 17px; animation: v8Wave .56s infinite alternate ease-in-out; }
-      #go.checking em:nth-child(2) { animation-delay: -.18s; }
-      #go.checking em:nth-child(3) { animation-delay: -.36s; }
-      #go.checking em:nth-child(4) { animation-delay: -.54s; }
-      .auth-section:has(.checking) #print { animation: v8Charge 1.55s ease both; border-radius: 50%; }
-      .auth-section:has(.checking) #pw > svg { animation: v8Snap .52s ease-out; }
-
-      /* OTP Verification View */
-      #verify { padding: 14% 8% 10%; isolation: isolate; }
-      #verify:before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 58%, rgba(8, 80, 45, 0.6), transparent 72%); opacity: 0; transition: opacity .65s; }
-      #verify.success:before { opacity: 1; }
-      #copy { min-height: 78px; transition: opacity .2s; }
-      #boxes { display: flex; width: 92%; max-width: 310px; margin: 18px auto 22px; direction: ltr; justify-content: space-between; gap: 8px; position: relative; perspective: 470px; isolation: isolate; cursor: text; }
-      .cell, #check { flex: 1 1 0; aspect-ratio: 1; display: grid; place-items: center; position: relative; border-radius: 24%; background: #363339; isolation: isolate; overflow: hidden; font: 700 22px "Plus Jakarta Sans", Arial, sans-serif; color: #fff; }
-      .cell:before { position: absolute; content: ""; width: 155%; height: 155%; background: conic-gradient(transparent 0deg, #b5324677 72deg, #fd6d79 116deg, transparent 121deg); opacity: 0; animation: v8Spin 1.18s linear infinite; z-index: -2; }
-      .cell.hot:before, .scanning .cell:before { opacity: 1; }
-      .cell:after, #check:after { position: absolute; inset: 1.6px; content: ""; border-radius: 22%; background: #18171a; z-index: -1; }
-      .cell span { animation: v8Pop .23s ease-out; }
-      #check { position: absolute; left: 50%; top: 0; width: 52px; margin-left: -26px; opacity: 0; background: #42dd88; transition: opacity .14s, box-shadow .7s; transform: scale(1.08); }
-      #check:after { display: none; }
-      #check svg { width: 54%; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.7; stroke-dasharray: 30; stroke-dashoffset: 30; }
-      #verify.success #check { opacity: 1; box-shadow: 0 0 12px rgba(37, 229, 125, 0.4), 0 0 34px rgba(39, 222, 112, 0.28); }
-      #verify.success #check svg { animation: v8Tick .32s .1s ease-out forwards; }
-      #otp-hidden-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-      .auth-note { font-size: 12.5px; color: #a29da8; margin-top: 12px; }
+      .auth-card { background: radial-gradient(ellipse at 50% 0, #263844, transparent 42%), linear-gradient(155deg, #141a20, #0f1115 70%); box-shadow: inset 0 0 0 1px rgba(182, 218, 250, 0.14), 0 28px 72px rgba(0, 0, 0, 0.45); border-radius: 28px; width: 100%; overflow: hidden; }
+      .auth-section { padding: 30px 8%; position: relative; }
+      .auth-section h1 { font-size: 22px; font-weight: 600; margin: 10px 0 4px; color: #fff; }
+      .auth-section p { color: #aba8af; margin: 0 auto; font-size: 13.5px; line-height: 1.6; }
+      .v8-field { display: flex; align-items: center; gap: 10px; position: relative; height: 52px; margin: 34px 0 0; padding: 0 14px; background: rgba(9, 14, 20, 0.7); border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+      .v8-field label { position: absolute; top: -25px; inset-inline-start: 2px; font-size: 13px; color: #dee5eb; font-weight: 500; }
+      .v8-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: 15px "Plus Jakarta Sans", Arial, sans-serif; direction: ltr; text-align: left; }
+      #go { border: 0; background: linear-gradient(110deg, #eef5fb, #b8d4e5); color: #13151a; width: 100%; border-radius: 12px; font: inherit; font-weight: 600; margin-top: 22px; height: 50px; cursor: pointer; }
+      .auth-err { color: #ff9ba3; font-size: 13px; margin-top: 10px; min-height: 18px; }
       .auth-link-btn { border: 0; background: none; color: #c8def0; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 8px; }
-      .auth-err { color: #ff9ba3; font-size: 13px; margin-top: 12px; min-height: 20px; }
-      .auth-footer { margin-top: 16px; display: flex; justify-content: center; gap: 14px; font-size: 13px; color: #b1bac8; }
+      .auth-footer { margin-top: 14px; display: flex; justify-content: center; gap: 12px; font-size: 13px; }
+      #boxes { display: flex; max-width: 300px; margin: 16px auto; direction: ltr; gap: 8px; justify-content: space-between; }
+      .cell { flex: 1 1 0; aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: #18171a; border: 1px solid #45424a; font: 700 20px "Plus Jakarta Sans", Arial, sans-serif; color: #fff; }
+      #otp-hidden-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
-      @keyframes v8Wave { from { transform: scaleY(.24); } to { transform: scaleY(1.24); } }
-      @keyframes v8Sweep { from { transform: translateX(105%); } to { transform: translateX(-105%); } }
-      @keyframes v8Snap { 35% { transform: scale(1.22) rotate(8deg); } 60% { transform: scale(.92) rotate(-4deg); } }
-      @keyframes v8Charge { 0% { transform: scale(.975); } 45% { transform: scale(1.018); box-shadow: 0 0 28px rgba(136, 205, 255, 0.3); } 100% { transform: scale(1); } }
-      @keyframes v8Spin { to { transform: rotate(360deg); } }
-      @keyframes v8Pop { from { transform: translateY(6px) scale(.65); opacity: 0; } }
-      @keyframes v8Tick { to { stroke-dashoffset: 0; } }
-      @keyframes v8Enter { from { opacity: 0; transform: translateY(15px); } }
+      /* Authenticated Workspace — Responsive Sidebar + Drawer (Fixes D01 & D02) */
+      .ws-shell { display: grid; grid-template-columns: 1fr; min-height: 100svh; width: 100%; max-width: 100%; overflow-x: clip; }
+      @media (min-width: 960px) { .ws-shell { grid-template-columns: 248px minmax(0, 1fr); } }
 
-      /* Admin Workspace Shell (Warm Linen Palette A) */
-      .admin-shell { max-width: 1280px; margin-inline: auto; padding: 20px clamp(14px, 4vw, 32px) 64px; }
-      .admin-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-block-end: 16px; border-block-end: 1px solid rgba(32,40,41,0.14); margin-block-end: 18px; }
-      .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 18px; }
-      .tab-btn { min-height: 44px; padding-inline: 14px; font-size: 15px; font-weight: 600; background: #FAF8F3; color: #202829; border: 1px solid rgba(32,40,41,0.16); border-radius: 6px; cursor: pointer; font-family: inherit; }
-      .tab-btn[aria-selected="true"] { background: #14594F; color: #F5F2EB; border-color: #14594F; }
-      .panel { background: #FAF8F3; border: 1px solid rgba(32,40,41,0.14); padding: clamp(16px, 3vw, 24px); margin-block-end: 18px; border-radius: 8px; }
-      .sub-card { border: 1px solid rgba(32,40,41,0.14); background: #F5F2EB; padding: 16px; margin-block-start: 16px; border-radius: 6px; }
-      .field-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-      @media (min-width: 760px) { .field-grid-2 { grid-template-columns: repeat(2, 1fr); } .field-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-      .panel label { display: flex; flex-direction: column; gap: 5px; font-size: 14.5px; font-weight: 600; color: #202829; }
-      .panel label.inline-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; min-height: 36px; }
-      .panel label.inline-check input { width: auto; min-height: auto; }
-      .panel input, .panel textarea, .panel select { width: 100%; font: inherit; font-size: 15.5px; padding: 8px 11px; min-height: 44px; border: 1px solid rgba(32,40,41,0.2); border-radius: 6px; background: #fff; color: #202829; }
-      .panel textarea { min-height: 80px; resize: vertical; }
-      .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
-      .btn { min-height: 44px; padding-inline: 14px; font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 6px; cursor: pointer; border: 1px solid rgba(32,40,41,0.2); background: #FAF8F3; color: #202829; }
-      .btn-accent { background: #14594F; color: #F5F2EB; border-color: #14594F; }
-      .btn-sm { min-height: 36px; padding-inline: 9px; font-size: 13.5px; }
-      .status-banner { padding: 11px 15px; border: 1px solid rgba(32,40,41,0.16); background: #ECE7DC; font-size: 14.5px; margin-block-end: 14px; overflow-wrap: anywhere; border-radius: 6px; }
-      .table-wrap { overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-      th, td { text-align: start; padding: 8px 10px; border-block-end: 1px solid rgba(32,40,41,0.12); }
-      .hidden { display: none !important; }
-      .badge { display: inline-block; padding: 2px 8px; border: 1px solid rgba(32,40,41,0.16); border-radius: 4px; font-size: 13px; background: #ECE7DC; }
-      .badge-draft { background: #EFECE5; color: #4B4E49; }
-      .badge-approved { background: #DCEEEB; color: #124844; border-color: #9AC9C3; }
-      .badge-published { background: #14594F; color: #F5F2EB; border-color: #14594F; }
-      .builder-list { display: flex; flex-direction: column; gap: 10px; margin-block-start: 12px; }
-      .builder-item { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid rgba(32,40,41,0.16); border-radius: 6px; padding: 10px 12px; cursor: grab; }
-      .builder-item-info { flex: 1 1 220px; min-width: 0; font-size: 14px; }
-      .cat-tree { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
-      .cat-tree li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; background: #fff; border: 1px solid rgba(32,40,41,0.14); border-radius: 6px; }
-      .multi-cat-box { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px; border: 1px solid rgba(32,40,41,0.14); background: #fff; border-radius: 6px; max-height: 150px; overflow-y: auto; }
-      .preview-frame-wrap { margin-block-start: 12px; border: 1px solid rgba(32,40,41,0.16); border-radius: 6px; overflow: hidden; background: #142022; }
-      .preview-frame-wrap iframe { width: 100%; height: 420px; border: 0; background: #fff; display: block; margin-inline: auto; }
-      .preview-frame-wrap[data-mode="mobile"] iframe { max-width: 390px; }
-      @media (prefers-reduced-motion: reduce) { #print path, #print g, #go.checking, #go.checking:before, #go.checking em, .cell:before, #verify.success #check svg { animation: none !important; } }
+      .ws-sidebar {
+        background: var(--ad-side);
+        color: var(--ad-side-ink);
+        padding: 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: min(82vw, 276px);
+        z-index: 60;
+        overflow-y: auto;
+        transform: translateX(110%);
+        transition: transform 220ms ease;
+      }
+      html[dir="ltr"] .ws-sidebar { transform: translateX(-110%); }
+      .ws-sidebar.is-open { transform: translateX(0); }
+      @media (min-width: 960px) {
+        .ws-sidebar { position: sticky; top: 0; height: 100svh; width: auto; transform: none !important; z-index: 10; }
+      }
+      .ws-backdrop { position: fixed; inset: 0; background: rgba(16, 27, 32, 0.55); z-index: 50; }
+      .ws-brand { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 14px; border-block-end: 1px solid rgba(250, 249, 246, 0.12); margin-bottom: 6px; }
+      .ws-brand strong { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; letter-spacing: 0.04em; direction: ltr; }
+      .ws-brand b { color: #95CCC4; font-weight: 500; }
+
+      .nav-item {
+        width: 100%; min-height: 44px; padding: 9px 12px; border: 0; border-radius: 8px;
+        background: transparent; color: rgba(250, 249, 246, 0.84); font: inherit; font-size: 14.5px; font-weight: 500;
+        display: flex; align-items: center; gap: 10px; text-align: start; cursor: pointer;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+      .nav-item:hover { background: rgba(250, 249, 246, 0.08); color: #fff; }
+      .nav-item[aria-selected="true"] { background: var(--ad-accent); color: #fff; font-weight: 600; }
+
+      .ws-main { min-width: 0; max-width: 100%; display: flex; flex-direction: column; }
+      .ws-topbar {
+        position: sticky; top: 0; z-index: 30; background: rgba(250, 249, 246, 0.96); backdrop-filter: blur(8px);
+        border-block-end: 1px solid var(--ad-line); padding: 12px clamp(14px, 3vw, 28px);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+      }
+      .ws-top-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .ws-top-title h1 { font-size: clamp(1.05rem, 2vw, 1.35rem); margin: 0; line-height: 1.3; }
+      .ws-top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .ws-menu-btn { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--ad-line); background: #fff; border-radius: 8px; cursor: pointer; font-size: 18px; color: var(--ad-ink); }
+      @media (min-width: 960px) { .ws-menu-btn, .ws-close-drawer { display: none !important; } }
+
+      .ws-content { padding: clamp(16px, 3vw, 28px); max-width: 1180px; width: 100%; margin-inline: auto; min-width: 0; }
+      .status-banner { padding: 10px 14px; border-radius: 8px; background: #E4E1D7; border: 1px solid var(--ad-line); font-size: 14px; margin-bottom: 16px; overflow-wrap: anywhere; word-break: break-word; }
+
+      .panel { background: var(--ad-card); border: 1px solid var(--ad-line); border-radius: 12px; padding: clamp(14px, 2.5vw, 22px); margin-bottom: 16px; min-width: 0; max-width: 100%; }
+      .panel h2 { font-size: 1.15rem; margin: 0 0 10px; }
+      .panel h3 { font-size: 1rem; margin: 0 0 8px; }
+      .sub-card { border: 1px solid var(--ad-line); background: var(--ad-bg); padding: 14px; margin-top: 14px; border-radius: 10px; min-width: 0; max-width: 100%; }
+
+      .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+      .kpi-card { background: var(--ad-card); border: 1px solid var(--ad-line); border-radius: 10px; padding: 14px 16px; }
+      .kpi-label { font-size: 13px; color: var(--ad-muted); }
+      .kpi-num { font-size: 1.65rem; font-weight: 700; color: var(--ad-accent); margin-top: 4px; }
+
+      .field-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+      @media (min-width: 720px) { .field-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .panel label, .sub-card label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 600; color: var(--ad-ink); min-width: 0; }
+      label.inline-check { flex-direction: row !important; align-items: center; gap: 8px; font-weight: 500; min-height: 36px; }
+      label.inline-check input { width: auto !important; min-height: auto !important; }
+      .ws-content input, .ws-content textarea, .ws-content select {
+        width: 100%; min-width: 0; max-width: 100%; font: inherit; font-size: 15px;
+        padding: 8px 11px; min-height: 44px; border: 1px solid rgba(16, 27, 32, 0.22);
+        border-radius: 8px; background: #fff; color: var(--ad-ink);
+      }
+      .ws-content textarea { min-height: 78px; resize: vertical; }
+
+      /* Readable decoded WhatsApp preview — NEVER overflows (D01 fix!) */
+      .wa-preview-box {
+        background: #EEF6F4; border: 1px solid rgba(40, 105, 95, 0.28); border-radius: 8px;
+        padding: 10px 12px; font-size: 14px; line-height: 1.65; color: var(--ad-ink);
+        overflow-wrap: anywhere; word-break: break-word; max-width: 100%;
+      }
+
+      .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .btn { min-height: 42px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; border: 1px solid rgba(16, 27, 32, 0.22); background: #fff; color: var(--ad-ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+      .btn:hover { border-color: var(--ad-accent); }
+      .btn-accent { background: var(--ad-accent); color: #FAF9F6; border-color: var(--ad-accent); }
+      .btn-accent:hover { background: var(--ad-accent-h); }
+      .btn-sm { min-height: 36px; padding: 4px 10px; font-size: 13px; }
+      .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #E4E1D7; color: var(--ad-ink); }
+      .badge-ok { background: #DCEEEB; color: #16473F; }
+      .badge-warn { background: #FBF1DF; color: #7C5412; }
+
+      .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }
+      .proj-card { background: #fff; border: 1px solid var(--ad-line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+      .proj-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #101B20; }
+      .proj-card-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .proj-card-body strong { font-size: 14.5px; overflow-wrap: anywhere; }
+
+      .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+      .media-tile { background: #fff; border: 1px solid var(--ad-line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+      .media-tile img, .media-tile video { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #101B20; }
+      .media-tile-foot { padding: 8px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+
+      .builder-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; min-width: 0; }
+      .builder-item { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--ad-line); border-radius: 10px; padding: 12px; min-width: 0; max-width: 100%; }
+      .builder-item-info { flex: 1 1 240px; min-width: 0; max-width: 100%; }
+
+      .list-clean { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .list-clean li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid var(--ad-line); border-radius: 8px; font-size: 14px; overflow-wrap: anywhere; }
+
+      .multi-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 6px 12px; padding: 10px; border: 1px solid var(--ad-line); background: #fff; border-radius: 8px; max-height: 210px; overflow-y: auto; }
+      .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { text-align: start; padding: 9px 10px; border-block-end: 1px solid var(--ad-line); overflow-wrap: anywhere; }
+
+      .seo-preview { background: #fff; border: 1px solid var(--ad-line); border-radius: 10px; padding: 14px; max-width: 600px; margin-top: 10px; }
+      .seo-preview .sp-url { color: #28695F; font-size: 12.5px; direction: ltr; text-align: start; overflow-wrap: anywhere; }
+      .seo-preview .sp-title { color: #1a0dab; font-size: 18px; font-weight: 600; margin: 2px 0; }
+      .seo-preview .sp-desc { color: #465454; font-size: 13.5px; line-height: 1.5; }
+
+      .preview-wrap { margin-top: 12px; border: 1px solid var(--ad-line); border-radius: 10px; overflow: hidden; background: #101B20; }
+      .preview-wrap iframe { width: 100%; height: 420px; border: 0; background: #fff; display: block; margin-inline: auto; }
+      .preview-wrap[data-mode="mobile"] iframe { max-width: 390px; }
+
+      .wizard-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+      .wizard-step-pill { padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--ad-line); background: #fff; color: var(--ad-muted); cursor: pointer; }
+      .wizard-step-pill[aria-current="step"] { background: var(--ad-accent); color: #fff; border-color: var(--ad-accent); }
+      .drop-zone { border: 2px dashed rgba(40, 105, 95, 0.4); border-radius: 10px; padding: 20px; text-align: center; background: #F5F8F7; cursor: pointer; }
+      .drop-zone.is-drag { background: #E1EFEA; border-color: var(--ad-accent); }
+      details.adv-box { margin-top: 10px; border: 1px solid var(--ad-line); border-radius: 8px; padding: 8px 12px; background: rgba(255,255,255,0.65); }
+      details.adv-box summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ad-muted); }
+      .bidi-ltr { direction: ltr; unicode-bidi: isolate; }
     </style>
   </head>
   <body class="admin-v8 auth-mode" data-supabase-url={supaUrl} data-supabase-anon={supaAnon}>
-    <!-- AUTH STAGE (EXACT AHMED_DG_Login_OTP_v4.html aesthetics; NO manual anon key field) -->
+    <!-- Standalone local login stage (used ONLY if dist-admin is opened directly; live uses /studio-gate/) -->
     <div id="auth-view" class="auth-stage">
       <div class="auth-wrap">
         <div class="auth-brand" dir="ltr">AHMED <span>DG</span></div>
         <div class="auth-card">
           <section id="login-section" class="auth-section">
-            <svg id="print" viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M13 16Q29 0 48 13M7 32C7 6 55 1 56 33M12 43C18 34 8 23 27 17Q49 13 50 34L49 45M19 49C26 39 16 26 29 23S47 34 41 52M24 54C33 41 22 29 32 29S37 51 32 57M33 36Q33 46 29 51"/>
-              <g stroke="#f2fbff"><line x1="7" x2="57" y1="0" y2="0"/></g>
-            </svg>
             <h1 data-ui-ar="حيّاك يا أحمد" data-ui-en="Welcome back">حيّاك يا أحمد</h1>
             <p data-ui-ar="سجّل دخولك لإدارة موقعك" data-ui-en="Sign in to manage your website">سجّل دخولك لإدارة موقعك</p>
-
             <form id="login-form" autocomplete="on" novalidate>
-              <div class="v8-field" id="mail-field">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path class="lid" d="M3 7l9 7 9-7"/></svg>
-                <label for="login-email" data-ui-ar="البريد الإلكتروني" data-ui-en="Email">البريد الإلكتروني</label>
-                <input type="email" id="login-email" required autocomplete="username" />
-              </div>
-
-              <div class="v8-field" id="pw">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path class="shackle" d="M7 10V7a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>
-                <label for="login-password" data-ui-ar="كلمة المرور" data-ui-en="Password">كلمة المرور</label>
-                <input type="password" id="login-password" required autocomplete="current-password" />
-                <button type="button" id="eye" aria-label="إظهار أو إخفاء كلمة المرور">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12 -3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-
-              <button type="submit" id="go" aria-live="polite" data-ui-ar="متابعة" data-ui-en="Continue">متابعة</button>
+              <div class="v8-field"><label for="login-email" data-ui-ar="البريد الإلكتروني" data-ui-en="Email">البريد الإلكتروني</label><input type="email" id="login-email" required /></div>
+              <div class="v8-field"><label for="login-password" data-ui-ar="كلمة المرور" data-ui-en="Password">كلمة المرور</label><input type="password" id="login-password" required /></div>
+              <button type="submit" id="go" data-ui-ar="متابعة" data-ui-en="Continue">متابعة</button>
             </form>
-            <div id="auth-error" class="auth-err" role="alert" aria-live="polite"></div>
-            {!supaAnon && (
-              <p class="auth-note" data-ui-ar="إعداد مفتاح الاتصال العام غير مكتمل في بيئة البناء الحالية." data-ui-en="Public client key is not configured in this build environment.">إعداد مفتاح الاتصال العام غير مكتمل في بيئة البناء الحالية.</p>
-            )}
+            <div id="auth-error" class="auth-err" role="alert"></div>
           </section>
-
           <section id="verify" class="auth-section" hidden>
-            <div id="copy" aria-live="polite">
-              <h1 data-ui-ar="تحقّق من هويّتك" data-ui-en="Verify your identity">تحقّق من هويّتك</h1>
-              <p data-ui-ar="أدخل رمز تطبيق المصادقة المكوّن من 6 أرقام." data-ui-en="Enter the 6-digit authenticator code.">أدخل رمز تطبيق المصادقة المكوّن من 6 أرقام.</p>
-            </div>
-            <div id="boxes" role="group" aria-label="OTP digits">
-              <div class="cell hot"></div><div class="cell"></div><div class="cell"></div>
-              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-              <div id="check"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 16 7 7 13-14"/></svg></div>
-            </div>
-            <input id="otp-hidden-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Verification code" />
-            <div id="otp-error" class="auth-err" role="alert" aria-live="polite"></div>
-            <div class="auth-note">
-              <button type="button" id="otp-back" class="auth-link-btn" data-ui-ar="العودة لتسجيل الدخول" data-ui-en="Back to sign in">العودة لتسجيل الدخول</button>
-            </div>
+            <div id="copy"><h1 data-ui-ar="تحقّق من هويّتك" data-ui-en="Verify your identity">تحقّق من هويّتك</h1><p data-ui-ar="أدخل رمز 6 أرقام." data-ui-en="Enter the 6-digit code.">أدخل رمز 6 أرقام.</p></div>
+            <div id="boxes"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+            <input id="otp-hidden-input" type="text" inputmode="numeric" maxlength="6" />
+            <div id="otp-error" class="auth-err" role="alert"></div>
           </section>
-
           <section id="mfa-required" class="auth-section" hidden>
             <h1 data-ui-ar="التحقق الثنائي إلزامي" data-ui-en="Two-factor auth required">التحقق الثنائي إلزامي</h1>
-            <p data-ui-ar="لا يمكن فتح لوحة الإدارة أو قراءة بياناتها قبل تفعيل عامل TOTP موثّق على هذا الحساب." data-ui-en="Admin workspace data stays locked until a verified TOTP authenticator factor is enrolled on this account.">لا يمكن فتح لوحة الإدارة أو قراءة بياناتها قبل تفعيل عامل TOTP موثّق على هذا الحساب.</p>
-            <div id="totp-enroll-box" hidden style="margin-top:16px;text-align:center;">
-              <p class="auth-note" data-ui-ar="امسح رمز QR بتطبيق المصادقة ثم أدخل الرمز المكوّن من 6 أرقام:" data-ui-en="Scan this QR code in your authenticator app, then enter the 6-digit code:">امسح رمز QR بتطبيق المصادقة ثم أدخل الرمز المكوّن من 6 أرقام:</p>
-              <div id="totp-qr-wrap" style="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin:10px auto;"></div>
-              <div class="v8-field" style="margin-top:26px;">
-                <label for="totp-enroll-code" data-ui-ar="رمز التحقق (6 أرقام)" data-ui-en="Verification code (6 digits)">رمز التحقق (6 أرقام)</label>
-                <input type="text" id="totp-enroll-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
-              </div>
-              <button type="button" id="totp-enroll-verify-btn" class="btn btn-accent" style="width:100%;margin-top:12px;" data-ui-ar="تفعيل والتحقق" data-ui-en="Enroll & verify">تفعيل والتحقق</button>
-              <div id="totp-enroll-err" class="auth-err" role="alert" aria-live="polite"></div>
-            </div>
-            <div class="auth-note" style="margin-top:14px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-              <button type="button" id="totp-start-enroll-btn" class="auth-link-btn" data-ui-ar="إعداد TOTP لأول مرة" data-ui-en="Set up TOTP now">إعداد TOTP لأول مرة</button>
-              <button type="button" id="mfa-req-logout" class="auth-link-btn" data-ui-ar="تسجيل الخروج" data-ui-en="Sign out">تسجيل الخروج</button>
-            </div>
+            <button type="button" id="mfa-req-logout" class="auth-link-btn" data-ui-ar="تسجيل الخروج" data-ui-en="Sign out">تسجيل الخروج</button>
           </section>
-        </div>
-        <div class="auth-footer">
-          <button type="button" id="auth-lang-toggle" class="auth-link-btn">EN UI</button>
-          <a class="auth-link-btn" href={withBase('ar/')} style="display:inline-flex;align-items:center;text-decoration:none;" data-ui-ar="العودة للموقع" data-ui-en="Back to site">العودة للموقع</a>
         </div>
       </div>
     </div>
 
-    <!-- PROTECTED WORKSPACE (Hidden until authenticated + authorized) -->
-    <div id="app-view" class="admin-shell hidden">
-      <header class="admin-header">
-        <div>
-          <h1 style="font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0;" data-ui-ar="لوحة إدارة AHMED DG — V8" data-ui-en="AHMED DG Admin Studio — V8">لوحة إدارة AHMED DG — V8</h1>
-          <p style="font-size:14.5px;color:#4A5456;margin:4px 0 0;" data-ui-ar="تحكم كامل بدون كود: 23 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات وصفحات ديناميكية، ونشر Staging." data-ui-en="Full no-code studio: 23 blocks, undo/redo, nested categories, dynamic services & pages, and staging release.">تحكم كامل بدون كود: 23 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات وصفحات ديناميكية، ونشر Staging.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" id="ui-lang-toggle" class="btn">EN UI</button>
-          <a class="btn" href={withBase('ar/')} style="display:inline-flex;align-items:center;text-decoration:none;">AR Site</a>
-          <a class="btn" href={withBase('en/')} style="display:inline-flex;align-items:center;text-decoration:none;">EN Site</a>
-          <span id="role-badge" class="badge hidden"></span>
-          <button type="button" id="logout-btn" class="btn hidden" data-ui-ar="خروج" data-ui-en="Sign out">خروج</button>
-        </div>
-      </header>
+    <!-- PROTECTED WORKSPACE (Extracted into private dg-admin-private bucket) -->
+    <div id="app-view" class="ws-shell hidden">
+      <div id="ws-backdrop" class="ws-backdrop hidden"></div>
 
-      <div id="status-msg" class="status-banner" role="status" aria-live="polite">
-        جاهز للعمل.
+      <aside id="ws-sidebar" class="ws-sidebar" aria-label="أقسام الإدارة">
+        <div class="ws-brand">
+          <strong>AHMED <b>DG</b></strong>
+          <button type="button" id="ws-close-drawer" class="ws-close-drawer auth-link-btn" aria-label="إغلاق">✕</button>
+        </div>
+        <button type="button" class="nav-item" data-view="dashboard" aria-selected="true" data-ui-ar="الرئيسية" data-ui-en="Dashboard">الرئيسية</button>
+        <button type="button" class="nav-item" data-view="projects" aria-selected="false" data-ui-ar="المشاريع والأعمال" data-ui-en="Projects">المشاريع والأعمال</button>
+        <button type="button" class="nav-item" data-view="categories" aria-selected="false" data-ui-ar="التصنيفات وأماكن الظهور" data-ui-en="Categories & Placements">التصنيفات وأماكن الظهور</button>
+        <button type="button" class="nav-item" data-view="media" aria-selected="false" data-ui-ar="مكتبة الوسائط" data-ui-en="Media Library">مكتبة الوسائط</button>
+        <button type="button" class="nav-item" data-view="services" aria-selected="false" data-ui-ar="الخدمات" data-ui-en="Services">الخدمات</button>
+        <button type="button" class="nav-item" data-view="pages" aria-selected="false" data-ui-ar="الصفحات والمحرر المرئي" data-ui-en="Pages & Builder">الصفحات والمحرر المرئي</button>
+        <button type="button" class="nav-item" data-view="appearance" aria-selected="false" data-ui-ar="المظهر والحركة و3D" data-ui-en="Appearance & 3D">المظهر والحركة و3D</button>
+        <button type="button" class="nav-item" data-view="pricing" aria-selected="false" data-ui-ar="التسعير والحملات" data-ui-en="Pricing & Marketing">التسعير والحملات</button>
+        <button type="button" class="nav-item" data-view="seo" aria-selected="false" data-ui-ar="تحسين محركات البحث" data-ui-en="SEO">تحسين محركات البحث</button>
+        <button type="button" class="nav-item" data-view="analytics" aria-selected="false" data-ui-ar="التحليلات" data-ui-en="Analytics">التحليلات</button>
+        <button type="button" class="nav-item" data-view="publish" aria-selected="false" data-ui-ar="النشر والإصدارات" data-ui-en="Publish & Releases">النشر والإصدارات</button>
+        <button type="button" class="nav-item" data-view="account" aria-selected="false" data-ui-ar="الحساب والإعدادات" data-ui-en="Account & Settings">الحساب والإعدادات</button>
+      </aside>
+
+      <div class="ws-main">
+        <header class="ws-topbar">
+          <div class="ws-top-title">
+            <button type="button" id="ws-open-drawer" class="ws-menu-btn" aria-label="فتح القائمة">☰</button>
+            <h1 id="ws-page-title" data-ui-ar="الرئيسية" data-ui-en="Dashboard">الرئيسية</h1>
+            <span class="badge badge-ok" data-ui-ar="إنتاج محمي" data-ui-en="Protected Live">إنتاج محمي</span>
+          </div>
+          <div class="ws-top-actions">
+            <button type="button" id="ui-lang-toggle" class="btn btn-sm">EN UI</button>
+            <a class="btn btn-sm" href="https://ahmed29f.github.io/ahmed-dg-portfolio/ar/" target="_blank" rel="noopener" data-ui-ar="عرض الموقع" data-ui-en="View Site">عرض الموقع</a>
+            <button type="button" id="quick-add-btn" class="btn btn-sm btn-accent" data-ui-ar="+ إضافة مشروع" data-ui-en="+ New Project">+ إضافة مشروع</button>
+            <button type="button" id="logout-btn" class="btn btn-sm" data-ui-ar="خروج" data-ui-en="Sign out">خروج</button>
+          </div>
+        </header>
+
+        <main class="ws-content">
+          <div id="status-msg" class="status-banner" role="status" aria-live="polite" data-ui-ar="جاهز للعمل." data-ui-en="Ready.">جاهز للعمل.</div>
+
+          <!-- 1. DASHBOARD -->
+          <section data-screen="dashboard">
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label" data-ui-ar="المشاريع المسجّلة" data-ui-en="Projects">المشاريع المسجّلة</div><div class="kpi-num" id="kpi-projects">0</div></div>
+              <div class="kpi-card"><div class="kpi-label" data-ui-ar="الخدمات المنشورة" data-ui-en="Services">الخدمات المنشورة</div><div class="kpi-num" id="kpi-services">0</div></div>
+              <div class="kpi-card"><div class="kpi-label" data-ui-ar="التصنيفات" data-ui-en="Categories">التصنيفات</div><div class="kpi-num" id="kpi-cats">0</div></div>
+              <div class="kpi-card"><div class="kpi-label" data-ui-ar="المسودات بانتظار الاعتماد" data-ui-en="Pending Drafts">المسودات بانتظار الاعتماد</div><div class="kpi-num" id="kpi-drafts">0</div></div>
+            </div>
+            <div class="panel">
+              <h2 data-ui-ar="إجراءات سريعة" data-ui-en="Quick Actions">إجراءات سريعة</h2>
+              <div class="row-actions">
+                <button type="button" class="btn btn-accent" data-jump="projects" data-ui-ar="+ إضافة مشروع جديد" data-ui-en="+ Add Project">+ إضافة مشروع جديد</button>
+                <button type="button" class="btn" data-jump="categories" data-ui-ar="إدارة التصنيفات" data-ui-en="Manage Categories">إدارة التصنيفات</button>
+                <button type="button" class="btn" data-jump="pages" data-ui-ar="تعديل الصفحات والأقسام" data-ui-en="Edit Pages & Builder">تعديل الصفحات والأقسام</button>
+                <button type="button" class="btn" data-jump="publish" data-ui-ar="مراجعة النشر" data-ui-en="Review & Publish">مراجعة النشر</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h2 data-ui-ar="آخر حالة نشر وتحديث" data-ui-en="Latest Release & Activity">آخر حالة نشر وتحديث</h2>
+              <p id="dash-last-release" style="color:var(--ad-muted);margin:0;">—</p>
+            </div>
+          </section>
+
+          <!-- 2. PROJECTS LIBRARY + GUIDED 6-STEP ADD PROJECT -->
+          <section data-screen="projects" class="hidden">
+            <div class="panel">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                <h2 data-ui-ar="مكتبة المشاريع" data-ui-en="Projects Library">مكتبة المشاريع</h2>
+                <button type="button" id="toggle-wizard-btn" class="btn btn-accent btn-sm" data-ui-ar="+ مشروع جديد" data-ui-en="+ New Project">+ مشروع جديد</button>
+              </div>
+              <div class="field-grid field-grid-2" style="margin-top:10px;">
+                <input type="search" id="proj-lib-search" placeholder="ابحث باسم المشروع..." data-ui-ph-ar="ابحث باسم المشروع..." data-ui-ph-en="Search projects..." />
+                <select id="proj-lib-filter-cat"><option value="all" data-ui-ar="كل التصنيفات" data-ui-en="All categories">كل التصنيفات</option></select>
+              </div>
+              <div id="proj-lib-grid" class="proj-grid"></div>
+            </div>
+
+            <div id="project-wizard" class="panel hidden">
+              <h2 data-ui-ar="معالج إضافة مشروع جديد (6 خطوات)" data-ui-en="Add Project Wizard (6 steps)">معالج إضافة مشروع جديد (6 خطوات)</h2>
+              <div class="wizard-steps" id="wiz-pills">
+                <button type="button" class="wizard-step-pill" data-wstep="1" aria-current="step" data-ui-ar="1. الأساسيات" data-ui-en="1. Basics">1. الأساسيات</button>
+                <button type="button" class="wizard-step-pill" data-wstep="2" data-ui-ar="2. الوسائط" data-ui-en="2. Media">2. الوسائط</button>
+                <button type="button" class="wizard-step-pill" data-wstep="3" data-ui-ar="3. التصنيفات" data-ui-en="3. Categories">3. التصنيفات</button>
+                <button type="button" class="wizard-step-pill" data-wstep="4" data-ui-ar="4. أماكن الظهور" data-ui-en="4. Placements">4. أماكن الظهور</button>
+                <button type="button" class="wizard-step-pill" data-wstep="5" data-ui-ar="5. اللغة وواتساب" data-ui-en="5. Copy & WA">5. اللغة وواتساب</button>
+                <button type="button" class="wizard-step-pill" data-wstep="6" data-ui-ar="6. الحفظ" data-ui-en="6. Save Draft">6. الحفظ</button>
+              </div>
+              <form id="project-form">
+                <div data-wpane="1" class="field-grid field-grid-2">
+                  <label><span data-ui-ar="اسم المشروع بالعربية" data-ui-en="Arabic Title">اسم المشروع بالعربية</span><input id="prj-title-ar" required /></label>
+                  <label><span data-ui-ar="اسم المشروع بالإنجليزية" data-ui-en="English Title">اسم المشروع بالإنجليزية</span><input id="prj-title-en" required /></label>
+                  <label><span data-ui-ar="المنصة أو التقنية" data-ui-en="Platform">المنصة أو التقنية</span><input id="prj-platform" value="Salla" /></label>
+                  <label class="inline-check"><input type="checkbox" id="prj-concept" checked /> <span data-ui-ar="مشروع مستقل (عرض بدون اسم عميل)" data-ui-en="Independent project">مشروع مستقل (عرض بدون اسم عميل)</span></label>
+                  <details class="adv-box" style="grid-column:1 / -1;">
+                    <summary data-ui-ar="خيارات متقدمة (الرابط والمعرّف)" data-ui-en="Advanced (Slug & ID)">خيارات متقدمة (الرابط والمعرّف)</summary>
+                    <div class="field-grid field-grid-2" style="margin-top:8px;">
+                      <label><span data-ui-ar="رابط مخصص (يولّد تلقائياً)" data-ui-en="Slug (auto-generated)">رابط مخصص (يولّد تلقائياً)</span><input id="prj-slug" class="bidi-ltr" /></label>
+                      <label><span data-ui-ar="المعرّف الداخلي (تلقائي)" data-ui-en="Internal ID (auto)">المعرّف الداخلي (تلقائي)</span><input id="prj-id" class="bidi-ltr" /></label>
+                    </div>
+                  </details>
+                </div>
+                <div data-wpane="2" class="hidden field-grid field-grid-2">
+                  <label><span data-ui-ar="رابط صورة الغلاف (أو اختر من المكتبة)" data-ui-en="Cover Image URL">رابط صورة الغلاف (أو اختر من المكتبة)</span><input id="prj-hero" class="bidi-ltr" /></label>
+                  <label><span data-ui-ar="رابط الفيديو (اختياري)" data-ui-en="Video URL (optional)">رابط الفيديو (اختياري)</span><input id="prj-video" class="bidi-ltr" /></label>
+                  <label style="grid-column:1 / -1;"><span data-ui-ar="روابط صور المعرض الإضافية" data-ui-en="Gallery URLs">روابط صور المعرض الإضافية</span><input id="prj-gallery" class="bidi-ltr" /></label>
+                </div>
+                <div data-wpane="3" class="hidden">
+                  <p style="font-size:13.5px;color:var(--ad-muted);margin:0 0 8px;" data-ui-ar="اختر تصنيفاً واحداً أو أكثر:" data-ui-en="Select one or more categories:">اختر تصنيفاً واحداً أو أكثر:</p>
+                  <div id="prj-cats-multi" class="multi-box"></div>
+                </div>
+                <div data-wpane="4" class="hidden">
+                  <p style="font-size:13.5px;color:var(--ad-muted);margin:0 0 8px;" data-ui-ar="أين تريد عرض هذا المشروع؟ (تبقى الرئيسية نظيفة ما لم تخترها):" data-ui-en="Where should this project appear?">أين تريد عرض هذا المشروع؟ (تبقى الرئيسية نظيفة ما لم تخترها):</p>
+                  <div id="prj-wiz-placements" class="multi-box"></div>
+                </div>
+                <div data-wpane="5" class="hidden field-grid field-grid-2">
+                  <label><span data-ui-ar="ملخص عربي" data-ui-en="Arabic Summary">ملخص عربي</span><textarea id="prj-desc-ar" required></textarea></label>
+                  <label><span data-ui-ar="ملخص إنجليزي" data-ui-en="English Summary">ملخص إنجليزي</span><textarea id="prj-desc-en" required></textarea></label>
+                  <label><span data-ui-ar="رسالة واتساب (عربي)" data-ui-en="WhatsApp Draft (AR)">رسالة واتساب (عربي)</span><textarea id="prj-wa-ar"></textarea></label>
+                  <label><span data-ui-ar="رسالة واتساب (إنجليزي)" data-ui-en="WhatsApp Draft (EN)">رسالة واتساب (إنجليزي)</span><textarea id="prj-wa-en"></textarea></label>
+                </div>
+                <div data-wpane="6" class="hidden">
+                  <p style="font-size:14px;margin:0 0 10px;" data-ui-ar="سيُحفظ المشروع كمسودة خاصة أولاً دون نشر مباشر على الموقع العام." data-ui-en="Project will be saved as a private draft first without immediate public publication.">سيُحفظ المشروع كمسودة خاصة أولاً دون نشر مباشر على الموقع العام.</p>
+                  <button type="submit" class="btn btn-accent" data-ui-ar="حفظ المشروع كمسودة" data-ui-en="Save Project Draft">حفظ المشروع كمسودة</button>
+                </div>
+                <div class="row-actions" style="justify-content:space-between;">
+                  <button type="button" id="wiz-prev" class="btn btn-sm" data-ui-ar="السابق" data-ui-en="Back">السابق</button>
+                  <button type="button" id="wiz-next" class="btn btn-sm btn-accent" data-ui-ar="التالي" data-ui-en="Next">التالي</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 3. CATEGORIES & VISUAL PLACEMENTS (D05) -->
+          <section data-screen="categories" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="شجرة التصنيفات" data-ui-en="Nested Categories">شجرة التصنيفات</h2>
+              <form id="cat-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="الاسم بالعربية" data-ui-en="Arabic Name">الاسم بالعربية</span><input id="cat-ar" required /></label>
+                <label><span data-ui-ar="الاسم بالإنجليزية" data-ui-en="English Name">الاسم بالإنجليزية</span><input id="cat-en" required /></label>
+                <label><span data-ui-ar="يتبع للتصنيف" data-ui-en="Parent Category">يتبع للتصنيف</span><select id="cat-parent"></select></label>
+                <label><span data-ui-ar="الرابط المختصر (تلقائي)" data-ui-en="Slug (auto)">الرابط المختصر (تلقائي)</span><input id="cat-slug" class="bidi-ltr" /></label>
+                <div><button type="submit" class="btn btn-accent" data-ui-ar="+ حفظ التصنيف" data-ui-en="+ Save Category">+ حفظ التصنيف</button></div>
+              </form>
+              <ul id="cat-tree" class="list-clean"></ul>
+            </div>
+
+            <div class="panel">
+              <h2 data-ui-ar="أماكن الظهور المرئية" data-ui-en="Visual Placements">أماكن الظهور المرئية</h2>
+              <p style="font-size:14px;color:var(--ad-muted);margin:0 0 10px;" data-ui-ar="اختر المشروع أو الخدمة، ثم حدد الصفحات المطلوبة بالعلامات دون كتابة أي معرّفات." data-ui-en="Select a project or service, then tick destinations visually — no IDs required.">اختر المشروع أو الخدمة، ثم حدد الصفحات المطلوبة بالعلامات دون كتابة أي معرّفات.</p>
+              <form id="placement-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="العنصر" data-ui-en="Item">العنصر</span><select id="pl-entity-select"></select></label>
+                <label><span data-ui-ar="الموضع داخل الصفحة" data-ui-en="Position">الموضع داخل الصفحة</span>
+                  <select id="pl-slot">
+                    <option value="featured" data-ui-ar="بداية الصفحة / مميز" data-ui-en="Top / Featured">بداية الصفحة / مميز</option>
+                    <option value="after-hero" data-ui-ar="بعد الافتتاحية" data-ui-en="After Hero">بعد الافتتاحية</option>
+                    <option value="before-closing" data-ui-ar="قبل الخاتمة" data-ui-en="Before Closing">قبل الخاتمة</option>
+                    <option value="end" data-ui-ar="نهاية الصفحة" data-ui-en="End of Page">نهاية الصفحة</option>
+                    <option value="custom" data-ui-ar="ترتيب مخصص" data-ui-en="Custom Order">ترتيب مخصص</option>
+                  </select>
+                </label>
+                <label><span data-ui-ar="اللغة" data-ui-en="Language">اللغة</span>
+                  <select id="pl-locale">
+                    <option value="both" data-ui-ar="العربية والإنجليزية" data-ui-en="Both AR & EN">العربية والإنجليزية</option>
+                    <option value="ar" data-ui-ar="العربية فقط" data-ui-en="Arabic only">العربية فقط</option>
+                    <option value="en" data-ui-ar="الإنجليزية فقط" data-ui-en="English only">الإنجليزية فقط</option>
+                  </select>
+                </label>
+                <label><span data-ui-ar="الترتيب" data-ui-en="Order">الترتيب</span><input type="number" id="pl-order" value="0" /></label>
+                <div style="grid-column:1 / -1;">
+                  <span style="font-size:14px;font-weight:600;display:block;margin-bottom:6px;" data-ui-ar="الصفحات المستهدفة:" data-ui-en="Target pages:">الصفحات المستهدفة:</span>
+                  <div id="pl-pages-boxes" class="multi-box"></div>
+                </div>
+                <div><button type="submit" class="btn btn-accent" data-ui-ar="+ إضافة موضع ظهور" data-ui-en="+ Add Placement">+ إضافة موضع ظهور</button></div>
+              </form>
+              <ul id="placements-list" class="list-clean"></ul>
+            </div>
+          </section>
+
+          <!-- 4. MEDIA LIBRARY -->
+          <section data-screen="media" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="مكتبة الوسائط" data-ui-en="Media Library">مكتبة الوسائط</h2>
+              <div id="media-drop-zone" class="drop-zone">
+                <p style="margin:0 0 8px;font-weight:600;" data-ui-ar="اسحب الصور أو الفيديو هنا، أو اضغط للاختيار من الجهاز" data-ui-en="Drag & drop images or videos here, or click to choose">اسحب الصور أو الفيديو هنا، أو اضغط للاختيار من الجهاز</p>
+                <input type="file" id="media-file-input" accept="image/*,video/mp4,video/webm" multiple />
+              </div>
+              <div class="field-grid field-grid-2" style="margin-top:10px;">
+                <label><span data-ui-ar="وصف بديل عربي" data-ui-en="Arabic Alt Text">وصف بديل عربي</span><input id="media-alt-ar" /></label>
+                <label><span data-ui-ar="وصف بديل إنجليزي" data-ui-en="English Alt Text">وصف بديل إنجليزي</span><input id="media-alt-en" /></label>
+              </div>
+              <div class="row-actions"><button type="button" id="media-upload-btn" class="btn btn-accent" data-ui-ar="رفع الملفات" data-ui-en="Upload Files">رفع الملفات</button></div>
+              <div id="media-grid" class="media-grid"></div>
+            </div>
+          </section>
+
+          <!-- 5. SERVICES (All 9 real services) -->
+          <section data-screen="services" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="الخدمات الحالية (9 خدمات موحّدة)" data-ui-en="Services Directory (9 synced)">الخدمات الحالية (9 خدمات موحّدة)</h2>
+              <div class="table-wrap"><table><thead><tr><th data-ui-ar="الخدمة" data-ui-en="Service">الخدمة</th><th data-ui-ar="المنصة" data-ui-en="Platform">المنصة</th><th data-ui-ar="إجراء" data-ui-en="Action">إجراء</th></tr></thead><tbody id="services-tbody"></tbody></table></div>
+            </div>
+            <div class="panel">
+              <h2 data-ui-ar="إضافة خدمة جديدة" data-ui-en="Add New Service">إضافة خدمة جديدة</h2>
+              <form id="service-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="العنوان العربي" data-ui-en="Arabic Title">العنوان العربي</span><input id="svc-title-ar" required /></label>
+                <label><span data-ui-ar="العنوان الإنجليزي" data-ui-en="English Title">English Title</span><input id="svc-title-en" required /></label>
+                <label><span data-ui-ar="عائلة الخدمة" data-ui-en="Family">عائلة الخدمة</span>
+                  <select id="service-family"><option value="websites">تصميم المواقع</option><option value="ecommerce">المتاجر الإلكترونية</option><option value="programming">البرمجة والتطوير</option><option value="video-ads">الإعلانات المرئية</option><option value="motion">الموشن جرافيك</option><option value="product-visuals">مرئيات المنتجات</option></select>
+                </label>
+                <label><span data-ui-ar="المنصة" data-ui-en="Platform">المنصة</span><input id="svc-platform" value="Custom" /></label>
+                <label><span data-ui-ar="وصف عربي" data-ui-en="Arabic Description">وصف عربي</span><textarea id="svc-desc-ar" required></textarea></label>
+                <label><span data-ui-ar="وصف إنجليزي" data-ui-en="English Description">English Description</span><textarea id="svc-desc-en" required></textarea></label>
+                <details class="adv-box" style="grid-column:1 / -1;"><summary data-ui-ar="خيارات متقدمة (الروابط)" data-ui-en="Advanced (Slugs)">خيارات متقدمة (الروابط)</summary><div class="field-grid field-grid-2" style="margin-top:8px;"><label><span>Slug AR</span><input id="svc-slug-ar" class="bidi-ltr" /></label><label><span>Slug EN</span><input id="svc-slug-en" class="bidi-ltr" /></label></div></details>
+                <div><button type="submit" class="btn btn-accent" data-ui-ar="+ إضافة الخدمة" data-ui-en="+ Add Service">+ إضافة الخدمة</button></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 6. PAGES & 23-BLOCK VISUAL BUILDER (Fixes D01, D07, D08, D09, D10) -->
+          <section data-screen="pages" class="hidden">
+            <div class="panel">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <strong data-ui-ar="لغة المحتوى:" data-ui-en="Content language:">لغة المحتوى:</strong>
+                  <button type="button" class="btn btn-sm btn-accent" id="content-lang-ar" data-ui-ar="العربية" data-ui-en="Arabic">العربية</button>
+                  <button type="button" class="btn btn-sm" id="content-lang-en" data-ui-ar="الإنجليزية" data-ui-en="English">الإنجليزية</button>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" id="pg-undo" data-ui-ar="↶ تراجع" data-ui-en="↶ Undo">↶ تراجع</button>
+                  <button type="button" class="btn btn-sm" id="pg-redo" data-ui-ar="↷ إعادة" data-ui-en="↷ Redo">↷ إعادة</button>
+                  <button type="button" class="btn btn-sm" id="pg-preview-mob" data-ui-ar="هاتف" data-ui-en="Mobile">هاتف</button>
+                  <button type="button" class="btn btn-sm" id="pg-preview-desk" data-ui-ar="كمبيوتر" data-ui-en="Desktop">كمبيوتر</button>
+                </div>
+              </div>
+              <div class="field-grid field-grid-2">
+                <label><span data-ui-ar="اختر الصفحة أو العنصر" data-ui-en="Select Page / Item">اختر الصفحة أو العنصر</span><select id="ed-entity"></select></label>
+                <label><span data-ui-ar="العنوان" data-ui-en="Title">العنوان</span><input id="ed-title" /></label>
+                <label style="grid-column:1 / -1;"><span data-ui-ar="الوصف المختصر" data-ui-en="Short Description">الوصف المختصر</span><textarea id="ed-desc"></textarea></label>
+                <label><span data-ui-ar="نص الزر الرئيسي" data-ui-en="CTA Label">نص الزر الرئيسي</span><input id="ed-cta" /></label>
+                <label><span data-ui-ar="رسالة واتساب الجاهزة" data-ui-en="WhatsApp Message">رسالة واتساب الجاهزة</span><textarea id="ed-wa"></textarea></label>
+                <div style="grid-column:1 / -1;">
+                  <span style="font-size:13px;font-weight:600;color:var(--ad-muted);display:block;margin-bottom:4px;" data-ui-ar="معاينة نص رسالة واتساب (قابلة للقراءة):" data-ui-en="Readable WhatsApp message preview:">معاينة نص رسالة واتساب (قابلة للقراءة):</span>
+                  <div id="ed-wa-preview" class="wa-preview-box">—</div>
+                </div>
+              </div>
+              <details class="adv-box"><summary data-ui-ar="خيارات متقدمة (الرابط المختصر)" data-ui-en="Advanced (Slug)">خيارات متقدمة (الرابط المختصر)</summary><label style="margin-top:8px;"><span>Slug</span><input id="ed-slug" class="bidi-ltr" /></label></details>
+
+              <div class="sub-card">
+                <h3 data-ui-ar="أقسام الصفحة (23 نوع قسم جاهز)" data-ui-en="Page Sections (23 block types)">أقسام الصفحة (23 نوع قسم جاهز)</h3>
+                <div class="field-grid field-grid-2">
+                  <label><span data-ui-ar="نوع القسم" data-ui-en="Section Type">نوع القسم</span><select id="ed-block-type"></select></label>
+                  <label><span data-ui-ar="العنوان أو النص الأولي" data-ui-en="Initial Heading / Text">العنوان أو النص الأولي</span><input id="ed-block-text" /></label>
+                </div>
+                <div class="row-actions"><button type="button" class="btn btn-sm btn-accent" id="ed-add-block" data-ui-ar="+ إضافة قسم" data-ui-en="+ Add Section">+ إضافة قسم</button></div>
+                <div id="ed-builder-list" class="builder-list"></div>
+                <div id="ed-trash-box" style="margin-top:10px;"></div>
+              </div>
+
+              <div class="row-actions">
+                <button type="button" class="btn" id="ed-save-draft" data-ui-ar="حفظ المسودة" data-ui-en="Save Draft">حفظ المسودة</button>
+                <button type="button" class="btn" id="ed-approve" data-ui-ar="اعتماد النسخة" data-ui-en="Approve">اعتماد النسخة</button>
+                <button type="button" class="btn btn-accent" id="ed-publish" data-ui-ar="تجهيز للنشر" data-ui-en="Queue for Release">تجهيز للنشر</button>
+                <button type="button" class="btn" id="ed-rollback" data-ui-ar="استعادة الإصدار السابق" data-ui-en="Restore Previous">استعادة الإصدار السابق</button>
+              </div>
+              <div id="ed-preview-wrap" class="preview-wrap hidden" data-mode="desktop">
+                <iframe id="ed-preview-iframe" title="Live Preview"></iframe>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 data-ui-ar="إنشاء صفحة مستقلة جديدة" data-ui-en="Create Standalone Page">إنشاء صفحة مستقلة جديدة</h2>
+              <form id="page-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="عنوان عربي" data-ui-en="Arabic Title">عنوان عربي</span><input id="pg-title-ar" required /></label>
+                <label><span data-ui-ar="عنوان إنجليزي" data-ui-en="English Title">English Title</span><input id="pg-title-en" required /></label>
+                <label><span data-ui-ar="وصف عربي" data-ui-en="Arabic Description">وصف عربي</span><textarea id="pg-desc-ar" required></textarea></label>
+                <label><span data-ui-ar="وصف إنجليزي" data-ui-en="English Description">English Description</span><textarea id="pg-desc-en" required></textarea></label>
+                <label><span data-ui-ar="الرابط (تلقائي)" data-ui-en="Slug (auto)">الرابط (تلقائي)</span><input id="pg-slug" class="bidi-ltr" /></label>
+                <div style="display:flex;align-items:end;"><button type="submit" class="btn btn-accent" data-ui-ar="+ إنشاء الصفحة" data-ui-en="+ Create Page">+ إنشاء الصفحة</button></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 7. APPEARANCE, 3D & MOTION -->
+          <section data-screen="appearance" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="الهوية البصرية والمشهد ثلاثي الأبعاد والحركة" data-ui-en="Brand, 3D & Motion Settings">الهوية البصرية والمشهد ثلاثي الأبعاد والحركة</h2>
+              <form id="brand-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="اسم العلامة" data-ui-en="Brand Name">اسم العلامة</span><input id="set-brand-name" value="AHMED DG" /></label>
+                <label><span data-ui-ar="لوحة الألوان" data-ui-en="Palette">لوحة الألوان</span>
+                  <select id="set-palette"><option value="petrolDark">A · Ink & Linen</option><option value="obsidian">B · Obsidian & Stone</option><option value="slate">C · Slate & Mist</option></select>
+                </label>
+                <label><span data-ui-ar="حجم الخط الأساسي" data-ui-en="Base Font Size (px)">حجم الخط الأساسي</span><input type="number" id="set-font-size" min="16" max="20" value="18" /></label>
+                <label><span data-ui-ar="شدة إضاءة المجسم" data-ui-en="3D Light Intensity">شدة إضاءة المجسم</span><input type="number" id="set-3d-light" step="0.1" min="0.2" max="2.5" value="1.2" /></label>
+                <label><span data-ui-ar="سرعة الحركة" data-ui-en="3D Motion Speed">سرعة الحركة</span><input type="number" id="set-3d-speed" step="0.1" min="0" max="3" value="1.0" /></label>
+                <label><span data-ui-ar="نمط الحركة" data-ui-en="Motion Preset">نمط الحركة</span><select id="set-motion-preset"><option value="editorial">editorial</option><option value="subtle">subtle</option><option value="off">off</option></select></label>
+                <label class="inline-check"><input type="checkbox" id="set-3d-enabled" checked /><span data-ui-ar="تفعيل مجسم DG ثلاثي الأبعاد" data-ui-en="Enable 3D DG Sculpture">تفعيل مجسم DG ثلاثي الأبعاد</span></label>
+                <label class="inline-check"><input type="checkbox" id="set-motion-enabled" checked /><span data-ui-ar="تفعيل الحركات التحريرية" data-ui-en="Enable Editorial Motion">تفعيل الحركات التحريرية</span></label>
+                <label><span data-ui-ar="خيارات التواصل بالعربية" data-ui-en="Arabic Contact Topics">خيارات التواصل بالعربية</span><input id="set-topics-ar" /></label>
+                <label><span data-ui-ar="خيارات التواصل بالإنجليزية" data-ui-en="English Contact Topics">خيارات التواصل بالإنجليزية</span><input id="set-topics-en" class="bidi-ltr" /></label>
+                <label style="grid-column:1 / -1;"><span data-ui-ar="مرادفات البحث (مجموعة في كل سطر)" data-ui-en="Search Synonyms (one group per line)">مرادفات البحث (مجموعة في كل سطر)</span><textarea id="set-synonyms"></textarea></label>
+                <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent" data-ui-ar="حفظ إعدادات المظهر" data-ui-en="Save Appearance">حفظ إعدادات المظهر</button></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 8. PRICING & MARKETING (All 9 services + readable SAR/USD amounts! D06) -->
+          <section data-screen="pricing" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="تسعير الخدمات (جميع الخدمات الـ 9)" data-ui-en="Service Pricing (All 9 Services)">تسعير الخدمات (جميع الخدمات الـ 9)</h2>
+              <form id="offer-form" class="field-grid field-grid-3">
+                <label><span data-ui-ar="الخدمة" data-ui-en="Service">الخدمة</span><select id="off-entity"></select></label>
+                <label><span data-ui-ar="اللغة" data-ui-en="Language">اللغة</span><select id="off-locale"><option value="ar">العربية</option><option value="en">English</option></select></label>
+                <label><span data-ui-ar="طريقة التسعير" data-ui-en="Pricing Mode">طريقة التسعير</span><select id="off-mode"><option value="quote">حسب الطلب (Quote)</option><option value="from">يبدأ من (From)</option><option value="exact">سعر ثابت (Exact)</option></select></label>
+                <label><span data-ui-ar="العملة" data-ui-en="Currency">العملة</span><select id="off-currency"><option value="SAR">SAR (ريال)</option><option value="USD">USD (دولار)</option></select></label>
+                <label><span data-ui-ar="المبلغ (مثال: 150)" data-ui-en="Amount (e.g. 150)">المبلغ (مثال: 150)</span><input type="number" id="off-amount" min="0" step="1" placeholder="150" /></label>
+                <label class="inline-check"><input type="checkbox" id="off-approved" /><span data-ui-ar="اعتماد العرض" data-ui-en="Approved">اعتماد العرض</span></label>
+                <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent" data-ui-ar="حفظ السعر" data-ui-en="Save Price">حفظ السعر</button></div>
+              </form>
+              <div class="table-wrap" style="margin-top:14px;"><table><thead><tr><th data-ui-ar="الخدمة" data-ui-en="Service">الخدمة</th><th data-ui-ar="اللغة" data-ui-en="Locale">اللغة</th><th data-ui-ar="النمط" data-ui-en="Mode">النمط</th><th data-ui-ar="السعر" data-ui-en="Price">السعر</th><th data-ui-ar="الحالة" data-ui-en="Status">الحالة</th></tr></thead><tbody id="offers-tbody"></tbody></table></div>
+            </div>
+            <div class="panel">
+              <h2 data-ui-ar="الحملات والعروض الترويجية" data-ui-en="Campaigns & Promotions">الحملات والعروض الترويجية</h2>
+              <form id="camp-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="اللغة" data-ui-en="Locale">اللغة</span><select id="cmp-locale"><option value="ar">العربية</option><option value="en">English</option></select></label>
+                <label><span data-ui-ar="اسم الحملة" data-ui-en="Campaign Name">اسم الحملة</span><input id="cmp-key" required /></label>
+                <label><span data-ui-ar="القناة" data-ui-en="Channel">القناة</span><input id="cmp-channel" value="whatsapp" /></label>
+                <label><span data-ui-ar="نص الزر" data-ui-en="CTA">نص الزر</span><input id="cmp-cta" required /></label>
+                <label style="grid-column:1 / -1;"><span data-ui-ar="الشروط" data-ui-en="Terms">الشروط</span><input id="cmp-terms" /></label>
+                <label class="inline-check"><input type="checkbox" id="cmp-active" /><span data-ui-ar="نشطة" data-ui-en="Active">نشطة</span></label>
+                <div><button type="submit" class="btn btn-accent" data-ui-ar="+ حفظ الحملة" data-ui-en="+ Save Campaign">+ حفظ الحملة</button></div>
+              </form>
+              <div class="table-wrap" style="margin-top:12px;"><table><thead><tr><th data-ui-ar="الحملة" data-ui-en="Campaign">الحملة</th><th data-ui-ar="اللغة" data-ui-en="Locale">اللغة</th><th data-ui-ar="القناة" data-ui-en="Channel">القناة</th><th data-ui-ar="الحالة" data-ui-en="Active">الحالة</th></tr></thead><tbody id="camps-tbody"></tbody></table></div>
+            </div>
+          </section>
+
+          <!-- 9. SEO -->
+          <section data-screen="seo" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="إعدادات الظهور في محركات البحث" data-ui-en="Search Engine Optimization (SEO)">إعدادات الظهور في محركات البحث</h2>
+              <form id="seo-form" class="field-grid field-grid-2">
+                <label><span data-ui-ar="الصفحة أو المشروع" data-ui-en="Item">الصفحة أو المشروع</span><select id="seo-entity"></select></label>
+                <label><span data-ui-ar="اللغة" data-ui-en="Language">اللغة</span><select id="seo-locale"><option value="ar">العربية</option><option value="en">English</option></select></label>
+                <label><span data-ui-ar="عنوان البحث" data-ui-en="SEO Title">عنوان البحث</span><input id="seo-title" /></label>
+                <label><span data-ui-ar="نية البحث" data-ui-en="Search Intent">نية البحث</span><input id="seo-intent" required /></label>
+                <label class="inline-check"><input type="checkbox" id="seo-indexable" checked /><span data-ui-ar="السماح بالأرشفة في جوجل" data-ui-en="Allow indexing">السماح بالأرشفة في جوجل</span></label>
+                <details class="adv-box" style="grid-column:1 / -1;"><summary data-ui-ar="خيارات متقدمة (الرابط الرسمي وملاحظات خاصة)" data-ui-en="Advanced (Canonical & private notes)">خيارات متقدمة (الرابط الرسمي وملاحظات خاصة)</summary><div class="field-grid field-grid-2" style="margin-top:8px;"><label><span>Canonical Path</span><input id="seo-path" class="bidi-ltr" /></label><label><span data-ui-ar="ملاحظات خاصة" data-ui-en="Private notes">ملاحظات خاصة</span><input id="seo-notes" /></label></div></details>
+                <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent" data-ui-ar="حفظ إعدادات البحث" data-ui-en="Save SEO">حفظ إعدادات البحث</button></div>
+              </form>
+              <div class="seo-preview">
+                <div class="sp-url" id="sp-url">https://ahmed29f.github.io/ahmed-dg-portfolio/ar/</div>
+                <div class="sp-title" id="sp-title">AHMED DG</div>
+                <div class="sp-desc" id="sp-desc">معاينة كيف يظهر العنوان في نتائج البحث.</div>
+              </div>
+              <div class="table-wrap" style="margin-top:14px;"><table><thead><tr><th data-ui-ar="الرابط" data-ui-en="Path">الرابط</th><th data-ui-ar="اللغة" data-ui-en="Locale">اللغة</th><th data-ui-ar="الأرشفة" data-ui-en="Indexed">الأرشفة</th></tr></thead><tbody id="seo-tbody"></tbody></table></div>
+            </div>
+          </section>
+
+          <!-- 10. ANALYTICS (Honest D18 state) -->
+          <section data-screen="analytics" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="التحليلات والإحصاءات" data-ui-en="Analytics">التحليلات والإحصاءات</h2>
+              <p style="margin:0;color:var(--ad-muted);" data-ui-ar="لا يوجد مزوّد تحليلات خارجي مربوط حالياً (مثل Google Search Console أو Plausible). لا يتم عرض أي أرقام تقديرية أو وهمية التزاماً بالشفافية وحماية خصوصية الزوار." data-ui-en="No external analytics provider is currently connected (e.g. Google Search Console or Plausible). No fabricated or estimated numbers are displayed.">لا يوجد مزوّد تحليلات خارجي مربوط حالياً (مثل Google Search Console أو Plausible). لا يتم عرض أي أرقام تقديرية أو وهمية التزاماً بالشفافية وحماية خصوصية الزوار.</p>
+            </div>
+          </section>
+
+          <!-- 11. PUBLISH & RELEASES (Fixes D16) -->
+          <section data-screen="publish" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="النشر والإصدارات" data-ui-en="Publishing & Releases">النشر والإصدارات</h2>
+              <p style="color:var(--ad-muted);margin:0 0 12px;" data-ui-ar="المسار المعتمد: تم حفظ المسودة ← جاهز للمعاينة ← جارٍ النشر ← جارٍ التحقق من الموقع ← تم النشر بنجاح." data-ui-en="Lifecycle: Draft Saved → Ready for Preview → Publishing → Verifying Live Site → Published.">المسار المعتمد: تم حفظ المسودة ← جاهز للمعاينة ← جارٍ النشر ← جارٍ التحقق من الموقع ← تم النشر بنجاح.</p>
+              <div id="pub-status-pill" class="badge badge-ok" style="margin-bottom:12px;" data-ui-ar="جاهز للنشر" data-ui-en="Ready">جاهز للنشر</div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-accent" id="dispatch-production-btn" data-ui-ar="نشر التغييرات إلى الموقع العام" data-ui-en="Publish to Live Website">نشر التغييرات إلى الموقع العام</button>
+                <button type="button" class="btn" id="dispatch-staging-btn" data-ui-ar="إنشاء معاينة منفصلة" data-ui-en="Create Isolated Preview">إنشاء معاينة منفصلة</button>
+                <button type="button" class="btn" id="refresh-data-btn" data-ui-ar="تحديث الحالة" data-ui-en="Refresh Status">تحديث الحالة</button>
+              </div>
+              <div class="table-wrap" style="margin-top:16px;"><table><thead><tr><th data-ui-ar="الإصدار" data-ui-en="Release">الإصدار</th><th data-ui-ar="البيئة" data-ui-en="Environment">البيئة</th><th data-ui-ar="الحالة" data-ui-en="Status">الحالة</th><th data-ui-ar="التاريخ" data-ui-en="Date">التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table></div>
+            </div>
+          </section>
+
+          <!-- 12. ACCOUNT & SETTINGS -->
+          <section data-screen="account" class="hidden">
+            <div class="panel">
+              <h2 data-ui-ar="حساب المالك والأمان" data-ui-en="Owner Account & Security">حساب المالك والأمان</h2>
+              <p style="margin:0 0 8px;"><strong data-ui-ar="الصلاحية:" data-ui-en="Role:">الصلاحية:</strong> <span id="role-badge" class="badge badge-ok">—</span></p>
+              <p style="margin:0 0 12px;color:var(--ad-muted);" data-ui-ar="التحقق الثنائي (TOTP) مفعّل ومفروض على مستوى الخادم وقاعدة البيانات." data-ui-en="Two-factor authentication (TOTP) is active and enforced server-side.">التحقق الثنائي (TOTP) مفعّل ومفروض على مستوى الخادم وقاعدة البيانات.</p>
+              <div class="row-actions">
+                <button type="button" class="btn" id="export-backup-btn" data-ui-ar="تصدير نسخة احتياطية JSON" data-ui-en="Export JSON Backup">تصدير نسخة احتياطية JSON</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h2 data-ui-ar="دليل الإدارة اليومية المختصر" data-ui-en="Quick Daily Guide">دليل الإدارة اليومية المختصر</h2>
+              <ol style="line-height:1.8;padding-inline-start:20px;margin:0;font-size:14.5px;">
+                <li data-ui-ar="من «المشاريع والأعمال» اضغط + مشروع جديد وأكمل الخطوات الست — يُحفظ كمسودة آمنة." data-ui-en="From Projects, click + New Project and finish the 6-step flow to save a draft.">من «المشاريع والأعمال» اضغط + مشروع جديد وأكمل الخطوات الست — يُحفظ كمسودة آمنة.</li>
+                <li data-ui-ar="من «التصنيفات وأماكن الظهور» حدّد أين يظهر كل مشروع بالعلامات دون كتابة أي كود." data-ui-en="From Categories & Placements, tick target pages visually without code.">من «التصنيفات وأماكن الظهور» حدّد أين يظهر كل مشروع بالعلامات دون كتابة أي كود.</li>
+                <li data-ui-ar="من «التسعير والحملات» اكتب المبلغ العادي مثل 150 ريال — يُخزّن بدقة داخلية تلقائياً." data-ui-en="In Pricing, type readable amounts like 150 SAR.">من «التسعير والحملات» اكتب المبلغ العادي مثل 150 ريال — يُخزّن بدقة داخلية تلقائياً.</li>
+                <li data-ui-ar="من «النشر والإصدارات» اعتمد وأصدر التغييرات إلى الموقع العام، واستعد أي إصدار سابق متى شئت." data-ui-en="Use Publish & Releases to deploy approved updates or roll back anytime.">من «النشر والإصدارات» اعتمد وأصدر التغييرات إلى الموقع العام، واستعد أي إصدار سابق متى شئت.</li>
+              </ol>
+            </div>
+          </section>
+        </main>
       </div>
-
-      <div class="admin-tabs" role="tablist" aria-label="أقسام الإدارة">
-        <button type="button" class="tab-btn" role="tab" data-tab="ar" aria-selected="true">المحتوى العربي (AR)</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="en" aria-selected="false">English Content (EN)</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="brand" aria-selected="false">الهوية و3D والحركة</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="shared" aria-selected="false">الأعمال والفئات والوسائط</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="services" aria-selected="false">الخدمات والصفحات</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="offers" aria-selected="false">التسعير والحملات</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="seo" aria-selected="false">SEO و Sitemaps</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="publish" aria-selected="false">النشر والتحليلات</button>
-      </div>
-
-      <!-- AR Builder -->
-      <section class="panel" data-panel="ar">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-block-end:10px;">
-          <h2 style="font-size:1.2rem;margin:0;">تحرير النسخة العربية (معزولة عن EN)</h2>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-sm" id="ar-undo">↶ تراجع</button>
-            <button type="button" class="btn btn-sm" id="ar-redo">↷ إعادة</button>
-            <button type="button" class="btn btn-sm" id="ar-preview-mob">📱 هاتف</button>
-            <button type="button" class="btn btn-sm" id="ar-preview-desk">🖥 كمبيوتر</button>
-          </div>
-        </div>
-        <div class="field-grid field-grid-2">
-          <label>الكيان <select id="ar-entity"></select></label>
-          <label>الرابط المختصر (Slug) <input id="ar-slug" class="bidi-ltr" /></label>
-        </div>
-        <div class="field-grid" style="margin-block-start:10px;">
-          <label>العنوان العربي <input id="ar-title" /></label>
-          <label>الوصف المختصر <textarea id="ar-desc"></textarea></label>
-          <label>نص زر الدعوة (CTA) <input id="ar-cta" /></label>
-          <label>مسودة رسالة واتساب <textarea id="ar-wa"></textarea></label>
-          <p style="font-size:13.5px;color:#4A5456;">معاينة الرابط: <span id="ar-wa-preview" class="bidi-ltr"></span></p>
-        </div>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">باني الصفحات المرئي — 23 نوع كتلة</h3>
-          <div class="field-grid field-grid-2" style="margin-block-start:8px;">
-            <label>نوع الكتلة <select id="ar-block-type"></select></label>
-            <label>النص / العنوان <input id="ar-block-text" placeholder="اكتب محتوى الكتلة..." /></label>
-          </div>
-          <div class="row-actions"><button type="button" class="btn btn-sm btn-accent" id="ar-add-block">+ إضافة كتلة</button></div>
-          <div id="ar-builder-list" class="builder-list"></div>
-          <div id="ar-trash-box" style="margin-top:10px;"></div>
-        </div>
-        <div class="row-actions">
-          <button type="button" class="btn" id="ar-save-draft">حفظ مسودة (AR)</button>
-          <button type="button" class="btn" id="ar-approve">اعتماد المراجعة</button>
-          <button type="button" class="btn btn-accent" id="ar-publish">تحديث مؤشر النشر (AR)</button>
-          <button type="button" class="btn" id="ar-rollback">استعادة نسخة سابقة</button>
-        </div>
-        <div id="ar-preview-wrap" class="preview-frame-wrap hidden" data-mode="desktop">
-          <iframe id="ar-preview-iframe" title="AR Preview" src={withBase('ar/')}></iframe>
-        </div>
-      </section>
-
-      <!-- EN Builder -->
-      <section class="panel hidden" data-panel="en" dir="ltr">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-block-end:10px;">
-          <h2 style="font-size:1.2rem;margin:0;">English Content Editor (Isolated from AR)</h2>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-sm" id="en-undo">↶ Undo</button>
-            <button type="button" class="btn btn-sm" id="en-redo">↷ Redo</button>
-            <button type="button" class="btn btn-sm" id="en-preview-mob">📱 Mobile</button>
-            <button type="button" class="btn btn-sm" id="en-preview-desk">🖥 Desktop</button>
-          </div>
-        </div>
-        <div class="field-grid field-grid-2">
-          <label>Entity <select id="en-entity"></select></label>
-          <label>Slug <input id="en-slug" /></label>
-        </div>
-        <div class="field-grid" style="margin-block-start:10px;">
-          <label>English Title <input id="en-title" /></label>
-          <label>Description <textarea id="en-desc"></textarea></label>
-          <label>CTA Label <input id="en-cta" /></label>
-          <label>WhatsApp Draft <textarea id="en-wa"></textarea></label>
-          <p style="font-size:13.5px;color:#4A5456;">Preview: <span id="en-wa-preview"></span></p>
-        </div>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">Visual Page Builder — 23 Block Types</h3>
-          <div class="field-grid field-grid-2" style="margin-block-start:8px;">
-            <label>Block Type <select id="en-block-type"></select></label>
-            <label>Text / Label <input id="en-block-text" placeholder="Enter block content..." /></label>
-          </div>
-          <div class="row-actions"><button type="button" class="btn btn-sm btn-accent" id="en-add-block">+ Add Block</button></div>
-          <div id="en-builder-list" class="builder-list"></div>
-          <div id="en-trash-box" style="margin-top:10px;"></div>
-        </div>
-        <div class="row-actions">
-          <button type="button" class="btn" id="en-save-draft">Save Draft (EN)</button>
-          <button type="button" class="btn" id="en-approve">Approve</button>
-          <button type="button" class="btn btn-accent" id="en-publish">Update EN Live Pointer</button>
-          <button type="button" class="btn" id="en-rollback">Rollback Revision</button>
-        </div>
-        <div id="en-preview-wrap" class="preview-frame-wrap hidden" data-mode="desktop">
-          <iframe id="en-preview-iframe" title="EN Preview" src={withBase('en/')}></iframe>
-        </div>
-      </section>
-
-      <!-- Brand / 3D / Motion Settings -->
-      <section class="panel hidden" data-panel="brand">
-        <h2 style="font-size:1.2rem;">إعدادات الهوية، المشهد ثلاثي الأبعاد والحركة</h2>
-        <form id="brand-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
-          <label>اسم العلامة <input id="set-brand-name" value="AHMED DG" /></label>
-          <label>نص الشعار المختصر <input id="set-logo-text" value="DG" /></label>
-          <label>لوحة الألوان الآمنة
-            <select id="set-palette">
-              <option value="petrolDark">A · Warm Ink & Linen (#202829 / #F5F2EB / #14594F)</option>
-              <option value="obsidian">B · Charcoal & Stone (#262528 / #F4F1ED / #87482F)</option>
-              <option value="slate">C · Slate & Mist (#26323B / #F0F3F2 / #285674)</option>
-            </select>
-          </label>
-          <label>حجم الخط الأساسي (px) <input type="number" id="set-font-size" min="16" max="20" value="18" /></label>
-          <label class="inline-check"><input type="checkbox" id="set-3d-enabled" checked /> تفعيل مجسم DG ثلاثي الأبعاد</label>
-          <label class="inline-check"><input type="checkbox" id="set-motion-enabled" checked /> تفعيل الحركة التحريرية</label>
-          <label>شدة إضاءة المجسم (0.2 – 2.5) <input type="number" id="set-3d-light" step="0.1" min="0.2" max="2.5" value="1.0" /></label>
-          <label>سرعة حركة المجسم (0 – 3.0) <input type="number" id="set-3d-speed" step="0.1" min="0" max="3.0" value="1.0" /></label>
-          <label>زاوية دوران التمرير (°12 – °22) <input type="number" id="set-scroll-deg" min="12" max="22" value="18" /></label>
-          <label>نمط الحركة العام
-            <select id="set-motion-preset"><option value="editorial">editorial</option><option value="subtle">subtle</option><option value="off">off</option></select>
-          </label>
-          <label>المعرّفات المختارة للمعرض (featuredIds) <input id="set-featured-ids" class="bidi-ltr" placeholder="mukth-oud,top-store,al-siriya-automotive" /></label>
-          <label>خيارات التواصل بالعربية (مفصولة بفواصل) <input id="set-topics-ar" placeholder="تصميم موقع,متجر إلكتروني,أداة برمجية,إعلان منتج,موشن جرافيك,مرئيات منتجات" /></label>
-          <label>English Contact Topics (comma-separated) <input id="set-topics-en" class="bidi-ltr" placeholder="Website,Storefront,Web tool,Product film,Motion graphics,Product visuals" /></label>
-          <label style="grid-column:1 / -1;">مرادفات البحث (مجموعة في كل سطر، مفصولة بفواصل) <textarea id="set-synonyms" placeholder="سلة,سله,salla&#10;عطور,عطر,عود,perfume,fragrance"></textarea></label>
-          <div style="grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;"><button type="submit" class="btn btn-accent">حفظ إعدادات الهوية و3D</button><button type="button" class="btn" id="export-backup-btn">تصدير نسخة احتياطية JSON</button></div>
-        </form>
-      </section>
-
-      <!-- Shared: Media + Categories + Projects -->
-      <section class="panel hidden" data-panel="shared">
-        <h2 style="font-size:1.2rem;">الأعمال والفئات المتداخلة ومكتبة الوسائط</h2>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">1) مكتبة الوسائط (`dg-media`)</h3>
-          <div class="field-grid field-grid-2" style="margin-block-start:8px;">
-            <label>اختر ملفًا <input type="file" id="media-file-input" accept="image/*,video/mp4,video/webm,.glb" /></label>
-            <label>الرابط العام الناتج <input type="text" id="media-public-url" class="bidi-ltr" readonly /></label>
-            <label>نص بديل عربي (Alt AR) <input id="media-alt-ar" /></label>
-            <label>English Alt Text <input id="media-alt-en" /></label>
-          </div>
-          <div class="row-actions"><button type="button" class="btn btn-accent" id="media-upload-btn">رفع الملف وحفظ البيانات</button></div>
-        </div>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">2) شجرة التصنيفات بأي عمق</h3>
-          <form id="cat-form" class="field-grid field-grid-2" style="margin-block-start:8px;">
-            <label>Slug التصنيف <input id="cat-slug" class="bidi-ltr" required placeholder="salla-fashion" /></label>
-            <label>التصنيف الأب <select id="cat-parent"></select></label>
-            <label>الاسم بالعربية <input id="cat-ar" required /></label>
-            <label>English Name <input id="cat-en" required /></label>
-            <div><button type="submit" class="btn btn-accent">+ حفظ التصنيف</button></div>
-          </form>
-          <ul id="cat-tree" class="cat-tree"></ul>
-        </div>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">3) إنشاء مشروع جديد متعدد التصنيفات والوسائط</h3>
-          <form id="project-form" class="field-grid field-grid-2" style="margin-block-start:8px;">
-            <label>المعرّف (legacy_id) <input id="prj-id" class="bidi-ltr" required /></label>
-            <label>Slug المشروع <input id="prj-slug" class="bidi-ltr" required /></label>
-            <label>المنصة <input id="prj-platform" required value="Salla" /></label>
-            <label>رابط صورة الغلاف <input id="prj-hero" class="bidi-ltr" /></label>
-            <label>العنوان العربي <input id="prj-title-ar" required /></label>
-            <label>English Title <input id="prj-title-en" required /></label>
-            <label>ملخص عربي <textarea id="prj-desc-ar" required></textarea></label>
-            <label>English Summary <textarea id="prj-desc-en" required></textarea></label>
-            <label>روابط المعرض (مفصولة بفواصل) <input id="prj-gallery" class="bidi-ltr" /></label>
-            <label>رابط الفيديو (اختياري) <input id="prj-video" class="bidi-ltr" /></label>
-            <div style="grid-column:1 / -1;"><span style="font-size:14px;font-weight:600;display:block;margin-bottom:6px;">اختر تصنيفًا أو أكثر:</span><div id="prj-cats-multi" class="multi-cat-box"></div></div>
-            <label class="inline-check"><input type="checkbox" id="prj-concept" checked /> مشروع مستقل</label>
-            <div><button type="submit" class="btn btn-accent">+ إنشاء المشروع ونشر مؤشر AR/EN</button></div>
-          </form>
-        </div>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">4) أماكن الظهور (Placements — مرجع واحد بلا تكرار)</h3>
-          <p style="font-size:13.5px;color:#4A5456;margin:4px 0 8px;">حدّد أين يظهر أي مشروع أو خدمة أو تصنيف. تبقى الرئيسية بلا أعمال افتراضيًا ما لم تخترها صراحة.</p>
-          <form id="placement-form" class="field-grid field-grid-3" style="margin-block-start:8px;">
-            <label>معرّف الكيان (slug / ID) <input id="pl-entity" class="bidi-ltr" required placeholder="mukth-oud" /></label>
-            <label>النوع <select id="pl-kind"><option value="project">project</option><option value="service">service</option><option value="category">category</option><option value="section">section</option></select></label>
-            <label>الصفحات المستهدفة (مفصولة بفواصل) <input id="pl-pages" class="bidi-ltr" required placeholder="work,services/salla-store-design" /></label>
-            <label>الموضع <select id="pl-slot"><option value="before-closing">before-closing</option><option value="after-hero">after-hero</option><option value="featured">featured</option></select></label>
-            <label>اللغة <select id="pl-locale"><option value="both">both</option><option value="ar">ar</option><option value="en">en</option></select></label>
-            <label>الترتيب <input type="number" id="pl-order" value="0" /></label>
-            <label class="inline-check"><input type="checkbox" id="pl-visible" checked /> ظاهر</label>
-            <div><button type="submit" class="btn btn-accent">+ إضافة موضع ظهور</button></div>
-          </form>
-          <ul id="placements-list" class="cat-tree"></ul>
-        </div>
-        <div class="table-wrap" style="margin-block-start:16px;">
-          <table><thead><tr><th>المعرّف</th><th>النوع</th><th>الفئة</th><th>المنصة</th><th>التصنيف</th></tr></thead><tbody id="shared-tbody"></tbody></table>
-        </div>
-      </section>
-
-      <!-- Services & Standalone Pages -->
-      <section class="panel hidden" data-panel="services">
-        <h2 style="font-size:1.2rem;">إنشاء خدمة جديدة بعائلتها أو صفحة مستقلة جديدة (AR/EN)</h2>
-        <form id="service-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
-          <label>معرّف الخدمة <input id="svc-id" class="bidi-ltr" required /></label>
-          <label>عائلة الخدمة
-            <select id="service-family">
-              <option value="websites">01 · تصميم المواقع</option>
-              <option value="ecommerce">02 · المتاجر الإلكترونية</option>
-              <option value="programming">03 · البرمجة والتطوير</option>
-              <option value="video-ads">04 · الإعلانات المرئية</option>
-              <option value="motion">05 · الموشن جرافيك</option>
-              <option value="product-visuals">06 · مرئيات المنتجات</option>
-            </select>
-          </label>
-          <label>المنصة <input id="svc-platform" required value="Custom" /></label>
-          <label>الخدمة الأب (اختياري) <input id="svc-parent" class="bidi-ltr" /></label>
-          <label>Slug العربية <input id="svc-slug-ar" class="bidi-ltr" required /></label>
-          <label>English Slug <input id="svc-slug-en" class="bidi-ltr" required /></label>
-          <label>عنوان الخدمة بالعربية <input id="svc-title-ar" required /></label>
-          <label>English Service Title <input id="svc-title-en" required /></label>
-          <label>وصف عربي <textarea id="svc-desc-ar" required></textarea></label>
-          <label>English Description <textarea id="svc-desc-en" required></textarea></label>
-          <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ إنشاء الخدمة الثنائية اللغة</button></div>
-        </form>
-        <div class="sub-card">
-          <h3 style="font-size:1.05rem;">إنشاء صفحة مستقلة جديدة (/ar/p/ و /en/p/)</h3>
-          <form id="page-form" class="field-grid field-grid-2" style="margin-block-start:10px;">
-            <label>معرّف الصفحة <input id="pg-id" class="bidi-ltr" required /></label>
-            <label>Slug الصفحة <input id="pg-slug" class="bidi-ltr" required /></label>
-            <label>عنوان عربي <input id="pg-title-ar" required /></label>
-            <label>English Title <input id="pg-title-en" required /></label>
-            <label>وصف عربي <textarea id="pg-desc-ar" required></textarea></label>
-            <label>English Description <textarea id="pg-desc-en" required></textarea></label>
-            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ إنشاء صفحة مستقلة</button></div>
-          </form>
-        </div>
-      </section>
-
-      <!-- Offers & Campaigns -->
-      <section class="panel hidden" data-panel="offers">
-        <h2 style="font-size:1.2rem;">التسعير والعروض والحملات (معزولة حسب اللغة والعملة)</h2>
-        <form id="offer-form" class="field-grid field-grid-3" style="margin-block-start:12px;">
-          <label>الخدمة <select id="off-entity"></select></label>
-          <label>اللغة <select id="off-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
-          <label>النمط <select id="off-mode"><option value="quote">quote</option><option value="from">from</option><option value="exact">exact</option></select></label>
-          <label>العملة <select id="off-currency"><option value="SAR">SAR</option><option value="USD">USD</option></select></label>
-          <label>الوحدات الصغرى <input type="number" id="off-minor" min="0" step="100" /></label>
-          <label class="inline-check"><input type="checkbox" id="off-approved" /> اعتماد العرض</label>
-          <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ العرض</button></div>
-        </form>
-        <div class="table-wrap" style="margin-block-start:14px;">
-          <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>النمط</th><th>العملة</th><th>الوحدات الصغرى</th><th>الحالة</th></tr></thead><tbody id="offers-tbody"></tbody></table>
-        </div>
-        <form id="camp-form" class="field-grid field-grid-2" style="margin-block-start:18px;">
-          <label>اللغة <select id="cmp-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
-          <label>مفتاح الحملة <input id="cmp-key" class="bidi-ltr" required /></label>
-          <label>القناة <input id="cmp-channel" value="whatsapp" /></label>
-          <label>CTA <input id="cmp-cta" required /></label>
-          <label>الشروط <input id="cmp-terms" /></label>
-          <label class="inline-check"><input type="checkbox" id="cmp-active" /> نشطة</label>
-          <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ حفظ الحملة</button></div>
-        </form>
-        <div class="table-wrap" style="margin-block-start:14px;">
-          <table><thead><tr><th>الحملة</th><th>اللغة</th><th>القناة</th><th>CTA</th><th>نشطة</th></tr></thead><tbody id="camps-tbody"></tbody></table>
-        </div>
-      </section>
-
-      <!-- SEO -->
-      <section class="panel hidden" data-panel="seo">
-        <h2 style="font-size:1.2rem;">موجز SEO المستقل لكل لغة</h2>
-        <form id="seo-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
-          <label>الكيان <select id="seo-entity"></select></label>
-          <label>اللغة <select id="seo-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
-          <label>نية البحث <input id="seo-intent" required /></label>
-          <label>Canonical Path <input id="seo-path" class="bidi-ltr" required /></label>
-          <label>عنوان SEO <input id="seo-title" /></label>
-          <label>ملاحظات خاصة <input id="seo-notes" /></label>
-          <label class="inline-check"><input type="checkbox" id="seo-indexable" checked /> قابل للفهرسة</label>
-          <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ موجز SEO</button></div>
-        </form>
-        <div class="table-wrap" style="margin-block-start:14px;">
-          <table><thead><tr><th>Canonical</th><th>اللغة</th><th>النية</th><th>الفهرسة</th></tr></thead><tbody id="seo-tbody"></tbody></table>
-        </div>
-      </section>
-
-      <!-- Publish & Honest Analytics -->
-      <section class="panel hidden" data-panel="publish">
-        <h2 style="font-size:1.2rem;">حالة الإصدار والتحليلات الصادقة</h2>
-        <p style="font-size:14px;color:#4A5456;margin-block-end:12px;">الحالات المفصولة: <code>draft</code> · <code>approved</code> · <code>queued</code> · <code>building</code> · <code>failed</code> · <code>preview_ready</code> · <code>published</code>.</p>
-        <div class="table-wrap" style="margin-block-end:14px;">
-          <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>البيانات</th></tr></thead><tbody id="funnel-tbody"></tbody></table>
-        </div>
-        <div class="row-actions">
-          <button type="button" class="btn btn-accent" id="dispatch-staging-btn">معاينة Staging (AR + EN)</button>
-          <button type="button" class="btn btn-accent" id="dispatch-production-btn" style="background:#10403B;">نشر الإنتاج (Production)</button>
-          <button type="button" class="btn" id="refresh-data-btn">تحديث البيانات</button>
-        </div>
-        <details class="sub-card" style="margin-top:16px;">
-          <summary style="cursor:pointer;font-weight:700;font-size:15px;">دليل المالك السريع (إدارة الموقع يوميًا بلا كود)</summary>
-          <ol style="font-size:14.5px;line-height:1.75;padding-inline-start:20px;margin:10px 0 0;">
-            <li><strong>إضافة تصنيف أو مشروع:</strong> افتح تبويب «الأعمال والفئات والوسائط»، ارفع الصور/الفيديو، أنشئ التصنيف، ثم المشروع وحدد التصنيفات المتعددة.</li>
-            <li><strong>أماكن الظهور:</strong> في القسم 4 من نفس التبويب، اربط أي مشروع أو خدمة بصفحة واحدة أو عدة صفحات وترتيب ولغة محددة. لا يظهر أي مشروع في الرئيسية إلا باختيارك الصريح.</li>
-            <li><strong>الحفظ والاعتماد والنشر:</strong> احفظ المسودة ← اعتمد المراجعة ← اضغط «معاينة Staging» للتحقق، ثم «نشر الإنتاج» لإصدار نفس اللقطة المعتمدة إلى الموقع العام.</li>
-            <li><strong>التراجع الآمن:</strong> يمكنك الرجوع لأي نسخة سابقة معتمدة من زر «استعادة نسخة سابقة» في تبويب اللغة المطلوبة دون خسارة بقية المحتوى.</li>
-            <li><strong>استعادة الدخول والمفاتيح:</strong> عند فقد جهاز TOTP استخدم رموز الاستعادة المحفوظة خارج الموقع أو لوحة Supabase الرسمية. راقب صلاحية مفاتيح GitHub/Cloudflare قبل انتهائها ودوّرها في مخزن الأسرار فقط.</li>
-          </ol>
-        </details>
-        <div class="table-wrap" style="margin-block-start:14px;">
-          <table><thead><tr><th>الإصدار</th><th>البيئة</th><th>اللغات</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table>
-        </div>
-      </section>
     </div>
 
     <script>

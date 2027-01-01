@@ -10,7 +10,8 @@ import { getDescendantCategoryIds } from '../lib/cms-schema.mjs';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const copy = getCopy(locale);
-const featured = getFeaturedProjects().slice(0, 6);
+const featured = getFeaturedProjects().slice(0, 3);
+const featuredIdSet = new Set(featured.map((p) => p.id));
 const customSynonyms = Array.isArray(SITE_SETTINGS?.search_synonyms) && SITE_SETTINGS.search_synonyms.length > 0
   ? SITE_SETTINGS.search_synonyms
   : null;
@@ -89,12 +90,17 @@ function fieldText(parts: Array<string | undefined>): string {
       ))}
     </div>
 
+    <div class="v85-filter-summary" id="work-filter-summary" hidden>
+      <span id="work-active-label"></span>
+      <button type="button" id="work-reset-filters" class="filter-btn" style="min-height:34px;padding-block:4px;">{locale === 'ar' ? 'إعادة ضبط' : 'Reset filters'}</button>
+    </div>
+
     {featured.length > 0 && (
       <div id="work-featured-wrap" style="margin-block-end:44px;" data-featured-portfolio>
         <h2 style="font-size:1.35rem;margin-block-end:16px;">{locale === 'ar' ? 'أعمال مختارة' : 'Featured Work'}</h2>
-        <div class="cards-grid-3">
-          {featured.slice(0, 3).map((p, fIdx) => (
-            <a class="work-card" href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
+        <div class="v85-featured-grid">
+          {featured.map((p, fIdx) => (
+            <a class={`work-card${fIdx === 0 ? ' v85-featured-lead' : ''}`} data-featured-card={p.id} href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
               <img
                 src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)}
                 alt={p.alt[locale]}
@@ -109,7 +115,8 @@ function fieldText(parts: Array<string | undefined>): string {
                   <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
                   {cleanPlatform(p.platform) && <span>{cleanPlatform(p.platform)}</span>}
                 </div>
-                <h3 style="font-size:1.1rem;">{p.title[locale]}</h3>
+                <h3 style={fIdx === 0 ? 'font-size:1.3rem;' : 'font-size:1.1rem;'}>{p.title[locale]}</h3>
+                {fIdx === 0 && <p>{p.summary[locale]}</p>}
               </div>
             </a>
           ))}
@@ -138,6 +145,7 @@ function fieldText(parts: Array<string | undefined>): string {
           class="work-card"
           href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}
           data-order={idx}
+          data-featured-dup={featuredIdSet.has(p.id) ? 'true' : undefined}
           data-cat={projectCatAttr(p)}
           data-s-cat={fieldText([p.siteCategory, ...(p.categorySlugs || []), ...(p.services || [])])}
           data-s-plat={fieldText([cleanPlatform(p.platform), p.platform])}
@@ -236,7 +244,11 @@ function fieldText(parts: Array<string | undefined>): string {
     var emptySvcLink = document.getElementById('work-empty-service-link');
     var featuredWrap = document.getElementById('work-featured-wrap');
     var countEl = document.getElementById('work-result-count');
-    var activeFilter = 'all';
+    var filterSummary = document.getElementById('work-filter-summary');
+    var activeLabel = document.getElementById('work-active-label');
+    var resetBtn = document.getElementById('work-reset-filters');
+    // D12 fix: Multi-select category Set (clicking a second category ADDS it instead of replacing!)
+    var activeFilters = [];
 
     // Pre-tokenize field tiers once for fast ranked scoring
     cards.forEach(function (c) {
@@ -286,19 +298,29 @@ function fieldText(parts: Array<string | undefined>): string {
     function applyFilter(pushUrl) {
       var rawQ = searchInput ? searchInput.value.trim() : '';
       var qNorm = norm(rawQ);
+      var hasActiveFilter = Boolean(qNorm || activeFilters.length > 0);
       var visible = 0;
 
-      if (featuredWrap) featuredWrap.hidden = Boolean(qNorm || activeFilter !== 'all');
-      if (clearBtn) clearBtn.hidden = !Boolean(qNorm || activeFilter !== 'all');
+      // D11 fix: hide featured duplicates in main grid when unfiltered so unique visible total = 27!
+      if (featuredWrap) featuredWrap.hidden = hasActiveFilter;
+      if (clearBtn) clearBtn.hidden = !hasActiveFilter;
+      if (filterSummary) {
+        filterSummary.hidden = activeFilters.length === 0;
+        if (activeLabel) {
+          activeLabel.textContent = (locale === 'ar' ? 'التصنيفات المحددة: ' : 'Active categories: ') + activeFilters.join(' + ');
+        }
+      }
 
       var ranked = [];
       cards.forEach(function (c) {
+        var isDup = c.getAttribute('data-featured-dup') === 'true';
         var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
-        var catOk = activeFilter === 'all' || cats.indexOf(activeFilter) >= 0;
+        var catOk = activeFilters.length === 0 || activeFilters.some(function (f) { return cats.indexOf(f) >= 0; });
         var sc = catOk ? scoreCard(c, rawQ) : 0;
-        var show = catOk && sc > 0;
+        var show = catOk && sc > 0 && (hasActiveFilter || !isDup);
+        if (catOk && sc > 0) visible++;
         c.style.display = show ? '' : 'none';
-        if (show) { visible++; ranked.push({ el: c, sc: sc, base: c._baseOrder }); }
+        if (show) ranked.push({ el: c, sc: sc, base: c._baseOrder });
       });
 
       // Re-order DOM cards cleanly by relevance tier when searching, restore base order when cleared
@@ -325,11 +347,16 @@ function fieldText(parts: Array<string | undefined>): string {
         }
       }
 
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
+      btns.forEach(function (b) {
+        var f = b.getAttribute('data-filter');
+        var pressed = f === 'all' ? activeFilters.length === 0 : activeFilters.indexOf(f) >= 0;
+        b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      });
       if (countEl) countEl.textContent = visible + ' / ' + cards.length;
       if (pushUrl && history.replaceState) {
         var params = new URLSearchParams(location.search);
-        if (activeFilter === 'all') params.delete('cat'); else params.set('cat', activeFilter);
+        params.delete('cat');
+        if (activeFilters.length === 0) params.delete('cats'); else params.set('cats', activeFilters.join(','));
         if (!rawQ) params.delete('q'); else params.set('q', rawQ);
         var qs = params.toString();
         history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
@@ -337,19 +364,35 @@ function fieldText(parts: Array<string | undefined>): string {
     }
 
     function clearAll() {
-      activeFilter = 'all';
+      activeFilters = [];
       if (searchInput) searchInput.value = '';
       applyFilter(true);
     }
 
     var initParams = new URLSearchParams(location.search);
-    if (initParams.get('cat')) activeFilter = initParams.get('cat');
+    var rawCats = initParams.get('cats') || initParams.get('cat') || '';
+    if (rawCats && rawCats !== 'all') {
+      activeFilters = rawCats.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    }
     if (searchInput && initParams.get('q')) searchInput.value = initParams.get('q');
     applyFilter(false);
-    btns.forEach(function (btn) { btn.addEventListener('click', function () { activeFilter = btn.getAttribute('data-filter') || 'all'; applyFilter(true); }); });
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter') || 'all';
+        if (f === 'all') {
+          activeFilters = [];
+        } else {
+          var idx = activeFilters.indexOf(f);
+          if (idx >= 0) activeFilters.splice(idx, 1);
+          else activeFilters.push(f);
+        }
+        applyFilter(true);
+      });
+    });
     if (searchInput) searchInput.addEventListener('input', function () { applyFilter(true); });
     if (clearBtn) clearBtn.addEventListener('click', clearAll);
     if (emptyClear) emptyClear.addEventListener('click', clearAll);
+    if (resetBtn) resetBtn.addEventListener('click', clearAll);
     try {
       var key = 'ahmed_dg_work_scroll_' + location.pathname;
       var saved = sessionStorage.getItem(key);
