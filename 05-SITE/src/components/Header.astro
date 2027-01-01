@@ -1,7 +1,7 @@
 ---
 import { getCopy } from '../lib/i18n';
 import { localeHref, switchLocalePath, type Locale } from '../lib/paths';
-import { buildWaUrl } from '../lib/services';
+import { buildWaUrl, getServiceBySlug, getServiceSlug } from '../lib/services';
 import rawLiveCms from '../data/live-cms.json';
 
 interface Props {
@@ -16,30 +16,42 @@ const copy = getCopy(locale);
 const homeHref = localeHref(locale);
 const servicesHref = localeHref(locale, 'services/');
 const workHref = localeHref(locale, 'work/');
+const aboutHref = `${homeHref}#about`;
 const contactHref = `${homeHref}#contact`;
-const switchHref = switchLocalePath(currentPath, activeOtherLocale);
+
+// Smart entity-ID language switch for services with independent AR/EN slugs
+let switchHref = switchLocalePath(currentPath, activeOtherLocale);
+const svcMatch = currentPath.match(/\/services\/([^/]+)\/?$/);
+if (svcMatch) {
+  const matched = getServiceBySlug(svcMatch[1], locale);
+  if (matched) switchHref = localeHref(activeOtherLocale, `services/${getServiceSlug(matched, activeOtherLocale)}/`);
+}
+
 const isWorkActive = currentPath.includes('/work');
 const isServicesActive = currentPath.includes('/services');
 const waHref = buildWaUrl(copy.home.contactDraft);
 const cmsNav = (rawLiveCms as any)?.navigation?.[locale];
+const brandName = (rawLiveCms as any)?.siteSettings?.brand_name || 'AHMED DG';
 const navItems: Array<{ label: string; href: string; current?: boolean }> =
   Array.isArray(cmsNav) && cmsNav.length > 0
     ? cmsNav.map((n: any) => ({
         label: n.label,
-        href: localeHref(locale, n.path || ''),
-        current: n.path ? currentPath.includes(n.path) : false,
+        href: String(n.path || '').startsWith('#') ? `${homeHref}${n.path}` : localeHref(locale, n.path || ''),
+        current: n.path && !String(n.path).startsWith('#') ? currentPath.includes(n.path) : false,
       }))
     : [
-        { label: copy.nav.services, href: servicesHref, current: isServicesActive },
         { label: copy.nav.work, href: workHref, current: isWorkActive },
+        { label: copy.nav.services, href: servicesHref, current: isServicesActive },
+        { label: copy.nav.about, href: aboutHref, current: false },
         { label: copy.nav.contact, href: contactHref, current: false },
       ];
+const isHome = currentPath === homeHref || currentPath === `/${locale}/` || currentPath === `/${locale}`;
 ---
 
-<header class="site-header">
+<header class={`site-header ${isHome ? 'site-header--petrol' : ''}`}>
   <div class="container header-inner">
-    <a class="brand-link" href={homeHref} aria-label="AHMED DG">
-      <span>AHMED DG</span>
+    <a class="brand-link" href={homeHref} aria-label={brandName}>
+      <span dir="ltr">{brandName}</span>
     </a>
 
     <nav class="desktop-nav" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
@@ -90,7 +102,7 @@ const navItems: Array<{ label: string; href: string; current?: boolean }> =
   <div class="mobile-nav-panel">
     <div>
       <div class="mobile-nav-head">
-        <span class="brand-link">AHMED DG</span>
+        <span class="brand-link" dir="ltr">{brandName}</span>
         <button
           type="button"
           class="mobile-close-btn"
@@ -104,18 +116,11 @@ const navItems: Array<{ label: string; href: string; current?: boolean }> =
       </div>
 
       <nav class="mobile-nav-links" aria-label={locale === 'ar' ? 'روابط الجوال' : 'Mobile navigation'}>
-        <a class="mobile-nav-link" href={homeHref}>
-          <span>{copy.nav.home}</span>
-        </a>
-        <a class="mobile-nav-link" href={servicesHref} aria-current={isServicesActive ? 'page' : undefined}>
-          <span>{copy.nav.services}</span>
-        </a>
-        <a class="mobile-nav-link" href={workHref} aria-current={isWorkActive ? 'page' : undefined}>
-          <span>{copy.nav.work}</span>
-        </a>
-        <a class="mobile-nav-link" href={contactHref}>
-          <span>{copy.nav.contact}</span>
-        </a>
+        <a class="mobile-nav-link" href={homeHref}><span>{copy.nav.home}</span></a>
+        <a class="mobile-nav-link" href={workHref} aria-current={isWorkActive ? 'page' : undefined}><span>{copy.nav.work}</span></a>
+        <a class="mobile-nav-link" href={servicesHref} aria-current={isServicesActive ? 'page' : undefined}><span>{copy.nav.services}</span></a>
+        <a class="mobile-nav-link" href={aboutHref}><span>{copy.nav.about}</span></a>
+        <a class="mobile-nav-link" href={contactHref}><span>{copy.nav.contact}</span></a>
       </nav>
     </div>
 

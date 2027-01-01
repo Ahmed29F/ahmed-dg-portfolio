@@ -23,6 +23,7 @@ export interface ServiceLocaleCopy {
 export interface ServiceItem {
   id: string;
   slug: string;
+  slugs?: { ar: string; en: string };
   platform: string;
   siteCategory: string;
   offer: {
@@ -32,20 +33,26 @@ export interface ServiceItem {
     approved: boolean;
   };
   relatedProjectSlugs: string[];
-  ar: ServiceLocaleCopy;
-  en: ServiceLocaleCopy;
+  ar: ServiceLocaleCopy & { offer?: ServiceItem['offer'] };
+  en: ServiceLocaleCopy & { offer?: ServiceItem['offer'] };
+  bodyBlocks?: { ar: Array<{ type: string; text: string }>; en: Array<{ type: string; text: string }> };
 }
 
-const SERVICE_OVERRIDES = ((rawLiveCms as any)?.serviceOverrides || {}) as Record<string, any>;
-export const ALL_SERVICES = (rawServices as ServiceItem[]).map((s) => {
+const LIVE = (rawLiveCms || {}) as any;
+const SERVICE_OVERRIDES = (LIVE.serviceOverrides || {}) as Record<string, any>;
+const EXTRA_SERVICES = (Array.isArray(LIVE.extraServices) ? LIVE.extraServices : []) as ServiceItem[];
+
+const MERGED_BASE: ServiceItem[] = (rawServices as ServiceItem[]).map((s) => {
   const ov = SERVICE_OVERRIDES[s.id];
   if (!ov) return s;
   return {
     ...s,
+    slugs: { ar: ov.ar?.slug || s.slug, en: ov.en?.slug || s.slug },
     ar: ov.ar
       ? {
           ...s.ar,
           title: ov.ar.title || s.ar.title,
+          shortName: ov.ar.shortName || s.ar.shortName,
           description: ov.ar.description || s.ar.description,
           ctaText: ov.ar.ctaText || s.ar.ctaText,
           whatsappDraft: ov.ar.whatsappDraft || s.ar.whatsappDraft,
@@ -58,6 +65,7 @@ export const ALL_SERVICES = (rawServices as ServiceItem[]).map((s) => {
       ? {
           ...s.en,
           title: ov.en.title || s.en.title,
+          shortName: ov.en.shortName || s.en.shortName,
           description: ov.en.description || s.en.description,
           ctaText: ov.en.ctaText || s.en.ctaText,
           whatsappDraft: ov.en.whatsappDraft || s.en.whatsappDraft,
@@ -69,17 +77,39 @@ export const ALL_SERVICES = (rawServices as ServiceItem[]).map((s) => {
     bodyBlocks: { ar: ov.ar?.body || [], en: ov.en?.body || [] },
   };
 });
+
+export const ALL_SERVICES: ServiceItem[] = [...MERGED_BASE, ...EXTRA_SERVICES];
 export const OFFICIAL_WHATSAPP_DIGITS = '966507432678';
 export const OFFICIAL_WHATSAPP_DISPLAY = '+966 50 743 2678';
 export const OFFICIAL_EMAIL = 'ahmed.fathi.smaili2009@gmail.com';
 
-export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return ALL_SERVICES.find((s) => s.slug === slug);
+export function getServiceBySlug(slug: string, locale?: Locale): ServiceItem | undefined {
+  return ALL_SERVICES.find((s) =>
+    s.slug === slug ||
+    (locale ? s.slugs?.[locale] === slug : (s.slugs?.ar === slug || s.slugs?.en === slug))
+  );
+}
+
+export function getServiceSlug(service: ServiceItem, locale: Locale): string {
+  return service.slugs?.[locale] || service.slug;
 }
 
 export function buildWaUrl(draft: string, phone = OFFICIAL_WHATSAPP_DIGITS): string {
   const clean = phone.replace(/[^0-9]/g, '');
   return `https://wa.me/${clean}?text=${encodeURIComponent(draft.trim())}`;
+}
+
+export function buildProjectWaDraft(locale: Locale, projectTitle?: string, serviceName?: string): string {
+  if (locale === 'ar') {
+    if (projectTitle && serviceName) return `هلا أحمد، شفت مشروع ${projectTitle} وأبغى ${serviceName} لنشاطي. وش المعلومات اللي تحتاجها عشان تعطيني عرض؟`;
+    if (projectTitle) return `هلا أحمد، شفت مشروع ${projectTitle} وأبغى مشروع مشابه لنشاطي. وش الخطوة الجاية؟`;
+    if (serviceName) return `هلا أحمد، أبغى خدمة ${serviceName} لنشاطي. وش المعلومات اللي تحتاجها عشان تعطيني عرض؟`;
+    return 'هلا أحمد، شفت معرض أعمالك وأبغى أبدأ مشروع معك.';
+  }
+  if (projectTitle && serviceName) return `Hi Ahmed, I saw ${projectTitle}. Could you quote a similar ${serviceName} and outline the next steps?`;
+  if (projectTitle) return `Hi Ahmed, I saw ${projectTitle} and would like to discuss a similar project.`;
+  if (serviceName) return `Hi Ahmed, I would like a quote for ${serviceName}. What details do you need to begin?`;
+  return 'Hi Ahmed, I viewed your portfolio and would like to start a project.';
 }
 
 export function formatOfferPrice(offer: ServiceItem['offer'], locale: Locale): string {

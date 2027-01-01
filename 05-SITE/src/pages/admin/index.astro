@@ -8,279 +8,355 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
 ---
 
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="admin-html">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#F8F7F4" />
-    <title>لوحة إدارة AHMED DG — الإدارة الثنائية الكاملة</title>
+    <meta name="theme-color" content="#14232C" />
+    <title>لوحة إدارة AHMED DG — Vision 6</title>
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <style>
-      .admin-shell { max-width: 1280px; margin-inline: auto; padding: 24px clamp(16px, 4vw, 32px) 64px; }
-      .admin-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block-end: 18px; border-block-end: 1px solid var(--line); margin-block-end: 20px; }
-      .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 20px; }
-      .tab-btn { min-height: 44px; padding-inline: 16px; font-size: 16px; font-weight: 600; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font-family: inherit; }
-      .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-      .panel { background: var(--surface); border: 1px solid var(--line); padding: clamp(18px, 3vw, 26px); margin-block-end: 20px; }
-      .sub-card { border: 1px solid var(--line); background: var(--bg); padding: 18px; margin-block-start: 18px; }
-      .field-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      .admin-shell { max-width: 1280px; margin-inline: auto; padding: 20px clamp(14px, 4vw, 32px) 64px; }
+      .admin-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-block-end: 16px; border-block-end: 1px solid var(--line); margin-block-end: 18px; }
+      .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 18px; }
+      .tab-btn { min-height: 44px; padding-inline: 14px; font-size: 15px; font-weight: 600; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font-family: inherit; }
+      .tab-btn[aria-selected="true"] { background: #14232C; color: #F4F1E9; border-color: #14232C; }
+      .panel { background: var(--surface); border: 1px solid var(--line); padding: clamp(16px, 3vw, 24px); margin-block-end: 18px; border-radius: 6px; }
+      .auth-petrol {
+        max-width: 560px; margin-inline: auto;
+        background: radial-gradient(75% 85% at 88% 10%, rgba(114,189,183,0.18) 0%, rgba(20,35,44,0) 60%), #14232C;
+        color: #F4F1E9; border: 1px solid rgba(183,201,204,0.28); border-radius: 8px;
+        padding: clamp(22px, 4vw, 34px);
+      }
+      .auth-petrol label { color: #D7E2E4; }
+      .auth-petrol input { background: rgba(255,255,255,0.08); color: #F4F1E9; border-color: rgba(183,201,204,0.34); }
+      .auth-petrol input::placeholder { color: #9CB1B5; }
+      .auth-petrol .btn-accent { background: #F4F1E9; color: #14232C; border-color: #F4F1E9; }
+      .sub-card { border: 1px solid var(--line); background: var(--bg); padding: 16px; margin-block-start: 16px; border-radius: 4px; }
+      .field-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
       @media (min-width: 760px) { .field-grid-2 { grid-template-columns: repeat(2, 1fr); } .field-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-      label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
-      label.inline-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+      label { display: flex; flex-direction: column; gap: 5px; font-size: 14.5px; font-weight: 600; }
+      label.inline-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; min-height: 36px; }
       label.inline-check input { width: auto; min-height: auto; }
-      input, textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 9px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
-      textarea { min-height: 82px; resize: vertical; }
-      .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 14px; }
-      .btn { min-height: 44px; padding-inline: 16px; font: inherit; font-size: 15px; font-weight: 600; border-radius: 4px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-      .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-      .btn-sm { min-height: 36px; padding-inline: 10px; font-size: 14px; }
-      .status-banner { padding: 12px 16px; border: 1px solid var(--line); background: var(--surface-muted); font-size: 15px; margin-block-end: 16px; overflow-wrap: anywhere; }
+      input, textarea, select { width: 100%; font: inherit; font-size: 15.5px; padding: 8px 11px; min-height: 44px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
+      textarea { min-height: 80px; resize: vertical; }
+      .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+      .btn { min-height: 44px; padding-inline: 14px; font: inherit; font-size: 14.5px; font-weight: 600; border-radius: 4px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+      .btn-accent { background: #14232C; color: #F4F1E9; border-color: #14232C; }
+      .btn-sm { min-height: 36px; padding-inline: 9px; font-size: 13.5px; }
+      .status-banner { padding: 11px 15px; border: 1px solid var(--line); background: var(--surface-muted); font-size: 14.5px; margin-block-end: 14px; overflow-wrap: anywhere; border-radius: 4px; }
       .table-wrap { overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; font-size: 15px; }
-      th, td { text-align: start; padding: 9px 12px; border-block-end: 1px solid var(--line); }
+      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      th, td { text-align: start; padding: 8px 10px; border-block-end: 1px solid var(--line); }
       .hidden { display: none !important; }
-      .badge { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; background: var(--surface-muted); }
+      .badge { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; background: var(--surface-muted); }
+      .badge-draft { background: #EFECE5; color: #4B4E49; }
+      .badge-approved { background: #DCEEEB; color: #124844; border-color: #9AC9C3; }
+      .badge-published { background: #14232C; color: #F4F1E9; border-color: #14232C; }
       .builder-list { display: flex; flex-direction: column; gap: 10px; margin-block-start: 12px; }
-      .builder-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: grab; }
+      .builder-item { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: grab; }
       .builder-item.dragging { opacity: 0.55; border-style: dashed; }
-      .builder-item-info { flex: 1 1 200px; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
-      .cat-tree { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
-      .cat-tree li { padding: 6px 10px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+      .builder-item-info { flex: 1 1 220px; min-width: 0; font-size: 14px; }
+      .cat-tree { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+      .cat-tree li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+      .multi-cat-box { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px; border: 1px solid var(--line); background: #fff; border-radius: 4px; max-height: 150px; overflow-y: auto; }
+      .preview-frame-wrap { margin-block-start: 12px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #14232C; }
+      .preview-frame-wrap iframe { width: 100%; height: 420px; border: 0; background: #fff; display: block; margin-inline: auto; }
+      .preview-frame-wrap[data-mode="mobile"] iframe { max-width: 390px; }
     </style>
   </head>
   <body data-supabase-url={supaUrl} data-supabase-anon={supaAnon}>
     <div class="admin-shell">
       <header class="admin-header">
         <div>
-          <h1 style="font-size:clamp(1.4rem,2.5vw,1.9rem);">لوحة إدارة AHMED DG</h1>
-          <p style="font-size:15px;color:var(--ink-quiet);">تسجيل دخول واحد — إدارة منفصلة للعربية والإنجليزية، فئات متداخلة، منشئ صفحات بالسحب والإفلات، رفع وسائط، تسعير، SEO، ونشر Staging.</p>
+          <h1 style="font-size:clamp(1.35rem,2.4vw,1.85rem);" data-ui-ar="لوحة إدارة AHMED DG — V6" data-ui-en="AHMED DG Admin Studio — V6">لوحة إدارة AHMED DG — V6</h1>
+          <p style="font-size:14.5px;color:var(--ink-quiet);" data-ui-ar="تحكم كامل بدون كود: 21 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات ديناميكية، 3D/حركة، ونشر Staging." data-ui-en="Full no-code studio: 21 blocks, undo/redo, multi-level categories, dynamic services, 3D/motion, and staging release.">تحكم كامل بدون كود: 21 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات ديناميكية، 3D/حركة، ونشر Staging.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <a class="btn" href={withBase('ar/')} style="display:inline-flex;align-items:center;text-decoration:none;">الموقع العربي</a>
-          <a class="btn" href={withBase('en/')} style="display:inline-flex;align-items:center;text-decoration:none;">English Site</a>
+          <button type="button" id="ui-lang-toggle" class="btn">EN UI</button>
+          <a class="btn" href={withBase('ar/')} style="display:inline-flex;align-items:center;text-decoration:none;">AR Site</a>
+          <a class="btn" href={withBase('en/')} style="display:inline-flex;align-items:center;text-decoration:none;">EN Site</a>
           <span id="role-badge" class="badge hidden"></span>
-          <button type="button" id="logout-btn" class="btn hidden">تسجيل خروج</button>
+          <button type="button" id="logout-btn" class="btn hidden">خروج</button>
         </div>
       </header>
 
       <div id="status-msg" class="status-banner" role="status" aria-live="polite">
-        جاهز لتسجيل الدخول إلى بيئة Supabase Staging (`hyrbjhgkmarybtedcujt`).
+        جاهز لتسجيل الدخول إلى بيئة Supabase Staging (<bdi dir="ltr">hyrbjhgkmarybtedcujt</bdi>).
       </div>
 
-      <section id="auth-view" class="panel" style="max-width:560px;">
-        <h2 style="font-size:1.3rem;margin-block-end:12px;">تسجيل الدخول المحمي</h2>
+      <section id="auth-view" class="auth-petrol">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:14px;">
+          <h2 style="font-size:1.3rem;color:#F4F1E9;margin:0;" data-ui-ar="تسجيل دخول المالك" data-ui-en="Owner Sign In">تسجيل دخول المالك</h2>
+          <img src={withBase('media/dg-hero-poster.svg')} alt="DG" width="76" height="50" style="width:72px;height:auto;flex-shrink:0;" />
+        </div>
         <form id="login-form" class="field-grid">
-          <label>البريد الإلكتروني <input type="email" id="login-email" required autocomplete="username" /></label>
-          <label>كلمة المرور <input type="password" id="login-password" required autocomplete="current-password" /></label>
-          <label>مفتاح Supabase العام (Anon / Publishable فقط) <input type="text" id="login-anon" class="bidi-ltr" placeholder="sb_publishable_... / eyJ..." value={supaAnon} /></label>
+          <label>البريد الإلكتروني / Email <input type="email" id="login-email" required autocomplete="username" /></label>
+          <label>كلمة المرور / Password <input type="password" id="login-password" required autocomplete="current-password" /></label>
+          <label>Supabase Anon Key <input type="text" id="login-anon" class="bidi-ltr" placeholder="sb_publishable_... / eyJ..." value={supaAnon} /></label>
           <button type="submit" class="btn btn-accent">دخول إلى لوحة الإدارة</button>
         </form>
-        <p style="font-size:14px;color:var(--ink-quiet);margin-block-start:10px;">تُطبَّق الصلاحيات من الخادم عبر سياسات RLS. تُمسح الجلسة الخاصة فور تسجيل الخروج.</p>
+        <p style="font-size:13.5px;color:#B7C9CC;margin-block-start:12px;">تُطبَّق الصلاحيات من الخادم عبر <bdi dir="ltr">RLS</bdi>. وسم <bdi dir="ltr">noindex</bdi> منفصل عن المصادقة.</p>
       </section>
 
       <main id="app-view" class="hidden">
         <div class="admin-tabs" role="tablist" aria-label="أقسام الإدارة">
-          <button type="button" class="tab-btn" role="tab" data-tab="ar" aria-selected="true">النسخة العربية (AR)</button>
-          <button type="button" class="tab-btn" role="tab" data-tab="en" aria-selected="false">English Edition (EN)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="ar" aria-selected="true">المحتوى العربي (AR)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="en" aria-selected="false">English Content (EN)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="brand" aria-selected="false">الهوية و3D والحركة</button>
           <button type="button" class="tab-btn" role="tab" data-tab="shared" aria-selected="false">الأعمال والفئات والوسائط</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="services" aria-selected="false">الخدمات والصفحات</button>
           <button type="button" class="tab-btn" role="tab" data-tab="offers" aria-selected="false">التسعير والحملات</button>
           <button type="button" class="tab-btn" role="tab" data-tab="seo" aria-selected="false">SEO و Sitemaps</button>
-          <button type="button" class="tab-btn" role="tab" data-tab="publish" aria-selected="false">التحليلات والنشر</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="publish" aria-selected="false">النشر والتحليلات</button>
         </div>
 
-        <!-- AR Editor + Visual DnD Builder -->
+        <!-- AR Builder -->
         <section class="panel" data-panel="ar">
-          <h2 style="font-size:1.25rem;margin-block-end:12px;">تحرير النسخة العربية (معزولة عن الإنجليزية)</h2>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-block-end:10px;">
+            <h2 style="font-size:1.2rem;margin:0;">تحرير النسخة العربية (معزولة عن EN)</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="ar-undo">↶ تراجع</button>
+              <button type="button" class="btn btn-sm" id="ar-redo">↷ إعادة</button>
+              <button type="button" class="btn btn-sm" id="ar-preview-mob">📱 هاتف</button>
+              <button type="button" class="btn btn-sm" id="ar-preview-desk">🖥 كمبيوتر</button>
+            </div>
+          </div>
           <div class="field-grid field-grid-2">
             <label>الكيان <select id="ar-entity"></select></label>
             <label>الرابط المختصر (Slug) <input id="ar-slug" class="bidi-ltr" /></label>
           </div>
-          <div class="field-grid" style="margin-block-start:12px;">
+          <div class="field-grid" style="margin-block-start:10px;">
             <label>العنوان العربي <input id="ar-title" /></label>
             <label>الوصف المختصر <textarea id="ar-desc"></textarea></label>
             <label>نص زر الدعوة (CTA) <input id="ar-cta" /></label>
             <label>مسودة رسالة واتساب <textarea id="ar-wa"></textarea></label>
-            <p style="font-size:14px;color:var(--ink-quiet);">معاينة الرابط: <span id="ar-wa-preview" class="bidi-ltr"></span></p>
+            <p style="font-size:13.5px;color:var(--ink-quiet);">معاينة الرابط: <span id="ar-wa-preview" class="bidi-ltr"></span></p>
           </div>
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;">منشئ أقسام الصفحة المرئي (سحب وإفلات)</h3>
-            <div class="field-grid field-grid-2" style="margin-block-start:10px;">
-              <label>نوع القسم
-                <select id="ar-block-type">
-                  <option value="heading">عنوان (heading)</option>
-                  <option value="paragraph">فقرة (paragraph)</option>
-                  <option value="proof">دليل/نتيجة (proof)</option>
-                  <option value="cta">زر واتساب (cta)</option>
-                </select>
-              </label>
-              <label>محتوى القسم <input id="ar-block-text" placeholder="اكتب نص القسم..." /></label>
+            <h3 style="font-size:1.05rem;">باني الصفحات المرئي — 21 نوع كتلة</h3>
+            <div class="field-grid field-grid-2" style="margin-block-start:8px;">
+              <label>نوع الكتلة <select id="ar-block-type"></select></label>
+              <label>النص / العنوان <input id="ar-block-text" placeholder="اكتب محتوى الكتلة..." /></label>
             </div>
-            <div class="row-actions"><button type="button" class="btn btn-sm" id="ar-add-block">+ إضافة قسم</button></div>
-            <div id="ar-builder-list" class="builder-list" aria-label="أقسام الصفحة العربية"></div>
+            <div class="row-actions"><button type="button" class="btn btn-sm btn-accent" id="ar-add-block">+ إضافة كتلة</button></div>
+            <div id="ar-builder-list" class="builder-list"></div>
+            <div id="ar-trash-box" style="margin-top:10px;"></div>
           </div>
           <div class="row-actions">
-            <button type="button" class="btn" id="ar-save-draft">حفظ كمسودة جديدة (AR)</button>
+            <button type="button" class="btn" id="ar-save-draft">حفظ مسودة (AR)</button>
             <button type="button" class="btn" id="ar-approve">اعتماد المراجعة</button>
-            <button type="button" class="btn btn-accent" id="ar-publish">نشر العربية فقط</button>
-            <button type="button" class="btn" id="ar-rollback">تراجع للنسخة السابقة</button>
+            <button type="button" class="btn btn-accent" id="ar-publish">تحديث مؤشر النشر (AR)</button>
+            <button type="button" class="btn" id="ar-rollback">استعادة نسخة سابقة</button>
+          </div>
+          <div id="ar-preview-wrap" class="preview-frame-wrap hidden" data-mode="desktop">
+            <iframe id="ar-preview-iframe" title="AR Preview" src={withBase('ar/')}></iframe>
           </div>
         </section>
 
-        <!-- EN Editor + Visual DnD Builder -->
+        <!-- EN Builder -->
         <section class="panel hidden" data-panel="en" dir="ltr">
-          <h2 style="font-size:1.25rem;margin-block-end:12px;">English Edition Editor (Isolated from Arabic)</h2>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-block-end:10px;">
+            <h2 style="font-size:1.2rem;margin:0;">English Content Editor (Isolated from AR)</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="en-undo">↶ Undo</button>
+              <button type="button" class="btn btn-sm" id="en-redo">↷ Redo</button>
+              <button type="button" class="btn btn-sm" id="en-preview-mob">📱 Mobile</button>
+              <button type="button" class="btn btn-sm" id="en-preview-desk">🖥 Desktop</button>
+            </div>
+          </div>
           <div class="field-grid field-grid-2">
             <label>Entity <select id="en-entity"></select></label>
             <label>Slug <input id="en-slug" /></label>
           </div>
-          <div class="field-grid" style="margin-block-start:12px;">
+          <div class="field-grid" style="margin-block-start:10px;">
             <label>English Title <input id="en-title" /></label>
             <label>Description <textarea id="en-desc"></textarea></label>
             <label>CTA Label <input id="en-cta" /></label>
-            <label>WhatsApp Draft Template <textarea id="en-wa"></textarea></label>
-            <p style="font-size:14px;color:var(--ink-quiet);">Preview link: <span id="en-wa-preview"></span></p>
+            <label>WhatsApp Draft <textarea id="en-wa"></textarea></label>
+            <p style="font-size:13.5px;color:var(--ink-quiet);">Preview: <span id="en-wa-preview"></span></p>
           </div>
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;">Visual Page Builder (Drag &amp; Drop)</h3>
-            <div class="field-grid field-grid-2" style="margin-block-start:10px;">
-              <label>Block Type
-                <select id="en-block-type">
-                  <option value="heading">Heading</option>
-                  <option value="paragraph">Paragraph</option>
-                  <option value="proof">Proof</option>
-                  <option value="cta">CTA Button</option>
-                </select>
-              </label>
-              <label>Content <input id="en-block-text" placeholder="Enter block text..." /></label>
+            <h3 style="font-size:1.05rem;">Visual Page Builder — 21 Block Types</h3>
+            <div class="field-grid field-grid-2" style="margin-block-start:8px;">
+              <label>Block Type <select id="en-block-type"></select></label>
+              <label>Text / Label <input id="en-block-text" placeholder="Enter block content..." /></label>
             </div>
-            <div class="row-actions"><button type="button" class="btn btn-sm" id="en-add-block">+ Add Block</button></div>
-            <div id="en-builder-list" class="builder-list" aria-label="English page blocks"></div>
+            <div class="row-actions"><button type="button" class="btn btn-sm btn-accent" id="en-add-block">+ Add Block</button></div>
+            <div id="en-builder-list" class="builder-list"></div>
+            <div id="en-trash-box" style="margin-top:10px;"></div>
           </div>
           <div class="row-actions">
-            <button type="button" class="btn" id="en-save-draft">Save Draft Revision (EN)</button>
+            <button type="button" class="btn" id="en-save-draft">Save Draft (EN)</button>
             <button type="button" class="btn" id="en-approve">Approve</button>
-            <button type="button" class="btn btn-accent" id="en-publish">Publish EN Only</button>
-            <button type="button" class="btn" id="en-rollback">Rollback Previous Revision</button>
+            <button type="button" class="btn btn-accent" id="en-publish">Update EN Live Pointer</button>
+            <button type="button" class="btn" id="en-rollback">Rollback Revision</button>
+          </div>
+          <div id="en-preview-wrap" class="preview-frame-wrap hidden" data-mode="desktop">
+            <iframe id="en-preview-iframe" title="EN Preview" src={withBase('en/')}></iframe>
           </div>
         </section>
 
-        <!-- Shared: Media Upload + Nested Categories + Create Project -->
-        <section class="panel hidden" data-panel="shared">
-          <h2 style="font-size:1.25rem;">إدارة الأعمال والفئات المتداخلة ورفع الوسائط</h2>
+        <!-- Brand / 3D / Motion Settings -->
+        <section class="panel hidden" data-panel="brand">
+          <h2 style="font-size:1.2rem;">إعدادات الهوية، المشهد ثلاثي الأبعاد والحركة</h2>
+          <p style="font-size:14.5px;color:var(--ink-quiet);">قيم محكومة بحدود آمنة فقط (بلا إدخال CSS أو سكربت حر).</p>
+          <form id="brand-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
+            <label>اسم العلامة <input id="set-brand-name" value="AHMED DG" /></label>
+            <label>نص الشعار المختصر <input id="set-logo-text" value="DG" /></label>
+            <label>لوحة الألوان الآمنة
+              <select id="set-palette">
+                <option value="petrol">Petrol Slate (#14232C / #72BDB7)</option>
+                <option value="obsidian">Obsidian (#12161A / #8CC4BD)</option>
+                <option value="mineral">Mineral (#192226 / #62A8A3)</option>
+              </select>
+            </label>
+            <label>حجم الخط الأساسي (px) <input type="number" id="set-font-size" min="15" max="20" value="17" /></label>
+            <label class="inline-check"><input type="checkbox" id="set-3d-enabled" checked /> تفعيل مجسم DG ثلاثي الأبعاد</label>
+            <label class="inline-check"><input type="checkbox" id="set-motion-enabled" checked /> تفعيل الحركة التحريرية</label>
+            <label>شدة إضاءة المجسم (0.6 – 1.8) <input type="number" id="set-3d-light" step="0.1" min="0.6" max="1.8" value="1.2" /></label>
+            <label>سرعة حركة المجسم (0.4 – 1.8) <input type="number" id="set-3d-speed" step="0.1" min="0.4" max="1.8" value="1.0" /></label>
+            <label>زاوية دوران التمرير (°12 – °22) <input type="number" id="set-scroll-deg" min="12" max="22" value="18" /></label>
+            <label>نمط الحركة العام
+              <select id="set-motion-preset">
+                <option value="editorial">editorial</option>
+                <option value="subtle">subtle</option>
+                <option value="off">off</option>
+              </select>
+            </label>
+            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ إعدادات الهوية و3D</button></div>
+          </form>
+        </section>
 
+        <!-- Shared: Media Library + Multi-level Categories + Create Project -->
+        <section class="panel hidden" data-panel="shared">
+          <h2 style="font-size:1.2rem;">الأعمال والفئات المتداخلة ومكتبة الوسائط</h2>
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;margin-block-end:10px;">1) رفع وسائط إلى Supabase Storage (`dg-media`)</h3>
-            <div class="field-grid field-grid-2">
-              <label>اختر صورة (WebP / PNG / JPEG / AVIF) <input type="file" id="media-file-input" accept="image/webp,image/png,image/jpeg,image/avif" /></label>
-              <label>الرابط العام الناتج <input type="text" id="media-public-url" class="bidi-ltr" readonly placeholder="سيظهر هنا بعد الرفع..." /></label>
+            <h3 style="font-size:1.05rem;">1) مكتبة الوسائط (`dg-media`)</h3>
+            <div class="field-grid field-grid-2" style="margin-block-start:8px;">
+              <label>اختر ملفًا (WebP / PNG / JPEG / AVIF / MP4 / WebM / SVG / GLB) <input type="file" id="media-file-input" accept="image/*,video/mp4,video/webm,.glb" /></label>
+              <label>الرابط العام الناتج <input type="text" id="media-public-url" class="bidi-ltr" readonly /></label>
+              <label>نص بديل عربي (Alt AR) <input id="media-alt-ar" /></label>
+              <label>English Alt Text <input id="media-alt-en" /></label>
             </div>
-            <div class="row-actions"><button type="button" class="btn btn-accent" id="media-upload-btn">رفع الملف إلى dg-media</button></div>
+            <div class="row-actions"><button type="button" class="btn btn-accent" id="media-upload-btn">رفع الملف وحفظ البيانات</button></div>
           </div>
 
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;margin-block-end:10px;">2) إنشاء فئة أو فئة فرعية (تداخل غير محدود)</h3>
-            <form id="cat-form" class="field-grid field-grid-2">
-              <label>Slug الفئة <input id="cat-slug" class="bidi-ltr" required placeholder="salla-fashion" /></label>
-              <label>الفئة الأب (اختياري للتداخل) <select id="cat-parent"></select></label>
+            <h3 style="font-size:1.05rem;">2) شجرة التصنيفات بأي عمق (منع الدورات وتكرار الرابط)</h3>
+            <form id="cat-form" class="field-grid field-grid-2" style="margin-block-start:8px;">
+              <label>Slug التصنيف <input id="cat-slug" class="bidi-ltr" required placeholder="salla-fashion" /></label>
+              <label>التصنيف الأب <select id="cat-parent"></select></label>
               <label>الاسم بالعربية <input id="cat-ar" required /></label>
               <label>English Name <input id="cat-en" required /></label>
-              <div><button type="submit" class="btn btn-accent">+ حفظ الفئة</button></div>
+              <div><button type="submit" class="btn btn-accent">+ حفظ التصنيف</button></div>
             </form>
             <ul id="cat-tree" class="cat-tree"></ul>
           </div>
 
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;margin-block-end:10px;">3) إنشاء مشروع جديد (مثلاً رقم 28) ونشره في Staging</h3>
-            <form id="project-form" class="field-grid field-grid-2">
-              <label>المعرّف (legacy_id) <input id="prj-id" class="bidi-ltr" required placeholder="qa-proj-28" /></label>
-              <label>الرابط المختصر (slug) <input id="prj-slug" class="bidi-ltr" required placeholder="qa-project-28" /></label>
+            <h3 style="font-size:1.05rem;">3) إنشاء مشروع جديد متعدد التصنيفات والوسائط</h3>
+            <form id="project-form" class="field-grid field-grid-2" style="margin-block-start:8px;">
+              <label>المعرّف (legacy_id) <input id="prj-id" class="bidi-ltr" required placeholder="v6-qa-28" /></label>
+              <label>Slug المشروع <input id="prj-slug" class="bidi-ltr" required placeholder="v6-qa-project" /></label>
               <label>المنصة <input id="prj-platform" required value="Salla" /></label>
-              <label>الفئة المتداخلة <select id="prj-cat"></select></label>
+              <label>رابط صورة الغلاف <input id="prj-hero" class="bidi-ltr" placeholder="/media/luxury-arabic-fragrance-house/hero.webp" /></label>
               <label>العنوان العربي <input id="prj-title-ar" required /></label>
               <label>English Title <input id="prj-title-en" required /></label>
               <label>ملخص عربي <textarea id="prj-desc-ar" required></textarea></label>
               <label>English Summary <textarea id="prj-desc-en" required></textarea></label>
-              <label>رابط صورة الغلاف (تُملأ تلقائياً من الرفع أعلاه) <input id="prj-hero" class="bidi-ltr" placeholder="/media/luxury-arabic-fragrance-house/hero.webp" /></label>
-              <label class="inline-check"><input type="checkbox" id="prj-concept" checked /> نموذج مفهومي (Concept study)</label>
-              <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ إنشاء ونشر المشروع في AR و EN</button></div>
+              <label>روابط المعرض (مفصولة بفواصل) <input id="prj-gallery" class="bidi-ltr" placeholder="https://..." /></label>
+              <label>رابط الفيديو (اختياري) <input id="prj-video" class="bidi-ltr" placeholder="https://...mp4" /></label>
+              <div style="grid-column:1 / -1;">
+                <span style="font-size:14px;font-weight:600;display:block;margin-bottom:6px;">اختر تصنيفًا أو أكثر للمشروع:</span>
+                <div id="prj-cats-multi" class="multi-cat-box"></div>
+              </div>
+              <label class="inline-check"><input type="checkbox" id="prj-concept" checked /> مشروع مستقل (Independent)</label>
+              <div><button type="submit" class="btn btn-accent">+ إنشاء المشروع ونشر مؤشر AR/EN</button></div>
             </form>
           </div>
-
-          <div class="table-wrap" style="margin-block-start:18px;">
-            <table>
-              <thead><tr><th>المعرّف</th><th>النوع</th><th>الفئة</th><th>المنصة</th><th>التصنيف</th></tr></thead>
-              <tbody id="shared-tbody"></tbody>
-            </table>
+          <div class="table-wrap" style="margin-block-start:16px;">
+            <table><thead><tr><th>المعرّف</th><th>النوع</th><th>الفئة</th><th>المنصة</th><th>التصنيف</th></tr></thead><tbody id="shared-tbody"></tbody></table>
           </div>
+        </section>
+
+        <!-- Dynamic Services & Custom Pages -->
+        <section class="panel hidden" data-panel="services">
+          <h2 style="font-size:1.2rem;">إنشاء خدمة جديدة بمسارين مختلفين (AR/EN) أو صفحة مخصصة</h2>
+          <form id="service-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
+            <label>معرّف الخدمة (legacy_id) <input id="svc-id" class="bidi-ltr" required placeholder="svc-audit-cro" /></label>
+            <label>المنصة <input id="svc-platform" required value="Custom" /></label>
+            <label>Slug العربية <input id="svc-slug-ar" class="bidi-ltr" required placeholder="audit-ar" /></label>
+            <label>English Slug <input id="svc-slug-en" class="bidi-ltr" required placeholder="cro-audit" /></label>
+            <label>عنوان الخدمة بالعربية <input id="svc-title-ar" required /></label>
+            <label>English Service Title <input id="svc-title-en" required /></label>
+            <label>وصف عربي <textarea id="svc-desc-ar" required></textarea></label>
+            <label>English Description <textarea id="svc-desc-en" required></textarea></label>
+            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ إنشاء الخدمة الثنائية اللغة</button></div>
+          </form>
         </section>
 
         <!-- Offers & Campaigns -->
         <section class="panel hidden" data-panel="offers">
-          <h2 style="font-size:1.25rem;">التسعير والعروض والحملات</h2>
-          <div class="sub-card">
-            <h3 style="font-size:1.05rem;margin-block-end:10px;">تحديث عرض سعر لخدمة (SAR / USD بدون تحويل تلقائي)</h3>
-            <form id="offer-form" class="field-grid field-grid-3">
-              <label>الخدمة <select id="off-entity"></select></label>
-              <label>اللغة <select id="off-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
-              <label>النمط <select id="off-mode"><option value="quote">quote</option><option value="from">from</option><option value="exact">exact</option></select></label>
-              <label>العملة <select id="off-currency"><option value="SAR">SAR</option><option value="USD">USD</option></select></label>
-              <label>المبلغ بالوحدات الصغرى (هللة/سنت) <input type="number" id="off-minor" min="0" step="100" /></label>
-              <label class="inline-check"><input type="checkbox" id="off-approved" /> موافقة المالك للعرض العلني</label>
-              <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ عرض السعر</button></div>
-            </form>
+          <h2 style="font-size:1.2rem;">التسعير والعروض والحملات (معزولة حسب اللغة والعملة)</h2>
+          <form id="offer-form" class="field-grid field-grid-3" style="margin-block-start:12px;">
+            <label>الخدمة <select id="off-entity"></select></label>
+            <label>اللغة <select id="off-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
+            <label>النمط <select id="off-mode"><option value="quote">quote</option><option value="from">from</option><option value="exact">exact</option></select></label>
+            <label>العملة <select id="off-currency"><option value="SAR">SAR</option><option value="USD">USD</option></select></label>
+            <label>الوحدات الصغرى <input type="number" id="off-minor" min="0" step="100" /></label>
+            <label class="inline-check"><input type="checkbox" id="off-approved" /> اعتماد العرض</label>
+            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ العرض</button></div>
+          </form>
+          <div class="table-wrap" style="margin-block-start:14px;">
+            <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>النمط</th><th>العملة</th><th>الوحدات الصغرى</th><th>الحالة</th></tr></thead><tbody id="offers-tbody"></tbody></table>
           </div>
-          <div class="sub-card">
-            <h3 style="font-size:1.05rem;margin-block-end:10px;">إنشاء حملة مستقلة حسب اللغة</h3>
-            <form id="camp-form" class="field-grid field-grid-2">
-              <label>اللغة <select id="cmp-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
-              <label>مفتاح الحملة <input id="cmp-key" class="bidi-ltr" required placeholder="ramadan-salla-2027" /></label>
-              <label>القناة <input id="cmp-channel" value="whatsapp" /></label>
-              <label>نص الدعوة (CTA) <input id="cmp-cta" required /></label>
-              <label>شروط الحملة <input id="cmp-terms" /></label>
-              <label class="inline-check"><input type="checkbox" id="cmp-active" /> نشطة</label>
-              <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ حفظ الحملة</button></div>
-            </form>
-          </div>
-          <div class="table-wrap" style="margin-block-start:16px;">
-            <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>النمط</th><th>العملة</th><th>الوحدات الصغرى</th><th>معتمد</th></tr></thead><tbody id="offers-tbody"></tbody></table>
-          </div>
-          <div class="table-wrap" style="margin-block-start:16px;">
+          <form id="camp-form" class="field-grid field-grid-2" style="margin-block-start:18px;">
+            <label>اللغة <select id="cmp-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
+            <label>مفتاح الحملة <input id="cmp-key" class="bidi-ltr" required /></label>
+            <label>القناة <input id="cmp-channel" value="whatsapp" /></label>
+            <label>CTA <input id="cmp-cta" required /></label>
+            <label>الشروط <input id="cmp-terms" /></label>
+            <label class="inline-check"><input type="checkbox" id="cmp-active" /> نشطة</label>
+            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ حفظ الحملة</button></div>
+          </form>
+          <div class="table-wrap" style="margin-block-start:14px;">
             <table><thead><tr><th>الحملة</th><th>اللغة</th><th>القناة</th><th>CTA</th><th>نشطة</th></tr></thead><tbody id="camps-tbody"></tbody></table>
           </div>
         </section>
 
-        <!-- SEO Briefs -->
+        <!-- SEO -->
         <section class="panel hidden" data-panel="seo">
-          <h2 style="font-size:1.25rem;">موجز SEO الخاص لكل لغة (لا يُعرض كـ Meta Keywords)</h2>
+          <h2 style="font-size:1.2rem;">موجز SEO المستقل لكل لغة</h2>
           <form id="seo-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
             <label>الكيان <select id="seo-entity"></select></label>
             <label>اللغة <select id="seo-locale"><option value="ar">ar</option><option value="en">en</option></select></label>
-            <label>نية البحث الأساسية <input id="seo-intent" required /></label>
-            <label>المسار الأساسي (Canonical) <input id="seo-path" class="bidi-ltr" required /></label>
+            <label>نية البحث <input id="seo-intent" required /></label>
+            <label>Canonical Path <input id="seo-path" class="bidi-ltr" required /></label>
             <label>عنوان SEO <input id="seo-title" /></label>
-            <label>ملاحظات داخلية خاصة <input id="seo-notes" /></label>
-            <label class="inline-check"><input type="checkbox" id="seo-indexable" checked /> قابل للفهرسة (Indexable)</label>
+            <label>ملاحظات خاصة <input id="seo-notes" /></label>
+            <label class="inline-check"><input type="checkbox" id="seo-indexable" checked /> قابل للفهرسة</label>
             <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ موجز SEO</button></div>
           </form>
-          <div class="table-wrap" style="margin-block-start:16px;">
-            <table><thead><tr><th>المسار الأساسي</th><th>اللغة</th><th>نية البحث</th><th>قابل للفهرسة</th></tr></thead><tbody id="seo-tbody"></tbody></table>
+          <div class="table-wrap" style="margin-block-start:14px;">
+            <table><thead><tr><th>Canonical</th><th>اللغة</th><th>النية</th><th>الفهرسة</th></tr></thead><tbody id="seo-tbody"></tbody></table>
           </div>
         </section>
 
-        <!-- Analytics & Real Staging Dispatch -->
+        <!-- Publish & Honest Analytics -->
         <section class="panel hidden" data-panel="publish">
-          <h2 style="font-size:1.25rem;">التحليلات حسب اللغة والعملة + إطلاق نشر Staging الحقيقي</h2>
-          <p style="font-size:15px;color:var(--ink-quiet);margin-block-end:12px;">البيانات الخارجية غير المربوطة تُعرض كـ <strong>Unknown</strong> ولا تُجمع عملات SAR و USD معاً.</p>
-          <div class="table-wrap" style="margin-block-end:16px;">
-            <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>الجلسات</th><th>نقرات واتساب</th><th>مؤكدة</th><th>الإيراد</th></tr></thead><tbody id="funnel-tbody"></tbody></table>
+          <h2 style="font-size:1.2rem;">حالة الإصدار والتحليلات الصادقة</h2>
+          <p style="font-size:14px;color:var(--ink-quiet);margin-block-end:12px;">تحديث مؤشر قاعدة البيانات ≠ نشر فعلي للعامة. الحالات المفصولة: <code>draft</code> · <code>approved</code> · <code>queued</code> · <code>building</code> · <code>failed</code> · <code>preview_ready</code> · <code>published</code>.</p>
+          <div class="table-wrap" style="margin-block-end:14px;">
+            <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>البيانات</th></tr></thead><tbody id="funnel-tbody"></tbody></table>
           </div>
           <div class="row-actions">
-            <button type="button" class="btn btn-accent" id="dispatch-staging-btn">🚀 إطلاق بناء Staging (AR + EN)</button>
-            <button type="button" class="btn" id="refresh-data-btn">تحديث البيانات من Staging</button>
+            <button type="button" class="btn btn-accent" id="dispatch-staging-btn">إطلاق Staging Dispatch (AR + EN)</button>
+            <button type="button" class="btn" id="refresh-data-btn">تحديث البيانات</button>
           </div>
-          <div class="table-wrap" style="margin-block-start:16px;">
-            <table><thead><tr><th>معرّف الإصدار</th><th>البيئة</th><th>اللغات</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table>
+          <div class="table-wrap" style="margin-block-start:14px;">
+            <table><thead><tr><th>الإصدار</th><th>البيئة</th><th>اللغات</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table>
           </div>
         </section>
       </main>

@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ServiceDetailView from '../../../components/ServiceDetailView.astro';
-import { ALL_SERVICES, type ServiceItem } from '../../../lib/services';
+import { ALL_SERVICES, getServiceSlug, type ServiceItem } from '../../../lib/services';
 
 export function getStaticPaths() {
   return ALL_SERVICES.map((service) => ({
-    params: { slug: service.slug },
+    params: { slug: getServiceSlug(service, 'ar') },
     props: { service },
   }));
 }

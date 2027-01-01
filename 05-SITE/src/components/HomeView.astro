@@ -1,8 +1,9 @@
 ---
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { getProjectBySlug } from '../lib/projects';
-import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl } from '../lib/services';
+import { ALL_PROJECTS, HOME_BLOCKS, SITE_SETTINGS, getProjectBySlug } from '../lib/projects';
+import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildProjectWaDraft, buildWaUrl, getServiceSlug } from '../lib/services';
+import { DEFAULT_HOME_BLOCKS_AR, DEFAULT_HOME_BLOCKS_EN } from '../lib/cms-schema.mjs';
 import rawLiveCms from '../data/live-cms.json';
 
 interface Props {
@@ -12,310 +13,619 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const homeOverride = (rawLiveCms as any)?.home?.[locale] || null;
+const customOrder = HOME_BLOCKS?.[locale];
+const activeBlocks = Array.isArray(customOrder) && customOrder.length > 0
+  ? customOrder
+  : (locale === 'ar' ? DEFAULT_HOME_BLOCKS_AR : DEFAULT_HOME_BLOCKS_EN);
+
+const hero3dConfig = SITE_SETTINGS?.hero_3d_config || { enabled: true, lightIntensity: 1.2, speed: 1.0, scrollTurnDeg: 18 };
 const heroLead = homeOverride?.lead || copy.home.heroLead;
-const heroCustomBlocks = Array.isArray(homeOverride?.body) ? homeOverride.body : [];
-
-// Chapter 1: Commissioned flagship (real client work FIRST!)
-const flagship = getProjectBySlug('mukth-oud');
-const flagshipImg = flagship ? withBase(flagship.media.hero.out_rel) : withBase('media/mukth-oud/hero.webp');
-
-// Chapter 2: Interactive desktop/mobile exhibit (SUHAD concept)
-const suhad = getProjectBySlug('luxury-arabic-fragrance-house');
-const suhadDesktop = suhad ? withBase(suhad.media.hero.out_rel) : withBase('media/luxury-arabic-fragrance-house/hero.webp');
-const suhadMobile = suhad?.media.mobile?.[0] ? withBase(suhad.media.mobile[0].out_rel) : withBase('media/luxury-arabic-fragrance-house/mobile-01-hero-mobile.webp');
-
-// Chapter 3: Commissioned storefronts
-const stores = ['mukth-oud', 'top-store', 'al-siriya-automotive']
-  .map((s) => getProjectBySlug(s))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-// Chapter 4: Web experiences
-const webWorks = ['saudi-luxury-tailor', 'interior-furniture-studio', 'specialty-coffee-brand']
-  .map((s) => getProjectBySlug(s))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-// Chapter 5: Screening Room — real playable product film
-const filmPerfume = getProjectBySlug('ad-perfume');
-const filmPoster = filmPerfume ? withBase(filmPerfume.media.hero.out_rel) : withBase('media/ad-perfume/hero.webp');
-const filmSrc = filmPerfume?.media.videos?.[0] ? withBase(filmPerfume.media.videos[0].out_rel) : withBase('media/ad-perfume/final.mp4');
-const filmWatch = getProjectBySlug('ad-watch');
-const watchPoster = filmWatch ? withBase(filmWatch.media.hero.out_rel) : withBase('media/ad-watch/hero.webp');
-
-// Chapter 6: Product visuals
-const visuals = ['verne-luxury-watch', 'solith-luxury-perfume', 'koma-a1-premium-headphones']
-  .map((s) => getProjectBySlug(s))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
 const generalWaHref = buildWaUrl(copy.home.heroPrimaryDraft);
 const workHref = localeHref(locale, 'work/');
+
+// Distinct projects across chapters — ZERO duplicate covers on the homepage!
+// Chapter 2: Selected Works (6 diverse works starting with real client work mukth-oud)
+const selectedSlugs = ['mukth-oud', 'luxury-arabic-fragrance-house', 'ad-perfume', 'top-store', 'verne-luxury-watch', 'saudi-luxury-tailor'];
+const selectedProjects = selectedSlugs.map((s) => getProjectBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// Chapter 4: Dual-Device Websites & Storefronts (distinct slugs from Chapter 2)
+const devicePlatforms = [
+  { key: 'salla', label: locale === 'ar' ? 'سلة' : 'Salla', slug: 'al-siriya-automotive', service: locale === 'ar' ? 'تصميم متجر سلة' : 'Salla Store Design' },
+  { key: 'wordpress', label: 'WordPress', slug: 'interior-furniture-studio', service: locale === 'ar' ? 'متجر WordPress' : 'WordPress Site' },
+  { key: 'custom', label: locale === 'ar' ? 'مخصص' : 'Custom', slug: 'specialty-coffee-brand', service: locale === 'ar' ? 'متجر مخصص' : 'Custom Storefront' },
+].map((item) => ({ ...item, project: getProjectBySlug(item.slug) })).filter((x) => Boolean(x.project));
+
+// Chapter 5: Screening Room films (distinct from Chapter 2 ad-perfume)
+const filmSlugs = ['ad-watch', 'ad-headphones', 'ad-shemagh'];
+const filmProjects = filmSlugs.map((s) => getProjectBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// Chapter 6: Product Visuals (4 distinct stills from Chapter 2)
+const visualSlugs = ['solith-luxury-perfume', 'koma-a1-premium-headphones', 'nura-botanical-skincare', 'vectra-09-premium-sneaker'];
+const visualProjects = visualSlugs.map((s) => getProjectBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// Chapter 3: Interactive Disciplines
+const disciplines = [
+  { id: 'web', label: locale === 'ar' ? 'المواقع وصفحات الهبوط' : 'Websites & Landing Pages', desc: locale === 'ar' ? 'واجهات سريعة توازن بين وضوح الرسالة، الطباعة العربية، وتجربة الجوال.' : 'Fast editorial websites pairing clear positioning with crisp responsive craft.', slug: 'web-design', img: withBase(getProjectBySlug('premium-automotive-workshop')?.media.hero.out_rel || 'media/premium-automotive-workshop/hero.webp') },
+  { id: 'stores', label: locale === 'ar' ? 'المتاجر الإلكترونية' : 'E-Commerce Storefronts', desc: locale === 'ar' ? 'تصميم وترتيب متاجر سلة وووكومرس والمتاجر المخصصة بملكية كاملة للحساب.' : 'Structured Salla, WooCommerce, and custom storefronts with full client ownership.', slug: 'salla-store-design', img: withBase(getProjectBySlug('motion-salla-store')?.media.hero.out_rel || 'media/motion-salla-store/hero.webp') },
+  { id: 'code', label: locale === 'ar' ? 'البرمجة والأدوات' : 'Programming & Tools', desc: locale === 'ar' ? 'بناء أدوات ويب وأتمتة عملية تملك شيفرتها المصدرية بالكامل.' : 'Custom web tools and internal workflows handed over with full source ownership.', slug: 'programming-tools', img: withBase(getProjectBySlug('premium-technology-product')?.media.hero.out_rel || 'media/premium-technology-product/hero.webp') },
+  { id: 'ads', label: locale === 'ar' ? 'إعلانات المنتجات' : 'Product Ad Films', desc: locale === 'ar' ? 'مقاطع 9:16 واضحة الإيقاع جاهزة للإطلاق على ريلز وتيك توك.' : 'High-clarity vertical product ad cuts built for Reels and paid social launches.', slug: 'product-launch-video', img: withBase(getProjectBySlug('ad-burger')?.media.hero.out_rel || 'media/ad-burger/hero.webp') },
+  { id: 'motion', label: locale === 'ar' ? 'الموشن جرافيك' : 'Motion Graphics', desc: locale === 'ar' ? 'حركة نظيفة تشرح فكرة خدمتك أو عرضك بوضوح سريع على الجوال.' : 'Purposeful brand and explainer motion tailored for mobile feeds.', slug: 'motion-graphics', img: withBase(getProjectBySlug('motion-digital-identity')?.media.hero.out_rel || 'media/motion-digital-identity/hero.webp') },
+  { id: 'visuals', label: locale === 'ar' ? 'مرئيات المنتجات' : 'Product Visuals', desc: locale === 'ar' ? 'لقطات منتجات متزنة الإضاءة والتكوين بأبعاد متنوعة للمتجر والحملات.' : 'Studio-directed stills in web and social ratios elevating perceived product craft.', slug: 'product-visuals', img: withBase(getProjectBySlug('ad-skincare')?.media.hero.out_rel || 'media/ad-skincare/hero.webp') },
+];
+
+const closingTopics = locale === 'ar'
+  ? ['متجر إلكتروني', 'موقع تعريفي', 'أداة برمجية', 'إعلان منتج', 'موشن ومرئيات']
+  : ['Storefront', 'Website', 'Custom tool', 'Product film', 'Visuals & motion'];
+
+function cleanPlatform(raw: string): string {
+  return (raw || '').split('(')[0].replace(/\s+\d+(\.\d+)+/g, '').trim();
+}
 ---
 
-<!-- Chapter 1: A — The Cut (Personal Digital Identity + Commissioned Flagship) -->
-<section class="hero-section v5-cut-hero">
-  <div class="container v5-cut-grid">
-    <div class="hero-copy">
-      <h1 class="v5-identity-title">
-        <span class="v5-phrase" data-dg-phrase>{copy.home.phrase1}</span>{' '}
-        <span class="v5-phrase" data-dg-phrase>{copy.home.phrase2}</span>{' '}
-        <span class="v5-phrase" data-dg-phrase>{copy.home.phrase3}</span>
-      </h1>
-      <p class="hero-lead">{heroLead}</p>
-      <div class="hero-actions">
-        <a class="btn-primary btn-ink" href={workHref}>
-          {copy.home.heroPrimaryCta}
-        </a>
-        <a class="btn-plain" href={generalWaHref} target="_blank" rel="noopener noreferrer">
-          {copy.home.heroSecondaryCta}
-        </a>
-      </div>
-      {locale === 'en' && (
-        <p class="hero-contact-alt">
-          Or email directly: <a class="bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
-        </p>
-      )}
-    </div>
+<div data-v6-home>
+  {activeBlocks.filter((b: any) => b && b.visible !== false).map((blk: any) => {
+    if (blk.type === 'hero') {
+      return (
+        <>
+          <section class="v6-hero" id="top" data-block-id={blk.id} data-block-type="hero">
+            <div class="container v6-hero-grid">
+              <div class="v6-hero-copy">
+                <h1 class="v6-hero-title">
+                  <span data-dg-phrase>{copy.home.phrase1}</span>{' '}
+                  <span data-dg-phrase>{copy.home.phrase2}</span>{' '}
+                  <span data-dg-phrase>{copy.home.phrase3}</span>
+                </h1>
+                <p class="v6-hero-lead">{heroLead}</p>
+                <div class="hero-actions">
+                  <a class="v6-btn-ivory" href="#selected-works">{copy.home.heroPrimaryCta}</a>
+                  <a class="v6-btn-ghost" href={generalWaHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
+                </div>
+                <div class="v6-hero-meta">
+                  <button type="button" class="v6-motion-toggle" data-dg-motion-toggle aria-pressed="false">
+                    {locale === 'ar' ? 'إيقاف الحركة' : 'Pause motion'}
+                  </button>
+                </div>
+              </div>
 
-    <figure class="v5-plate-figure" data-dg-plate>
-      <div class="v5-plate-frame">
-        <img
-          class="v5-client-shot"
-          src={flagshipImg}
-          alt={flagship ? flagship.alt[locale] : copy.home.heroCaption}
-          width="1024"
-          height="640"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <figcaption>{copy.home.heroCaption}</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- Chapter 2: Interactive Desktop / Mobile Switcher -->
-<section class="section">
-  <div class="container">
-    <div class="section-head v5-head-split">
-      <div>
-        <h2 data-dg-heading>{copy.home.switcherHeading}</h2>
-        <p class="section-lead">{copy.home.switcherLead}</p>
-      </div>
-      <div class="v5-switch-controls" role="group" aria-label={copy.home.switcherHeading}>
-        <button type="button" class="filter-btn" data-exhibit-mode="desktop" aria-pressed="true">{copy.home.desktopLabel}</button>
-        <button type="button" class="filter-btn" data-exhibit-mode="mobile" aria-pressed="false">{copy.home.mobileLabel}</button>
-      </div>
-    </div>
-
-    <div class="v5-exhibit-stage">
-      <div data-exhibit-view="desktop">
-        <figure class="v5-plate-figure">
-          <div class="v5-plate-frame">
-            <img src={suhadDesktop} alt={suhad ? suhad.alt[locale] : 'SUHAD desktop'} width="1024" height="640" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>{suhad ? `${suhad.title[locale]} — ${copy.home.desktopLabel} (${copy.workPage.conceptLabel})` : ''}</figcaption>
-        </figure>
-      </div>
-      <div data-exhibit-view="mobile" hidden>
-        <figure class="v5-plate-figure v5-mobile-frame">
-          <div class="v5-plate-frame">
-            <img src={suhadMobile} alt={suhad ? suhad.alt[locale] : 'SUHAD mobile'} width="390" height="844" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>{suhad ? `${suhad.title[locale]} — ${copy.home.mobileLabel} (${copy.workPage.conceptLabel})` : ''}</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Chapter 3: Commissioned Storefronts (Real Client Work) -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-dg-heading>{copy.home.storesHeading}</h2>
-      <p class="section-lead">{copy.home.storesLead}</p>
-    </div>
-
-    <div class="v5-editorial-rows">
-      {stores.map((p, idx) => (
-        <a class={`v5-editorial-row ${idx % 2 === 1 ? 'v5-editorial-row--flip' : ''}`} href={localeHref(locale, `work/${p.slug}/`)}>
-          <div class="v5-row-media v5-plate-frame">
-            <img class={p.slug === 'mukth-oud' ? 'v5-client-shot' : undefined} src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.hero.width || 1024} height={p.media.hero.height || 640} loading="lazy" decoding="async" />
-          </div>
-          <div class="v5-row-copy">
-            <div class="card-meta-row">
-              <span class="meta-tag">{copy.workPage.clientLabel}</span>
-              <span>{p.platform.split('(')[0].trim()}</span>
+              <div class="v6-hero-stage" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
+                <img
+                  data-dg-3d-fallback
+                  src={withBase('media/dg-hero-poster.svg')}
+                  alt="AHMED DG"
+                  width="640"
+                  height="420"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <canvas data-dg-3d-canvas hidden aria-label={locale === 'ar' ? 'مجسم زجاجي ثلاثي الأبعاد للحرفين DG' : '3D sculpted glass DG monogram'}></canvas>
+              </div>
             </div>
-            <h3>{p.title[locale]}</h3>
-            <p>{p.summary[locale]}</p>
-          </div>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
+          </section>
+          <svg class="v6-dg-curve" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,36 L0,16 Q720,40 1440,8 L1440,36 Z" />
+          </svg>
+        </>
+      );
+    }
 
-<!-- Chapter 4: Web & Digital Experiences -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-dg-heading>{copy.home.webHeading}</h2>
-      <p class="section-lead">{copy.home.webLead}</p>
-    </div>
-    <div class="cards-grid-3">
-      {webWorks.map((p) => (
-        <a class="work-card" href={localeHref(locale, `work/${p.slug}/`)}>
-          <img src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.hero.width || 1024} height={p.media.hero.height || 640} loading="lazy" decoding="async" />
-          <div class="work-card-body">
-            <div class="card-meta-row">
-              <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+    if (blk.type === 'selected-works') {
+      return (
+        <section class="section" id="selected-works" data-block-id={blk.id} data-block-type="selected-works">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading>{copy.home.selectedHeading}</h2>
+              <p class="section-lead">{copy.home.selectedLead}</p>
             </div>
-            <h3>{p.title[locale]}</h3>
-            <p>{p.summary[locale]}</p>
-          </div>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
 
-<!-- Chapter 5: B — The Screening Room (Charcoal Film & Storyboard Band) -->
-<section class="v5-screening-band">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-dg-heading style="color:#F5F4EE;">{copy.home.filmHeading}</h2>
-      <p class="section-lead" style="color:#B8B9B2;">{copy.home.filmLead}</p>
-    </div>
-
-    <div class="v5-film-grid">
-      <figure class="v5-film-player">
-        <video controls preload="none" poster={filmPoster} playsinline width="1024" height="576">
-          <source src={filmSrc} type="video/mp4" />
-        </video>
-        <figcaption>{filmPerfume ? `${filmPerfume.title[locale]} (${copy.workPage.conceptLabel})` : ''}</figcaption>
-      </figure>
-
-      <div class="v5-film-aside">
-        <figure class="v5-film-still">
-          <img src={watchPoster} alt={filmWatch ? filmWatch.alt[locale] : 'Product film still'} width="1024" height="576" loading="lazy" decoding="async" />
-          <figcaption>{filmWatch ? `${filmWatch.title[locale]} (${copy.workPage.conceptLabel})` : ''}</figcaption>
-        </figure>
-        {filmPerfume && (
-          <a class="btn-secondary v5-btn-ivory" href={localeHref(locale, `work/${filmPerfume.slug}/`)}>
-            {copy.workPage.discussSimilar}
-          </a>
-        )}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Chapter 6: Product Visuals (Varied Proportions) -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-dg-heading>{copy.home.visualsHeading}</h2>
-      <p class="section-lead">{copy.home.visualsLead}</p>
-    </div>
-    <div class="v5-visuals-grid">
-      {visuals.map((p, idx) => (
-        <a class={`work-card ${idx === 0 ? 'v5-visual-lead' : ''}`} href={localeHref(locale, `work/${p.slug}/`)}>
-          <img src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.hero.width || 1024} height={p.media.hero.height || 640} loading="lazy" decoding="async" />
-          <div class="work-card-body">
-            <div class="card-meta-row">
-              <span class="meta-tag">{copy.workPage.conceptLabel}</span>
+            <div class="v6-carousel-bar">
+              <div class="v6-dots" role="group" aria-label={copy.home.selectedHeading}>
+                {selectedProjects.map((p, idx) => (
+                  <button type="button" class="v6-dot-btn" data-slide-select={idx} aria-pressed={idx === 0 ? 'true' : 'false'}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </button>
+                ))}
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="v6-dot-btn" data-slide-prev aria-label={locale === 'ar' ? 'السابق' : 'Previous'}>←</button>
+                <button type="button" class="v6-dot-btn" data-slide-next aria-label={locale === 'ar' ? 'التالي' : 'Next'}>→</button>
+              </div>
             </div>
-            <h3>{p.title[locale]}</h3>
-          </div>
-        </a>
-      ))}
-    </div>
-    <div style="margin-block-start:28px;">
-      <a class="btn-secondary" href={workHref}>{copy.home.viewAllWork}</a>
-    </div>
-  </div>
-</section>
 
-<!-- Chapter 7: Compact Independent Services Directory -->
-<section class="section" id="services">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-dg-heading>{copy.home.servicesHeading}</h2>
-      <p class="section-lead">{copy.home.servicesLead}</p>
-    </div>
-    <ul class="v5-service-directory">
-      {ALL_SERVICES.map((svc) => (
-        <li class="v5-service-row">
-          <div class="v5-service-meta">
-            <h3>{svc[locale].shortName}</h3>
-            <p>{svc[locale].description}</p>
+            <div data-selected-carousel>
+              {selectedProjects.map((p, idx) => (
+                <article class="v6-slide-frame" data-slide-panel={idx} hidden={idx !== 0}>
+                  <div class="v6-slide-grid">
+                    <div class="v6-slide-media">
+                      <img class={p.slug === 'mukth-oud' ? 'v5-client-shot' : undefined} src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width="1024" height="640" loading={idx === 0 ? 'eager' : 'lazy'} decoding="async" />
+                    </div>
+                    <div class="v6-slide-copy">
+                      <div class="card-meta-row">
+                        <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+                        {cleanPlatform(p.platform) && <span>{cleanPlatform(p.platform)}</span>}
+                      </div>
+                      <h3>{p.title[locale]}</h3>
+                      <p style="color:var(--ink-quiet);font-size:16px;">{p.summary[locale]}</p>
+                      <div class="hero-actions">
+                        <a class="btn-primary btn-ink" href={localeHref(locale, `work/${p.slug}/`)}>{copy.home.exploreProject}</a>
+                        <a class="btn-secondary" href={buildWaUrl(buildProjectWaDraft(locale, p.title[locale]))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-          <a class="btn-plain" href={localeHref(locale, `services/${svc.slug}/`)}>
-            {copy.home.viewService}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+        </section>
+      );
+    }
 
-<!-- Chapter 8: Personal Note & Working Process -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-dg-heading>{copy.home.aboutHeading}</h2>
-      <p class="section-lead">{copy.home.aboutNote}</p>
-    </div>
-    <div class="cards-grid-3">
-      {copy.home.processPoints.map((pt) => (
-        <article class="editorial-card" style="justify-content:flex-start;">
-          <h3>{pt.title}</h3>
-          <p>{pt.body}</p>
-        </article>
-      ))}
-    </div>
-    {heroCustomBlocks.length > 0 && (
-      <div class="gallery-stack" data-home-builder-sections style="margin-block-start:28px;">
-        {heroCustomBlocks.map((blk: any) => (
-          <article class="info-panel" data-block-type={blk.type}>
-            {blk.type === 'heading' ? <h3>{blk.text}</h3> : blk.type === 'cta' ? <a class="btn-primary" href={generalWaHref} target="_blank" rel="noopener noreferrer">{blk.text}</a> : <p style="font-size:16px;color:var(--ink-quiet);">{blk.text}</p>}
+    if (blk.type === 'expertise') {
+      return (
+        <section class="section" id="disciplines" data-block-id={blk.id} data-block-type="expertise">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading>{copy.home.expertiseHeading}</h2>
+              <p class="section-lead">{copy.home.expertiseLead}</p>
+            </div>
+            <div class="v6-disciplines-grid">
+              <div class="v6-discipline-list" role="tablist" aria-label={copy.home.expertiseHeading}>
+                {disciplines.map((d, idx) => (
+                  <button type="button" role="tab" class="v6-discipline-btn" data-disc-tab={d.id} aria-selected={idx === 0 ? 'true' : 'false'}>
+                    <span>{d.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+              <div>
+                {disciplines.map((d, idx) => (
+                  <article class="v6-discipline-panel" role="tabpanel" data-disc-panel={d.id} hidden={idx !== 0}>
+                    <img src={d.img} alt={d.label} width="1024" height="640" loading="lazy" decoding="async" />
+                    <h3>{d.label}</h3>
+                    <p style="color:var(--ink-quiet);font-size:16px;">{d.desc}</p>
+                    <div class="hero-actions">
+                      <a class="btn-primary btn-ink" href={localeHref(locale, `services/${d.slug}/`)}>{copy.home.viewService}</a>
+                      <a class="btn-secondary" href={buildWaUrl(buildProjectWaDraft(locale, undefined, d.label))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'web-stores') {
+      return (
+        <section class="section" id="storefronts" data-block-id={blk.id} data-block-type="web-stores">
+          <div class="container">
+            <div class="section-head v5-head-split">
+              <div>
+                <h2 data-dg-heading>{copy.home.storesHeading}</h2>
+                <p class="section-lead">{copy.home.storesLead}</p>
+              </div>
+              <div class="v5-switch-controls" role="group" aria-label={copy.home.storesHeading}>
+                {devicePlatforms.map((dp, idx) => (
+                  <button type="button" class="filter-btn" data-platform-btn={dp.key} aria-pressed={idx === 0 ? 'true' : 'false'}>
+                    {dp.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {devicePlatforms.map((dp, idx) => {
+              const p = dp.project!;
+              const mob = p.media.mobile?.[0]?.out_rel || p.media.hero.out_rel;
+              return (
+                <div data-platform-panel={dp.key} hidden={idx !== 0}>
+                  <div class="v6-devices-stage">
+                    <figure class="v6-device-desk">
+                      <img src={withBase(p.media.hero.out_rel)} alt={`${p.title[locale]} desktop`} width="1024" height="640" loading="lazy" decoding="async" />
+                      <figcaption>{p.title[locale]} — {locale === 'ar' ? 'معاينة سطح المكتب' : 'Desktop capture'} ({p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel})</figcaption>
+                    </figure>
+                    <figure class="v6-device-mob">
+                      <img src={withBase(mob)} alt={`${p.title[locale]} mobile`} width="390" height="844" loading="lazy" decoding="async" />
+                      <figcaption>{locale === 'ar' ? 'معاينة الجوال' : 'Mobile capture'}</figcaption>
+                    </figure>
+                  </div>
+                  <div class="hero-actions" style="margin-block-start:20px;">
+                    <a class="btn-primary btn-ink" href={localeHref(locale, `work/${p.slug}/`)}>{copy.home.exploreProject}</a>
+                    <a class="btn-secondary" href={buildWaUrl(buildProjectWaDraft(locale, p.title[locale], dp.service))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'screening-room') {
+      const firstFilm = filmProjects[0];
+      return (
+        <section class="v6-screening" id="screening-room" data-block-id={blk.id} data-block-type="screening-room">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading style="color:var(--v6-ivory);">{copy.home.filmHeading}</h2>
+              <p class="section-lead" style="color:var(--v6-silver);">{copy.home.filmLead}</p>
+            </div>
+            <div class="v6-film-layout">
+              <figure class="v6-film-frame">
+                <video
+                  id="v6-screening-video"
+                  controls
+                  preload="none"
+                  playsinline
+                  poster={firstFilm ? withBase(firstFilm.media.hero.out_rel) : undefined}
+                >
+                  {firstFilm?.media.videos?.[0] && (
+                    <source id="v6-screening-src" src={withBase(firstFilm.media.videos[0].out_rel)} type="video/mp4" />
+                  )}
+                </video>
+              </figure>
+              <div>
+                <div class="v6-film-list" role="group" aria-label={copy.home.filmHeading}>
+                  {filmProjects.map((fp, idx) => {
+                    const dur = fp.videoMeta?.duration ? `${Math.round(fp.videoMeta.duration)}s` : '';
+                    const wa = buildWaUrl(buildProjectWaDraft(locale, fp.title[locale], locale === 'ar' ? 'فيديو إعلاني لمنتج' : 'Product Launch Video'));
+                    return (
+                      <button
+                        type="button"
+                        class="v6-film-pick"
+                        data-film-pick
+                        data-film-src={fp.media.videos?.[0] ? withBase(fp.media.videos[0].out_rel) : ''}
+                        data-film-poster={withBase(fp.media.hero.out_rel)}
+                        data-film-wa={wa}
+                        data-film-title={fp.title[locale]}
+                        aria-pressed={idx === 0 ? 'true' : 'false'}
+                      >
+                        <img src={withBase(fp.media.hero.out_rel)} alt={fp.alt[locale]} width="160" height="100" loading="lazy" decoding="async" />
+                        <div>
+                          <div style="font-weight:700;font-size:16px;">{fp.title[locale]}</div>
+                          <div style="font-size:14px;color:var(--v6-silver);">{copy.workPage.conceptLabel}{dur ? ` · ${dur}` : ''}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div class="hero-actions" style="margin-block-start:20px;">
+                  <a
+                    id="v6-screening-wa"
+                    class="v6-btn-ivory"
+                    href={firstFilm ? buildWaUrl(buildProjectWaDraft(locale, firstFilm.title[locale], locale === 'ar' ? 'فيديو إعلاني لمنتج' : 'Product Launch Video')) : generalWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.workPage.discussSimilar}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'product-visuals') {
+      return (
+        <section class="section" id="visuals" data-block-id={blk.id} data-block-type="product-visuals">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading>{copy.home.visualsHeading}</h2>
+              <p class="section-lead">{copy.home.visualsLead}</p>
+            </div>
+            <div class="v6-visuals-grid">
+              {visualProjects.map((vp) => (
+                <button
+                  type="button"
+                  class="v6-visual-btn"
+                  data-lightbox-open
+                  data-lightbox-src={withBase(vp.media.hero.out_rel)}
+                  data-lightbox-alt={vp.title[locale]}
+                >
+                  <img src={withBase(vp.media.hero.out_rel)} alt={vp.alt[locale]} width="600" height="400" loading="lazy" decoding="async" />
+                  <span class="v6-visual-caption">{vp.title[locale]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'programming') {
+      const codeSvc = ALL_SERVICES.find((s) => s.id === 'svc-programming-tools');
+      return (
+        <section class="section" id="programming" data-block-id={blk.id} data-block-type="programming">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading>{copy.home.codeHeading}</h2>
+              <p class="section-lead">{copy.home.codeLead}</p>
+            </div>
+            <div class="cards-grid-3">
+              <article class="editorial-card" style="justify-content:flex-start;">
+                <h3>{locale === 'ar' ? 'المشكلة التشغيلية' : 'The Bottleneck'}</h3>
+                <p>{locale === 'ar' ? 'المهام المتكررة وجداول التحديث اليدوي تستهلك الوقت وتُعرّض المحتوى للأخطاء.' : 'Repetitive manual updates slow teams down and introduce inconsistent data.'}</p>
+              </article>
+              <article class="editorial-card" style="justify-content:flex-start;">
+                <h3>{locale === 'ar' ? 'الأداة العملية' : 'The Practical Tool'}</h3>
+                <p>{locale === 'ar' ? 'واجهة ويب نظيفة وأتمتة متصلة ببياناتك — كما في نظام إدارة المحتوى الثنائي اللغة لهذا الموقع.' : 'Lean web interfaces and workflow automation wired directly to your data — like this site’s own bilingual CMS.'}</p>
+              </article>
+              <article class="editorial-card" style="justify-content:flex-start;">
+                <h3>{locale === 'ar' ? 'الملكية والتسليم' : 'Handover & Ownership'}</h3>
+                <p>{locale === 'ar' ? 'تستلم الشيفرة المصدرية وتوثيق التشغيل كاملًا تحت حساباتك دون أي احتكار.' : 'You keep the full source repository, hosting account, and deployment runbook.'}</p>
+              </article>
+            </div>
+            {codeSvc && (
+              <div class="hero-actions" style="margin-block-start:24px;">
+                <a class="btn-primary btn-ink" href={localeHref(locale, `services/${getServiceSlug(codeSvc, locale)}/`)}>{copy.home.viewService}</a>
+                <a class="btn-secondary" href={buildWaUrl(codeSvc[locale].whatsappDraft)} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'work-archive-preview') {
+      return (
+        <section class="section" id="archive" data-block-id={blk.id} data-block-type="work-archive-preview">
+          <div class="container">
+            <div class="v5-head-split">
+              <div>
+                <h2 data-dg-heading>{copy.home.archiveHeading} ({ALL_PROJECTS.length})</h2>
+                <p class="section-lead">{copy.home.archiveLead}</p>
+              </div>
+              <a class="btn-primary btn-ink" href={workHref}>{copy.home.viewAllWork}</a>
+            </div>
+            <ul class="v5-service-directory" style="margin-block-start:28px;">
+              {ALL_SERVICES.map((svc) => (
+                <li class="v5-service-row">
+                  <div class="v5-service-meta">
+                    <h3>{svc[locale].shortName}</h3>
+                    <p>{svc[locale].description}</p>
+                  </div>
+                  <a class="btn-plain" href={localeHref(locale, `services/${getServiceSlug(svc, locale)}/`)}>{copy.home.viewService}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'process') {
+      return (
+        <section class="section" id="process" data-block-id={blk.id} data-block-type="process">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading>{copy.home.processHeading}</h2>
+              <p class="section-lead">{copy.home.processLead}</p>
+            </div>
+            <div class="cards-grid-2">
+              {copy.home.processPoints.map((pt) => (
+                <article class="editorial-card" style="justify-content:flex-start;">
+                  <h3>{pt.title}</h3>
+                  <p>{pt.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'trust-proof') {
+      return (
+        <section class="section" id="trust" data-block-id={blk.id} data-block-type="trust-proof">
+          <div class="container">
+            <div class="section-head">
+              <h2 data-dg-heading>{copy.home.trustHeading}</h2>
+              <p class="section-lead">{copy.home.trustLead}</p>
+            </div>
+            <div class="cards-grid-2">
+              <article class="info-panel">
+                <h3>{copy.workPage.clientLabel}</h3>
+                <p style="font-size:16px;color:var(--ink-quiet);">{locale === 'ar' ? 'أعمال منفّذة لعملاء فعليين (مُكث العود، متجر توب، السرية للسيارات) وموسومة بوضوح كأعمال عملاء.' : 'Commissioned storefront deliveries (Mukth Oud, TOP Store, Al-Siriya Automotive) labeled transparently as client work.'}</p>
+              </article>
+              <article class="info-panel">
+                <h3>{copy.workPage.conceptLabel}</h3>
+                <p style="font-size:16px;color:var(--ink-quiet);">{locale === 'ar' ? 'نماذج مستقلة وتجارب إخراجية تُعرض بصدق لإظهار مستوى التصميم والبرمجة والإعلان دون ادعاء مبيعات وهمية.' : 'Self-directed concepts and launch films labeled honestly to demonstrate craft without fabricated metrics.'}</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'about') {
+      return (
+        <section class="section" id="about" data-block-id={blk.id} data-block-type="about">
+          <div class="container">
+            <div class="v5-cut-grid" style="align-items:center;">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <h2 data-dg-heading>{copy.home.aboutHeading}</h2>
+                <p class="section-lead">{copy.home.aboutNote}</p>
+                <div class="card-meta-row">
+                  <span class="meta-tag">{locale === 'ar' ? 'تصميم مواقع ومتاجر' : 'Web & Stores'}</span>
+                  <span class="meta-tag">{locale === 'ar' ? 'برمجة وأدوات' : 'Tools & Code'}</span>
+                  <span class="meta-tag">{locale === 'ar' ? 'إعلانات وموشن' : 'Films & Motion'}</span>
+                </div>
+              </div>
+              <div style="background:var(--v6-bg);border-radius:6px;padding:24px;display:grid;place-items:center;">
+                <img src={withBase('media/dg-hero-poster.svg')} alt="DG Monogram" width="420" height="275" loading="lazy" decoding="async" style="max-width:340px;width:100%;" />
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'contact-closing') {
+      return (
+        <>
+          <svg class="v6-dg-curve v6-dg-curve--end" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,36 L0,16 Q720,40 1440,8 L1440,36 Z" />
+          </svg>
+          <section class="v6-closing" id="contact" data-block-id={blk.id} data-block-type="contact-closing">
+            <div class="container">
+              <div style="max-width:680px;display:flex;flex-direction:column;gap:16px;">
+                <h2 data-dg-heading>{copy.home.closingHeading}</h2>
+                <p style="font-size:18px;color:var(--v6-silver);">{copy.home.closingLead}</p>
+                <div class="v6-closing-chips" role="group" aria-label={copy.home.closingHeading}>
+                  {closingTopics.map((topic, idx) => (
+                    <button type="button" class="v6-chip" data-topic-chip={topic} aria-pressed={idx === 0 ? 'true' : 'false'}>
+                      {topic}
+                    </button>
+                  ))}
+                </div>
+                <div class="hero-actions">
+                  <a id="v6-closing-wa" class="v6-btn-ivory" href={generalWaHref} target="_blank" rel="noopener noreferrer">
+                    {copy.home.contactCta}
+                  </a>
+                  <a class="v6-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
+                </div>
+                <p style="font-size:14px;color:var(--v6-silver);">
+                  <span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span>
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      );
+    }
+
+    // Dynamic CMS custom blocks added from /admin/
+    return (
+      <section class="section" data-block-id={blk.id} data-block-type={blk.type}>
+        <div class="container">
+          <article class="info-panel">
+            {blk.type === 'heading' ? <h2>{blk.text}</h2>
+              : blk.type === 'cta' ? <a class="btn-primary btn-ink" href={blk.href || generalWaHref} target="_blank" rel="noopener noreferrer">{blk.text || copy.home.contactCta}</a>
+              : blk.type === 'full-bleed-image' && blk.mediaUrl ? <img src={blk.mediaUrl} alt={blk.text || ''} loading="lazy" />
+              : blk.type === 'before-after' && blk.mediaUrl ? (
+                <div class="cards-grid-2">
+                  <figure><img src={blk.mediaUrl} alt="Before" loading="lazy" /><figcaption>{locale === 'ar' ? 'قبل' : 'Before'}</figcaption></figure>
+                  {blk.secondaryUrl && <figure><img src={blk.secondaryUrl} alt="After" loading="lazy" /><figcaption>{locale === 'ar' ? 'بعد' : 'After'}</figcaption></figure>}
+                </div>
+              )
+              : <p style="font-size:17px;color:var(--ink-quiet);">{blk.text}</p>}
           </article>
-        ))}
-      </div>
-    )}
-  </div>
-</section>
+        </div>
+      </section>
+    );
+  })}
+</div>
 
-<!-- Chapter 9: General Contact & Closing Invitation -->
-<section class="contact-band" id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <h2 data-dg-heading>{copy.home.contactHeading}</h2>
-      <p class="section-lead">{copy.home.contactLead}</p>
-      <div class="hero-actions">
-        <a class="btn-primary btn-ink" href={generalWaHref} target="_blank" rel="noopener noreferrer">
-          {copy.home.contactCta}
-        </a>
-        <a class="btn-secondary bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>
-          {OFFICIAL_EMAIL}
-        </a>
-      </div>
-      <p style="font-size:14px;color:var(--ink-quiet);">
-        <span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span>
-      </p>
-    </div>
+<dialog id="v6-lightbox" class="v6-lightbox" aria-label={locale === 'ar' ? 'معاينة الصورة بالحجم الكبير' : 'Image preview'}>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block-end:12px;">
+    <span id="v6-lightbox-title" style="font-weight:700;"></span>
+    <button type="button" id="v6-lightbox-close" class="v6-btn-ghost" style="min-height:44px;padding-inline:14px;">{locale === 'ar' ? 'إغلاق' : 'Close'}</button>
   </div>
-</section>
+  <img id="v6-lightbox-img" src="" alt="" />
+</dialog>
 
-<script is:inline>
+<script>
+  import { mountDgHero3D } from '../scripts/dg-hero-3d.mjs';
+  const heroRoot = document.querySelector('[data-dg-3d-root]');
+  if (heroRoot) mountDgHero3D(heroRoot);
+</script>
+
+<script is:inline define:vars={{ locale, phoneDigits: OFFICIAL_WHATSAPP_DIGITS }}>
   (function () {
-    var btns = document.querySelectorAll('[data-exhibit-mode]');
-    var views = document.querySelectorAll('[data-exhibit-view]');
-    btns.forEach(function (btn) {
+    // Chapter 2 Carousel
+    var panels = Array.from(document.querySelectorAll('[data-slide-panel]'));
+    var dots = Array.from(document.querySelectorAll('[data-slide-select]'));
+    var cur = 0;
+    function showSlide(i) {
+      if (!panels.length) return;
+      cur = (i + panels.length) % panels.length;
+      panels.forEach(function (p, idx) { p.hidden = idx !== cur; });
+      dots.forEach(function (d, idx) { d.setAttribute('aria-pressed', idx === cur ? 'true' : 'false'); });
+    }
+    dots.forEach(function (d) { d.addEventListener('click', function () { showSlide(Number(d.getAttribute('data-slide-select'))); }); });
+    var prevBtn = document.querySelector('[data-slide-prev]');
+    var nextBtn = document.querySelector('[data-slide-next]');
+    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(cur - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(cur + 1); });
+
+    // Chapter 3 Disciplines
+    var dTabs = Array.from(document.querySelectorAll('[data-disc-tab]'));
+    var dPanels = Array.from(document.querySelectorAll('[data-disc-panel]'));
+    function activateDisc(id) {
+      dTabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-disc-tab') === id ? 'true' : 'false'); });
+      dPanels.forEach(function (p) { p.hidden = p.getAttribute('data-disc-panel') !== id; });
+    }
+    dTabs.forEach(function (t) {
+      t.addEventListener('click', function () { activateDisc(t.getAttribute('data-disc-tab')); });
+      t.addEventListener('focus', function () { activateDisc(t.getAttribute('data-disc-tab')); });
+    });
+
+    // Chapter 4 Dual-Device Platform Switcher
+    var pBtns = Array.from(document.querySelectorAll('[data-platform-btn]'));
+    var pPanels = Array.from(document.querySelectorAll('[data-platform-panel]'));
+    pBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var mode = btn.getAttribute('data-exhibit-mode');
-        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        views.forEach(function (v) { v.hidden = v.getAttribute('data-exhibit-view') !== mode; });
+        var k = btn.getAttribute('data-platform-btn');
+        pBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        pPanels.forEach(function (p) { p.hidden = p.getAttribute('data-platform-panel') !== k; });
+      });
+    });
+
+    // Chapter 5 Screening Room selector + pause offscreen
+    var vEl = document.getElementById('v6-screening-video');
+    var vWa = document.getElementById('v6-screening-wa');
+    var fPicks = Array.from(document.querySelectorAll('[data-film-pick]'));
+    fPicks.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        fPicks.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        if (vEl) {
+          vEl.pause();
+          vEl.setAttribute('poster', btn.getAttribute('data-film-poster') || '');
+          var src = vEl.querySelector('source');
+          var nextSrc = btn.getAttribute('data-film-src') || '';
+          if (src && nextSrc) { src.setAttribute('src', nextSrc); vEl.load(); }
+        }
+        if (vWa) vWa.setAttribute('href', btn.getAttribute('data-film-wa') || '#');
+      });
+    });
+    if (vEl && 'IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) vEl.pause();
+      }, { threshold: 0.1 });
+      vio.observe(vEl);
+    }
+
+    // Chapter 6 Lightbox with focus restore
+    var dlg = document.getElementById('v6-lightbox');
+    var dlgImg = document.getElementById('v6-lightbox-img');
+    var dlgTitle = document.getElementById('v6-lightbox-title');
+    var dlgClose = document.getElementById('v6-lightbox-close');
+    var lastOpener = null;
+    document.querySelectorAll('[data-lightbox-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!dlg || !dlgImg || !dlg.showModal) return;
+        lastOpener = btn;
+        dlgImg.src = btn.getAttribute('data-lightbox-src') || '';
+        dlgImg.alt = btn.getAttribute('data-lightbox-alt') || '';
+        if (dlgTitle) dlgTitle.textContent = btn.getAttribute('data-lightbox-alt') || '';
+        dlg.showModal();
+      });
+    });
+    if (dlgClose && dlg) dlgClose.addEventListener('click', function () { dlg.close(); });
+    if (dlg) dlg.addEventListener('close', function () { if (lastOpener && lastOpener.focus) lastOpener.focus(); });
+
+    // Chapter 12 Closing quick-pick chips updating WhatsApp draft
+    var closingWa = document.getElementById('v6-closing-wa');
+    var chips = Array.from(document.querySelectorAll('[data-topic-chip]'));
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        var topic = chip.getAttribute('data-topic-chip') || '';
+        var msg = locale === 'ar'
+          ? 'هلا أحمد، أبغى أبدأ مشروع (' + topic + ') لنشاطي. وش الخطوة الجاية؟'
+          : 'Hi Ahmed, I would like to start a (' + topic + ') project. What are the next steps?';
+        if (closingWa) closingWa.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg));
       });
     });
   })();

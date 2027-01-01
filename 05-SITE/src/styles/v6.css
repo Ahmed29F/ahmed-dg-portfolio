@@ -1,0 +1,655 @@
+/* AHMED DG Vision 6 — Petrol Slate & Ivory Design Layer */
+:root {
+  --v6-bg: #14232C;
+  --v6-surface: #203941;
+  --v6-ivory: #F4F1E9;
+  --v6-silver: #B7C9CC;
+  --v6-teal: #72BDB7;
+  --v6-paper: #F4F1E9;
+  --v6-ink: #14232C;
+  --v6-line-dark: rgba(183, 201, 204, 0.18);
+  --v6-line-light: #D5D2C7;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Non-sticky petrol header on home opening */
+.site-header--petrol {
+  position: relative;
+  background: #0F1B23;
+  border-block-end: 1px solid var(--v6-line-dark);
+  color: var(--v6-ivory);
+  backdrop-filter: none;
+}
+
+.site-header--petrol .brand-link,
+.site-header--petrol .nav-link {
+  color: var(--v6-ivory);
+}
+
+.site-header--petrol .nav-link:hover,
+.site-header--petrol .nav-link[aria-current="page"] {
+  color: var(--v6-teal);
+}
+
+.site-header--petrol .lang-switch,
+.site-header--petrol .mobile-menu-btn {
+  background: rgba(32, 57, 65, 0.6);
+  color: var(--v6-ivory);
+  border-color: rgba(183, 201, 204, 0.34);
+}
+
+.site-header--petrol .lang-switch:hover {
+  border-color: var(--v6-teal);
+  color: var(--v6-teal);
+}
+
+/* Chapter 1: Hero with Glass DG 3D Monogram */
+.v6-hero {
+  position: relative;
+  background:
+    radial-gradient(60% 72% at 24% 46%, rgba(114, 189, 183, 0.2) 0%, rgba(32, 57, 65, 0.6) 45%, rgba(20, 35, 44, 0) 78%),
+    linear-gradient(118deg, #0E1A22 0%, #14232C 48%, #203941 100%);
+  color: var(--v6-ivory);
+  padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 84px);
+  overflow: hidden;
+}
+
+.v6-hero-grid > *,
+.v6-slide-grid > *,
+.v6-disciplines-grid > *,
+.v6-devices-stage > *,
+.v6-film-layout > * {
+  min-width: 0;
+}
+
+.v6-slide-media img.v5-client-shot {
+  transform: scale(1.028);
+  transform-origin: center top;
+}
+
+.v6-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .v6-hero-grid > *,
+.v6-slide-grid > *,
+.v6-disciplines-grid > *,
+.v6-devices-stage > *,
+.v6-film-layout > * {
+  min-width: 0;
+}
+
+.v6-slide-media img.v5-client-shot {
+  transform: scale(1.028);
+  transform-origin: center top;
+}
+
+.v6-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.v6-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.v6-hero-title {
+  color: var(--v6-ivory);
+  font-size: clamp(1.95rem, 4vw, 3.25rem);
+  text-wrap: balance;
+  max-width: 19ch;
+}
+
+html[dir="rtl"] .v6-hero-title {
+  line-height: 1.3;
+}
+
+html[dir="ltr"] .v6-hero-title {
+  line-height: 1.1;
+}
+
+.v6-hero-lead {
+  color: var(--v6-silver);
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.72;
+  max-width: 44ch;
+}
+
+.v6-btn-ivory {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding-inline: 24px;
+  padding-block: 11px;
+  background: var(--v6-ivory);
+  color: var(--v6-ink);
+  border: 1px solid var(--v6-ivory);
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.v6-btn-ivory:hover {
+  background: #E4DFD2;
+  border-color: #E4DFD2;
+  color: var(--v6-ink);
+}
+
+.v6-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: center;
+  padding-inline: 20px;
+  padding-block: 11px;
+  background: transparent;
+  color: var(--v6-ivory);
+  border: 1px solid rgba(183, 201, 204, 0.45);
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.v6-btn-ghost:hover {
+  border-color: var(--v6-teal);
+  color: var(--v6-teal);
+}
+
+.v6-hero-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 34vw, 430px);
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 899px) {
+  .v6-hero-stage {
+    order: -1;
+    height: 185px;
+  }
+}
+
+.v6-hero-stage canvas,
+.v6-hero-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.v6-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 4px;
+}
+
+.v6-motion-toggle {
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  min-height: 44px;
+  color: var(--v6-silver);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.v6-motion-toggle:hover {
+  color: var(--v6-teal);
+}
+
+/* Signature DG curve mask divider */
+.v6-dg-curve {
+  width: 100%;
+  height: 36px;
+  display: block;
+  background: var(--v6-bg);
+}
+
+.v6-dg-curve path {
+  fill: var(--bg);
+}
+
+.v6-dg-curve--end {
+  background: var(--bg);
+}
+
+.v6-dg-curve--end path {
+  fill: var(--v6-bg);
+}
+
+/* Chapter 2: Selected Works Wide Showcase */
+.v6-carousel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 20px;
+}
+
+.v6-slide-frame {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.v6-slide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 860px) {
+  .v6-slide-grid {
+    grid-template-columns: 1.28fr 0.72fr;
+  }
+}
+
+.v6-slide-media {
+  overflow: hidden;
+  background: #EFECE5;
+}
+
+.v6-slide-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+  height: 100%;
+}
+
+.v6-slide-copy {
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.v6-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v6-dot-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v6-dot-btn[aria-pressed="true"] {
+  background: var(--v6-ink);
+  color: var(--v6-ivory);
+  border-color: var(--v6-ink);
+}
+
+/* Chapter 3: Interactive Disciplines */
+.v6-disciplines-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .v6-disciplines-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.v6-discipline-list {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--line);
+}
+
+.v6-discipline-btn {
+  text-align: start;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  padding-block: 16px;
+  padding-inline: 10px;
+  min-height: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.v6-discipline-btn[aria-selected="true"],
+.v6-discipline-btn:hover {
+  background: var(--surface-muted);
+  color: var(--v6-ink);
+}
+
+.v6-discipline-panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v6-discipline-panel img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+/* Chapter 4: Dual-Device Perspective */
+.v6-devices-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: end;
+}
+
+@media (min-width: 860px) {
+  .v6-devices-stage {
+    grid-template-columns: 1.45fr 0.55fr;
+  }
+}
+
+.v6-device-desk,
+.v6-device-mob {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.v6-device-desk img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.v6-device-mob {
+  max-width: min(280px, 100%);
+  margin-inline: auto;
+}
+
+.v6-device-mob img {
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.v6-device-desk figcaption,
+.v6-device-mob figcaption {
+  font-size: 13px;
+  color: var(--ink-quiet);
+  margin-block-start: 8px;
+}
+
+/* Chapter 5: Dark Screening Room */
+.v6-screening {
+  background: #101C24;
+  color: var(--v6-ivory);
+  padding-block: clamp(52px, 8vw, 96px);
+  border-block: 1px solid var(--v6-line-dark);
+}
+
+.v6-film-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .v6-film-layout {
+    grid-template-columns: 0.72fr 1.28fr;
+  }
+}
+
+.v6-film-frame {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  background: #0A1318;
+  border: 1px solid var(--v6-line-dark);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.v6-film-frame video {
+  width: min(100%, 330px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+}
+
+.v6-film-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v6-film-pick {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  align-items: center;
+  text-align: start;
+  width: 100%;
+  background: rgba(32, 57, 65, 0.42);
+  border: 1px solid var(--v6-line-dark);
+  color: var(--v6-ivory);
+  padding: 10px;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.v6-film-pick[aria-pressed="true"],
+.v6-film-pick:hover {
+  border-color: var(--v6-teal);
+  background: rgba(32, 57, 65, 0.85);
+}
+
+.v6-film-pick img {
+  width: 76px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* Chapter 6: Product Visuals + Lightbox */
+.v6-visuals-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .v6-visuals-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.v6-visual-btn {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: zoom-in;
+  font: inherit;
+  color: var(--ink);
+}
+
+.v6-visual-btn:hover {
+  border-color: var(--accent);
+}
+
+.v6-visual-btn img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.v6-visual-caption {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.v6-lightbox {
+  max-width: min(92vw, 980px);
+  max-height: 90vh;
+  padding: 16px;
+  border: 1px solid var(--v6-line-dark);
+  background: #0F1B23;
+  color: var(--v6-ivory);
+  border-radius: 6px;
+}
+
+.v6-lightbox::backdrop {
+  background: rgba(10, 19, 24, 0.82);
+}
+
+.v6-lightbox img {
+  max-height: 74vh;
+  width: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+/* Chapter 12: Closing */
+.v6-closing {
+  background: var(--v6-bg);
+  color: var(--v6-ivory);
+  padding-block: clamp(52px, 8vw, 96px);
+}
+
+.v6-closing h2 {
+  color: var(--v6-ivory);
+}
+
+.v6-closing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 8px;
+}
+
+.v6-chip {
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(183, 201, 204, 0.42);
+  background: transparent;
+  color: var(--v6-ivory);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v6-chip[aria-pressed="true"],
+.v6-chip:hover {
+  background: var(--v6-teal);
+  color: var(--v6-ink);
+  border-color: var(--v6-teal);
+}
+
+/* Work Archive Toolbar */
+.v6-work-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 16px;
+}
+
+.v6-search-label {
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.v6-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.v6-result-count {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-quiet);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

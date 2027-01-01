@@ -1,8 +1,16 @@
 {
+  "schemaVersion": 6,
   "categories": [],
+  "siteSettings": null,
+  "mediaAssets": [],
   "navigation": { "ar": [], "en": [] },
   "home": { "ar": null, "en": null },
+  "homeBlocks": { "ar": null, "en": null },
   "extraProjects": [],
+  "extraServices": [],
+  "extraPages": [],
   "projectOverrides": {},
-  "serviceOverrides": {}
+  "serviceOverrides": {},
+  "campaigns": [],
+  "seoBriefs": []
 }

@@ -7,6 +7,7 @@ import {
   OFFICIAL_EMAIL,
   buildWaUrl,
   formatOfferPrice,
+  getServiceSlug,
   type ServiceItem,
 } from '../lib/services';
 
@@ -125,7 +126,7 @@ const activeOffer = (loc as any)?.offer || service.offer;
             <div class="work-card-body">
               <div class="card-meta-row">
                 <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
-                <span>{p.platform}</span>
+                <span>{(p.platform || '').split('(')[0].trim()}</span>
               </div>
               <h3>{p.title[locale]}</h3>
             </div>
@@ -154,7 +155,7 @@ const activeOffer = (loc as any)?.offer || service.offer;
         {loc.ctaText}
       </a>
       {otherServices.map((s) => (
-        <a class="btn-plain" href={localeHref(locale, `services/${s.slug}/`)}>
+        <a class="btn-plain" href={localeHref(locale, `services/${getServiceSlug(s, locale)}/`)}>
           {s[locale].shortName}
         </a>
       ))}

@@ -1,9 +1,12 @@
-// Unified AHMED DG V4 Admin Studio Client (strictly public anon key + Auth JWT + RLS)
-const RESERVED_SLUGS = new Set(['admin', 'api', 'auth', 'preview', '_astro', 'media']);
-const WA_PHONE = '966507432678';
+// Unified AHMED DG Vision 6 Admin Studio Client
+// Strictly public anon key + Supabase Auth JWT + server-enforced RLS.
+import { createBuilderController } from './admin-builder.js';
+import { SAFE_PALETTES, checkCategoryCycle, validateSlug } from '../lib/cms-schema.mjs';
 
+const WA_PHONE = '966507432678';
 const SUPA_URL = document.body.dataset.supabaseUrl || 'https://hyrbjhgkmarybtedcujt.supabase.co';
 let anonKey = document.body.dataset.supabaseAnon || '';
+let uiLang = 'ar';
 let session = null;
 let role = null;
 let entities = [];
@@ -14,24 +17,17 @@ let offers = [];
 let campaigns = [];
 let seoBriefs = [];
 let releases = [];
-const builderState = { ar: [], en: [] };
 
 const $ = (id) => document.getElementById(id);
-const setStatus = (msg) => {
-  const el = $('status-msg');
-  if (el) el.textContent = msg;
+const setStatus = (msg) => { const el = $('status-msg'); if (el) el.textContent = msg; };
+const waPreview = (draft) => (draft || '').trim() ? `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(draft.trim())}` : '(empty)';
+
+const builders = {
+  ar: createBuilderController('ar', 'ar-builder-list', 'ar-trash-box', setStatus),
+  en: createBuilderController('en', 'en-builder-list', 'en-trash-box', setStatus),
 };
-
-function validSlug(slug) {
-  if (!slug || !slug.trim()) return false;
-  if (/(\.\.|\/|\\|\s|:|\?|#)/.test(slug)) return false;
-  return !RESERVED_SLUGS.has(slug.trim().toLowerCase());
-}
-
-function waPreview(draft) {
-  const t = (draft || '').trim();
-  return t ? `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(t)}` : '(فارغ)';
-}
+builders.ar.populateTypeSelect($('ar-block-type'));
+builders.en.populateTypeSelect($('en-block-type'));
 
 async function api(route, opts = {}) {
   const headers = {
@@ -42,118 +38,59 @@ async function api(route, opts = {}) {
   };
   const res = await fetch(`${SUPA_URL}${route}`, { ...opts, headers });
   const text = await res.text();
-  if (!res.ok) throw new Error(`${res.status}: ${text.slice(0, 200)}`);
+  if (!res.ok) throw new Error(`${res.status}: ${text.slice(0, 220)}`);
   return text ? JSON.parse(text) : null;
 }
 
 function clearSession() {
-  session = null;
-  role = null;
-  entities = [];
-  translations = [];
-  pointers = [];
-  categories = [];
-  offers = [];
-  campaigns = [];
-  seoBriefs = [];
-  releases = [];
-  builderState.ar = [];
-  builderState.en = [];
+  session = null; role = null; entities = []; translations = []; pointers = [];
+  categories = []; offers = []; campaigns = []; seoBriefs = []; releases = [];
+  builders.ar.setItems([]); builders.en.setItems([]);
   $('app-view').classList.add('hidden');
   $('auth-view').classList.remove('hidden');
   $('logout-btn').classList.add('hidden');
   $('role-badge').classList.add('hidden');
-  setStatus('تم تسجيل الخروج ومسح جميع البيانات الخاصة.');
+  setStatus('تم تسجيل الخروج ومسح البيانات الخاصة.');
 }
 
 async function loadAll() {
-  const [prof, ent, tr, ptr, cats, off, cmp, seo, rel] = await Promise.all([
+  const [prof, ent, tr, ptr, cats, off, cmp, seo, rel, settingsArr] = await Promise.all([
     api(`/rest/v1/dg_profiles?user_id=eq.${session.user.id}&select=role,display_name`),
     api('/rest/v1/dg_entities?select=id,legacy_id,entity_kind,site_category,category_id,platform,is_concept&order=legacy_id.asc'),
-    api('/rest/v1/dg_entity_translations?select=id,entity_id,locale,revision,state,slug,title,description,cta_text,whatsapp_template,body,content_hash&order=revision.desc'),
+    api('/rest/v1/dg_entity_translations?select=id,entity_id,locale,revision,state,slug,title,short_name,description,cta_text,whatsapp_template,body,content_hash&order=revision.desc'),
     api('/rest/v1/dg_locale_live_pointers?select=entity_id,locale,published_revision,parent_hash'),
     api('/rest/v1/dg_categories?select=id,parent_id,slug,title_ar,title_en,sort_order&order=sort_order.asc'),
     api('/rest/v1/dg_offer_terms?select=id,entity_id,package_key,locale,revision,mode,currency,minor_units,approved'),
     api('/rest/v1/dg_campaigns?select=id,locale,campaign_key,channel,cta_text,terms_summary,active'),
     api('/rest/v1/dg_search_briefs?select=id,entity_id,locale,primary_intent,canonical_path,seo_title,private_notes,indexable'),
     api('/rest/v1/dg_releases?select=id,target_env,locales_included,status,created_at&order=created_at.desc&limit=10').catch(() => []),
+    api('/rest/v1/dg_site_settings?id=eq.default&select=*').catch(() => []),
   ]);
   role = prof?.[0]?.role || 'viewer';
-  entities = ent || [];
-  translations = tr || [];
-  pointers = ptr || [];
-  categories = cats || [];
-  offers = off || [];
-  campaigns = cmp || [];
-  seoBriefs = seo || [];
-  releases = rel || [];
-
-  const rb = $('role-badge');
-  rb.textContent = `الدور: ${role}`;
-  rb.classList.remove('hidden');
-
-  renderSelectors();
-  renderCategoryTree();
-  renderTables();
-  setStatus(`تم تحميل ${entities.length} كياناً، ${categories.length} فئة، و${translations.length} نسخة لغوية من Staging.`);
+  entities = ent || []; translations = tr || []; pointers = ptr || [];
+  categories = cats || []; offers = off || []; campaigns = cmp || [];
+  seoBriefs = seo || []; releases = rel || [];
+  const s = settingsArr?.[0];
+  if (s) {
+    $('set-brand-name').value = s.brand_name || 'AHMED DG';
+    $('set-logo-text').value = s.logo_text || 'DG';
+    $('set-font-size').value = String(s.typography?.baseSizePx || 17);
+    $('set-3d-enabled').checked = s.hero_3d_config?.enabled !== false;
+    $('set-3d-light').value = String(s.hero_3d_config?.lightIntensity ?? 1.2);
+    $('set-3d-speed').value = String(s.hero_3d_config?.speed ?? 1.0);
+    $('set-motion-enabled').checked = s.motion_config?.enabled !== false;
+    $('set-scroll-deg').value = String(s.motion_config?.scrollTurnDeg ?? 18);
+    $('set-motion-preset').value = s.motion_config?.preset || 'editorial';
+  }
+  const rb = $('role-badge'); rb.textContent = `Role: ${role}`; rb.classList.remove('hidden');
+  renderSelectors(); renderCategoryTree(); renderMultiCatBoxes(); renderTables();
+  setStatus(`تم تحميل ${entities.length} كيانًا، ${categories.length} تصنيفًا، و${translations.length} نسخة لغوية من Staging.`);
 }
 
 function revisionsFor(entityId, locale) {
   return translations.filter((t) => t.entity_id === entityId && t.locale === locale).sort((a, b) => b.revision - a.revision);
 }
-
-function latestFor(entityId, locale) {
-  return revisionsFor(entityId, locale)[0] || null;
-}
-
-function renderBuilder(locale) {
-  const list = $(`${locale}-builder-list`);
-  list.innerHTML = '';
-  builderState[locale].forEach((blk, idx) => {
-    const item = document.createElement('div');
-    item.className = 'builder-item';
-    item.draggable = true;
-    item.dataset.idx = String(idx);
-    item.innerHTML = `
-      <div class="builder-item-info"><span class="badge">${blk.type}</span> ${blk.text}</div>
-      <div style="display:flex;gap:6px;">
-        <button type="button" class="btn btn-sm" data-move="up" aria-label="Move up">↑</button>
-        <button type="button" class="btn btn-sm" data-move="down" aria-label="Move down">↓</button>
-        <button type="button" class="btn btn-sm" data-move="del" aria-label="Delete">✕</button>
-      </div>
-    `;
-    item.addEventListener('dragstart', (e) => {
-      item.classList.add('dragging');
-      e.dataTransfer.setData('text/plain', String(idx));
-    });
-    item.addEventListener('dragend', () => item.classList.remove('dragging'));
-    item.addEventListener('dragover', (e) => e.preventDefault());
-    item.addEventListener('drop', (e) => {
-      e.preventDefault();
-      const from = Number(e.dataTransfer.getData('text/plain'));
-      const to = idx;
-      if (!Number.isInteger(from) || from === to) return;
-      const [moved] = builderState[locale].splice(from, 1);
-      builderState[locale].splice(to, 0, moved);
-      renderBuilder(locale);
-    });
-    item.querySelector('[data-move="up"]').addEventListener('click', () => {
-      if (idx === 0) return;
-      [builderState[locale][idx - 1], builderState[locale][idx]] = [builderState[locale][idx], builderState[locale][idx - 1]];
-      renderBuilder(locale);
-    });
-    item.querySelector('[data-move="down"]').addEventListener('click', () => {
-      if (idx >= builderState[locale].length - 1) return;
-      [builderState[locale][idx + 1], builderState[locale][idx]] = [builderState[locale][idx], builderState[locale][idx + 1]];
-      renderBuilder(locale);
-    });
-    item.querySelector('[data-move="del"]').addEventListener('click', () => {
-      builderState[locale].splice(idx, 1);
-      renderBuilder(locale);
-    });
-    list.appendChild(item);
-  });
-}
+function latestFor(entityId, locale) { return revisionsFor(entityId, locale)[0] || null; }
 
 function fillEditor(locale) {
   const entityId = $(`${locale}-entity`).value;
@@ -164,56 +101,7 @@ function fillEditor(locale) {
   $(`${locale}-cta`).value = row?.cta_text || '';
   $(`${locale}-wa`).value = row?.whatsapp_template || '';
   $(`${locale}-wa-preview`).textContent = waPreview(row?.whatsapp_template);
-  builderState[locale] = Array.isArray(row?.body) ? structuredClone(row.body) : [];
-  renderBuilder(locale);
-}
-
-function renderSelectors() {
-  for (const locale of ['ar', 'en']) {
-    const sel = $(`${locale}-entity`);
-    const prev = sel.value;
-    sel.innerHTML = '';
-    for (const e of entities) {
-      const opt = document.createElement('option');
-      opt.value = e.id;
-      opt.textContent = `${e.legacy_id || e.id.slice(0, 8)} (${e.entity_kind})`;
-      sel.appendChild(opt);
-    }
-    if (prev && entities.some((e) => e.id === prev)) sel.value = prev;
-    fillEditor(locale);
-  }
-  const offSel = $('off-entity');
-  offSel.innerHTML = '';
-  for (const e of entities.filter((x) => x.entity_kind === 'service')) {
-    const opt = document.createElement('option');
-    opt.value = e.id;
-    opt.textContent = e.legacy_id || e.id.slice(0, 8);
-    offSel.appendChild(opt);
-  }
-  const seoSel = $('seo-entity');
-  seoSel.innerHTML = '';
-  for (const e of entities) {
-    const opt = document.createElement('option');
-    opt.value = e.id;
-    opt.textContent = `${e.legacy_id || e.id.slice(0, 8)} (${e.entity_kind})`;
-    seoSel.appendChild(opt);
-  }
-  const catParent = $('cat-parent');
-  const prjCat = $('prj-cat');
-  catParent.innerHTML = '<option value="">— فئة رئيسية (بدون أب) —</option>';
-  prjCat.innerHTML = '';
-  for (const c of categories) {
-    const depth = calcDepth(c.id);
-    const label = `${'↳ '.repeat(depth)}${c.title_ar} (${c.slug})`;
-    const o1 = document.createElement('option');
-    o1.value = c.id;
-    o1.textContent = label;
-    catParent.appendChild(o1);
-    const o2 = document.createElement('option');
-    o2.value = c.id;
-    o2.textContent = label;
-    prjCat.appendChild(o2);
-  }
+  builders[locale].setItems(Array.isArray(row?.body) ? row.body : []);
 }
 
 function calcDepth(id, seen = new Set()) {
@@ -223,14 +111,67 @@ function calcDepth(id, seen = new Set()) {
   return c?.parent_id ? 1 + calcDepth(c.parent_id, seen) : 0;
 }
 
+function renderSelectors() {
+  for (const locale of ['ar', 'en']) {
+    const sel = $(`${locale}-entity`); const prev = sel.value;
+    sel.innerHTML = '';
+    for (const e of entities) {
+      const opt = document.createElement('option');
+      opt.value = e.id; opt.textContent = `${e.legacy_id || e.id.slice(0, 8)} (${e.entity_kind})`;
+      sel.appendChild(opt);
+    }
+    if (prev && entities.some((e) => e.id === prev)) sel.value = prev;
+    fillEditor(locale);
+  }
+  const offSel = $('off-entity'); offSel.innerHTML = '';
+  for (const e of entities.filter((x) => x.entity_kind === 'service')) {
+    const o = document.createElement('option'); o.value = e.id; o.textContent = e.legacy_id || e.id.slice(0, 8); offSel.appendChild(o);
+  }
+  const seoSel = $('seo-entity'); seoSel.innerHTML = '';
+  for (const e of entities) {
+    const o = document.createElement('option'); o.value = e.id; o.textContent = `${e.legacy_id || e.id.slice(0, 8)} (${e.entity_kind})`; seoSel.appendChild(o);
+  }
+  const catParent = $('cat-parent');
+  catParent.innerHTML = '<option value="">— رئيسي (بدون أب) —</option>';
+  for (const c of categories) {
+    const o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = `${'↳ '.repeat(calcDepth(c.id))}${c.title_ar} (${c.slug})`;
+    catParent.appendChild(o);
+  }
+}
+
+function renderMultiCatBoxes() {
+  const box = $('prj-cats-multi'); if (!box) return;
+  box.innerHTML = '';
+  for (const c of categories) {
+    const lbl = document.createElement('label');
+    lbl.className = 'inline-check';
+    lbl.innerHTML = `<input type="checkbox" value="${c.id}" data-cat-check /> <span>${'↳'.repeat(calcDepth(c.id))} ${c.title_ar}</span>`;
+    box.appendChild(lbl);
+  }
+}
+
 function renderCategoryTree() {
-  const ul = $('cat-tree');
-  ul.innerHTML = '';
+  const ul = $('cat-tree'); ul.innerHTML = '';
   const walk = (parentId, depth) => {
     for (const c of categories.filter((x) => (x.parent_id || null) === parentId)) {
       const li = document.createElement('li');
-      li.style.marginInlineStart = `${depth * 22}px`;
-      li.textContent = `${c.title_ar} / ${c.title_en} (${c.slug})`;
+      li.style.marginInlineStart = `${depth * 20}px`;
+      const span = document.createElement('span');
+      span.textContent = `${c.title_ar} / ${c.title_en} (${c.slug})`;
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn btn-sm'; del.textContent = 'حذف آمن';
+      del.addEventListener('click', async () => {
+        try {
+          const children = categories.filter((x) => x.parent_id === c.id);
+          if (children.length > 0) { setStatus(`لا يمكن حذف "${c.slug}" قبل إعادة إسناد التصنيفات الفرعية (${children.length}).`); return; }
+          await api(`/rest/v1/dg_categories?id=eq.${c.id}`, { method: 'DELETE' });
+          await loadAll();
+          setStatus(`تم حذف التصنيف "${c.slug}".`);
+        } catch (err) { setStatus(`خطأ حذف: ${err.message}`); }
+      });
+      li.append(span, del);
       ul.appendChild(li);
       walk(c.id, depth + 1);
     }
@@ -240,53 +181,43 @@ function renderCategoryTree() {
 
 function renderTables() {
   const entMap = new Map(entities.map((e) => [e.id, e.legacy_id || e.id.slice(0, 8)]));
-  const sharedTb = $('shared-tbody');
-  sharedTb.innerHTML = '';
+  const sharedTb = $('shared-tbody'); sharedTb.innerHTML = '';
   for (const e of entities) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${e.legacy_id || ''}</td><td>${e.entity_kind}</td><td>${e.site_category || '-'}</td><td>${e.platform || '-'}</td><td>${e.is_concept ? 'مفهومي' : 'عميل'}</td>`;
+    tr.innerHTML = `<td>${e.legacy_id || ''}</td><td>${e.entity_kind}</td><td>${e.site_category || '-'}</td><td>${e.platform || '-'}</td><td>${e.is_concept ? 'مستقل' : 'عميل'}</td>`;
     sharedTb.appendChild(tr);
   }
-
-  const offTb = $('offers-tbody');
-  offTb.innerHTML = '';
+  const offTb = $('offers-tbody'); offTb.innerHTML = '';
   for (const o of offers) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${entMap.get(o.entity_id) || ''}</td><td>${o.locale}</td><td>${o.mode}</td><td>${o.currency || '-'}</td><td>${o.minor_units ?? '-'}</td><td>${o.approved ? 'نعم' : 'لا (quote)'}</td>`;
+    tr.innerHTML = `<td>${entMap.get(o.entity_id) || ''}</td><td>${o.locale}</td><td>${o.mode}</td><td>${o.currency || '-'}</td><td>${o.minor_units ?? '-'}</td><td>${o.approved ? 'approved' : 'quote'}</td>`;
     offTb.appendChild(tr);
   }
-
-  const cmpTb = $('camps-tbody');
-  cmpTb.innerHTML = '';
+  const cmpTb = $('camps-tbody'); cmpTb.innerHTML = '';
   for (const c of campaigns) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${c.campaign_key}</td><td>${c.locale}</td><td>${c.channel}</td><td>${c.cta_text}</td><td>${c.active ? 'نعم' : 'لا'}</td>`;
+    tr.innerHTML = `<td>${c.campaign_key}</td><td>${c.locale}</td><td>${c.channel}</td><td>${c.cta_text}</td><td>${c.active ? 'active' : 'paused'}</td>`;
     cmpTb.appendChild(tr);
   }
-
-  const seoTb = $('seo-tbody');
-  seoTb.innerHTML = '';
+  const seoTb = $('seo-tbody'); seoTb.innerHTML = '';
   for (const s of seoBriefs) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="bidi-ltr">${s.canonical_path}</td><td>${s.locale}</td><td>${s.primary_intent}</td><td>${s.indexable ? 'نعم' : 'noindex'}</td>`;
+    tr.innerHTML = `<td class="bidi-ltr">${s.canonical_path}</td><td>${s.locale}</td><td>${s.primary_intent}</td><td>${s.indexable ? 'index' : 'noindex'}</td>`;
     seoTb.appendChild(tr);
   }
-
-  const funTb = $('funnel-tbody');
-  funTb.innerHTML = '';
+  const funTb = $('funnel-tbody'); funTb.innerHTML = '';
   for (const e of entities.filter((x) => x.entity_kind === 'service')) {
     for (const loc of ['ar', 'en']) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${e.legacy_id}</td><td>${loc}</td><td>Unknown</td><td>Unknown</td><td>0</td><td>SAR/USD: Unknown</td>`;
+      tr.innerHTML = `<td>${e.legacy_id}</td><td>${loc}</td><td>لا توجد بيانات خارجية مربوطة</td>`;
       funTb.appendChild(tr);
     }
   }
-
-  const relTb = $('releases-tbody');
-  relTb.innerHTML = '';
+  const relTb = $('releases-tbody'); relTb.innerHTML = '';
   for (const r of releases) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="bidi-ltr">${(r.id || '').slice(0, 8)}</td><td>${r.target_env}</td><td>${(r.locales_included || []).join(',')}</td><td>${r.status}</td><td class="bidi-ltr">${(r.created_at || '').slice(0, 19)}</td>`;
+    const st = r.status || 'draft';
+    tr.innerHTML = `<td class="bidi-ltr">${(r.id || '').slice(0, 8)}</td><td>${r.target_env}</td><td>${(r.locales_included || []).join(',')}</td><td><span class="badge badge-${st === 'published' ? 'published' : st === 'approved' ? 'approved' : 'draft'}">${st}</span></td><td class="bidi-ltr">${(r.created_at || '').slice(0, 19)}</td>`;
     relTb.appendChild(tr);
   }
 }
@@ -294,32 +225,24 @@ function renderTables() {
 async function saveDraft(locale) {
   const entityId = $(`${locale}-entity`).value;
   const slug = $(`${locale}-slug`).value.trim();
-  if (!validSlug(slug)) {
-    setStatus('خطأ: الرابط المختصر محجوز أو غير آمن.');
-    return;
-  }
+  if (!validateSlug(slug)) { setStatus('خطأ: الرابط المختصر غير صالح أو محجوز.'); return; }
   const latest = latestFor(entityId, locale);
   const nextRev = (latest?.revision || 0) + 1;
+  const body = builders[locale].getItems();
   await api('/rest/v1/dg_entity_translations', {
     method: 'POST',
     headers: { Prefer: 'return=representation' },
     body: JSON.stringify({
-      entity_id: entityId,
-      locale,
-      revision: nextRev,
-      state: 'draft',
-      slug,
+      entity_id: entityId, locale, revision: nextRev, state: 'draft', slug,
       title: $(`${locale}-title`).value.trim(),
       description: $(`${locale}-desc`).value.trim(),
       cta_text: $(`${locale}-cta`).value.trim(),
       whatsapp_template: $(`${locale}-wa`).value.trim(),
-      body: builderState[locale],
-      section_order: builderState[locale].map((_, i) => i),
-      created_by: session.user.id,
+      body, section_order: body.map((_, i) => i), created_by: session.user.id,
     }),
   });
   await loadAll();
-  setStatus(`تم حفظ المسودة #${nextRev} (${locale.toUpperCase()}) مع ${builderState[locale].length} أقسام مرئية.`);
+  setStatus(`تم حفظ مسودة #${nextRev} (${locale.toUpperCase()}) — الحالة: draft.`);
 }
 
 async function approveLatest(locale) {
@@ -327,10 +250,10 @@ async function approveLatest(locale) {
   if (!latest) return;
   await api('/rest/v1/rpc/dg_approve_translation', { method: 'POST', body: JSON.stringify({ target_id: latest.id }) });
   await loadAll();
-  setStatus(`تم اعتماد النسخة #${latest.revision} (${locale.toUpperCase()}).`);
+  setStatus(`تم اعتماد النسخة #${latest.revision} (${locale.toUpperCase()}) — الحالة: approved (ليس نشرًا للعامة بعد).`);
 }
 
-async function publishLocale(locale) {
+async function publishPointer(locale) {
   const entityId = $(`${locale}-entity`).value;
   const latest = latestFor(entityId, locale);
   if (!latest) return;
@@ -347,30 +270,38 @@ async function publishLocale(locale) {
     });
   }
   await loadAll();
-  setStatus(`تم نشر اللغة ${locale.toUpperCase()} فقط (النسخة #${latest.revision}).`);
+  setStatus(`تم تحديث مؤشر الإصدار ${locale.toUpperCase()} للنسخة #${latest.revision} — الحالة: approved (يتطلب بناء لإظهاره للعامة).`);
 }
 
 async function rollbackLocale(locale) {
   const entityId = $(`${locale}-entity`).value;
   const curPtr = pointers.find((p) => p.entity_id === entityId && p.locale === locale);
   const prev = revisionsFor(entityId, locale).find((r) => r.revision < (curPtr?.published_revision || 0) && ['approved', 'published'].includes(r.state));
-  if (!curPtr || !prev) {
-    setStatus(`لا توجد نسخة سابقة معتمدة للتراجع في ${locale.toUpperCase()}.`);
-    return;
-  }
+  if (!curPtr || !prev) { setStatus(`لا توجد نسخة سابقة معتمدة في ${locale.toUpperCase()}.`); return; }
   await api(`/rest/v1/dg_locale_live_pointers?entity_id=eq.${entityId}&locale=eq.${locale}`, {
     method: 'PATCH',
     body: JSON.stringify({ published_revision: prev.revision, expected_parent_hash: curPtr.parent_hash, published_by: session.user.id }),
   });
   await loadAll();
-  setStatus(`تم التراجع في ${locale.toUpperCase()} إلى النسخة #${prev.revision} دون مساس باللغة المقابلة.`);
+  setStatus(`تم التراجع في ${locale.toUpperCase()} إلى النسخة #${prev.revision}.`);
 }
+
+// UI Language Toggle (independent from content locale!)
+$('ui-lang-toggle').addEventListener('click', () => {
+  uiLang = uiLang === 'ar' ? 'en' : 'ar';
+  const html = $('admin-html');
+  html.lang = uiLang; html.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+  $('ui-lang-toggle').textContent = uiLang === 'ar' ? 'EN UI' : 'AR UI';
+  document.querySelectorAll('[data-ui-ar]').forEach((el) => {
+    el.textContent = el.getAttribute(`data-ui-${uiLang}`) || el.textContent;
+  });
+});
 
 // Login & Tabs
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   anonKey = $('login-anon').value.trim();
-  if (!anonKey) { setStatus('أدخل مفتاح Supabase العام (Anon) أولاً.'); return; }
+  if (!anonKey) { setStatus('أدخل مفتاح Supabase العام أولًا.'); return; }
   try {
     const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=password`, {
       method: 'POST',
@@ -384,9 +315,7 @@ $('login-form').addEventListener('submit', async (e) => {
     $('app-view').classList.remove('hidden');
     $('logout-btn').classList.remove('hidden');
     await loadAll();
-  } catch (err) {
-    setStatus(`خطأ دخول: ${err.message}`);
-  }
+  } catch (err) { setStatus(`خطأ دخول: ${err.message}`); }
 });
 
 $('logout-btn').addEventListener('click', clearSession);
@@ -405,27 +334,52 @@ for (const loc of ['ar', 'en']) {
   $(`${loc}-wa`).addEventListener('input', (e) => { $(`${loc}-wa-preview`).textContent = waPreview(e.target.value); });
   $(`${loc}-add-block`).addEventListener('click', () => {
     const txt = $(`${loc}-block-text`).value.trim();
-    if (!txt) return;
-    builderState[loc].push({ type: $(`${loc}-block-type`).value, text: txt });
+    builders[loc].add($(`${loc}-block-type`).value, txt);
     $(`${loc}-block-text`).value = '';
-    renderBuilder(loc);
   });
+  $(`${loc}-undo`).addEventListener('click', () => builders[loc].undo());
+  $(`${loc}-redo`).addEventListener('click', () => builders[loc].redo());
+  $(`${loc}-preview-mob`).addEventListener('click', () => { const w = $(`${loc}-preview-wrap`); w.classList.remove('hidden'); w.dataset.mode = 'mobile'; });
+  $(`${loc}-preview-desk`).addEventListener('click', () => { const w = $(`${loc}-preview-wrap`); w.classList.remove('hidden'); w.dataset.mode = 'desktop'; });
   $(`${loc}-save-draft`).addEventListener('click', () => saveDraft(loc).catch((err) => setStatus(`خطأ: ${err.message}`)));
   $(`${loc}-approve`).addEventListener('click', () => approveLatest(loc).catch((err) => setStatus(`خطأ: ${err.message}`)));
-  $(`${loc}-publish`).addEventListener('click', () => publishLocale(loc).catch((err) => setStatus(`خطأ: ${err.message}`)));
+  $(`${loc}-publish`).addEventListener('click', () => publishPointer(loc).catch((err) => setStatus(`خطأ: ${err.message}`)));
   $(`${loc}-rollback`).addEventListener('click', () => rollbackLocale(loc).catch((err) => setStatus(`خطأ: ${err.message}`)));
 }
 
-// Media Upload to Supabase Storage dg-media
+// Brand, 3D & Motion Settings
+$('brand-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const palKey = $('set-palette').value;
+    await api('/rest/v1/dg_site_settings?id=eq.default', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        brand_name: $('set-brand-name').value.trim() || 'AHMED DG',
+        logo_text: $('set-logo-text').value.trim() || 'DG',
+        palette: SAFE_PALETTES[palKey] || SAFE_PALETTES.petrol,
+        typography: { ar: 'IBM Plex Sans Arabic', en: 'Plus Jakarta Sans', baseSizePx: Number($('set-font-size').value) || 17 },
+        hero_3d_config: { enabled: $('set-3d-enabled').checked, model: 'glass-dg', lightIntensity: Number($('set-3d-light').value) || 1.2, speed: Number($('set-3d-speed').value) || 1.0 },
+        motion_config: { enabled: $('set-motion-enabled').checked, preset: $('set-motion-preset').value, scrollTurnDeg: Number($('set-scroll-deg').value) || 18 },
+        updated_by: session.user.id,
+      }),
+    });
+    setStatus('تم حفظ إعدادات الهوية والمشهد ثلاثي الأبعاد والحركة بنجاح.');
+  } catch (err) { setStatus(`خطأ إعدادات: ${err.message}`); }
+});
+
+// Media Upload
 $('media-upload-btn').addEventListener('click', async () => {
   try {
     const file = $('media-file-input').files?.[0];
-    if (!file) { setStatus('اختر ملف صورة أولاً.'); return; }
+    if (!file) { setStatus('اختر ملفًا أولًا.'); return; }
+    if (file.size > 20 * 1024 * 1024) { setStatus('حجم الملف يتجاوز حد 20MB.'); return; }
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
     const objPath = `uploads/${Date.now()}-${safeName}`;
+    setStatus('جارٍ رفع الملف إلى dg-media...');
     const res = await fetch(`${SUPA_URL}/storage/v1/object/dg-media/${objPath}`, {
       method: 'POST',
-      headers: { apikey: anonKey, Authorization: `Bearer ${session.access_token}`, 'Content-Type': file.type },
+      headers: { apikey: anonKey, Authorization: `Bearer ${session.access_token}`, 'Content-Type': file.type || 'application/octet-stream' },
       body: file,
     });
     if (!res.ok) throw new Error(`Storage ${res.status}: ${(await res.text()).slice(0, 120)}`);
@@ -434,169 +388,157 @@ $('media-upload-btn').addEventListener('click', async () => {
     $('prj-hero').value = pubUrl;
     await api('/rest/v1/dg_media_assets', {
       method: 'POST',
-      body: JSON.stringify({ storage_path: `dg-media/${objPath}`, mime_type: file.type, byte_size: file.size, created_by: session.user.id }),
+      body: JSON.stringify({
+        storage_path: `dg-media/${objPath}`, public_url: pubUrl,
+        kind: (file.type || '').startsWith('video') ? 'video' : 'image',
+        mime_type: file.type || 'image/png', byte_size: file.size,
+        alt_ar: $('media-alt-ar').value.trim(), alt_en: $('media-alt-en').value.trim(),
+        created_by: session.user.id,
+      }),
     });
-    setStatus(`تم رفع الصورة بنجاح إلى dg-media: ${objPath}`);
-  } catch (err) {
-    setStatus(`خطأ رفع وسائط: ${err.message}`);
-  }
+    setStatus(`تم رفع الملف وحفظ بياناته في dg-media: ${objPath}`);
+  } catch (err) { setStatus(`خطأ وسائط: ${err.message}`); }
 });
 
-// Create Category / Nested Subcategory
+// Create Nested Category with cycle guard
 $('cat-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     const slug = $('cat-slug').value.trim();
-    if (!validSlug(slug)) { setStatus('Slug الفئة غير صالح.'); return; }
+    const parentId = $('cat-parent').value || null;
+    if (!validateSlug(slug)) { setStatus('Slug التصنيف غير صالح.'); return; }
+    if (categories.some((c) => c.slug === slug)) { setStatus('Slug التصنيف مكرر.'); return; }
+    if (checkCategoryCycle(categories, null, parentId)) { setStatus('خطأ: تداخل دائري مرفوض.'); return; }
     await api('/rest/v1/dg_categories', {
       method: 'POST',
-      body: JSON.stringify({
-        slug,
-        parent_id: $('cat-parent').value || null,
-        title_ar: $('cat-ar').value.trim(),
-        title_en: $('cat-en').value.trim(),
-        sort_order: categories.length + 1,
-      }),
+      body: JSON.stringify({ slug, parent_id: parentId, title_ar: $('cat-ar').value.trim(), title_en: $('cat-en').value.trim(), sort_order: categories.length + 1 }),
     });
-    $('cat-form').reset();
-    await loadAll();
-    setStatus(`تم إنشاء الفئة "${slug}" بنجاح.`);
-  } catch (err) {
-    setStatus(`خطأ فئة: ${err.message}`);
-  }
+    $('cat-form').reset(); await loadAll();
+    setStatus(`تم إنشاء التصنيف "${slug}".`);
+  } catch (err) { setStatus(`خطأ تصنيف: ${err.message}`); }
 });
 
-// Create Project (#28 etc.) & publish AR + EN immediately
+// Create Project with multi-categories + gallery/video arrays
 $('project-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     const slug = $('prj-slug').value.trim();
-    if (!validSlug(slug)) { setStatus('Slug المشروع غير صالح.'); return; }
-    const catId = $('prj-cat').value || null;
-    const catObj = categories.find((x) => x.id === catId);
+    if (!validateSlug(slug)) { setStatus('Slug المشروع غير صالح.'); return; }
+    const checkedCatIds = Array.from(document.querySelectorAll('[data-cat-check]:checked')).map((el) => el.value);
+    const primaryCatId = checkedCatIds[0] || null;
+    const catObj = categories.find((x) => x.id === primaryCatId);
     const heroUrl = $('prj-hero').value.trim() || '/media/luxury-arabic-fragrance-house/hero.webp';
+    const gallery = $('prj-gallery').value.split(',').map((s) => s.trim()).filter(Boolean);
+    const videoUrl = $('prj-video').value.trim();
     const [ent] = await api('/rest/v1/dg_entities', {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
+      method: 'POST', headers: { Prefer: 'return=representation' },
       body: JSON.stringify({
-        legacy_id: $('prj-id').value.trim(),
-        entity_kind: 'project',
-        site_category: catObj?.slug || 'stores',
-        category_id: catId,
-        platform: $('prj-platform').value.trim(),
-        is_concept: $('prj-concept').checked,
-        proof_approved: true,
-        exposure_rights: 'owner_portfolio_existing',
+        legacy_id: $('prj-id').value.trim(), entity_kind: 'project',
+        site_category: catObj?.slug || 'stores', category_id: primaryCatId,
+        platform: $('prj-platform').value.trim(), is_concept: $('prj-concept').checked,
+        proof_approved: true, exposure_rights: 'owner_portfolio_existing',
+        factual_proof: { gallery, videos: videoUrl ? [videoUrl] : [] },
       }),
     });
+    for (const cid of checkedCatIds) {
+      await api('/rest/v1/dg_project_categories', { method: 'POST', body: JSON.stringify({ entity_id: ent.id, category_id: cid }) });
+    }
     for (const loc of ['ar', 'en']) {
       const title = $(`prj-title-${loc}`).value.trim();
       const desc = $(`prj-desc-${loc}`).value.trim();
       await api('/rest/v1/dg_entity_translations', {
         method: 'POST',
         body: JSON.stringify({
-          entity_id: ent.id,
-          locale: loc,
-          revision: 1,
-          state: 'approved',
-          slug,
-          title,
-          short_name: title,
-          description: desc,
-          hero: { imageUrl: heroUrl },
-          body: [{ type: 'heading', text: loc === 'ar' ? 'تفاصيل التنفيذ' : 'Execution Notes' }, { type: 'paragraph', text: desc }],
-          cta_text: loc === 'ar' ? 'ناقش مشروعاً مشابهاً' : 'Discuss a similar project',
-          whatsapp_template: loc === 'ar' ? `مرحباً أحمد، شاهدت عمل "${title}" وأود مناقشة مشروع مشابه.` : `Hi Ahmed, I viewed "${title}" and would like to discuss a similar project.`,
+          entity_id: ent.id, locale: loc, revision: 1, state: 'approved', slug, title, short_name: title, description: desc,
+          hero: { imageUrl: heroUrl }, body: [{ type: 'paragraph', text: desc }],
+          cta_text: loc === 'ar' ? 'اطلب مثله' : 'Request similar',
+          whatsapp_template: loc === 'ar' ? `هلا أحمد، شفت مشروع ${title} وأبغى مثله لنشاطي.` : `Hi Ahmed, I saw ${title} and would like a similar project.`,
           created_by: session.user.id,
         }),
       });
-      await api('/rest/v1/dg_locale_live_pointers', {
-        method: 'POST',
-        body: JSON.stringify({ entity_id: ent.id, locale: loc, published_revision: 1, published_by: session.user.id }),
-      });
+      await api('/rest/v1/dg_locale_live_pointers', { method: 'POST', body: JSON.stringify({ entity_id: ent.id, locale: loc, published_revision: 1, published_by: session.user.id }) });
     }
-    $('project-form').reset();
-    await loadAll();
-    setStatus(`تم إنشاء ونشر المشروع "${slug}" بنجاح في AR و EN!`);
-  } catch (err) {
-    setStatus(`خطأ مشروع: ${err.message}`);
-  }
+    $('project-form').reset(); await loadAll();
+    setStatus(`تم إنشاء المشروع "${slug}" مع ${checkedCatIds.length} تصنيف و${gallery.length} صور معرض.`);
+  } catch (err) { setStatus(`خطأ مشروع: ${err.message}`); }
 });
 
-// Save Offer Term
+// Create Dynamic Bilingual Service (independent AR/EN slugs)
+$('service-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const arSlug = $('svc-slug-ar').value.trim();
+    const enSlug = $('svc-slug-en').value.trim();
+    if (!validateSlug(arSlug) || !validateSlug(enSlug)) { setStatus('أحد روابط الخدمة غير صالح.'); return; }
+    const [ent] = await api('/rest/v1/dg_entities', {
+      method: 'POST', headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({
+        legacy_id: $('svc-id').value.trim(), entity_kind: 'service', site_category: 'web',
+        platform: $('svc-platform').value.trim(), is_concept: false, proof_approved: true, exposure_rights: 'owner_portfolio_existing',
+      }),
+    });
+    for (const loc of ['ar', 'en']) {
+      const title = $(`svc-title-${loc}`).value.trim();
+      const desc = $(`svc-desc-${loc}`).value.trim();
+      const slug = loc === 'ar' ? arSlug : enSlug;
+      await api('/rest/v1/dg_entity_translations', {
+        method: 'POST',
+        body: JSON.stringify({
+          entity_id: ent.id, locale: loc, revision: 1, state: 'approved', slug, title, short_name: title, description: desc,
+          cta_text: loc === 'ar' ? 'اطلب الخدمة' : 'Request service',
+          whatsapp_template: loc === 'ar' ? `هلا أحمد، أبغى خدمة ${title} لنشاطي.` : `Hi Ahmed, I would like a quote for ${title}.`,
+          created_by: session.user.id,
+        }),
+      });
+      await api('/rest/v1/dg_locale_live_pointers', { method: 'POST', body: JSON.stringify({ entity_id: ent.id, locale: loc, published_revision: 1, published_by: session.user.id }) });
+    }
+    $('service-form').reset(); await loadAll();
+    setStatus(`تم إنشاء الخدمة الديناميكية "${arSlug}" / "${enSlug}" بنجاح.`);
+  } catch (err) { setStatus(`خطأ خدمة: ${err.message}`); }
+});
+
+// Offers, Campaigns, SEO & Dispatch
 $('offer-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     const mode = $('off-mode').value;
-    const minorRaw = $('off-minor').value ? Number($('off-minor').value) : null;
     await api('/rest/v1/dg_offer_terms', {
       method: 'POST',
       body: JSON.stringify({
-        entity_id: $('off-entity').value,
-        package_key: 'standard',
-        locale: $('off-locale').value,
-        revision: offers.length + 2,
-        mode,
-        currency: mode === 'quote' ? null : $('off-currency').value,
-        minor_units: mode === 'quote' ? null : minorRaw,
-        approved: $('off-approved').checked,
+        entity_id: $('off-entity').value, package_key: 'standard', locale: $('off-locale').value,
+        revision: offers.length + 2, mode, currency: mode === 'quote' ? null : $('off-currency').value,
+        minor_units: mode === 'quote' ? null : Number($('off-minor').value || 0), approved: $('off-approved').checked,
       }),
     });
-    await loadAll();
-    setStatus('تم حفظ عرض السعر.');
-  } catch (err) {
-    setStatus(`خطأ تسعير: ${err.message}`);
-  }
+    await loadAll(); setStatus('تم حفظ العرض بنجاح.');
+  } catch (err) { setStatus(`خطأ عرض: ${err.message}`); }
 });
-
-// Save Campaign
 $('camp-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     await api('/rest/v1/dg_campaigns', {
       method: 'POST',
       body: JSON.stringify({
-        locale: $('cmp-locale').value,
-        campaign_key: $('cmp-key').value.trim(),
-        channel: $('cmp-channel').value.trim(),
-        cta_text: $('cmp-cta').value.trim(),
-        terms_summary: $('cmp-terms').value.trim(),
-        active: $('cmp-active').checked,
+        locale: $('cmp-locale').value, campaign_key: $('cmp-key').value.trim(), channel: $('cmp-channel').value.trim(),
+        cta_text: $('cmp-cta').value.trim(), terms_summary: $('cmp-terms').value.trim(), active: $('cmp-active').checked,
       }),
     });
-    $('camp-form').reset();
-    await loadAll();
-    setStatus('تم حفظ الحملة بنجاح.');
-  } catch (err) {
-    setStatus(`خطأ حملة: ${err.message}`);
-  }
+    $('camp-form').reset(); await loadAll(); setStatus('تم حفظ الحملة.');
+  } catch (err) { setStatus(`خطأ حملة: ${err.message}`); }
 });
-
-// Save SEO Brief
 $('seo-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     await api('/rest/v1/dg_search_briefs?on_conflict=entity_id,locale', {
-      method: 'POST',
-      headers: { Prefer: 'resolution=merge-duplicates' },
+      method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' },
       body: JSON.stringify({
-        entity_id: $('seo-entity').value,
-        locale: $('seo-locale').value,
-        primary_intent: $('seo-intent').value.trim(),
-        canonical_path: $('seo-path').value.trim(),
-        seo_title: $('seo-title').value.trim(),
-        private_notes: $('seo-notes').value.trim(),
-        indexable: $('seo-indexable').checked,
+        entity_id: $('seo-entity').value, locale: $('seo-locale').value, primary_intent: $('seo-intent').value.trim(),
+        canonical_path: $('seo-path').value.trim(), seo_title: $('seo-title').value.trim(), private_notes: $('seo-notes').value.trim(), indexable: $('seo-indexable').checked,
       }),
     });
-    await loadAll();
-    setStatus('تم حفظ موجز SEO بنجاح.');
-  } catch (err) {
-    setStatus(`خطأ SEO: ${err.message}`);
-  }
+    await loadAll(); setStatus('تم حفظ موجز SEO.');
+  } catch (err) { setStatus(`خطأ SEO: ${err.message}`); }
 });
-
-// Real Edge Function Staging Dispatch
 $('dispatch-staging-btn').addEventListener('click', async () => {
   try {
     const res = await fetch(`${SUPA_URL}/functions/v1/dispatch-staging`, {
@@ -606,8 +548,6 @@ $('dispatch-staging-btn').addEventListener('click', async () => {
     });
     const data = await res.json();
     await loadAll();
-    setStatus(`نتيجة Staging Dispatch (HTTP ${res.status}): ${JSON.stringify(data)}`);
-  } catch (err) {
-    setStatus(`خطأ Dispatch: ${err.message}`);
-  }
+    setStatus(`Staging Dispatch (HTTP ${res.status}): ${JSON.stringify(data)}`);
+  } catch (err) { setStatus(`خطأ Dispatch: ${err.message}`); }
 });

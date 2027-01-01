@@ -2,7 +2,7 @@
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
 import { getAdjacentProjects, getProjectLiveDemoRel, type NormalizedProject } from '../lib/projects';
-import { OFFICIAL_EMAIL, buildWaUrl } from '../lib/services';
+import { OFFICIAL_EMAIL, buildProjectWaDraft, buildWaUrl } from '../lib/services';
 
 interface Props {
   locale: Locale;
@@ -17,10 +17,11 @@ const copy = getCopy(locale);
 const { prev, next } = getAdjacentProjects(project.index);
 const demoRel = getProjectLiveDemoRel(project);
 const customBlocks = project.bodyBlocks?.[locale] || [];
-const waDraft =
-  locale === 'ar'
-    ? `مرحباً أحمد، شاهدت عمل "${project.title.ar}" وأود مناقشة مشروع مشابه.`
-    : `Hi Ahmed, I viewed "${project.title.en}" and would like to discuss a similar project.`;
+const cleanPlatform = (project.platform || '').split('(')[0].trim();
+const hasChallenge = Boolean(project.challenge?.[locale]?.trim());
+const hasSolution = Boolean(project.solution?.[locale]?.trim());
+const hasDirection = Boolean(project.creativeDirection?.[locale]?.trim());
+const waDraft = buildProjectWaDraft(locale, project.title[locale]);
 const waHref = buildWaUrl(waDraft);
 ---
 
@@ -33,7 +34,7 @@ const waHref = buildWaUrl(waDraft);
     <div style="max-width:780px;display:flex;flex-direction:column;gap:16px;margin-block-end:28px;">
       <div class="card-meta-row">
         <span class="meta-tag">{project.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
-        <span>{project.platform}</span>
+        {cleanPlatform && <span>{cleanPlatform}</span>}
       </div>
       <h1>{project.title[locale]}</h1>
       <p class="hero-lead">{project.summary[locale]}</p>
@@ -61,19 +62,25 @@ const waHref = buildWaUrl(waDraft);
         fetchpriority="high"
         decoding="async"
       />
-      <figcaption>{project.creativeDirection[locale]}</figcaption>
+      {hasDirection && <figcaption>{project.creativeDirection[locale]}</figcaption>}
     </figure>
 
-    <div class="info-grid" style="margin-block-end:32px;">
-      <article class="info-panel">
-        <h2>{copy.workPage.challengeLabel}</h2>
-        <p style="font-size:16px;color:var(--ink-quiet);">{project.challenge[locale]}</p>
-      </article>
-      <article class="info-panel">
-        <h2>{copy.workPage.solutionLabel}</h2>
-        <p style="font-size:16px;color:var(--ink-quiet);">{project.solution[locale]}</p>
-      </article>
-    </div>
+    {(hasChallenge || hasSolution) && (
+      <div class="info-grid" style="margin-block-end:32px;">
+        {hasChallenge && (
+          <article class="info-panel">
+            <h2>{copy.workPage.challengeLabel}</h2>
+            <p style="font-size:16px;color:var(--ink-quiet);">{project.challenge[locale]}</p>
+          </article>
+        )}
+        {hasSolution && (
+          <article class="info-panel">
+            <h2>{copy.workPage.solutionLabel}</h2>
+            <p style="font-size:16px;color:var(--ink-quiet);">{project.solution[locale]}</p>
+          </article>
+        )}
+      </div>
+    )}
 
     {customBlocks.length > 0 && (
       <div class="gallery-stack" data-builder-sections style="margin-block-end:32px;">
@@ -109,20 +116,34 @@ const waHref = buildWaUrl(waDraft);
       </div>
     )}
 
-    <div class="gallery-stack">
-      {project.media.desktop.slice(1, 5).map((img) => (
-        <figure class="gallery-frame">
-          <img
-            src={withBase(img.out_rel)}
-            alt={project.alt[locale]}
-            width={img.width || 1024}
-            height={img.height || 640}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-      ))}
-    </div>
+    {(project.media.desktop.length > 1 || project.media.gallery.length > 0) && (
+      <div class="gallery-stack">
+        {project.media.desktop.slice(1, 5).map((img) => (
+          <figure class="gallery-frame">
+            <img
+              src={withBase(img.out_rel)}
+              alt={project.alt[locale]}
+              width={img.width || 1024}
+              height={img.height || 640}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        ))}
+        {project.media.gallery.slice(0, 6).map((img) => (
+          <figure class="gallery-frame">
+            <img
+              src={withBase(img.out_rel)}
+              alt={project.alt[locale]}
+              width={img.width || 1024}
+              height={img.height || 768}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        ))}
+      </div>
+    )}
 
     <div class="pager-row">
       <a class="btn-secondary" href={localeHref(locale, `work/${prev.slug}/`)}>

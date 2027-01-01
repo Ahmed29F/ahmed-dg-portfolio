@@ -101,9 +101,14 @@ export interface BodyBlock {
 }
 
 interface LiveCmsData {
+  schemaVersion?: number;
   categories: Array<{ id: string; parent_id: string | null; slug: string; title_ar: string; title_en: string; sort_order: number }>;
+  siteSettings?: any;
+  mediaAssets?: any[];
+  homeBlocks?: { ar: any[] | null; en: any[] | null };
   extraProjects: NormalizedProject[];
-  projectOverrides: Record<string, { ar?: { title?: string; summary?: string; body?: BodyBlock[] }; en?: { title?: string; summary?: string; body?: BodyBlock[] } }>;
+  extraPages?: any[];
+  projectOverrides: Record<string, { categoryIds?: string[]; ar?: { title?: string; summary?: string; body?: BodyBlock[]; slug?: string }; en?: { title?: string; summary?: string; body?: BodyBlock[]; slug?: string } }>;
 }
 
 const LIVE_CMS = (rawLiveCms || { categories: [], extraProjects: [], projectOverrides: {} }) as unknown as LiveCmsData;
@@ -116,15 +121,21 @@ const MERGED_HISTORICAL = (rawProjects as NormalizedProject[]).map((p) => {
     title: { ar: ov.ar?.title || p.title.ar, en: ov.en?.title || p.title.en },
     summary: { ar: ov.ar?.summary || p.summary.ar, en: ov.en?.summary || p.summary.en },
     bodyBlocks: { ar: ov.ar?.body || [], en: ov.en?.body || [] },
-  } as NormalizedProject & { bodyBlocks?: { ar: BodyBlock[]; en: BodyBlock[] } };
+    categoryIds: Array.isArray(ov.categoryIds) ? ov.categoryIds : [],
+    slugs: { ar: ov.ar?.slug || p.slug, en: ov.en?.slug || p.slug },
+  } as NormalizedProject & { bodyBlocks?: { ar: BodyBlock[]; en: BodyBlock[] }; categoryIds?: string[]; slugs?: { ar: string; en: string } };
 });
 
-export const ALL_PROJECTS: Array<NormalizedProject & { bodyBlocks?: { ar: BodyBlock[]; en: BodyBlock[] }; categoryPath?: { ar: string; en: string; slug: string } | null }> = [
+export const ALL_PROJECTS: Array<NormalizedProject & { bodyBlocks?: { ar: BodyBlock[]; en: BodyBlock[] }; categoryIds?: string[]; categorySlugs?: string[]; slugs?: { ar: string; en: string }; categoryPath?: { ar: string; en: string; slug: string } | null }> = [
   ...MERGED_HISTORICAL,
   ...(LIVE_CMS.extraProjects || []),
 ];
 export const SITE_CONTENT = rawSiteContent as SiteContent;
 export const NESTED_CATEGORIES = LIVE_CMS.categories || [];
+export const SITE_SETTINGS = LIVE_CMS.siteSettings || null;
+export const HOME_BLOCKS = LIVE_CMS.homeBlocks || { ar: null, en: null };
+export const EXTRA_PAGES = Array.isArray(LIVE_CMS.extraPages) ? LIVE_CMS.extraPages : [];
+export const MEDIA_ASSETS = Array.isArray(LIVE_CMS.mediaAssets) ? LIVE_CMS.mediaAssets : [];
 
 export function getFeaturedProjects(): NormalizedProject[] {
   const byId = new Map(ALL_PROJECTS.map((p) => [p.id, p]));
@@ -134,7 +145,7 @@ export function getFeaturedProjects(): NormalizedProject[] {
 }
 
 export function getProjectBySlug(slug: string): NormalizedProject | undefined {
-  return ALL_PROJECTS.find((p) => p.slug === slug);
+  return ALL_PROJECTS.find((p) => p.slug === slug || p.slugs?.ar === slug || p.slugs?.en === slug);
 }
 
 export function getProjectById(id: string): NormalizedProject | undefined {
