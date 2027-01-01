@@ -14,6 +14,7 @@ const anonKey = (_gateBoot?.supabaseAnon || document.body.dataset.supabaseAnon |
 let uiLang = 'ar';
 let contentLang = 'ar';
 let currentView = 'dashboard';
+let projTab = 'active';
 let wizStep = 1;
 let session = null;
 let role = null;
@@ -27,6 +28,12 @@ let seoBriefs = [];
 let releases = [];
 let mediaAssets = [];
 let placements = [];
+let deletedLegacyIds = [];
+let siteHeroConfig = {};
+let pendingDeleteProject = null;
+let publishPollTimer = null;
+let publishPollCount = 0;
+let dispatchInFlight = false;
 
 const $ = (id) => document.getElementById(id);
 const t = (ar, en) => (uiLang === 'ar' ? ar : en);
@@ -139,16 +146,128 @@ const latestFor = (id, loc) => revisionsFor(id, loc)[0] || null;
 
 function mapStatusLabel(st) {
   const map = {
-    draft: t('تم حفظ المسودة', 'Draft Saved'),
-    approved: t('جاهز للمعاينة', 'Ready for Preview'),
-    pending: t('جارٍ النشر', 'Publishing'),
+    draft: t('مسودة', 'Draft'),
+    review: t('قيد المراجعة', 'In Review'),
+    approved: t('معتمد', 'Approved'),
+    queued: t('في الانتظار', 'Queued'),
+    pending: t('في الانتظار', 'Queued'),
+    building: t('جارٍ البناء', 'Building'),
+    deploying: t('جارٍ النشر', 'Deploying'),
     dispatched: t('جارٍ التحقق من الموقع', 'Verifying Live'),
-    succeeded: t('تم النشر بنجاح', 'Published'),
-    published: t('تم النشر بنجاح', 'Published'),
-    failed: t('تعذر النشر', 'Publish Failed'),
+    verifying: t('جارٍ التحقق من الموقع', 'Verifying Live'),
+    succeeded: t('تم النشر بنجاح', 'Published successfully'),
+    published: t('تم النشر بنجاح', 'Published successfully'),
+    failed: t('تعذر النشر', 'Publish failed'),
     awaiting_dispatch_secret: t('بانتظار مفتاح النشر', 'Awaiting Dispatch Secret'),
   };
   return map[st] || st;
+}
+
+function isProjectTrashed(e) {
+  return Boolean(e?.factual_proof?.trashed);
+}
+function isProjectArchived(e) {
+  return Boolean(e?.archived) && !isProjectTrashed(e);
+}
+function isProjectActive(e) {
+  return !e?.archived && !isProjectTrashed(e);
+}
+function isProjectPublished(e) {
+  return pointers.some((pt) => pt.entity_id === e.id);
+}
+
+function stopPublishPolling() {
+  if (publishPollTimer) { clearInterval(publishPollTimer); publishPollTimer = null; }
+  publishPollCount = 0;
+}
+
+function setDispatchButtonsDisabled(disabled) {
+  const pb = $('dispatch-production-btn');
+  const sb = $('dispatch-staging-btn');
+  if (pb) pb.disabled = disabled;
+  if (sb) sb.disabled = disabled;
+}
+
+function syncPublishStatusUI() {
+  const pill = $('pub-status-pill');
+  const meta = $('pub-status-meta');
+  const openLink = $('pub-open-site-link');
+  const latest = releases[0];
+  if (!pill) return;
+
+  if (!latest) {
+    pill.className = 'badge badge-ok';
+    pill.textContent = t('جاهز للنشر', 'Ready to publish');
+    if (meta) meta.textContent = t('لا توجد إصدارات مسجّلة من اللوحة بعد.', 'No releases yet.');
+    setDispatchButtonsDisabled(false);
+    return;
+  }
+
+  const st = latest.status;
+  const envLabel = latest.target_env === 'production' ? t('الإنتاج العام', 'Production') : t('معاينة', 'Staging');
+  const when = (latest.callback_received_at || latest.created_at || '').slice(0, 16).replace('T', ' ');
+  const sha = latest.git_sha ? latest.git_sha.slice(0, 7) : '';
+
+  if (st === 'succeeded' || st === 'published') {
+    pill.className = 'badge badge-ok';
+    pill.textContent = t('تم النشر بنجاح', 'Published successfully');
+    if (meta) meta.textContent = `${envLabel} · ${when}${sha ? ` · ${sha}` : ''}`;
+    if (openLink) {
+      openLink.href = `https://ahmed29f.github.io/ahmed-dg-portfolio/${uiLang}/`;
+      openLink.classList.remove('hidden');
+    }
+    setDispatchButtonsDisabled(false);
+    stopPublishPolling();
+  } else if (st === 'failed' || st === 'awaiting_dispatch_secret') {
+    pill.className = 'badge badge-err';
+    pill.textContent = mapStatusLabel(st);
+    if (meta) meta.textContent = `${envLabel} · ${when}${latest.error_detail ? ` · ${latest.error_detail}` : ''}`;
+    setDispatchButtonsDisabled(false);
+    stopPublishPolling();
+  } else {
+    pill.className = 'badge badge-warn';
+    pill.textContent = mapStatusLabel(st);
+    if (meta) meta.textContent = `${envLabel} · ${when} · ${t('يتم التحديث تلقائياً كل 5 ثوانٍ...', 'Polling every 5s...')}`;
+    setDispatchButtonsDisabled(true);
+    ensurePublishPolling();
+  }
+}
+
+function ensurePublishPolling() {
+  if (publishPollTimer) return;
+  publishPollCount = 0;
+  publishPollTimer = setInterval(async () => {
+    publishPollCount++;
+    if (publishPollCount > 60 || !session?.access_token) {
+      stopPublishPolling();
+      setDispatchButtonsDisabled(false);
+      return;
+    }
+    try {
+      const rel = await api('/rest/v1/dg_releases?select=id,target_env,locales_included,status,git_sha,github_run_id,github_run_url,error_detail,created_at,callback_received_at&order=created_at.desc&limit=15');
+      releases = rel || [];
+      renderReleasesTable();
+      syncPublishStatusUI();
+      if (releases[0]?.status === 'succeeded' && $('status-msg')) {
+        setStatus(t('تم النشر بنجاح وتحديث الموقع العام.', 'Published successfully and live site verified.'));
+      }
+    } catch (_) {}
+  }, 5000);
+}
+
+function renderReleasesTable() {
+  const relTb = $('releases-tbody');
+  if (!relTb) return;
+  relTb.innerHTML = '';
+  releases.forEach((r) => {
+    const tr = document.createElement('tr');
+    const stClass = r.status === 'succeeded' ? 'badge-ok' : (r.status === 'failed' ? 'badge-err' : 'badge-warn');
+    const shortSha = r.git_sha ? r.git_sha.slice(0, 7) : '—';
+    const dt = (r.callback_received_at || r.created_at || '').slice(0, 16).replace('T', ' ');
+    const runHtml = r.github_run_url ? `<a class="bidi-ltr" href="${r.github_run_url}" target="_blank" rel="noopener">${shortSha}</a>` : `<span class="bidi-ltr">${shortSha}</span>`;
+    tr.innerHTML = `<td class="bidi-ltr">${(r.id || '').slice(0, 8)}</td><td>${r.target_env === 'production' ? t('الإنتاج العام', 'Production') : t('معاينة', 'Preview')}</td><td><span class="badge ${stClass}">${mapStatusLabel(r.status)}</span></td><td>${runHtml}</td><td class="bidi-ltr">${dt}</td>`;
+    relTb.appendChild(tr);
+  });
 }
 
 function getDestinationPages() {
@@ -169,50 +288,108 @@ function getDestinationPages() {
 }
 
 function renderAllUI() {
-  const projects = entities.filter((e) => e.entity_kind === 'project');
+  const allProjects = entities.filter((e) => e.entity_kind === 'project');
+  const activeProjects = allProjects.filter(isProjectActive);
+  const archivedProjects = allProjects.filter(isProjectArchived);
+  const trashedProjects = allProjects.filter(isProjectTrashed);
   const services = entities.filter((e) => e.entity_kind === 'service');
   const draftsCount = translations.filter((x) => x.state === 'draft').length;
-  if ($('kpi-projects')) $('kpi-projects').textContent = String(projects.length);
+  if ($('kpi-projects')) $('kpi-projects').textContent = String(activeProjects.length);
   if ($('kpi-services')) $('kpi-services').textContent = String(services.length);
   if ($('kpi-cats')) $('kpi-cats').textContent = String(categories.length);
   if ($('kpi-drafts')) $('kpi-drafts').textContent = String(draftsCount);
 
+  document.querySelectorAll('[data-proj-tab]').forEach((btn) => {
+    const key = btn.getAttribute('data-proj-tab');
+    btn.setAttribute('aria-pressed', key === projTab ? 'true' : 'false');
+    const count = key === 'active' ? activeProjects.length : key === 'archived' ? archivedProjects.length : trashedProjects.length;
+    const lbl = key === 'active' ? t('المشاريع النشطة', 'Active') : key === 'archived' ? t('المؤرشفة', 'Archived') : t('سلة المحذوفات', 'Trash');
+    btn.textContent = `${lbl} (${count})`;
+  });
+
   if ($('dash-last-release')) {
     const last = releases[0];
     $('dash-last-release').textContent = last
-      ? `${mapStatusLabel(last.status)} · ${last.target_env === 'production' ? t('إنتاج', 'Production') : t('معاينة', 'Preview')} · ${(last.created_at || '').slice(0, 16).replace('T', ' ')}`
+      ? `${mapStatusLabel(last.status)} · ${last.target_env === 'production' ? t('إنتاج', 'Production') : t('معاينة', 'Preview')} · ${(last.callback_received_at || last.created_at || '').slice(0, 16).replace('T', ' ')}${last.git_sha ? ` · ${last.git_sha.slice(0, 7)}` : ''}`
       : t('لا توجد إصدارات مسجّلة من اللوحة بعد.', 'No dashboard-triggered releases recorded yet.');
   }
 
-  // Visual Project Library
+  // Visual Project Library with Complete Lifecycle Actions (Active / Archived / Trash)
   const pGrid = $('proj-lib-grid');
   if (pGrid) {
     const q = ($('proj-lib-search')?.value || '').trim().toLowerCase();
     const catF = $('proj-lib-filter-cat')?.value || 'all';
+    const sourceList = projTab === 'active' ? activeProjects : projTab === 'archived' ? archivedProjects : trashedProjects;
     pGrid.innerHTML = '';
-    const filtered = projects.filter((p) => {
-      const ttl = `${getEntityTitle(p, 'ar')} ${getEntityTitle(p, 'en')} ${p.platform || ''}`.toLowerCase();
+    const filtered = sourceList.filter((p) => {
+      const ttl = `${getEntityTitle(p, 'ar')} ${getEntityTitle(p, 'en')} ${p.platform || ''} ${p.legacy_id || ''}`.toLowerCase();
       if (q && !ttl.includes(q)) return false;
       if (catF !== 'all' && p.category_id !== catF && p.site_category !== catF) return false;
       return true;
     });
     if (filtered.length === 0) {
-      pGrid.innerHTML = `<p style="color:var(--ad-muted);margin:8px 0;">${t('لا توجد مشاريع مطابقة حالياً.', 'No matching projects.')}</p>`;
+      const emptyMsg = projTab === 'trash'
+        ? t('سلة المحذوفات فارغة حالياً.', 'Trash is empty.')
+        : projTab === 'archived'
+          ? t('لا توجد مشاريع مؤرشفة.', 'No archived projects.')
+          : t('لا توجد مشاريع مطابقة حالياً.', 'No matching projects.');
+      pGrid.innerHTML = `<p style="color:var(--ad-muted);margin:8px 0;">${emptyMsg}</p>`;
     } else {
       filtered.forEach((p) => {
         const card = document.createElement('article');
         card.className = 'proj-card';
+        card.setAttribute('data-project-id', p.legacy_id || p.id);
         const tr = latestFor(p.id, uiLang) || latestFor(p.id, 'ar');
         const img = tr?.hero?.imageUrl ? (tr.hero.imageUrl.startsWith('http') ? tr.hero.imageUrl : `https://ahmed29f.github.io/ahmed-dg-portfolio${tr.hero.imageUrl.startsWith('/') ? '' : '/'}${tr.hero.imageUrl}`) : '';
         if (img) { const im = document.createElement('img'); im.src = img; im.alt = getEntityTitle(p); im.loading = 'lazy'; card.appendChild(im); }
         const body = document.createElement('div'); body.className = 'proj-card-body';
-        const st = tr?.state || 'draft';
+        const st = isProjectPublished(p) ? 'published' : (tr?.state || 'draft');
         body.innerHTML = `<strong></strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge">${p.platform || '—'}</span><span class="badge badge-${st === 'approved' || st === 'published' ? 'ok' : 'warn'}">${mapStatusLabel(st)}</span></div>`;
         body.querySelector('strong').textContent = getEntityTitle(p);
-        const editBtn = document.createElement('button');
-        editBtn.type = 'button'; editBtn.className = 'btn btn-sm'; editBtn.textContent = t('تعديل في المحرر', 'Edit');
-        editBtn.addEventListener('click', () => { showView('pages'); if ($('ed-entity')) { $('ed-entity').value = p.id; fillEditor(); } });
-        body.appendChild(editBtn);
+
+        const acts = document.createElement('div');
+        acts.className = 'proj-card-actions';
+
+        if (projTab === 'active') {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button'; editBtn.className = 'btn btn-sm'; editBtn.textContent = t('تعديل', 'Edit');
+          editBtn.addEventListener('click', () => { showView('pages'); if ($('ed-entity')) { $('ed-entity').value = p.id; fillEditor(); } });
+          acts.appendChild(editBtn);
+
+          const dupBtn = document.createElement('button');
+          dupBtn.type = 'button'; dupBtn.className = 'btn btn-sm'; dupBtn.textContent = t('نسخ', 'Duplicate');
+          dupBtn.addEventListener('click', () => duplicateProject(p));
+          acts.appendChild(dupBtn);
+
+          if (isProjectPublished(p)) {
+            const unpubBtn = document.createElement('button');
+            unpubBtn.type = 'button'; unpubBtn.className = 'btn btn-sm'; unpubBtn.textContent = t('إلغاء النشر', 'Unpublish');
+            unpubBtn.addEventListener('click', () => unpublishProject(p));
+            acts.appendChild(unpubBtn);
+          }
+
+          const archBtn = document.createElement('button');
+          archBtn.type = 'button'; archBtn.className = 'btn btn-sm'; archBtn.textContent = t('أرشفة', 'Archive');
+          archBtn.addEventListener('click', () => archiveProject(p, true));
+          acts.appendChild(archBtn);
+
+          const trashBtn = document.createElement('button');
+          trashBtn.type = 'button'; trashBtn.className = 'btn btn-sm btn-danger'; trashBtn.textContent = t('نقل للسلة', 'Move to Trash');
+          trashBtn.addEventListener('click', () => moveProjectToTrash(p));
+          acts.appendChild(trashBtn);
+        } else {
+          const restoreBtn = document.createElement('button');
+          restoreBtn.type = 'button'; restoreBtn.className = 'btn btn-sm btn-accent'; restoreBtn.textContent = t('استعادة', 'Restore');
+          restoreBtn.addEventListener('click', () => restoreProject(p));
+          acts.appendChild(restoreBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button'; delBtn.className = 'btn btn-sm btn-danger'; delBtn.textContent = t('حذف نهائي', 'Delete Permanently');
+          delBtn.addEventListener('click', () => openDeleteConfirm(p));
+          acts.appendChild(delBtn);
+        }
+
+        body.appendChild(acts);
         card.appendChild(body);
         pGrid.appendChild(card);
       });
@@ -335,7 +512,7 @@ function renderAllUI() {
     fillEditor();
   }
   builder.setContextData({
-    projects: projects.map((p) => [p.legacy_id || p.id, getEntityTitle(p)]),
+    projects: activeProjects.map((p) => [p.legacy_id || p.id, getEntityTitle(p)]),
     pages: destPages.map(([k, lbl]) => [`/${contentLang}/${k === 'home' ? '' : `${k}/`}`, lbl]),
   });
 
@@ -377,15 +554,8 @@ function renderAllUI() {
       seoTb.appendChild(tr);
     });
   }
-  const relTb = $('releases-tbody');
-  if (relTb) {
-    relTb.innerHTML = '';
-    releases.forEach((r) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td class="bidi-ltr">${(r.id || '').slice(0, 8)}</td><td>${r.target_env === 'production' ? t('الإنتاج العام', 'Production') : t('معاينة', 'Preview')}</td><td><span class="badge">${mapStatusLabel(r.status)}</span></td><td class="bidi-ltr">${(r.created_at || '').slice(0, 16).replace('T', ' ')}</td>`;
-      relTb.appendChild(tr);
-    });
-  }
+  renderReleasesTable();
+  syncPublishStatusUI();
 }
 
 function renderPlacementsList() {
@@ -422,15 +592,15 @@ function fillEditor() {
 async function loadAll() {
   const [prof, ent, tr, ptr, cats, off, cmp, seo, rel, med, settingsArr] = await Promise.all([
     api(`/rest/v1/dg_profiles?user_id=eq.${session.user.id}&select=role,display_name`),
-    api('/rest/v1/dg_entities?select=id,legacy_id,entity_kind,site_category,category_id,platform,is_concept&order=legacy_id.asc'),
+    api('/rest/v1/dg_entities?select=id,legacy_id,entity_kind,site_category,category_id,platform,is_concept,archived,factual_proof,live_url&order=legacy_id.asc'),
     api('/rest/v1/dg_entity_translations?select=id,entity_id,locale,revision,state,slug,title,short_name,description,hero,cta_text,whatsapp_template,body,content_hash&order=revision.desc'),
     api('/rest/v1/dg_locale_live_pointers?select=entity_id,locale,published_revision,parent_hash'),
     api('/rest/v1/dg_categories?select=id,parent_id,slug,title_ar,title_en,sort_order&order=sort_order.asc'),
     api('/rest/v1/dg_offer_terms?select=id,entity_id,package_key,locale,revision,mode,currency,minor_units,approved'),
     api('/rest/v1/dg_campaigns?select=id,locale,campaign_key,channel,cta_text,terms_summary,active'),
     api('/rest/v1/dg_search_briefs?select=id,entity_id,locale,primary_intent,canonical_path,seo_title,private_notes,indexable'),
-    api('/rest/v1/dg_releases?select=id,target_env,locales_included,status,created_at&order=created_at.desc&limit=15').catch(() => []),
-    api('/rest/v1/dg_media_assets?select=id,public_url,kind,alt_ar,alt_en&order=created_at.desc&limit=40').catch(() => []),
+    api('/rest/v1/dg_releases?select=id,target_env,locales_included,status,git_sha,github_run_id,github_run_url,error_detail,created_at,callback_received_at&order=created_at.desc&limit=15').catch(() => []),
+    api('/rest/v1/dg_media_assets?select=id,storage_path,public_url,kind,alt_ar,alt_en&order=created_at.desc&limit=40').catch(() => []),
     api('/rest/v1/dg_site_settings?id=eq.default&select=*').catch(() => []),
   ]);
   role = prof?.[0]?.role || 'viewer';
@@ -439,6 +609,8 @@ async function loadAll() {
   seoBriefs = seo || []; releases = rel || []; mediaAssets = med || [];
   const s = settingsArr?.[0];
   if (s) {
+    siteHeroConfig = s.hero_3d_config && typeof s.hero_3d_config === 'object' ? { ...s.hero_3d_config } : {};
+    deletedLegacyIds = Array.isArray(s.deleted_legacy_ids) ? [...s.deleted_legacy_ids] : [];
     $('set-brand-name').value = s.brand_name || 'AHMED DG';
     $('set-font-size').value = String(s.typography?.baseSizePx || 18);
     $('set-3d-enabled').checked = s.hero_3d_config?.enabled !== false;
@@ -454,6 +626,177 @@ async function loadAll() {
   if ($('role-badge')) $('role-badge').textContent = role === 'owner' ? t('المالك الموثّق', 'Verified Owner') : role;
   renderAllUI();
   setStatus(t(`تم تحميل ${entities.length} عنصراً و${categories.length} تصنيفاً بنجاح.`, `Loaded ${entities.length} items and ${categories.length} categories.`));
+}
+
+// Complete Project Lifecycle Helpers (Duplicate, Unpublish, Archive, Trash, Restore, Permanent Delete)
+async function duplicateProject(p) {
+  try {
+    const suffix = Date.now().toString(36);
+    const newLegacy = `${p.legacy_id || 'prj'}-copy-${suffix}`;
+    const [created] = await api('/rest/v1/dg_entities', {
+      method: 'POST', headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({
+        legacy_id: newLegacy, entity_kind: 'project', site_category: p.site_category, category_id: p.category_id || null,
+        platform: p.platform || '', is_concept: Boolean(p.is_concept), proof_approved: true,
+        exposure_rights: 'owner_portfolio_existing', archived: false,
+        factual_proof: { ...(p.factual_proof || {}), trashed: false },
+      }),
+    });
+    for (const loc of ['ar', 'en']) {
+      const src = latestFor(p.id, loc);
+      if (!src) continue;
+      await api('/rest/v1/dg_entity_translations', {
+        method: 'POST',
+        body: JSON.stringify({
+          entity_id: created.id, locale: loc, revision: 1, state: 'draft',
+          slug: `${src.slug}-copy-${suffix}`, title: `${src.title} (${loc === 'ar' ? 'نسخة' : 'Copy'})`,
+          short_name: `${src.short_name || src.title} (${loc === 'ar' ? 'نسخة' : 'Copy'})`,
+          description: src.description, hero: src.hero || {}, body: src.body || [],
+          cta_text: src.cta_text || (loc === 'ar' ? 'اطلب مثله' : 'Request similar'),
+          whatsapp_template: src.whatsapp_template || '', created_by: session.user.id,
+        }),
+      });
+    }
+    await loadAll();
+    setStatus(t('تم نسخ المشروع كمسودة جديدة.', 'Project duplicated as a new draft.'));
+  } catch (err) { setStatus(t(`تعذر النسخ: ${err.message}`, `Duplicate failed: ${err.message}`)); }
+}
+
+async function unpublishProject(p) {
+  try {
+    await api(`/rest/v1/dg_locale_live_pointers?entity_id=eq.${p.id}`, { method: 'DELETE' });
+    await loadAll();
+    setStatus(t('تم إلغاء نشر المشروع (بقي محفوظاً كمسودة). أعد النشر لتحديث الموقع العام.', 'Project unpublished (kept as draft). Republish to update live site.'));
+  } catch (err) { setStatus(t(`تعذر إلغاء النشر: ${err.message}`, `Unpublish failed: ${err.message}`)); }
+}
+
+async function archiveProject(p, archived) {
+  try {
+    const nextProof = { ...(p.factual_proof || {}), trashed: false };
+    await api(`/rest/v1/dg_entities?id=eq.${p.id}`, {
+      method: 'PATCH', body: JSON.stringify({ archived: Boolean(archived), factual_proof: nextProof }),
+    });
+    if (archived) {
+      await api(`/rest/v1/dg_locale_live_pointers?entity_id=eq.${p.id}`, { method: 'DELETE' }).catch(() => {});
+    }
+    await loadAll();
+    setStatus(archived ? t('تمت أرشفة المشروع.', 'Project archived.') : t('تمت استعادة المشروع من الأرشيف.', 'Project restored from archive.'));
+  } catch (err) { setStatus(err.message); }
+}
+
+async function moveProjectToTrash(p) {
+  try {
+    const nextProof = { ...(p.factual_proof || {}), trashed: true, trashed_at: new Date().toISOString() };
+    await api(`/rest/v1/dg_entities?id=eq.${p.id}`, {
+      method: 'PATCH', body: JSON.stringify({ archived: true, factual_proof: nextProof }),
+    });
+    await api(`/rest/v1/dg_locale_live_pointers?entity_id=eq.${p.id}`, { method: 'DELETE' }).catch(() => {});
+    await loadAll();
+    setStatus(t('تم نقل المشروع إلى سلة المحذوفات. يمكنك استعادته أو حذفه نهائياً.', 'Project moved to Trash. You can restore or delete permanently.'));
+  } catch (err) { setStatus(err.message); }
+}
+
+async function restoreProject(p) {
+  try {
+    const nextProof = { ...(p.factual_proof || {}) };
+    delete nextProof.trashed;
+    delete nextProof.trashed_at;
+    await api(`/rest/v1/dg_entities?id=eq.${p.id}`, {
+      method: 'PATCH', body: JSON.stringify({ archived: false, factual_proof: nextProof }),
+    });
+    if (deletedLegacyIds.includes(p.legacy_id)) {
+      deletedLegacyIds = deletedLegacyIds.filter((id) => id !== p.legacy_id);
+      await api('/rest/v1/dg_site_settings?id=eq.default', {
+        method: 'PATCH', body: JSON.stringify({ deleted_legacy_ids: deletedLegacyIds, updated_by: session.user.id }),
+      }).catch(() => {});
+    }
+    await loadAll();
+    setStatus(t('تمت استعادة المشروع بنجاح. اعتمد ثم انشر لتحديث الموقع العام.', 'Project restored. Approve and publish to update live site.'));
+  } catch (err) { setStatus(err.message); }
+}
+
+function openDeleteConfirm(p) {
+  pendingDeleteProject = p;
+  const body = $('del-modal-body');
+  if (body) {
+    body.textContent = t(
+      `هل أنت متأكد من الحذف النهائي للمشروع «${getEntityTitle(p, 'ar')}»؟ سيتم حذف بياناته باللغتين وإزالته من التصنيفات وأماكن الظهور والمشاريع المميزة، ولن تُحذف أي وسائط مشتركة مع مشاريع أخرى.`,
+      `Permanently delete "${getEntityTitle(p, 'en')}"? Both language versions, category links, placements, and featured references will be removed. Shared media used by other projects will be preserved.`
+    );
+  }
+  $('delete-confirm-modal')?.classList.remove('hidden');
+}
+
+async function permanentlyDeleteProject(p) {
+  try {
+    // 1. Collect candidate media URLs used by this project
+    const trs = translations.filter((x) => x.entity_id === p.id);
+    const candidateUrls = new Set();
+    for (const tr of trs) {
+      if (tr?.hero?.imageUrl) candidateUrls.add(tr.hero.imageUrl);
+    }
+    for (const g of (p.factual_proof?.gallery || [])) if (typeof g === 'string') candidateUrls.add(g);
+    for (const v of (p.factual_proof?.videos || [])) if (typeof v === 'string') candidateUrls.add(v);
+
+    // 2. Remove cascading rows (pointers, categories, search briefs, translations, entity)
+    await api(`/rest/v1/dg_locale_live_pointers?entity_id=eq.${p.id}`, { method: 'DELETE' });
+    await api(`/rest/v1/dg_project_categories?entity_id=eq.${p.id}`, { method: 'DELETE' }).catch(() => {});
+    await api(`/rest/v1/dg_search_briefs?entity_id=eq.${p.id}`, { method: 'DELETE' }).catch(() => {});
+    await api(`/rest/v1/dg_entity_translations?entity_id=eq.${p.id}`, { method: 'DELETE' });
+    await api(`/rest/v1/dg_entities?id=eq.${p.id}`, { method: 'DELETE' });
+
+    // 3. Strip from placements, featuredIds, and record legacy_id in deleted_legacy_ids (anti-resurrection!)
+    const idsToStrip = new Set([p.id, p.legacy_id].filter(Boolean));
+    placements = placements.filter((pl) => !idsToStrip.has(pl.entityId));
+    const nextHeroCfg = { ...siteHeroConfig };
+    if (Array.isArray(nextHeroCfg.featuredIds)) {
+      nextHeroCfg.featuredIds = nextHeroCfg.featuredIds.filter((fid) => !idsToStrip.has(fid));
+    }
+    if (p.legacy_id && !deletedLegacyIds.includes(p.legacy_id)) {
+      deletedLegacyIds.push(p.legacy_id);
+    }
+    await api('/rest/v1/dg_site_settings?id=eq.default', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        placements,
+        hero_3d_config: nextHeroCfg,
+        deleted_legacy_ids: deletedLegacyIds,
+        updated_by: session.user.id,
+      }),
+    }).catch(() => {});
+
+    // 4. Clean up ONLY unreferenced Storage media assets belonging to dg-media
+    const otherUrls = new Set();
+    for (const tr of translations) {
+      if (tr.entity_id === p.id) continue;
+      if (tr?.hero?.imageUrl) otherUrls.add(tr.hero.imageUrl);
+    }
+    for (const oe of entities) {
+      if (oe.id === p.id) continue;
+      for (const g of (oe.factual_proof?.gallery || [])) if (typeof g === 'string') otherUrls.add(g);
+      for (const v of (oe.factual_proof?.videos || [])) if (typeof v === 'string') otherUrls.add(v);
+    }
+    for (const url of candidateUrls) {
+      if (!url || otherUrls.has(url)) continue;
+      const asset = mediaAssets.find((m) => m.public_url === url);
+      if (!asset) continue;
+      const objRel = (asset.storage_path || '').replace(/^dg-media\//, '');
+      if (objRel && objRel.startsWith('uploads/')) {
+        await fetch(`${SUPA_URL}/storage/v1/object/dg-media/${objRel}`, {
+          method: 'DELETE', headers: { apikey: anonKey, Authorization: `Bearer ${session.access_token}` },
+        }).catch(() => {});
+        await api(`/rest/v1/dg_media_assets?id=eq.${asset.id}`, { method: 'DELETE' }).catch(() => {});
+      }
+    }
+
+    pendingDeleteProject = null;
+    $('delete-confirm-modal')?.classList.add('hidden');
+    await loadAll();
+    setStatus(t('تم حذف المشروع نهائياً وتنظيف ارتباطاته. انشر التغييرات لتحديث الموقع العام.', 'Project permanently deleted. Publish to update live site.'));
+  } catch (err) {
+    $('delete-confirm-modal')?.classList.add('hidden');
+    setStatus(t(`تعذر الحذف النهائي: ${err.message}`, `Permanent delete failed: ${err.message}`));
+  }
 }
 
 async function savePlacements() {
@@ -476,8 +819,23 @@ async function enterWorkspace(activeSession) {
 window.__dgMountAdminWorkspace = enterWorkspace;
 
 $('logout-btn')?.addEventListener('click', () => {
+  stopPublishPolling();
   if (_gateBoot?.onSignOut) { _gateBoot.onSignOut(); return; }
   session = null; $('app-view')?.classList.add('hidden'); $('auth-view')?.classList.remove('hidden'); document.body.classList.add('auth-mode');
+});
+
+document.querySelectorAll('[data-proj-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    projTab = btn.getAttribute('data-proj-tab') || 'active';
+    renderAllUI();
+  });
+});
+$('del-modal-cancel')?.addEventListener('click', () => {
+  pendingDeleteProject = null;
+  $('delete-confirm-modal')?.classList.add('hidden');
+});
+$('del-modal-confirm')?.addEventListener('click', () => {
+  if (pendingDeleteProject) permanentlyDeleteProject(pendingDeleteProject);
 });
 
 $('proj-lib-search')?.addEventListener('input', renderAllUI);
@@ -733,7 +1091,7 @@ $('brand-form')?.addEventListener('submit', async (e) => {
         brand_name: $('set-brand-name').value.trim() || 'AHMED DG',
         palette: SAFE_PALETTES[$('set-palette').value] || SAFE_PALETTES.petrolDark,
         typography: { ar: 'IBM Plex Sans Arabic', en: 'Plus Jakarta Sans', baseSizePx: Number($('set-font-size').value) || 18 },
-        hero_3d_config: { enabled: $('set-3d-enabled').checked, model: 'glass-dg', lightIntensity: Number($('set-3d-light').value) || 1.2, speed: Number($('set-3d-speed').value) ?? 1.0 },
+        hero_3d_config: { ...siteHeroConfig, enabled: $('set-3d-enabled').checked, model: 'glass-dg', lightIntensity: Number($('set-3d-light').value) || 1.2, speed: Number($('set-3d-speed').value) ?? 1.0 },
         motion_config: { enabled: $('set-motion-enabled').checked, preset: $('set-motion-preset').value, scrollTurnDeg: 18 },
         contact_topics: { ar: ($('set-topics-ar').value || '').split(',').map((x) => x.trim()).filter(Boolean), en: ($('set-topics-en').value || '').split(',').map((x) => x.trim()).filter(Boolean) },
         search_synonyms: ($('set-synonyms').value || '').split('\n').map((l) => l.split(',').map((w) => w.trim()).filter(Boolean)).filter((g) => g.length > 0),
@@ -745,9 +1103,12 @@ $('brand-form')?.addEventListener('submit', async (e) => {
 });
 
 async function triggerDispatch(targetEnv) {
+  if (dispatchInFlight) return;
+  dispatchInFlight = true;
+  setDispatchButtonsDisabled(true);
   const pill = $('pub-status-pill');
   try {
-    if (pill) pill.textContent = targetEnv === 'production' ? t('جارٍ النشر', 'Publishing') : t('جارٍ إنشاء معاينة', 'Building Preview');
+    if (pill) { pill.className = 'badge badge-warn'; pill.textContent = targetEnv === 'production' ? t('جارٍ النشر', 'Publishing') : t('جارٍ البناء', 'Building Preview'); }
     setStatus(t('جارٍ النشر إلى الموقع...', 'Publishing...'));
     const res = await fetch(`${SUPA_URL}/functions/v1/dispatch-staging`, {
       method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
@@ -756,15 +1117,23 @@ async function triggerDispatch(targetEnv) {
     const data = await res.json();
     await loadAll();
     if (res.ok && (data.status === 'dispatched' || data.deduplicated)) {
-      if (pill) pill.textContent = t('جارٍ التحقق من الموقع', 'Verifying Live');
-      setStatus(data.deduplicated ? t('تم النشر بنجاح (إصدار مطابق سابقاً).', 'Already published.') : t('جارٍ التحقق من الموقع بعد إطلاق النشر.', 'Dispatched — verifying live site.'));
+      if (data.deduplicated && data.status === 'succeeded') {
+        setStatus(t('تم النشر بنجاح (إصدار مطابق سابقاً).', 'Already published.'));
+      } else {
+        setStatus(t('جارٍ التحقق من الموقع بعد إطلاق النشر...', 'Dispatched — verifying live site...'));
+        ensurePublishPolling();
+      }
     } else {
-      if (pill) pill.textContent = t('تعذر النشر', 'Publish Failed');
+      setDispatchButtonsDisabled(false);
+      if (pill) { pill.className = 'badge badge-err'; pill.textContent = t('تعذر النشر', 'Publish failed'); }
       setStatus(t(`تعذر النشر: ينتظر ضبط مفتاح النشر (${data.reason || data.error || res.status}).`, `Publish blocked: ${data.reason || data.error || res.status}`));
     }
   } catch (err) {
-    if (pill) pill.textContent = t('تعذر النشر', 'Publish Failed');
+    setDispatchButtonsDisabled(false);
+    if (pill) { pill.className = 'badge badge-err'; pill.textContent = t('تعذر النشر', 'Publish failed'); }
     setStatus(t(`تعذر النشر: ${err.message}`, `Publish failed: ${err.message}`));
+  } finally {
+    dispatchInFlight = false;
   }
 }
 $('dispatch-production-btn')?.addEventListener('click', () => triggerDispatch('production'));

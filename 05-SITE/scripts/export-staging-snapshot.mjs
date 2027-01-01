@@ -63,7 +63,7 @@ if (!snapshotOnly) {
           return r.json();
         };
         const [entities, translations, pointers, categories, projCats, offers, settingsArr, mediaAssets, campaigns, seoBriefs] = await Promise.all([
-          get('/rest/v1/dg_entities?select=id,legacy_id,entity_kind,site_category,category_id,platform,is_concept,factual_proof,live_url&order=created_at.asc'),
+          get('/rest/v1/dg_entities?select=id,legacy_id,entity_kind,site_category,category_id,platform,is_concept,factual_proof,live_url,archived&order=created_at.asc'),
           get('/rest/v1/dg_entity_translations?select=entity_id,locale,revision,state,slug,title,short_name,description,hero,body,faq,alt_text,cta_text,whatsapp_template'),
           get('/rest/v1/dg_locale_live_pointers?select=entity_id,locale,published_revision,parent_hash'),
           get('/rest/v1/dg_categories?select=id,parent_id,slug,title_ar,title_en,sort_order&order=sort_order.asc'),
@@ -71,7 +71,7 @@ if (!snapshotOnly) {
           get('/rest/v1/dg_offer_terms?select=entity_id,locale,mode,currency,minor_units,approved'),
           get('/rest/v1/dg_site_settings?id=eq.default&select=*'),
           get('/rest/v1/dg_media_assets?select=id,storage_path,public_url,kind,mime_type,width,height,byte_size,alt_ar,alt_en,rights_note,usage_refs'),
-          get('/rest/v1/dg_campaigns?select=id,locale,campaign_key,channel,cta_text,terms,active'),
+          get('/rest/v1/dg_campaigns?select=id,locale,campaign_key,channel,cta_text,terms_summary,active'),
           get('/rest/v1/dg_search_briefs?select=entity_id,locale,primary_intent,canonical_path,seo_title,seo_description,indexable'),
         ]);
 
@@ -83,24 +83,33 @@ if (!snapshotOnly) {
           pcMap.get(pc.entity_id).push(pc.category_id);
         }
 
-        const snapEntities = entities.map((e) => {
+        const siteSettings = settingsArr[0] || null;
+        const deletedSet = new Set(Array.isArray(siteSettings?.deleted_legacy_ids) ? siteSettings.deleted_legacy_ids : []);
+        const snapEntities = [];
+        for (const e of entities) {
+          if (e.archived || e.factual_proof?.trashed) {
+            if (e.legacy_id) deletedSet.add(e.legacy_id);
+            if (e.id) deletedSet.add(e.id);
+            continue;
+          }
           const arPtr = ptrMap.get(`${e.id}:ar`);
           const enPtr = ptrMap.get(`${e.id}:en`);
-          return {
+          snapEntities.push({
             ...e,
             category_ids: pcMap.get(e.id) || (e.category_id ? [e.category_id] : []),
             ar: arPtr ? trMap.get(`${e.id}:ar:${arPtr.published_revision}`) || null : null,
             en: enPtr ? trMap.get(`${e.id}:en:${enPtr.published_revision}`) || null : null,
-          };
-        });
+          });
+        }
 
         const snap = {
           categories,
-          siteSettings: settingsArr[0] || null,
+          siteSettings,
           mediaAssets,
           offers,
           campaigns,
           seoBriefs,
+          deletedProjectIds: Array.from(deletedSet),
           entities: snapEntities,
         };
 
@@ -123,7 +132,8 @@ if (!snapshotOnly) {
   }
 }
 
-const allProjects = [...historicalProjects, ...liveCms.extraProjects];
+const deletedSet = new Set(Array.isArray(liveCms.deletedProjectIds) ? liveCms.deletedProjectIds : []);
+const allProjects = [...historicalProjects.filter((p) => !deletedSet.has(p.id) && !deletedSet.has(p.slug)), ...liveCms.extraProjects];
 const allServices = [...baseServices, ...liveCms.extraServices];
 
 const hasV7HomeAr = Array.isArray(liveCms.home?.ar?.body) && liveCms.home.ar.body.length > 0;
