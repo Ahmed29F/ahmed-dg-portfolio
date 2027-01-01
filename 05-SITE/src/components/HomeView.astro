@@ -338,9 +338,9 @@ const homePlacements = resolvePlacementsForPage(SITE_PLACEMENTS, 'home', locale,
       } else {
         const schedule = () => {
           if ('requestIdleCallback' in window) {
-            (window as any).requestIdleCallback(start, { timeout: 1400 });
+            (window as any).requestIdleCallback(start, { timeout: 2800 });
           } else {
-            window.setTimeout(start, 250);
+            window.setTimeout(start, 650);
           }
         };
         if (document.readyState === 'complete') schedule();
