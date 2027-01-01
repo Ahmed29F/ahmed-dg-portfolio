@@ -12,8 +12,10 @@ import {
 } from './admin-auth-v8.js';
 
 const WA_PHONE = '966507432678';
-const SUPA_URL = (document.body.dataset.supabaseUrl || '').trim();
-const anonKey = (document.body.dataset.supabaseAnon || '').trim();
+const _gateBoot = window.__dgGateBoot || null;
+if (window.__dgGateBoot) { try { delete window.__dgGateBoot; } catch (_) { window.__dgGateBoot = null; } }
+const SUPA_URL = (_gateBoot?.supabaseUrl || document.body.dataset.supabaseUrl || '').trim();
+const anonKey = (_gateBoot?.supabaseAnon || document.body.dataset.supabaseAnon || '').trim();
 const LOGOUT_KEY = 'ahmed_dg_admin_logout_ts';
 let pendingMfa = null;
 let enrollSession = null;
@@ -93,6 +95,10 @@ async function clearSession({ notifyRemote = true } = {}) {
     } catch (err) {
       remoteErr = err?.message || 'network';
     }
+  }
+  if (_gateBoot?.onSignOut && notifyRemote) {
+    _gateBoot.onSignOut();
+    return;
   }
   const errEl = $('auth-error');
   if (errEl) {
@@ -377,11 +383,12 @@ async function enterWorkspace(activeSession) {
   session = activeSession;
   clearSensitiveFormInputs();
   document.body.classList.remove('auth-mode');
-  $('auth-view').classList.add('hidden');
-  $('app-view').classList.remove('hidden');
-  $('logout-btn').classList.remove('hidden');
+  $('auth-view')?.classList.add('hidden');
+  $('app-view')?.classList.remove('hidden');
+  $('logout-btn')?.classList.remove('hidden');
   await loadAll();
 }
+window.__dgMountAdminWorkspace = enterWorkspace;
 
 function renderOtpCells() {
   const cells = Array.from(document.querySelectorAll('#boxes .cell'));
@@ -435,8 +442,8 @@ $('otp-hidden-input')?.addEventListener('input', (e) => {
 });
 $('otp-back')?.addEventListener('click', () => { clearSession({ notifyRemote: true }); });
 
-// Real Password Login + TOTP Factor Discovery (NEVER leaks account existence; NO anon key box)
-$('login-form').addEventListener('submit', async (e) => {
+// Real Password Login + TOTP Factor Discovery (standalone local dist-admin mode only)
+$('login-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const goBtn = $('go'); const errEl = $('auth-error');
   if (errEl) errEl.textContent = '';
@@ -868,7 +875,7 @@ $('seo-form').addEventListener('submit', async (e) => {
 });
 async function triggerDispatch(targetEnv) {
   try {
-    setStatus(targetEnv === 'production' ? 'جارٍ إرسال إصدار الإنتاج المعتمد...' : 'جارٍ إرسال معاينة Staging...');
+    setStatus(targetEnv === 'production' ? 'جارٍ النشر إلى الإنتاج...' : 'جاهز للمعاينة — جارٍ إطلاق Staging...');
     const res = await fetch(`${SUPA_URL}/functions/v1/dispatch-staging`, {
       method: 'POST',
       headers: { apikey: anonKey, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
@@ -876,8 +883,14 @@ async function triggerDispatch(targetEnv) {
     });
     const data = await res.json();
     await loadAll();
-    setStatus(`${targetEnv === 'production' ? 'Production' : 'Staging'} Dispatch (HTTP ${res.status}): ${data.status || data.reason || 'done'}`);
-  } catch (err) { setStatus(`خطأ Dispatch: ${err.message}`); }
+    if (res.ok && (data.status === 'dispatched' || data.deduplicated)) {
+      setStatus(data.deduplicated ? 'تم النشر بنجاح (إصدار مطابق سابقاً — لا تكرار).' : 'جارٍ التحقق من الموقع بعد إطلاق النشر...');
+    } else if (data.status === 'BLOCKED') {
+      setStatus(`تعذر النشر: ينتظر ضبط أسرار الخادم (${data.reason || 'BLOCKED'}).`);
+    } else {
+      setStatus(`تعذر النشر (HTTP ${res.status}): ${data.error || data.reason || 'خطأ غير معروف'}`);
+    }
+  } catch (err) { setStatus(`تعذر النشر: ${err.message}`); }
 }
 $('dispatch-staging-btn').addEventListener('click', () => triggerDispatch('staging'));
 $('dispatch-production-btn')?.addEventListener('click', () => triggerDispatch('production'));

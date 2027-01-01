@@ -314,6 +314,7 @@ html[dir="ltr"] .v7-hero-title { line-height: 1.1; }
 .v7-svc-solo { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
 @media (min-width: 860px) { .v7-svc-solo { grid-template-columns: 1.25fr 0.9fr; gap: 28px; } }
 .v7-svc-solo-meta { padding: 16px 18px; background: var(--v8-bg); border: 1px solid var(--v8-line); border-radius: 6px; }
+[data-work-grid] { content-visibility: auto; contain-intrinsic-size: 1200px 1400px; }
 [data-work-grid] .work-card { content-visibility: auto; contain-intrinsic-size: 360px 340px; }
 .v7-faq-item { background: var(--v8-card); border: 1px solid var(--v8-line); border-radius: 8px; padding: 16px 20px; }
 .v7-faq-item summary { font-size: 17px; font-weight: 600; cursor: pointer; min-height: 36px; list-style: none; color: var(--v8-ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
