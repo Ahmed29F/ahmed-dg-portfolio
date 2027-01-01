@@ -12,6 +12,7 @@ const waHref = buildWaUrl(buildContactWaDraft('en', initialTopic));
     <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:18px;max-width:960px;">
       <h1>{copy.contactPage.title}</h1>
       <p class="v7-lead">{copy.contactPage.subtitle}</p>
+      <p class="v7-muted" style="max-width:58ch;margin:0;">No long brief needed — send your business type and what you want to build (plus a link if live), and I will reply with the clearest path and estimate outline.</p>
       <div class="v7-chips" role="group" aria-label={copy.contactPage.title}>
         {topics.map((t, i) => <button type="button" class="v7-chip" data-c-topic={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
       </div>
@@ -20,6 +21,7 @@ const waHref = buildWaUrl(buildContactWaDraft('en', initialTopic));
         <a class="v7-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
         <button type="button" class="v7-btn-ghost" id="v8-copy-phone">Copy number</button>
       </div>
+      <p class="v7-muted" style="font-size:14px;margin:0;">Direct chat with Ahmed • Zero obligation to inquire • Written scope first</p>
       <p class="v7-muted">{copy.footer.whatsappLabel} <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
     </div>
   </section>

@@ -12,6 +12,7 @@ const waHref = buildWaUrl(buildContactWaDraft('ar', initialTopic));
     <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:18px;max-width:960px;">
       <h1>{copy.contactPage.title}</h1>
       <p class="v7-lead">{copy.contactPage.subtitle}</p>
+      <p class="v7-muted" style="max-width:58ch;margin:0;">ما تحتاج تجهز عرض طويل — أرسل نوع نشاطك ووش تبغى تسوي (أو رابط موقعك إن وجد)، وأرد عليك بالمسار الأنسب وتقدير مبدئي.</p>
       <div class="v7-chips" role="group" aria-label={copy.contactPage.title}>
         {topics.map((t, i) => <button type="button" class="v7-chip" data-c-topic={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
       </div>
@@ -20,6 +21,7 @@ const waHref = buildWaUrl(buildContactWaDraft('ar', initialTopic));
         <a class="v7-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
         <button type="button" class="v7-btn-ghost" id="v8-copy-phone">نسخ الرقم</button>
       </div>
+      <p class="v7-muted" style="font-size:14px;margin:0;">تواصل مباشر مع أحمد • بدون أي التزام عند الاستفسار • تقدير مكتوب واضح</p>
       <p class="v7-muted">{copy.footer.whatsappLabel} <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
     </div>
   </section>
