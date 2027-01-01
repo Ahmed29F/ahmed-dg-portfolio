@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCopy } from '../../../lib/i18n';
-import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl } from '../../../lib/services';
+import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildContactWaDraft, buildWaUrl, getContactTopics } from '../../../lib/services';
 const copy = getCopy('ar');
-const topics = ['تصميم موقع', 'متجر إلكتروني', 'أداة برمجية', 'إعلان منتج', 'موشن جرافيك', 'مرئيات منتجات'];
-const waHref = buildWaUrl(copy.home.contactDraft);
+const topics = getContactTopics('ar');
+const initialTopic = topics[0] || '';
+const waHref = buildWaUrl(buildContactWaDraft('ar', initialTopic));
 ---
 <BaseLayout locale="ar" title={copy.contactPage.title} description={copy.contactPage.subtitle}>
   <section class="v7-closing" style="min-height:70vh;display:grid;place-items:center;">
@@ -26,15 +27,24 @@ const waHref = buildWaUrl(copy.home.contactDraft);
     (function(){
       var wa = document.getElementById('v7-contact-wa');
       var cp = document.getElementById('v8-copy-phone');
+      function buildMsg(topic) {
+        return topic
+          ? 'هلا أحمد، أبي أستفسر عن ' + topic + ' لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟'
+          : 'هلا أحمد، اطلعت على موقعك وأرغب بمناقشة مشروع جديد معك. وش تحتاج مني عشان تقدّر النطاق والتكلفة؟';
+      }
+      function syncWa(topic) {
+        if (wa) wa.href = 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(buildMsg(topic));
+      }
       if (cp) cp.addEventListener('click', function(){
         navigator.clipboard?.writeText(phoneDisplay).then(function(){ cp.textContent = 'تم النسخ'; setTimeout(function(){ cp.textContent = 'نسخ الرقم'; }, 1800); });
       });
       var chips = Array.from(document.querySelectorAll('[data-c-topic]'));
+      var activeChip = chips.find(function(c){ return c.getAttribute('aria-pressed') === 'true'; });
+      if (activeChip) syncWa(activeChip.getAttribute('data-c-topic') || '');
       chips.forEach(function(ch){
         ch.addEventListener('click', function(){
           chips.forEach(function(c){ c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
-          var msg = 'هلا أحمد، أبي أستفسر عن ' + (ch.getAttribute('data-c-topic') || '') + ' لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟';
-          if (wa) wa.href = 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg);
+          syncWa(ch.getAttribute('data-c-topic') || '');
         });
       });
     })();

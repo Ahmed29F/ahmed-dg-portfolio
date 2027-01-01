@@ -66,9 +66,10 @@ async function clearSession({ notifyRemote = true } = {}) {
   clearSensitiveFormInputs();
 
   document.body.classList.add('auth-mode');
-  const loginSec = $('login-section'); const verifySec = $('verify');
+  const loginSec = $('login-section'); const verifySec = $('verify'); const mfaReqSec = $('mfa-required');
   if (loginSec) loginSec.hidden = false;
   if (verifySec) { verifySec.hidden = true; verifySec.classList.remove('success'); }
+  if (mfaReqSec) mfaReqSec.hidden = true;
   $('app-view').classList.add('hidden');
   $('auth-view').classList.remove('hidden');
   $('logout-btn').classList.add('hidden');
@@ -128,6 +129,9 @@ async function loadAll() {
     $('set-3d-light').value = String(s.hero_3d_config?.lightIntensity ?? 1.2);
     $('set-3d-speed').value = String(s.hero_3d_config?.speed ?? 1.0);
     if ($('set-featured-ids')) $('set-featured-ids').value = Array.isArray(s.hero_3d_config?.featuredIds) ? s.hero_3d_config.featuredIds.join(',') : '';
+    if ($('set-topics-ar')) $('set-topics-ar').value = Array.isArray(s.contact_topics?.ar) ? s.contact_topics.ar.join(',') : '';
+    if ($('set-topics-en')) $('set-topics-en').value = Array.isArray(s.contact_topics?.en) ? s.contact_topics.en.join(',') : '';
+    if ($('set-synonyms')) $('set-synonyms').value = Array.isArray(s.search_synonyms) ? s.search_synonyms.map((g) => g.join(',')).join('\n') : '';
     $('set-motion-enabled').checked = s.motion_config?.enabled !== false;
     $('set-scroll-deg').value = String(s.motion_config?.scrollTurnDeg ?? 18);
     $('set-motion-preset').value = s.motion_config?.preset || 'editorial';
@@ -462,14 +466,29 @@ $('login-form').addEventListener('submit', async (e) => {
       resetCheckingState(goBtn, uiLang);
       return;
     }
+    // R20 strict MFA gate: NEVER bypass to enterWorkspace without a verified TOTP factor!
+    // Clear access token and show clear MFA-required notice without fetching workspace data.
     resetCheckingState(goBtn, uiLang);
-    await enterWorkspace(data);
+    $('login-section').hidden = true;
+    const mfaReq = $('mfa-required');
+    if (mfaReq) {
+      mfaReq.hidden = false;
+    } else if (errEl) {
+      errEl.textContent = uiLang === 'ar'
+        ? 'يلزم تفعيل عامل التحقق الثنائي (TOTP) قبل فتح لوحة الإدارة.'
+        : 'A verified TOTP authenticator factor is required before opening the admin workspace.';
+    }
+    try {
+      await fetch(`${SUPA_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${data.access_token}` } });
+    } catch (_) {}
+    return;
   } catch (_) {
     resetCheckingState(goBtn, uiLang);
     if (errEl) errEl.textContent = uiLang === 'ar' ? 'بيانات الدخول غير صحيحة أو تعذّر الاتصال.' : 'Invalid credentials or connection failed.';
   }
 });
 
+$('mfa-req-logout')?.addEventListener('click', () => { clearSession({ notifyRemote: true }); });
 $('logout-btn').addEventListener('click', () => { clearSession({ notifyRemote: true }); });
 $('refresh-data-btn').addEventListener('click', () => loadAll().catch((err) => setStatus(err.message)));
 
@@ -513,9 +532,15 @@ $('brand-form').addEventListener('submit', async (e) => {
         typography: { ar: 'IBM Plex Sans Arabic', en: 'Plus Jakarta Sans', baseSizePx: Number($('set-font-size').value) || 17 },
         hero_3d_config: {
           enabled: $('set-3d-enabled').checked, model: 'crystal-metal-dg',
-          lightIntensity: Number($('set-3d-light').value) || 1.24, speed: Number($('set-3d-speed').value) || 1.0,
+          lightIntensity: Number.isFinite(Number($('set-3d-light').value)) ? Number($('set-3d-light').value) : 1.0,
+          speed: Number.isFinite(Number($('set-3d-speed').value)) ? Number($('set-3d-speed').value) : 1.0,
           featuredIds: ($('set-featured-ids')?.value || '').split(',').map((x) => x.trim()).filter(Boolean),
         },
+        contact_topics: {
+          ar: ($('set-topics-ar')?.value || '').split(',').map((x) => x.trim()).filter(Boolean),
+          en: ($('set-topics-en')?.value || '').split(',').map((x) => x.trim()).filter(Boolean),
+        },
+        search_synonyms: ($('set-synonyms')?.value || '').split('\n').map((line) => line.split(',').map((w) => w.trim()).filter(Boolean)).filter((g) => g.length > 0),
         motion_config: { enabled: $('set-motion-enabled').checked, preset: $('set-motion-preset').value, scrollTurnDeg: Number($('set-scroll-deg').value) || 18 },
         updated_by: session.user.id,
       }),

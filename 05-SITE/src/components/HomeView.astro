@@ -5,7 +5,7 @@
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
 import { HOME_BLOCKS, SITE_SETTINGS } from '../lib/projects';
-import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildProjectWaDraft, buildWaUrl } from '../lib/services';
+import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildContactWaDraft, buildProjectWaDraft, buildWaUrl, getContactTopics } from '../lib/services';
 import { DEFAULT_HOME_BLOCKS_AR, DEFAULT_HOME_BLOCKS_EN } from '../lib/cms-schema.mjs';
 import CmsBlockRenderer from './CmsBlockRenderer.astro';
 
@@ -48,9 +48,8 @@ const solutions = locale === 'ar' ? [
   { title: 'Combining multiple services', desc: 'One coordinated plan unifying design, code, and media.', href: generalWaHref, cta: 'Start a chat', ext: true },
 ];
 
-const closingTopics = locale === 'ar'
-  ? ['تصميم موقع', 'متجر إلكتروني', 'أداة برمجية', 'إعلان منتج', 'موشن جرافيك', 'مرئيات منتجات']
-  : ['Website', 'Storefront', 'Web tool', 'Product ad', 'Motion graphics', 'Product visuals'];
+const closingTopics = getContactTopics(locale);
+const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopics[0] || ''));
 ---
 
 <div data-v7-home>
@@ -59,19 +58,23 @@ const closingTopics = locale === 'ar'
       const hTitle = blk.text || `${copy.home.heroLine1} ${copy.home.heroLine2}`;
       const hSub = blk.subtext || copy.home.heroLead;
       const pCta = blk.primaryCta || copy.home.heroPrimaryCta;
+      const pHref = blk.href || generalWaHref;
       const sCta = blk.secondaryCta || copy.home.heroSecondaryCta;
+      const sHref = blk.secondaryUrl || localeHref(locale, 'services/');
       return (
         <section class="v7-hero" id="top" data-block-id={blk.id} data-block-type="hero">
           <div class="v7-hero-bg" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
-            <img
-              data-dg-3d-fallback
-              src={withBase('media/dg-hero-poster.webp')}
-              alt="AHMED DG"
-              width="1280"
-              height="720"
-              fetchpriority="high"
-              decoding="async"
-            />
+            <picture data-dg-3d-fallback>
+              <source media="(max-width: 699px)" srcset={withBase('media/dg-hero-poster-mobile-v82.webp')} />
+              <img
+                src={withBase('media/dg-hero-poster-desktop-v82.webp')}
+                alt="AHMED DG"
+                width="1364"
+                height="624"
+                fetchpriority="high"
+                decoding="sync"
+              />
+            </picture>
             <canvas data-dg-3d-canvas hidden aria-label={locale === 'ar' ? 'منحوتة DG ثلاثية الأبعاد' : '3D sculpted DG monogram'}></canvas>
           </div>
           <div class="v7-hero-scrim" aria-hidden="true"></div>
@@ -89,9 +92,10 @@ const closingTopics = locale === 'ar'
             </h1>
             <p class="v7-hero-lead" data-dg-hero-sub>{hSub}</p>
             <div class="v7-hero-actions" data-dg-hero-sub>
-              <a class="v7-btn-ivory" href={generalWaHref} target="_blank" rel="noopener noreferrer">{sCta}</a>
-              <a class="v7-btn-ghost" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
+              <a class="v7-btn-ivory" data-hero-primary href={pHref} target={pHref.startsWith('https://wa.me/') ? '_blank' : undefined} rel={pHref.startsWith('https://wa.me/') ? 'noopener noreferrer' : undefined}>{pCta}</a>
+              <a class="v7-btn-ghost" data-hero-secondary href={sHref}>{sCta}</a>
             </div>
+            <a class="v7-hero-portfolio-link" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
           </div>
         </section>
       );
@@ -256,7 +260,7 @@ const closingTopics = locale === 'ar'
               ))}
             </div>
             <div class="v7-hero-actions">
-              <a id="v7-closing-wa" class="v7-btn-ivory" href={generalWaHref} target="_blank" rel="noopener noreferrer">{copy.home.contactCta}</a>
+              <a id="v7-closing-wa" class="v7-btn-ivory" href={closingInitialWaHref} target="_blank" rel="noopener noreferrer">{copy.home.contactCta}</a>
               <a class="v7-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
             </div>
             <p class="v7-muted"><span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
@@ -270,9 +274,41 @@ const closingTopics = locale === 'ar'
 </div>
 
 <script>
-  import { mountDgHero3D } from '../scripts/dg-hero-3d.mjs';
+  // Smart deferred loader: NEVER imports Three.js when reduced-motion, saveData, or config.enabled === false.
+  // Poster stays mounted underneath until WebGL paints a confirmed frame.
   const heroRoot = document.querySelector('[data-dg-3d-root]');
-  if (heroRoot) mountDgHero3D(heroRoot);
+  if (heroRoot instanceof HTMLElement) {
+    let cfg: Record<string, any> = {};
+    try { cfg = JSON.parse(heroRoot.getAttribute('data-dg-3d-config') || '{}') || {}; } catch (_) { cfg = {}; }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean((navigator as any).connection && (navigator as any).connection.saveData);
+    const qParams = new URLSearchParams(window.location.search);
+    const testMode = qParams.has('v8test');
+    const force3d = qParams.has('force3d');
+    const shouldLoad = cfg.enabled !== false && (testMode || force3d || (!reduced && !saveData));
+
+    if (!shouldLoad) {
+      document.documentElement.dataset.motion = cfg.enabled === false ? 'disabled' : 'reduced';
+      (window as any).__dgV8Debug = () => ({ enabled: cfg.enabled !== false, skipped: true, threeLoaded: false, reason: cfg.enabled === false ? 'config_disabled' : 'reduced_or_savedata', config: cfg });
+    } else {
+      const start = () => {
+        import('../scripts/dg-hero-3d.mjs').then(({ mountDgHero3D }) => mountDgHero3D(heroRoot)).catch(() => {});
+      };
+      if (testMode || force3d) {
+        start();
+      } else {
+        const schedule = () => {
+          if ('requestIdleCallback' in window) {
+            (window as any).requestIdleCallback(start, { timeout: 1400 });
+          } else {
+            window.setTimeout(start, 250);
+          }
+        };
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule, { once: true });
+      }
+    }
+  }
 </script>
 
 <script is:inline define:vars={{ locale, phoneDigits: OFFICIAL_WHATSAPP_DIGITS }}>
@@ -289,17 +325,28 @@ const closingTopics = locale === 'ar'
       t.addEventListener('focus', function () { showCap(t.getAttribute('data-cap-tab')); });
     });
 
-    // Closing quick-pick chips updating direct WhatsApp link
+    // Closing quick-pick chips updating direct WhatsApp link from shared initial state
     var waEl = document.getElementById('v7-closing-wa');
     var chips = Array.from(document.querySelectorAll('[data-topic-chip]'));
+    function buildMsg(topic) {
+      if (locale === 'ar') {
+        return topic
+          ? 'هلا أحمد، أبي أستفسر عن ' + topic + ' لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟'
+          : 'هلا أحمد، اطلعت على موقعك وأرغب بمناقشة مشروع جديد معك. وش تحتاج مني عشان تقدّر النطاق والتكلفة؟';
+      }
+      return topic
+        ? 'Hi Ahmed, I would like to discuss ' + topic + ' for my business. What do you need from me to estimate scope, timeline and cost?'
+        : 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+    }
+    function syncClosing(topic) {
+      if (waEl) waEl.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(buildMsg(topic)));
+    }
+    var initial = chips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
+    if (initial) syncClosing(initial.getAttribute('data-topic-chip') || '');
     chips.forEach(function (ch) {
       ch.addEventListener('click', function () {
         chips.forEach(function (c) { c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
-        var topic = ch.getAttribute('data-topic-chip') || '';
-        var msg = locale === 'ar'
-          ? 'هلا أحمد، أبي أستفسر عن ' + topic + ' لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟'
-          : 'Hi Ahmed, I would like to discuss ' + topic + ' for my business. What do you need from me to estimate scope, timeline and cost?';
-        if (waEl) waEl.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg));
+        syncClosing(ch.getAttribute('data-topic-chip') || '');
       });
     });
   })();

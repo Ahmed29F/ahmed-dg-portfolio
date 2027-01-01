@@ -16,12 +16,12 @@ export const EN_COPY = {
     exploreCta: 'Explore services',
   },
   home: {
-    heroLine1: 'From first glance',
-    heroLine2: 'to first request.',
-    heroLead: 'I’m Ahmed. I design and build websites and storefronts, and produce product ads that clarify value.',
-    heroPrimaryCta: 'Explore services',
-    heroSecondaryCta: 'Discuss your project',
-    heroPrimaryDraft: 'Hi Ahmed, I viewed your website and would like to discuss a new project.',
+    heroLine1: 'Websites, storefronts,',
+    heroLine2: 'and product films.',
+    heroLead: 'Built directly with Ahmed — from initial idea to final handover, without agency layers.',
+    heroPrimaryCta: 'Discuss your project',
+    heroSecondaryCta: 'Explore services',
+    heroPrimaryDraft: 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?',
     positioningHeading: 'Design, code, and film moving together',
     positioningLead:
       'Instead of coordinating separate freelancers, you work directly with one creator across UI design, web engineering, and visual production — keeping quality consistent and launches fast.',

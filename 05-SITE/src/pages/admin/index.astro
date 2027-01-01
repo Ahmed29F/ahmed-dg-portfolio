@@ -210,6 +210,14 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
               <button type="button" id="otp-back" class="auth-link-btn" data-ui-ar="العودة لتسجيل الدخول" data-ui-en="Back to sign in">العودة لتسجيل الدخول</button>
             </div>
           </section>
+
+          <section id="mfa-required" class="auth-section" hidden>
+            <h1 data-ui-ar="التحقق الثنائي إلزامي" data-ui-en="Two-factor auth required">التحقق الثنائي إلزامي</h1>
+            <p data-ui-ar="لا يمكن فتح لوحة الإدارة أو قراءة بياناتها قبل تفعيل عامل TOTP موثّق على هذا الحساب." data-ui-en="Admin workspace data stays locked until a verified TOTP authenticator factor is enrolled on this account.">لا يمكن فتح لوحة الإدارة أو قراءة بياناتها قبل تفعيل عامل TOTP موثّق على هذا الحساب.</p>
+            <div class="auth-note" style="margin-top:16px;">
+              <button type="button" id="mfa-req-logout" class="auth-link-btn" data-ui-ar="تسجيل الخروج" data-ui-en="Sign out">تسجيل الخروج</button>
+            </div>
+          </section>
         </div>
         <div class="auth-footer">
           <button type="button" id="auth-lang-toggle" class="auth-link-btn">EN UI</button>
@@ -351,13 +359,16 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
           <label>حجم الخط الأساسي (px) <input type="number" id="set-font-size" min="16" max="20" value="18" /></label>
           <label class="inline-check"><input type="checkbox" id="set-3d-enabled" checked /> تفعيل مجسم DG ثلاثي الأبعاد</label>
           <label class="inline-check"><input type="checkbox" id="set-motion-enabled" checked /> تفعيل الحركة التحريرية</label>
-          <label>شدة إضاءة المجسم (0.6 – 1.8) <input type="number" id="set-3d-light" step="0.1" min="0.6" max="1.8" value="1.2" /></label>
-          <label>سرعة حركة المجسم (0.4 – 1.8) <input type="number" id="set-3d-speed" step="0.1" min="0.4" max="1.8" value="1.0" /></label>
+          <label>شدة إضاءة المجسم (0.2 – 2.5) <input type="number" id="set-3d-light" step="0.1" min="0.2" max="2.5" value="1.0" /></label>
+          <label>سرعة حركة المجسم (0 – 3.0) <input type="number" id="set-3d-speed" step="0.1" min="0" max="3.0" value="1.0" /></label>
           <label>زاوية دوران التمرير (°12 – °22) <input type="number" id="set-scroll-deg" min="12" max="22" value="18" /></label>
           <label>نمط الحركة العام
             <select id="set-motion-preset"><option value="editorial">editorial</option><option value="subtle">subtle</option><option value="off">off</option></select>
           </label>
           <label>المعرّفات المختارة للمعرض (featuredIds) <input id="set-featured-ids" class="bidi-ltr" placeholder="mukth-oud,top-store,al-siriya-automotive" /></label>
+          <label>خيارات التواصل بالعربية (مفصولة بفواصل) <input id="set-topics-ar" placeholder="تصميم موقع,متجر إلكتروني,أداة برمجية,إعلان منتج,موشن جرافيك,مرئيات منتجات" /></label>
+          <label>English Contact Topics (comma-separated) <input id="set-topics-en" class="bidi-ltr" placeholder="Website,Storefront,Web tool,Product film,Motion graphics,Product visuals" /></label>
+          <label style="grid-column:1 / -1;">مرادفات البحث (مجموعة في كل سطر، مفصولة بفواصل) <textarea id="set-synonyms" placeholder="سلة,سله,salla&#10;عطور,عطر,عود,perfume,fragrance"></textarea></label>
           <div style="grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;"><button type="submit" class="btn btn-accent">حفظ إعدادات الهوية و3D</button><button type="button" class="btn" id="export-backup-btn">تصدير نسخة احتياطية JSON</button></div>
         </form>
       </section>

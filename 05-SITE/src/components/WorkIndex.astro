@@ -4,13 +4,16 @@
 // hides featured section while searching, clear button, helpful empty state, URL sync & scroll restore.
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT, getFeaturedProjects } from '../lib/projects';
+import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT, SITE_SETTINGS, getFeaturedProjects } from '../lib/projects';
 import { getDescendantCategoryIds } from '../lib/cms-schema.mjs';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const featured = getFeaturedProjects().slice(0, 6);
+const customSynonyms = Array.isArray(SITE_SETTINGS?.search_synonyms) && SITE_SETTINGS.search_synonyms.length > 0
+  ? SITE_SETTINGS.search_synonyms
+  : null;
 
 const baseSlugs = new Set(SITE_CONTENT.categories.map((c) => c.id));
 const cmsExtraCats = NESTED_CATEGORIES.filter((c) => !baseSlugs.has(c.slug));
@@ -51,14 +54,8 @@ function cleanPlatform(raw: string): string {
   return cleaned;
 }
 
-function buildSearchHaystack(p: (typeof ALL_PROJECTS)[number]): string {
-  const parts = [
-    p.title.ar, p.title.en,
-    p.summary.ar, p.summary.en,
-    p.platform, p.industry, p.siteCategory,
-    ...(p.tags || []), ...(p.services || []),
-  ];
-  return parts.join(' ').toLowerCase();
+function fieldText(parts: Array<string | undefined>): string {
+  return parts.filter(Boolean).join(' ').toLowerCase();
 }
 ---
 
@@ -128,12 +125,16 @@ function buildSearchHaystack(p: (typeof ALL_PROJECTS)[number]): string {
     </div>
 
     <div class="cards-grid-3" data-work-grid>
-      {ALL_PROJECTS.map((p) => (
+      {ALL_PROJECTS.map((p, idx) => (
         <a
           class="work-card"
           href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}
+          data-order={idx}
           data-cat={projectCatAttr(p)}
-          data-search={buildSearchHaystack(p)}
+          data-s-cat={fieldText([p.siteCategory, ...(p.categorySlugs || []), ...(p.services || [])])}
+          data-s-plat={fieldText([cleanPlatform(p.platform), p.platform])}
+          data-s-title={fieldText([p.title.ar, p.title.en, p.industry, ...(p.tags || [])])}
+          data-s-desc={fieldText([p.summary.ar, p.summary.en])}
         >
           <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.thumbnail.width || 720} height={p.media.thumbnail.height || 450} loading="lazy" decoding="async" />
           <div class="work-card-body">
@@ -150,43 +151,74 @@ function buildSearchHaystack(p: (typeof ALL_PROJECTS)[number]): string {
   </div>
 </section>
 
-<script is:inline define:vars={{ locale, progHref: localeHref(locale, 'services/programming-tools/'), svcHref: localeHref(locale, 'services/') }}>
+<script is:inline define:vars={{ locale, customSynonyms, progHref: localeHref(locale, 'services/programming-tools/'), svcHref: localeHref(locale, 'services/') }}>
   (function () {
-    // Editable bilingual synonym dictionary (V8.1 req 02-03)
-    var SYNONYMS = [
+    // Editable bilingual synonym dictionary (loaded from SITE_SETTINGS.search_synonyms when configured)
+    var DEFAULT_SYNONYMS = [
       ['سلة', 'سله', 'salla'],
       ['ووردبريس', 'وردبريس', 'wordpress', 'wp'],
       ['ووكومرس', 'woocommerce', 'woo'],
-      ['عطور', 'عطر', 'عود', 'fragrance', 'perfume', 'oud', 'scent'],
+      ['عطور', 'عطر', 'عود', 'fragrance', 'perfume', 'oud', 'scent', 'perfumery'],
       ['برمجة', 'برمجه', 'أتمتة', 'اتمته', 'programming', 'software', 'automation', 'backend', 'dashboard'],
       ['موشن', 'motion', 'animation'],
-      ['اعلان', 'إعلان', 'اعلانات', 'فيديو', 'ريلز', 'ad', 'ads', 'video', 'reels', 'film'],
+      ['اعلان', 'إعلان', 'اعلانات', 'فيديو', 'ريلز', 'ad', 'ads', 'video', 'reels', 'film', 'commercial'],
       ['سيارات', 'سيارة', 'auto', 'automotive', 'car'],
       ['متجر', 'متاجر', 'store', 'storefront', 'ecommerce', 'shop'],
     ];
+    var SYNONYMS = Array.isArray(customSynonyms) && customSynonyms.length ? customSynonyms : DEFAULT_SYNONYMS;
 
     function norm(s) {
       return String(s || '')
         .toLowerCase()
-        .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // strip diacritics & tatweel
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
         .replace(/[أإآٱ]/g, 'ا')
         .replace(/ة/g, 'ه')
         .replace(/ى/g, 'ي')
         .trim();
     }
 
-    function expandTerms(qNorm) {
-      if (!qNorm) return [];
-      var out = [qNorm];
+    function tokenize(s) {
+      var n = norm(s);
+      if (!n) return [];
+      var raw = n.split(/[^\u0600-\u06FFa-z0-9]+/).filter(Boolean);
+      var out = [];
+      for (var i = 0; i < raw.length; i++) {
+        var t = raw[i];
+        out.push(t);
+        if (t.length > 3 && t.indexOf('ال') === 0) out.push(t.slice(2));
+        if (t.length > 4 && (t.indexOf('وال') === 0 || t.indexOf('بال') === 0 || t.indexOf('لل') === 0)) {
+          out.push(t.replace(/^(وال|بال|لل)/, ''));
+        }
+      }
+      return out;
+    }
+
+    function expandTerms(word) {
+      var w = norm(word);
+      var wStem = (w.length > 3 && w.indexOf('ال') === 0) ? w.slice(2) : w;
+      var out = [w];
+      if (wStem !== w) out.push(wStem);
       for (var i = 0; i < SYNONYMS.length; i++) {
         var grp = SYNONYMS[i].map(norm);
-        if (grp.indexOf(qNorm) >= 0) {
+        if (grp.indexOf(w) >= 0 || grp.indexOf(wStem) >= 0) {
           grp.forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); });
         }
       }
       return out;
     }
 
+    // Strict token-boundary match — prevents "عود" matching inside "سعودية" / "سعودي"!
+    function tokenMatches(hayTokens, term) {
+      for (var i = 0; i < hayTokens.length; i++) {
+        var tk = hayTokens[i];
+        if (tk === term) return true;
+        // Allow prefix matching ONLY for longer Latin/Arabic stems (>= 4 chars) to avoid false substring hits
+        if (term.length >= 4 && tk.indexOf(term) === 0) return true;
+      }
+      return false;
+    }
+
+    var grid = document.querySelector('[data-work-grid]');
     var btns = Array.from(document.querySelectorAll('[data-filter]'));
     var cards = Array.from(document.querySelectorAll('[data-work-grid] [data-cat]'));
     var searchInput = document.getElementById('work-search');
@@ -198,30 +230,81 @@ function buildSearchHaystack(p: (typeof ALL_PROJECTS)[number]): string {
     var countEl = document.getElementById('work-result-count');
     var activeFilter = 'all';
 
-    // Pre-normalize haystacks once
+    // Pre-tokenize field tiers once for fast ranked scoring
     cards.forEach(function (c) {
-      c.dataset.searchNorm = norm(c.getAttribute('data-search') || '');
+      c._tCat = tokenize(c.getAttribute('data-s-cat') || '');
+      c._tPlat = tokenize(c.getAttribute('data-s-plat') || '');
+      c._tTitle = tokenize(c.getAttribute('data-s-title') || '');
+      c._tDesc = tokenize(c.getAttribute('data-s-desc') || '');
+      c._baseOrder = Number(c.getAttribute('data-order') || 0);
     });
+
+    function scoreCard(c, rawQ) {
+      var qNorm = norm(rawQ);
+      if (!qNorm) return 1;
+      var qWords = qNorm.split(/\s+/).filter(Boolean);
+      var isStoreDesignIntent = /تصميم\s*متجر|انشاء\s*متجر|store\s*design|build\s*store|create\s*store/.test(qNorm);
+
+      // For "تصميم متجر" / "store design" intent, rank actual stores ahead of motion videos discussing stores
+      if (isStoreDesignIntent) {
+        var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
+        if (cats.indexOf('stores') >= 0) return 200;
+        if (c._tPlat.indexOf('salla') >= 0 || c._tPlat.indexOf('woocommerce') >= 0 || c._tPlat.indexOf('wordpress') >= 0) return 160;
+      }
+
+      var total = 0;
+      for (var w = 0; w < qWords.length; w++) {
+        var expanded = expandTerms(qWords[w]);
+        var wScore = 0;
+        for (var j = 0; j < expanded.length; j++) {
+          var term = expanded[j];
+          var isExact = j === 0;
+          if (tokenMatches(c._tCat, term)) wScore = Math.max(wScore, isExact ? 100 : 90);
+          else if (tokenMatches(c._tPlat, term)) wScore = Math.max(wScore, isExact ? 80 : 72);
+          else if (tokenMatches(c._tTitle, term)) wScore = Math.max(wScore, isExact ? 65 : 55);
+          // Match description ONLY for exact user query or long safe synonyms (>= 4 chars) to prevent noise
+          else if ((isExact || term.length >= 4) && tokenMatches(c._tDesc, term)) {
+            wScore = Math.max(wScore, isExact ? 25 : 18);
+          }
+        }
+        if (wScore === 0) return 0;
+        total += wScore;
+      }
+      // Small boost for exact store category when searching store/ecommerce terms
+      if (isStoreDesignIntent && (c.getAttribute('data-cat') || '').split(/\s+/).indexOf('stores') >= 0) total += 80;
+      return total;
+    }
 
     function applyFilter(pushUrl) {
       var rawQ = searchInput ? searchInput.value.trim() : '';
       var qNorm = norm(rawQ);
-      var terms = expandTerms(qNorm);
       var visible = 0;
 
-      // Hide featured showcase while actively searching or filtering
       if (featuredWrap) featuredWrap.hidden = Boolean(qNorm || activeFilter !== 'all');
       if (clearBtn) clearBtn.hidden = !Boolean(qNorm || activeFilter !== 'all');
 
+      var ranked = [];
       cards.forEach(function (c) {
         var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
-        var hay = c.dataset.searchNorm || '';
         var catOk = activeFilter === 'all' || cats.indexOf(activeFilter) >= 0;
-        var qOk = !terms.length || terms.some(function (t) { return hay.indexOf(t) >= 0; });
-        var show = catOk && qOk;
+        var sc = catOk ? scoreCard(c, rawQ) : 0;
+        var show = catOk && sc > 0;
         c.style.display = show ? '' : 'none';
-        if (show) visible++;
+        if (show) { visible++; ranked.push({ el: c, sc: sc, base: c._baseOrder }); }
       });
+
+      // Re-order DOM cards cleanly by relevance tier when searching, restore base order when cleared
+      if (grid) {
+        var sorted = rawQ
+          ? cards.slice().sort(function (a, b) {
+              var sa = ranked.find(function (x) { return x.el === a; })?.sc || 0;
+              var sb = ranked.find(function (x) { return x.el === b; })?.sc || 0;
+              if (sb !== sa) return sb - sa;
+              return a._baseOrder - b._baseOrder;
+            })
+          : cards.slice().sort(function (a, b) { return a._baseOrder - b._baseOrder; });
+        sorted.forEach(function (el) { grid.appendChild(el); });
+      }
 
       if (emptyState) {
         emptyState.hidden = visible > 0;

@@ -6,6 +6,18 @@
 
 import * as T from 'three';
 
+export function parseDg3dConfig(rootEl) {
+  let raw = {};
+  try { raw = JSON.parse(rootEl?.getAttribute?.('data-dg-3d-config') || '{}') || {}; } catch (_) { raw = {}; }
+  const enabled = raw.enabled !== false;
+  const speedNum = Number(raw.speed);
+  const speed = Number.isFinite(speedNum) ? Math.max(0, Math.min(3, speedNum)) : 1.0;
+  const lightNum = Number(raw.lightIntensity);
+  const lightIntensity = Number.isFinite(lightNum) ? Math.max(0.2, Math.min(2.5, lightNum)) : 1.0;
+  const scrollDeg = Number.isFinite(Number(raw.scrollTurnDeg)) ? Number(raw.scrollTurnDeg) : 26;
+  return { enabled, speed, lightIntensity, scrollTurnDeg: scrollDeg };
+}
+
 export function mountDgHero3D(rootEl) {
   if (!rootEl) return () => {};
   const canvas = rootEl.querySelector('[data-dg-3d-canvas]');
@@ -13,23 +25,39 @@ export function mountDgHero3D(rootEl) {
   const spaceEl = document.getElementById('dg-space') || rootEl;
   if (!canvas || !fallback) return () => {};
 
+  const config = parseDg3dConfig(rootEl);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  const testMode = new URLSearchParams(window.location.search).has('v8test');
+  const params = new URLSearchParams(window.location.search);
+  const testMode = params.has('v8test');
+  const force3d = params.has('force3d');
 
-  if (!testMode && (reduced.matches || saveData)) {
+  // Keep matching Palette A silver/petroleum poster permanently underneath canvas.
+  fallback.hidden = false;
+  canvas.style.opacity = '0';
+
+  if (!config.enabled || (!(testMode || force3d) && (reduced.matches || saveData))) {
     canvas.hidden = true;
-    fallback.hidden = false;
-    document.documentElement.dataset.motion = 'reduced';
+    document.documentElement.dataset.motion = !config.enabled ? 'disabled' : 'reduced';
+    window.__dgV8Debug = () => ({ enabled: config.enabled, skipped: true, reason: !config.enabled ? 'config_disabled' : 'reduced_or_savedata', config, renderedFrames: 0 });
     return () => {};
   }
 
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    // W3C standard performance-caveat guard (no UA sniffing): gracefully retain the matching
+    // Palette A silver/petroleum poster on software-only GPUs that would freeze the main thread.
+    renderer = new T.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power',
+      failIfMajorPerformanceCaveat: !(testMode || force3d),
+    });
   } catch (_) {
     canvas.hidden = true;
-    fallback.hidden = false;
+    document.documentElement.dataset.motion = 'fallback';
+    window.__dgV8Debug = () => ({ enabled: config.enabled, skipped: true, fallbackReason: 'major_performance_caveat', config, renderedFrames: 0 });
     return () => {};
   }
 
@@ -40,7 +68,8 @@ export function mountDgHero3D(rootEl) {
   const time = { value: testMode ? 0.85 : 0 };
   const mouse = { value: new T.Vector2() };
   const aspect = { value: 1 };
-  const uniforms = { time, mouse, aspect };
+  const lightU = { value: config.lightIntensity };
+  const uniforms = { time, mouse, aspect, uLightIntensity: lightU };
 
   const body = new T.Group();
   scene.add(body);
@@ -53,7 +82,7 @@ export function mountDgHero3D(rootEl) {
       void main() { N = normalMatrix * normal; P = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
     `,
     fragmentShader: `
-      varying vec3 N; varying vec3 P; uniform float time;
+      varying vec3 N; varying vec3 P; uniform float time; uniform float uLightIntensity;
       float band(float x, float s) { return exp(-abs(x) * s); }
       void main() {
         vec3 n = normalize(N); float t = time;
@@ -72,7 +101,8 @@ export function mountDgHero3D(rootEl) {
         c = mix(c, side, smoothstep(0.009, 0.42, 1.0 - abs(n.z)));
         c += iv * (band(abs(n.z) - 0.83, 19.0) + 0.64 * band(abs(n.z) - 0.31, 14.0)) + 0.42 * accent * rim;
         c += iv * band(a + 0.49, 65.0) * 0.22;
-        gl_FragColor = vec4(c, 1.0);
+        c *= uLightIntensity;
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
       }
     `,
   });
@@ -116,8 +146,9 @@ export function mountDgHero3D(rootEl) {
     pieces.push({ a, u, v, size, k: rand() * 6.28 });
   }
 
-  // Two sweeping silk ribbons matching DG-scene.js.txt
-  const silkGeo = new T.PlaneGeometry(2, 2, 72, 48);
+  // Two sweeping silk ribbons matching DG-scene.js.txt (adaptive tessellation for smoother mobile/low-power)
+  const isSmallInit = Math.max(1, rootEl.clientWidth) < 700;
+  const silkGeo = new T.PlaneGeometry(2, 2, isSmallInit ? 44 : 60, isSmallInit ? 28 : 38);
   geoms.push(silkGeo);
   const silkMats = [];
   for (let i = 0; i < 2; i++) {
@@ -157,7 +188,7 @@ export function mountDgHero3D(rootEl) {
         }
       `,
       fragmentShader: `
-        varying vec2 V; varying vec3 P; uniform float time, sideID;
+        varying vec2 V; varying vec3 P; uniform float time, sideID, uLightIntensity;
         float band(float a, float b) { return exp(-abs(a) * b); }
         void main() {
           vec3 N = normalize(cross(dFdx(P), dFdy(P)));
@@ -175,7 +206,8 @@ export function mountDgHero3D(rootEl) {
           c *= 0.78 + 0.22 * lines;
           c *= 0.54 + 0.46 * smoothstep(-0.6, 0.36, P.z);
           c += 0.05 * teal * lines;
-          gl_FragColor = vec4(c, 0.92);
+          c *= uLightIntensity;
+          gl_FragColor = vec4(clamp(c, 0.0, 1.0), 0.92);
         }
       `,
     });
@@ -220,7 +252,7 @@ export function mountDgHero3D(rootEl) {
   scene.add(dust);
 
   let yCenter = 180, quality = 1, w = 1, h = 1, small = false, tx = 0, ty = 0;
-  let disposed = false, rafId = 0, last = 0, slow = 0, autoElapsed = 0, activeUntil = 4500, inView = true;
+  let disposed = false, rafId = 0, last = 0, slow = 0, autoElapsed = 0, activeUntil = 4500, inView = true, renderedFrames = 0, revealed = false;
 
   function resize() {
     if (disposed) return;
@@ -238,9 +270,23 @@ export function mountDgHero3D(rootEl) {
     renderer.setSize(w, h, false);
     const zone = spaceEl.getBoundingClientRect();
     const base = rootEl.getBoundingClientRect();
-    yCenter = 500 - (zone.top - base.top + zone.height * 0.48) * 1000 / h;
+    yCenter = 500 - (zone.top - base.top + zone.height * 0.42) * 1000 / h;
     body.scale.setScalar(Math.min(zone.height * 315 / h, (w / h) * 122));
     draw();
+  }
+
+  function revealCanvasOnce() {
+    if (revealed || disposed) return;
+    revealed = true;
+    canvas.hidden = false;
+    // Crossfade cleanly over matching silver/petroleum poster after first painted WebGL frame.
+    // Poster stays mounted in DOM at opacity:0 so context-loss restores it with zero blank frame or ghosting.
+    requestAnimationFrame(() => {
+      if (!disposed) {
+        canvas.style.opacity = '1';
+        fallback.style.opacity = '0';
+      }
+    });
   }
 
   function draw() {
@@ -261,6 +307,8 @@ export function mountDgHero3D(rootEl) {
       a.scale.z *= 0.21;
     }
     renderer.render(scene, camera);
+    renderedFrames++;
+    if (renderedFrames === 1) revealCanvasOnce();
   }
 
   function frame(now) {
@@ -272,11 +320,11 @@ export function mountDgHero3D(rootEl) {
       slow = dt > 37 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 7) { quality *= 0.74; slow = 0; resize(); }
     }
-    // Settle calmly after 4.5s (unless briefly woken by gesture or testMode)
-    const canAdvance = testMode ? false : (now < activeUntil);
+    // Respect config.speed (including explicit 0!) and settle calmly after 4.5s
+    const canAdvance = testMode ? false : (now < activeUntil && config.speed > 0);
     if (canAdvance) {
       autoElapsed += dt;
-      time.value += dt / 1000;
+      time.value += (dt / 1000) * config.speed;
     }
     const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
     draw();
@@ -295,7 +343,6 @@ export function mountDgHero3D(rootEl) {
     tx = (2 * e.clientX) / Math.max(1, window.innerWidth) - 1;
     ty = 1 - (2 * e.clientY) / Math.max(1, window.innerHeight);
     if (testMode) {
-      // instant test-mode render without violating damping formula
       for (let i = 0; i < 6; i++) draw();
     } else {
       wake(900);
@@ -303,14 +350,20 @@ export function mountDgHero3D(rootEl) {
   }
   function onPointerUp(e) { if (e.pointerType === 'touch') { tx = 0; ty = 0; wake(700); } }
 
-  // Public test hook for MATCH.md verification
+  // Public test hook for MATCH.md & R23 config verification
   window.__dgV8Debug = () => ({
+    enabled: config.enabled,
+    skipped: false,
+    config,
+    lightIntensity: lightU.value,
+    speed: config.speed,
     time: time.value,
     mouse: { x: mouse.value.x, y: mouse.value.y },
     rotation: { x: body.rotation.x, y: body.rotation.y, z: body.rotation.z },
     position: { x: body.position.x, y: body.position.y },
     small,
     quality,
+    renderedFrames,
     autoSettled: autoElapsed >= 4500,
   });
 
@@ -328,17 +381,16 @@ export function mountDgHero3D(rootEl) {
   window.addEventListener('pointerup', onPointerUp, { passive: true });
   document.addEventListener('visibilitychange', onVis);
 
-  const onLost = (ev) => { ev.preventDefault(); canvas.hidden = true; fallback.hidden = false; };
-  const onRestored = () => { canvas.hidden = false; fallback.hidden = true; resize(); wake(800); };
+  // Poster stays mounted underneath; crossfade instantly back to poster on context loss!
+  const onLost = (ev) => { ev.preventDefault(); canvas.style.opacity = '0'; fallback.style.opacity = '1'; };
+  const onRestored = () => { resize(); canvas.style.opacity = '1'; fallback.style.opacity = '0'; wake(800); };
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
 
   resize();
-  canvas.hidden = false;
-  fallback.hidden = true;
-  document.documentElement.dataset.motion = 'on';
+  document.documentElement.dataset.motion = config.speed === 0 ? 'static' : 'on';
   activeUntil = performance.now() + 4500;
-  if (!testMode) { last = performance.now(); rafId = requestAnimationFrame(frame); }
+  if (!testMode && config.speed > 0) { last = performance.now(); rafId = requestAnimationFrame(frame); }
 
   return () => {
     disposed = true;

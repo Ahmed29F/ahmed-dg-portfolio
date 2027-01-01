@@ -114,6 +114,31 @@ export function buildProjectWaDraft(locale: Locale, projectTitle?: string, servi
   return 'Hi Ahmed, I viewed your website and would like to discuss a new project.';
 }
 
+export const DEFAULT_CONTACT_TOPICS = {
+  ar: ['تصميم موقع', 'متجر إلكتروني', 'أداة برمجية', 'إعلان منتج', 'موشن جرافيك', 'مرئيات منتجات'],
+  en: ['Website', 'Storefront', 'Web tool', 'Product film', 'Motion graphics', 'Product visuals'],
+};
+
+export function getContactTopics(locale: Locale): string[] {
+  const fromSettings = LIVE?.siteSettings?.contact_topics?.[locale];
+  if (Array.isArray(fromSettings) && fromSettings.length > 0) {
+    return fromSettings.filter((x: unknown) => typeof x === 'string' && x.trim().length > 0);
+  }
+  return DEFAULT_CONTACT_TOPICS[locale];
+}
+
+export function buildContactWaDraft(locale: Locale, topic?: string): string {
+  const clean = (topic || '').trim();
+  if (locale === 'ar') {
+    return clean
+      ? `هلا أحمد، أبي أستفسر عن ${clean} لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟`
+      : 'هلا أحمد، اطلعت على موقعك وأرغب بمناقشة مشروع جديد معك. وش تحتاج مني عشان تقدّر النطاق والتكلفة؟';
+  }
+  return clean
+    ? `Hi Ahmed, I would like to discuss ${clean} for my business. What do you need from me to estimate scope, timeline and cost?`
+    : 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+}
+
 export function formatOfferPrice(offer: ServiceItem['offer'], locale: Locale): string {
   if (!offer || !offer.approved || offer.mode === 'quote' || !offer.currency || !offer.minor) {
     return locale === 'ar' ? 'عرض سعر حسب النطاق المكتوب' : 'Custom quote based on written scope';

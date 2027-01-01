@@ -45,7 +45,7 @@ const canonicalUrl = canonicalOverride
   : Astro.site ? new URL(currentPath, Astro.site).toString() : undefined;
 const arUrl = Astro.site ? new URL(switchLocalePath(currentPath, 'ar'), Astro.site).toString() : switchLocalePath(currentPath, 'ar');
 const enUrl = Astro.site ? new URL(switchLocalePath(currentPath, 'en'), Astro.site).toString() : switchLocalePath(currentPath, 'en');
-const resolvedOgImage = ogImage ? withBase(ogImage) : withBase('media/dg-hero-poster.svg');
+const resolvedOgImage = ogImage ? withBase(ogImage) : withBase('media/dg-hero-poster-desktop-v82.webp');
 const absOgImage = Astro.site ? new URL(resolvedOgImage, Astro.site).toString() : resolvedOgImage;
 
 const baseSchema = [

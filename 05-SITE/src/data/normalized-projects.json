@@ -1232,14 +1232,14 @@
     },
     "year": 2026,
     "industry": "Fashion & Apparel E-Commerce",
-    "platform": "WordPress 7.0.9 + WooCommerce 11.3.0 + Elementor 4.4.1",
+    "platform": "WordPress + WooCommerce + Elementor",
     "liveUrl": "https://velvets.style/",
     "title": {
       "ar": "متجر تــوب",
       "en": "TOP Store"
     },
     "summary": {
-      "ar": "متجر أزياء وفساتين حقيقي مبني على ووردبريس ووكومرس وإليمنتور على نطاق velvets.style.",
+      "ar": "متجر أزياء وفساتين حقيقي مبني على ووردبريس ووكومرس وإليمنتور بواجهة مخصصة وتجربة شراء واضحة على الجوال.",
       "en": "Real Saudi womenswear and evening dress storefront on velvets.style powered by WordPress, WooCommerce, and Elementor."
     },
     "creativeDirection": {
@@ -2396,8 +2396,8 @@
       "en": "Luxury Watch Commercial"
     },
     "summary": {
-      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
-      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+      "ar": "إعلان عمودي قصير (12 ثانية) لساعة فاخرة — نفّذ أحمد الإخراج البصري وتوزيع الضوء المعدني على المينا مع قطع متزامن لإبراز الحرفية في أول ثانيتين.",
+      "en": "12-second vertical commercial for a luxury timepiece — directed by Ahmed with specular dial lighting, tight bezel framing, and rhythmic cuts built to hold feed attention."
     },
     "creativeDirection": {
       "ar": "",
@@ -2522,8 +2522,8 @@
       "en": "Headphones Tech Commercial"
     },
     "summary": {
-      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
-      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+      "ar": "إعلان تقني عمودي (12 ثانية) لسماعات رأس — تولّى أحمد تصميم حركة الكاميرا وإبراز خامة المعدن والوسائد بخطوط ضوء سريعة تناسب إطلاق منتجات الصوت.",
+      "en": "12-second vertical tech ad for over-ear headphones — Ahmed crafted rim-lit material close-ups and crisp motion transitions tuned for audio product launches."
     },
     "creativeDirection": {
       "ar": "",
@@ -2774,8 +2774,8 @@
       "en": "Gourmet Burger Commercial"
     },
     "summary": {
-      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
-      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+      "ar": "إعلان طعام شهي عمودي (12 ثانية) لوجبة برجر — أخرج أحمد تتابع اللقطات القريبة وتدرج الحرارة البصرية مع إيقاع سريع يبرز الطبقات والملمس مباشرة.",
+      "en": "12-second vertical food commercial for a gourmet burger — Ahmed paced macro texture shots, warm specular highlights, and snappy cuts that foreground appetite appeal."
     },
     "creativeDirection": {
       "ar": "",
@@ -3152,8 +3152,8 @@
       "en": "Dessert Cup Campaign"
     },
     "summary": {
-      "ar": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
-      "en": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing."
+      "ar": "حملة فيديو عمودية (12 ثانية) لكوب حلى — صمّم أحمد انتقالات ناعمة ولقطات تبرز انسيابية الصوص والطبقات لتقديم المنتج بصورة نظيفة على ريلز وتيك توك.",
+      "en": "12-second vertical campaign reel for a layered dessert cup — Ahmed directed smooth reveals and sauce-pour framing tailored for clean mobile feed performance."
     },
     "creativeDirection": {
       "ar": "",
@@ -3392,8 +3392,8 @@
       "en": "Digital Identity Motion"
     },
     "summary": {
-      "ar": "عمل موشن جرافيك عمودي (30.0 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
-      "en": "Vertical kinetic motion piece (30.0s) pairing typographic rhythm with structured visual pacing."
+      "ar": "فيديو موشن جرافيك عمودي (30 ثانية) لشرح الهوية الرقمية — بنى أحمد تسلسل العناوين والرسوم المتحركة بخطوط واضحة وتوقيت مريح يربط عناصر العلامة خطوة بخطوة.",
+      "en": "30-second vertical motion piece explaining digital identity — Ahmed choreographed clean Arabic-safe typography and modular graphic transitions linking brand elements clearly."
     },
     "creativeDirection": {
       "ar": "",
@@ -3518,8 +3518,8 @@
       "en": "Furniture Moving Motion"
     },
     "summary": {
-      "ar": "عمل موشن جرافيك عمودي (30.0 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
-      "en": "Vertical kinetic motion piece (30.0s) pairing typographic rhythm with structured visual pacing."
+      "ar": "فيديو موشن جرافيك عمودي (30 ثانية) لخدمة نقل الأثاث — رتّب أحمد مراحل الحجز والتغليف والنقل بأيقونات واضحة وإيقاع سريع يسهّل فهم الخدمة والطلب الفوري.",
+      "en": "30-second vertical explainer for a furniture-moving service — Ahmed structured booking, packing, and delivery steps with crisp iconography built for immediate mobile clarity."
     },
     "creativeDirection": {
       "ar": "",

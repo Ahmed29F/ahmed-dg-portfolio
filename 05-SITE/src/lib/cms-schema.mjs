@@ -69,13 +69,11 @@ export const SERVICE_FAMILIES = [
 ];
 
 export const DEFAULT_HOME_BLOCKS_AR = [
-  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'أنا أحمد. أصمّم وأبرمج المواقع والمتاجر، وأصنع إعلانات تُظهر قيمة منتجك.', primaryCta: 'استكشف خدماتي', secondaryCta: 'ناقش مشروعك' },
+  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'أنا أحمد. أصمّم المواقع والمتاجر وأبرمجها، وأصنع إعلانات لمنتجاتك. من الفكرة للتسليم تتعامل معي مباشرة.', primaryCta: 'ناقش مشروعك', secondaryCta: 'استكشف الخدمات' },
   { id: 'blk-pos', type: 'positioning', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'صانع مستقل يجمع التصميم والبرمجة والإنتاج المرئي في مسار واحد.' },
-  { id: 'blk-cap', type: 'capabilities', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'استكشف التخصصات' },
-  { id: 'blk-sol', type: 'solutions', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'وش النتيجة اللي تحتاجها؟' },
-  { id: 'blk-why', type: 'why-ahmed', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'ليش تشتغل معي؟' },
+  { id: 'blk-cap', type: 'capabilities', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'وش النتيجة اللي تحتاجها؟' },
   { id: 'blk-time', type: 'timeline', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'كيف يمشي المشروع؟' },
-  { id: 'blk-trust', type: 'trust-proof', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'وضوح قبل أي التزام' },
+  { id: 'blk-trust', type: 'trust-proof', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'وضوح والملكية كاملة قبل أي التزام' },
   {
     id: 'blk-faq', type: 'faq', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'أسئلة تتكرر قبل البدء',
     items: [
@@ -90,13 +88,11 @@ export const DEFAULT_HOME_BLOCKS_AR = [
 ];
 
 export const DEFAULT_HOME_BLOCKS_EN = [
-  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'I’m Ahmed. I design and build websites and storefronts, and produce product ads that clarify value.', primaryCta: 'Explore services', secondaryCta: 'Discuss your project' },
+  { id: 'blk-hero', type: 'hero', visible: true, align: 'center', spacing: 'normal', motionMode: 'cinematic', text: '', subtext: 'Built directly with Ahmed — from initial idea to final handover, without agency layers.', primaryCta: 'Discuss your project', secondaryCta: 'Explore services' },
   { id: 'blk-pos', type: 'positioning', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'One independent creator unifying design, engineering, and visual production.' },
-  { id: 'blk-cap', type: 'capabilities', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'Explore Capabilities' },
-  { id: 'blk-sol', type: 'solutions', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'Choose by Outcome' },
-  { id: 'blk-why', type: 'why-ahmed', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'Why Work With Ahmed' },
+  { id: 'blk-cap', type: 'capabilities', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'Choose by Outcome' },
   { id: 'blk-time', type: 'timeline', visible: true, align: 'start', spacing: 'normal', motionMode: 'editorial', text: 'How Projects Move' },
-  { id: 'blk-trust', type: 'trust-proof', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'Clarity Before Commitment' },
+  { id: 'blk-trust', type: 'trust-proof', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'Clear Terms & Full Ownership' },
   {
     id: 'blk-faq', type: 'faq', visible: true, align: 'start', spacing: 'normal', motionMode: 'subtle', text: 'Common Questions',
     items: [

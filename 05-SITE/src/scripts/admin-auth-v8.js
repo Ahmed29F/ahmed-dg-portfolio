@@ -73,7 +73,7 @@ export function clearSensitiveFormInputs() {
   const email = document.getElementById('login-email');
   const pw = document.getElementById('login-password');
   const otp = document.getElementById('otp-hidden-input');
-  if (email) { email.value = ''; email.closest('.field')?.classList.remove('filled', 'active'); }
-  if (pw) { pw.value = ''; pw.type = 'password'; pw.closest('.field')?.classList.remove('filled', 'active'); }
+  if (email) { email.value = ''; email.closest('.v8-field')?.classList.remove('filled', 'active'); }
+  if (pw) { pw.value = ''; pw.type = 'password'; pw.closest('.v8-field')?.classList.remove('filled', 'active'); }
   if (otp) otp.value = '';
 }
