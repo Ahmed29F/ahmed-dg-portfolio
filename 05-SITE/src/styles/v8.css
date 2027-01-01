@@ -131,9 +131,18 @@ html[dir="ltr"] body.v7-dark { line-height: 1.6; }
   pointer-events: none;
   opacity: 0;
 }
-html[data-motion="fallback"] .v7-hero-bg picture::after {
+html[data-motion="fallback"] .v7-hero-bg picture::after,
+html[data-motion="adaptive"] .v7-hero-bg picture::after {
   opacity: 1;
   animation: v85FallbackSheen 6.5s ease-in-out infinite alternate;
+}
+html[data-motion="adaptive"] .v7-hero-bg picture img {
+  animation: v85AdaptiveDrift 10s ease-in-out infinite alternate;
+  transform-origin: 50% 42%;
+}
+@keyframes v85AdaptiveDrift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.028) translate3d(0, -4px, 0); }
 }
 @keyframes v85FallbackSheen {
   from { transform: translateX(-45%); }
@@ -488,7 +497,7 @@ body.v7-dark .v6-device-desk figcaption, body.v7-dark .v6-device-mob figcaption 
 .v8-signature-stroke path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: v8Draw 900ms ease-out 180ms forwards; }
 @keyframes v8Draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .v7-hero-phrase, .v7-hero-lead, .v7-hero-actions, .v8-signature-stroke path, .v7-cap-preview:not([hidden]), .v7-faq-item[open] p, .v7-divider.v85-sweep-active::after, html[data-motion="fallback"] .v7-hero-bg picture::after { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
-  html[data-motion="fallback"] .v7-hero-bg picture::after, .v7-divider.v85-sweep-active::after { opacity: 0 !important; }
+  .v7-hero-phrase, .v7-hero-lead, .v7-hero-actions, .v8-signature-stroke path, .v7-cap-preview:not([hidden]), .v7-faq-item[open] p, .v7-divider.v85-sweep-active::after, html[data-motion="fallback"] .v7-hero-bg picture::after, html[data-motion="adaptive"] .v7-hero-bg picture::after, html[data-motion="adaptive"] .v7-hero-bg picture img { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
+  html[data-motion="fallback"] .v7-hero-bg picture::after, html[data-motion="adaptive"] .v7-hero-bg picture::after, .v7-divider.v85-sweep-active::after { opacity: 0 !important; }
   [data-dg-heading]::after, .v7-faq-item summary::after, .work-card img { transition: none !important; transform: scaleX(1) !important; }
 }
