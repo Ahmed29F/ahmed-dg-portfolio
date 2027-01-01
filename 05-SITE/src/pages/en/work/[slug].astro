@@ -22,6 +22,7 @@ const { project } = Astro.props;
   title={project.title.en}
   description={project.summary.en}
   ogImage={project.media.hero.out_rel}
+  preloadImage={project.media.hero.out_rel}
 >
   <ProjectDetail locale="en" project={project} />
 </BaseLayout>

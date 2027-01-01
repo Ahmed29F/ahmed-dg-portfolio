@@ -39,7 +39,7 @@ const isVerticalVideo = project.media.videos.length > 0 && ((project.videoMeta?.
           <div class="v85-video-stage">
             <video
               controls
-              preload="metadata"
+              preload="none"
               poster={withBase(project.media.hero.out_rel)}
               playsinline
               width={project.videoMeta?.width || 1080}

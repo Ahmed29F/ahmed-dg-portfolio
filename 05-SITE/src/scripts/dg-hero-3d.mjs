@@ -127,8 +127,15 @@ export function mountDgHero3D(rootEl) {
   gShape.absarc(gx, 0, 0.62, 2 * Math.PI - 0.62, 0.69, true); gShape.closePath();
 
   const geoms = [];
+  const isSmallGeo = Math.max(1, rootEl.clientWidth) < 700;
   for (const s of [dShape, gShape]) {
-    const g = new T.ExtrudeGeometry(s, { depth: 0.34, bevelSize: 0.039, bevelThickness: 0.052, bevelSegments: 6, curveSegments: 56 });
+    const g = new T.ExtrudeGeometry(s, {
+      depth: 0.34,
+      bevelSize: 0.039,
+      bevelThickness: 0.052,
+      bevelSegments: isSmallGeo ? 3 : 4,
+      curveSegments: isSmallGeo ? 28 : 36,
+    });
     g.translate(0, 0, -0.17);
     geoms.push(g);
     body.add(new T.Mesh(g, material));
@@ -311,26 +318,31 @@ export function mountDgHero3D(rootEl) {
     if (renderedFrames === 1) revealCanvasOnce();
   }
 
+  let lastIdleDraw = 0;
   function frame(now) {
     rafId = 0;
     if (disposed || document.hidden || !inView) return;
+    const isOpening = now < activeUntil;
+    const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
+    const idleAllowed = !testMode && config.speed > 0;
+    // After 4.5s opening sequence, pace continuous calm breathing idle drift to ~30fps
+    // so the sculpture stays visibly alive forever without burning CPU or battery.
+    if (!isOpening && !needSettle && idleAllowed && (now - lastIdleDraw) < 34) {
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
     const dt = Math.min(85, Math.max(0, now - last));
     last = now;
+    lastIdleDraw = now;
     if (!testMode && quality > 0.5) {
       slow = dt > 37 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 7) { quality *= 0.74; slow = 0; resize(); }
     }
-    // Respect config.speed (including explicit 0!). Opening 4.5s runs full speed,
-    // then transitions smoothly into a calm continuous breathing idle drift (~0.38x)
-    // while still pausing completely when offscreen, document.hidden, or reduced-motion.
-    const isOpening = now < activeUntil;
-    const idleAllowed = !testMode && config.speed > 0;
     if (idleAllowed) {
       autoElapsed += dt;
       const mult = isOpening ? 1.0 : 0.38;
       time.value += (dt / 1000) * config.speed * mult;
     }
-    const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
     draw();
     if (idleAllowed || needSettle) rafId = requestAnimationFrame(frame);
   }
