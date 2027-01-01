@@ -2,20 +2,22 @@
    Calm dark signature hero transitioning into warm light editorial reading surfaces.
    No pause/play/triangle clutter, no hamburger next to full desktop nav, exact MATCH.md entrance. */
 :root {
-  --v8-ink: #20302F;
-  --v8-ink-2: #465454;
-  --v8-bg: #F5F2EC;
-  --v8-surface: #ECE8DF;
-  --v8-card: #FAF8F4;
-  --v8-line: rgba(32, 48, 47, 0.14);
-  --v8-line-strong: rgba(32, 48, 47, 0.28);
-  --v8-accent: #17564F;
-  --v8-accent-hover: #10403B;
-  --v8-silver-edge: #B7C7C7;
-  --v8-hero-bg: #152728;
-  --v8-hero-ink: #F5F2EC;
+  --v8-ink: #101B20;
+  --v8-ink-2: #3F5053;
+  --v8-bg: #EEECE5;
+  --v8-surface: #E4E1D7;
+  --v8-card: #FAF9F6;
+  --v8-line: rgba(16, 27, 32, 0.14);
+  --v8-line-strong: rgba(16, 27, 32, 0.28);
+  --v8-accent: #28695F;
+  --v8-accent-hover: #1C4F47;
+  --v8-champagne: #B49A76;
+  --v8-petrol: #173D40;
+  --v8-silver-edge: #AEBFC2;
+  --v8-hero-bg: #101B20;
+  --v8-hero-ink: #FAF9F6;
   --v8-hero-muted: #D2DFDD;
-  --v8-hero-accent: #8CC4BC;
+  --v8-hero-accent: #95CCC4;
   --v8-container: 1280px;
 }
 
@@ -119,7 +121,64 @@ html[dir="ltr"] body.v7-dark { line-height: 1.6; }
   object-fit: cover;
   display: block;
 }
-.v7-hero-bg picture { z-index: 1; opacity: 1; transition: opacity 100ms linear; }
+.v7-hero-bg picture { z-index: 1; opacity: 1; transition: opacity 100ms linear; overflow: hidden; }
+.v7-hero-bg picture::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(115deg, transparent 35%, rgba(174, 191, 194, 0.14) 50%, transparent 65%);
+  transform: translateX(-60%);
+  pointer-events: none;
+  opacity: 0;
+}
+html[data-motion="fallback"] .v7-hero-bg picture::after {
+  opacity: 1;
+  animation: v85FallbackSheen 6.5s ease-in-out infinite alternate;
+}
+@keyframes v85FallbackSheen {
+  from { transform: translateX(-45%); }
+  to { transform: translateX(45%); }
+}
+/* V8.5 Editorial featured portfolio layout & constrained 9:16 vertical video showcase (D11, D13) */
+.v85-featured-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 860px) {
+  .v85-featured-grid { grid-template-columns: 1.45fr 1fr; grid-template-rows: repeat(2, 1fr); }
+  .v85-featured-lead { grid-row: 1 / span 2; display: flex; flex-direction: column; }
+  .v85-featured-lead img { flex: 1 1 auto; min-height: 290px; object-fit: cover; }
+}
+.v85-vertical-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 38px);
+  align-items: start;
+  margin-block-end: 32px;
+}
+@media (min-width: 860px) {
+  .v85-vertical-showcase { grid-template-columns: minmax(280px, 390px) minmax(0, 1fr); }
+}
+.v85-video-frame {
+  margin: 0;
+  background: var(--v8-hero-bg);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.v85-video-frame video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(72svh, 640px);
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  background: #000;
+  object-fit: contain;
+}
+.v85-video-frame figcaption { color: var(--v8-hero-muted); font-size: 13.5px; text-align: center; }
+.v85-filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block-end: 14px; font-size: 14px; color: var(--v8-ink-2); }
 .v7-hero-bg canvas {
   z-index: 2;
   opacity: 0;
@@ -392,6 +451,7 @@ body.v7-dark .v6-device-desk figcaption, body.v7-dark .v6-device-mob figcaption 
 .v8-signature-stroke path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: v8Draw 900ms ease-out 180ms forwards; }
 @keyframes v8Draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .v7-hero-phrase, .v7-hero-lead, .v7-hero-actions, .v8-signature-stroke path, .v7-cap-preview:not([hidden]) { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
+  .v7-hero-phrase, .v7-hero-lead, .v7-hero-actions, .v8-signature-stroke path, .v7-cap-preview:not([hidden]), html[data-motion="fallback"] .v7-hero-bg picture::after { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
+  html[data-motion="fallback"] .v7-hero-bg picture::after { opacity: 0 !important; }
   [data-dg-heading]::after, .v7-faq-item summary::after, .work-card img { transition: none !important; transform: scaleX(1) !important; }
 }
