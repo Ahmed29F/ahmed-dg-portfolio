@@ -30,7 +30,7 @@ export function mountMotionV7(main = document.querySelector('main')) {
 
   function updateHeroParallax() {
     scrollRaf = 0;
-    if (isPaused() || document.hidden) return;
+    if (isPaused() || document.hidden || window.scrollY === 0) return;
     const fg = main.querySelector('.v7-hero-fg');
     const hero = main.querySelector('.v7-hero');
     if (!fg || !hero) return;
@@ -86,7 +86,7 @@ export function mountMotionV7(main = document.querySelector('main')) {
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
 
     main.querySelectorAll('[data-dg-heading], [data-dg-reveal], [data-dg-divider], .v85-featured-grid .work-card').forEach((el) => io.observe(el));
-    updateHeroParallax();
+    if (window.scrollY > 0) updateHeroParallax();
   }
 
   function onFocus(e) {
