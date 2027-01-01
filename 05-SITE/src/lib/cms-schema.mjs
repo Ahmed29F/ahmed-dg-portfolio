@@ -169,3 +169,40 @@ export function getDescendantCategoryIds(categories, rootId) {
   }
   return result;
 }
+
+// V8.4 Placements — Single-source references to projects/services/categories/sections across pages.
+// Homepage stays free of project cards unless the owner explicitly adds a placement targeting 'home'.
+export const PLACEMENT_SLOTS = new Set(['after-hero', 'before-closing', 'featured', 'custom']);
+export const PLACEMENT_LOCALES = new Set(['ar', 'en', 'both']);
+export const PLACEMENT_MODES = new Set(['pinned', 'auto']);
+
+export function sanitizePlacement(raw, idx = 0) {
+  if (!raw || typeof raw !== 'object') return null;
+  const entityId = typeof raw.entityId === 'string' ? raw.entityId.trim() : '';
+  if (!entityId || !/^[a-zA-Z0-9_-]{2,80}$/.test(entityId)) return null;
+  const id = typeof raw.id === 'string' && /^[a-zA-Z0-9_-]{2,64}$/.test(raw.id) ? raw.id : `pl-${Date.now()}-${idx}`;
+  const targetPages = Array.isArray(raw.targetPages)
+    ? Array.from(new Set(raw.targetPages.map((p) => String(p || '').trim()).filter((p) => /^[a-z0-9/_-]{1,80}$/.test(p))))
+    : [];
+  if (targetPages.length === 0) return null;
+  const entityKind = ['project', 'service', 'category', 'section'].includes(raw.entityKind) ? raw.entityKind : 'project';
+  return {
+    id,
+    entityId,
+    entityKind,
+    targetPages,
+    slot: PLACEMENT_SLOTS.has(raw.slot) ? raw.slot : 'before-closing',
+    order: Number.isFinite(Number(raw.order)) ? Number(raw.order) : idx,
+    locale: PLACEMENT_LOCALES.has(raw.locale) ? raw.locale : 'both',
+    mode: PLACEMENT_MODES.has(raw.mode) ? raw.mode : 'pinned',
+    visible: raw.visible !== false,
+  };
+}
+
+export function resolvePlacementsForPage(placements, pageKey, locale, slot = null) {
+  if (!Array.isArray(placements)) return [];
+  return placements
+    .map((p, i) => sanitizePlacement(p, i))
+    .filter((p) => p && p.visible && p.targetPages.includes(pageKey) && (p.locale === 'both' || p.locale === locale) && (!slot || p.slot === slot))
+    .sort((a, b) => a.order - b.order);
+}

@@ -49,11 +49,12 @@ export function mountDgHero3D(rootEl) {
     // Palette A silver/petroleum poster on software-only GPUs that would freeze the main thread.
     renderer = new T.WebGLRenderer({
       canvas,
-      alpha: true,
+      alpha: false,
       antialias: true,
       powerPreference: 'low-power',
       failIfMajorPerformanceCaveat: !(testMode || force3d),
     });
+    renderer.setClearColor(0x152728, 1);
   } catch (_) {
     canvas.hidden = true;
     document.documentElement.dataset.motion = 'fallback';
@@ -217,11 +218,12 @@ export function mountDgHero3D(rootEl) {
     scene.add(mesh);
   }
 
-  // 350 silver particles (seed 827)
+  // Adaptive particles (seed 827): 160 on mobile for smoother frames, 350 on desktop
   const ptGeo = new T.BufferGeometry();
   geoms.push(ptGeo);
   const arr = [];
-  for (let i = 0; i < 350; i++) arr.push(rand() * 2 - 1, rand() * 2 - 1, rand());
+  const ptCount = isSmallInit ? 160 : 350;
+  for (let i = 0; i < ptCount; i++) arr.push(rand() * 2 - 1, rand() * 2 - 1, rand());
   ptGeo.setAttribute('position', new T.Float32BufferAttribute(arr, 3));
   const dustMat = new T.ShaderMaterial({
     uniforms,
@@ -279,14 +281,10 @@ export function mountDgHero3D(rootEl) {
     if (revealed || disposed) return;
     revealed = true;
     canvas.hidden = false;
-    // Crossfade cleanly over matching silver/petroleum poster after first painted WebGL frame.
-    // Poster stays mounted in DOM at opacity:0 so context-loss restores it with zero blank frame or ghosting.
-    requestAnimationFrame(() => {
-      if (!disposed) {
-        canvas.style.opacity = '1';
-        fallback.style.opacity = '0';
-      }
-    });
+    // Atomic handoff with opaque canvas (#152728): prevents dual-DG ghosting between 2s and 3.7s!
+    // Poster stays mounted underneath (hidden behind opaque canvas) so context-loss restores immediately.
+    canvas.style.opacity = '1';
+    fallback.style.opacity = '0';
   }
 
   function draw() {

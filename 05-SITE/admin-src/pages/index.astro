@@ -1,10 +1,10 @@
 ---
-import '../../styles/tokens.css';
-import '../../styles/base.css';
-import { withBase } from '../../lib/paths';
+import '../../src/styles/tokens.css';
+import '../../src/styles/base.css';
+import { withBase } from '../../src/lib/paths';
 
-const supaUrl = import.meta.env.PUBLIC_SUPABASE_URL || 'https://hyrbjhgkmarybtedcujt.supabase.co';
-const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+const supaUrl = (import.meta.env.PUBLIC_SUPABASE_URL || '').trim();
+const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
 ---
 
 <!doctype html>
@@ -214,7 +214,18 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
           <section id="mfa-required" class="auth-section" hidden>
             <h1 data-ui-ar="التحقق الثنائي إلزامي" data-ui-en="Two-factor auth required">التحقق الثنائي إلزامي</h1>
             <p data-ui-ar="لا يمكن فتح لوحة الإدارة أو قراءة بياناتها قبل تفعيل عامل TOTP موثّق على هذا الحساب." data-ui-en="Admin workspace data stays locked until a verified TOTP authenticator factor is enrolled on this account.">لا يمكن فتح لوحة الإدارة أو قراءة بياناتها قبل تفعيل عامل TOTP موثّق على هذا الحساب.</p>
-            <div class="auth-note" style="margin-top:16px;">
+            <div id="totp-enroll-box" hidden style="margin-top:16px;text-align:center;">
+              <p class="auth-note" data-ui-ar="امسح رمز QR بتطبيق المصادقة ثم أدخل الرمز المكوّن من 6 أرقام:" data-ui-en="Scan this QR code in your authenticator app, then enter the 6-digit code:">امسح رمز QR بتطبيق المصادقة ثم أدخل الرمز المكوّن من 6 أرقام:</p>
+              <div id="totp-qr-wrap" style="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin:10px auto;"></div>
+              <div class="v8-field" style="margin-top:26px;">
+                <label for="totp-enroll-code" data-ui-ar="رمز التحقق (6 أرقام)" data-ui-en="Verification code (6 digits)">رمز التحقق (6 أرقام)</label>
+                <input type="text" id="totp-enroll-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+              </div>
+              <button type="button" id="totp-enroll-verify-btn" class="btn btn-accent" style="width:100%;margin-top:12px;" data-ui-ar="تفعيل والتحقق" data-ui-en="Enroll & verify">تفعيل والتحقق</button>
+              <div id="totp-enroll-err" class="auth-err" role="alert" aria-live="polite"></div>
+            </div>
+            <div class="auth-note" style="margin-top:14px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" id="totp-start-enroll-btn" class="auth-link-btn" data-ui-ar="إعداد TOTP لأول مرة" data-ui-en="Set up TOTP now">إعداد TOTP لأول مرة</button>
               <button type="button" id="mfa-req-logout" class="auth-link-btn" data-ui-ar="تسجيل الخروج" data-ui-en="Sign out">تسجيل الخروج</button>
             </div>
           </section>
@@ -415,6 +426,21 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
             <div><button type="submit" class="btn btn-accent">+ إنشاء المشروع ونشر مؤشر AR/EN</button></div>
           </form>
         </div>
+        <div class="sub-card">
+          <h3 style="font-size:1.05rem;">4) أماكن الظهور (Placements — مرجع واحد بلا تكرار)</h3>
+          <p style="font-size:13.5px;color:#4A5456;margin:4px 0 8px;">حدّد أين يظهر أي مشروع أو خدمة أو تصنيف. تبقى الرئيسية بلا أعمال افتراضيًا ما لم تخترها صراحة.</p>
+          <form id="placement-form" class="field-grid field-grid-3" style="margin-block-start:8px;">
+            <label>معرّف الكيان (slug / ID) <input id="pl-entity" class="bidi-ltr" required placeholder="mukth-oud" /></label>
+            <label>النوع <select id="pl-kind"><option value="project">project</option><option value="service">service</option><option value="category">category</option><option value="section">section</option></select></label>
+            <label>الصفحات المستهدفة (مفصولة بفواصل) <input id="pl-pages" class="bidi-ltr" required placeholder="work,services/salla-store-design" /></label>
+            <label>الموضع <select id="pl-slot"><option value="before-closing">before-closing</option><option value="after-hero">after-hero</option><option value="featured">featured</option></select></label>
+            <label>اللغة <select id="pl-locale"><option value="both">both</option><option value="ar">ar</option><option value="en">en</option></select></label>
+            <label>الترتيب <input type="number" id="pl-order" value="0" /></label>
+            <label class="inline-check"><input type="checkbox" id="pl-visible" checked /> ظاهر</label>
+            <div><button type="submit" class="btn btn-accent">+ إضافة موضع ظهور</button></div>
+          </form>
+          <ul id="placements-list" class="cat-tree"></ul>
+        </div>
         <div class="table-wrap" style="margin-block-start:16px;">
           <table><thead><tr><th>المعرّف</th><th>النوع</th><th>الفئة</th><th>المنصة</th><th>التصنيف</th></tr></thead><tbody id="shared-tbody"></tbody></table>
         </div>
@@ -514,9 +540,20 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
           <table><thead><tr><th>الخدمة</th><th>اللغة</th><th>البيانات</th></tr></thead><tbody id="funnel-tbody"></tbody></table>
         </div>
         <div class="row-actions">
-          <button type="button" class="btn btn-accent" id="dispatch-staging-btn">إطلاق Staging Dispatch (AR + EN)</button>
+          <button type="button" class="btn btn-accent" id="dispatch-staging-btn">معاينة Staging (AR + EN)</button>
+          <button type="button" class="btn btn-accent" id="dispatch-production-btn" style="background:#10403B;">نشر الإنتاج (Production)</button>
           <button type="button" class="btn" id="refresh-data-btn">تحديث البيانات</button>
         </div>
+        <details class="sub-card" style="margin-top:16px;">
+          <summary style="cursor:pointer;font-weight:700;font-size:15px;">دليل المالك السريع (إدارة الموقع يوميًا بلا كود)</summary>
+          <ol style="font-size:14.5px;line-height:1.75;padding-inline-start:20px;margin:10px 0 0;">
+            <li><strong>إضافة تصنيف أو مشروع:</strong> افتح تبويب «الأعمال والفئات والوسائط»، ارفع الصور/الفيديو، أنشئ التصنيف، ثم المشروع وحدد التصنيفات المتعددة.</li>
+            <li><strong>أماكن الظهور:</strong> في القسم 4 من نفس التبويب، اربط أي مشروع أو خدمة بصفحة واحدة أو عدة صفحات وترتيب ولغة محددة. لا يظهر أي مشروع في الرئيسية إلا باختيارك الصريح.</li>
+            <li><strong>الحفظ والاعتماد والنشر:</strong> احفظ المسودة ← اعتمد المراجعة ← اضغط «معاينة Staging» للتحقق، ثم «نشر الإنتاج» لإصدار نفس اللقطة المعتمدة إلى الموقع العام.</li>
+            <li><strong>التراجع الآمن:</strong> يمكنك الرجوع لأي نسخة سابقة معتمدة من زر «استعادة نسخة سابقة» في تبويب اللغة المطلوبة دون خسارة بقية المحتوى.</li>
+            <li><strong>استعادة الدخول والمفاتيح:</strong> عند فقد جهاز TOTP استخدم رموز الاستعادة المحفوظة خارج الموقع أو لوحة Supabase الرسمية. راقب صلاحية مفاتيح GitHub/Cloudflare قبل انتهائها ودوّرها في مخزن الأسرار فقط.</li>
+          </ol>
+        </details>
         <div class="table-wrap" style="margin-block-start:14px;">
           <table><thead><tr><th>الإصدار</th><th>البيئة</th><th>اللغات</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table>
         </div>
@@ -524,7 +561,7 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
     </div>
 
     <script>
-      import '../../scripts/admin-app.js';
+      import '../../src/scripts/admin-app.js';
     </script>
   </body>
 </html>

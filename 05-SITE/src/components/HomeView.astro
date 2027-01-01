@@ -4,9 +4,9 @@
 // Every visible section and FAQ obeys the unified CMS block registry (CmsBlockRenderer).
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { HOME_BLOCKS, SITE_SETTINGS } from '../lib/projects';
+import { ALL_PROJECTS, HOME_BLOCKS, SITE_PLACEMENTS, SITE_SETTINGS } from '../lib/projects';
 import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildContactWaDraft, buildProjectWaDraft, buildWaUrl, getContactTopics } from '../lib/services';
-import { DEFAULT_HOME_BLOCKS_AR, DEFAULT_HOME_BLOCKS_EN } from '../lib/cms-schema.mjs';
+import { DEFAULT_HOME_BLOCKS_AR, DEFAULT_HOME_BLOCKS_EN, resolvePlacementsForPage } from '../lib/cms-schema.mjs';
 import CmsBlockRenderer from './CmsBlockRenderer.astro';
 
 interface Props {
@@ -50,6 +50,9 @@ const solutions = locale === 'ar' ? [
 
 const closingTopics = getContactTopics(locale);
 const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopics[0] || ''));
+const homePlacements = resolvePlacementsForPage(SITE_PLACEMENTS, 'home', locale, 'before-closing')
+  .map((pl: any) => ALL_PROJECTS.find((p) => p.id === pl.entityId || p.slug === pl.entityId))
+  .filter(Boolean);
 ---
 
 <div data-v7-home>
@@ -250,7 +253,23 @@ const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopic
 
     if (blk.type === 'contact-closing') {
       return (
-        <section class="v7-closing" id="contact" data-block-id={blk.id} data-block-type="contact-closing">
+        <>
+          {homePlacements.length > 0 && (
+            <section class="v7-band v7-band--alt" data-placements-slot="before-closing">
+              <div class="container">
+                <div class="v7-head"><h2 data-dg-heading>{locale === 'ar' ? 'أعمال مختارة' : 'Selected Work'}</h2></div>
+                <div class="cards-grid-3">
+                  {homePlacements.map((p: any) => (
+                    <a class="work-card" href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
+                      <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.thumbnail.width || 720} height={p.media.thumbnail.height || 450} loading="lazy" decoding="async" />
+                      <div class="work-card-body"><h3>{p.title[locale]}</h3><p>{p.summary[locale]}</p></div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+          <section class="v7-closing" id="contact" data-block-id={blk.id} data-block-type="contact-closing">
           <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
             <h2 data-dg-heading style="font-size:clamp(1.85rem,4vw,3rem);">{blk.text || copy.home.closingHeading}</h2>
             <p class="v7-lead" style="margin-inline:auto;">{blk.subtext || copy.home.closingLead}</p>
@@ -266,6 +285,7 @@ const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopic
             <p class="v7-muted"><span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
           </div>
         </section>
+        </>
       );
     }
 

@@ -5,6 +5,22 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      release_id:
+        description: Optional immutable release UUID from dg_releases
+        required: false
+        default: ''
+        type: string
+      snapshot_sha256:
+        description: Expected SHA-256 digest of approved release snapshot
+        required: false
+        default: ''
+        type: string
+      locales:
+        description: Comma-separated locales (ar,en)
+        required: false
+        default: ar,en
+        type: string
 
 permissions:
   contents: read
@@ -33,6 +49,34 @@ jobs:
         working-directory: 05-SITE
         run: npm ci --no-audit --no-fund
 
+      - name: Fetch exact approved snapshot (when dispatched from private admin)
+        if: ${{ inputs.release_id != '' }}
+        env:
+          CALLBACK_SECRET: ${{ secrets.CALLBACK_SECRET }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          EXPECTED_SHA: ${{ inputs.snapshot_sha256 }}
+          SUPABASE_FUNCTION_URL: ${{ vars.PUBLIC_SUPABASE_URL }}/functions/v1/dispatch-staging
+        run: |
+          node --input-type=module -e "
+            import crypto from 'node:crypto';
+            import fs from 'node:fs';
+            import { execFileSync } from 'node:child_process';
+            const rid = process.env.RELEASE_ID;
+            const secret = process.env.CALLBACK_SECRET;
+            if (!secret) throw new Error('CALLBACK_SECRET missing for dispatched release');
+            const sig = crypto.createHmac('sha256', secret).update(rid).digest('hex');
+            const res = await fetch(process.env.SUPABASE_FUNCTION_URL + '?release_id=' + encodeURIComponent(rid), {
+              headers: { 'x-dg-signature': sig }
+            });
+            if (!res.ok) throw new Error('Snapshot fetch failed: ' + res.status);
+            const data = await res.json();
+            if (!process.env.EXPECTED_SHA || data.snapshot_sha256 !== process.env.EXPECTED_SHA) {
+              throw new Error('Snapshot SHA verification failed');
+            }
+            fs.writeFileSync('/tmp/dg-prod-snapshot.json', JSON.stringify(data.snapshot_payload));
+            execFileSync('node', ['05-SITE/scripts/project-snapshot.mjs', '/tmp/dg-prod-snapshot.json', '05-SITE/src/data/live-cms.json'], { stdio: 'inherit' });
+          "
+
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
@@ -42,9 +86,12 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
-          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
-          PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
+
+      - name: Enforce zero public admin artifacts
+        run: |
+          test ! -d 05-SITE/dist/admin
+          ! grep -rn "لوحة الإدارة\|Admin Console" 05-SITE/dist/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
@@ -64,3 +111,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+      - name: Send authenticated HMAC callback (when dispatched from private admin)
+        if: ${{ always() && inputs.release_id != '' }}
+        env:
+          CALLBACK_SECRET: ${{ secrets.CALLBACK_SECRET }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          JOB_STATUS: ${{ job.status }}
+          SUPABASE_FUNCTION_URL: ${{ vars.PUBLIC_SUPABASE_URL }}/functions/v1/dispatch-staging
+        run: |
+          node --input-type=module -e "
+            import crypto from 'node:crypto';
+            if (!process.env.CALLBACK_SECRET) throw new Error('CALLBACK_SECRET missing for production callback');
+            const ts = String(Math.floor(Date.now() / 1000));
+            const body = JSON.stringify({
+              release_id: process.env.RELEASE_ID,
+              status: process.env.JOB_STATUS === 'success' ? 'succeeded' : 'failed',
+              github_run_id: Number('${{ github.run_id }}'),
+              github_run_url: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}',
+              git_sha: '${{ github.sha }}',
+              artifact_digest: 'pages-prod-' + process.env.RELEASE_ID
+            });
+            const sig = crypto.createHmac('sha256', process.env.CALLBACK_SECRET).update(ts + '.' + body).digest('hex');
+            const res = await fetch(process.env.SUPABASE_FUNCTION_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-dg-timestamp': ts, 'x-dg-signature': sig },
+              body
+            });
+            console.log('Production callback status:', res.status);
+          "

@@ -102,7 +102,7 @@ function fieldText(parts: Array<string | undefined>): string {
                 height={p.media.thumbnail.height || 450}
                 loading={fIdx === 0 ? 'eager' : 'lazy'}
                 fetchpriority={fIdx === 0 ? 'high' : undefined}
-                decoding="async"
+                decoding={fIdx === 0 ? 'sync' : 'async'}
               />
               <div class="work-card-body">
                 <div class="card-meta-row">

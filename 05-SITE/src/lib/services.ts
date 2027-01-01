@@ -134,9 +134,19 @@ export function buildContactWaDraft(locale: Locale, topic?: string): string {
       ? `هلا أحمد، أبي أستفسر عن ${clean} لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟`
       : 'هلا أحمد، اطلعت على موقعك وأرغب بمناقشة مشروع جديد معك. وش تحتاج مني عشان تقدّر النطاق والتكلفة؟';
   }
-  return clean
-    ? `Hi Ahmed, I would like to discuss ${clean} for my business. What do you need from me to estimate scope, timeline and cost?`
-    : 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+  if (!clean) {
+    return 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+  }
+  const map: Record<string, string> = {
+    'Website': 'a website for my business',
+    'Storefront': 'an online storefront for my brand',
+    'Web tool': 'a custom web tool for my workflow',
+    'Product film': 'a product launch video',
+    'Motion graphics': 'motion graphics for my campaign',
+    'Product visuals': 'product visuals for my store',
+  };
+  const phrase = map[clean] || clean;
+  return `Hi Ahmed, I’d like ${phrase}. What do you need from me to estimate scope, timeline and cost?`;
 }
 
 export function formatOfferPrice(offer: ServiceItem['offer'], locale: Locale): string {

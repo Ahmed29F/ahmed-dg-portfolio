@@ -3,9 +3,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import WorkIndex from '../../../components/WorkIndex.astro';
 import { getCopy } from '../../../lib/i18n';
 
+import { getFeaturedProjects } from '../../../lib/projects';
+
 const copy = getCopy('en');
+const leadImg = getFeaturedProjects()[0]?.media?.thumbnail?.out_rel || '';
 ---
 
-<BaseLayout locale="en" title={copy.workPage.title} description={copy.workPage.subtitle}>
+<BaseLayout locale="en" title={copy.workPage.title} description={copy.workPage.subtitle} preloadImage={leadImg || undefined}>
   <WorkIndex locale="en" />
 </BaseLayout>

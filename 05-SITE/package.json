@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:admin": "astro build --config astro.admin.config.mjs",
     "preview": "astro preview",
     "sync": "python scripts/sync-portfolio.py",
     "sync:demos": "python scripts/build-live-demos.py",

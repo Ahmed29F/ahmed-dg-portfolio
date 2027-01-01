@@ -137,6 +137,7 @@ export const FEATURED_IDS: string[] | null = Array.isArray((LIVE_CMS as any).fea
 export const HOME_BLOCKS = LIVE_CMS.homeBlocks || { ar: null, en: null };
 export const EXTRA_PAGES = Array.isArray(LIVE_CMS.extraPages) ? LIVE_CMS.extraPages : [];
 export const MEDIA_ASSETS = Array.isArray(LIVE_CMS.mediaAssets) ? LIVE_CMS.mediaAssets : [];
+export const SITE_PLACEMENTS: any[] = Array.isArray((LIVE_CMS as any).placements) ? (LIVE_CMS as any).placements : [];
 
 export function getFeaturedProjects(): NormalizedProject[] {
   const byKey = new Map<string, NormalizedProject>();

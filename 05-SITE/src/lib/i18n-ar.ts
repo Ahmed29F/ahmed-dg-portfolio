@@ -110,6 +110,5 @@ export const AR_COPY = {
     rightsNote: '© 2027 AHMED DG — جميع الحقوق محفوظة.',
     whatsappLabel: 'واتساب:',
     emailLabel: 'البريد:',
-    adminLabel: 'لوحة الإدارة',
   },
 };

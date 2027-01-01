@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sanitizeBlock } from '../src/lib/cms-schema.mjs';
+import { sanitizeBlock, sanitizePlacement } from '../src/lib/cms-schema.mjs';
 
 function toMediaImage(entry, fallbackW = 1024, fallbackH = 640) {
   if (!entry) return null;
@@ -37,9 +37,12 @@ export function projectSnapshot(snap, historicalProjects) {
   const settings = snap.siteSettings || null;
 
   const out = {
-    schemaVersion: 7,
+    schemaVersion: 8,
     categories,
     siteSettings: settings,
+    placements: Array.isArray(settings?.placements)
+      ? settings.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean)
+      : (Array.isArray(snap.placements) ? snap.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean) : []),
     featuredIds: Array.isArray(settings?.hero_3d_config?.featuredIds) ? settings.hero_3d_config.featuredIds : (Array.isArray(snap.featuredIds) ? snap.featuredIds : null),
     mediaAssets: Array.isArray(snap.mediaAssets) ? snap.mediaAssets : [],
     navigation: {

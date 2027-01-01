@@ -4,6 +4,12 @@ import HomeView from '../../components/HomeView.astro';
 import { getCopy } from '../../lib/i18n';
 const copy = getCopy('en');
 ---
-<BaseLayout locale="en" description={copy.siteDescription} overlayHeader={true}>
+<BaseLayout
+  locale="en"
+  description={copy.siteDescription}
+  overlayHeader={true}
+  preloadImage="media/dg-hero-poster-desktop-v82.webp"
+  preloadImageMobile="media/dg-hero-poster-mobile-v82.webp"
+>
   <HomeView locale="en" />
 </BaseLayout>
