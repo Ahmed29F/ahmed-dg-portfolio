@@ -36,14 +36,32 @@ export function projectSnapshot(snap, historicalProjects) {
   const catMap = new Map(categories.map((c) => [c.id, c]));
   const settings = snap.siteSettings || null;
 
+  // Anti-resurrection set: deleted/archived/trashed IDs never return from legacy datasets or stale pointers.
+  const deletedSet = new Set();
+  const addDeleted = (v) => { if (typeof v === 'string' && v.trim()) deletedSet.add(v.trim()); };
+  for (const id of Array.isArray(snap.deletedProjectIds) ? snap.deletedProjectIds : []) addDeleted(id);
+  for (const id of Array.isArray(settings?.deleted_legacy_ids) ? settings.deleted_legacy_ids : []) addDeleted(id);
+  for (const e of snap.entities || []) {
+    if (e?.archived || e?.factual_proof?.trashed) {
+      addDeleted(e.legacy_id);
+      addDeleted(e.id);
+    }
+  }
+
+  const rawPlacements = Array.isArray(settings?.placements)
+    ? settings.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean)
+    : (Array.isArray(snap.placements) ? snap.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean) : []);
+  const rawFeaturedIds = Array.isArray(settings?.hero_3d_config?.featuredIds)
+    ? settings.hero_3d_config.featuredIds
+    : (Array.isArray(snap.featuredIds) ? snap.featuredIds : null);
+
   const out = {
     schemaVersion: 8,
+    deletedProjectIds: Array.from(deletedSet),
     categories,
     siteSettings: settings,
-    placements: Array.isArray(settings?.placements)
-      ? settings.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean)
-      : (Array.isArray(snap.placements) ? snap.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean) : []),
-    featuredIds: Array.isArray(settings?.hero_3d_config?.featuredIds) ? settings.hero_3d_config.featuredIds : (Array.isArray(snap.featuredIds) ? snap.featuredIds : null),
+    placements: rawPlacements.filter((p) => !deletedSet.has(p.entityId)),
+    featuredIds: rawFeaturedIds ? rawFeaturedIds.filter((id) => !deletedSet.has(id)) : null,
     mediaAssets: Array.isArray(snap.mediaAssets) ? snap.mediaAssets : [],
     navigation: {
       ar: Array.isArray(settings?.navigation?.ar) ? settings.navigation.ar : [],
@@ -71,6 +89,8 @@ export function projectSnapshot(snap, historicalProjects) {
   ]);
 
   for (const e of snap.entities || []) {
+    if (e?.archived || e?.factual_proof?.trashed) continue;
+    if (deletedSet.has(e?.legacy_id) || deletedSet.has(e?.id)) continue;
     const arBlocks = Array.isArray(e.ar?.body) ? e.ar.body.map(sanitizeBlock).filter(Boolean) : [];
     const enBlocks = Array.isArray(e.en?.body) ? e.en.body.map(sanitizeBlock).filter(Boolean) : [];
 

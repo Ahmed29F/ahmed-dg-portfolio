@@ -190,6 +190,16 @@ const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
       .drop-zone.is-drag { background: #E1EFEA; border-color: var(--ad-accent); }
       details.adv-box { margin-top: 10px; border: 1px solid var(--ad-line); border-radius: 8px; padding: 8px 12px; background: rgba(255,255,255,0.65); }
       details.adv-box summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ad-muted); }
+      .btn-danger { background: #9B2C2C; color: #fff; border-color: #9B2C2C; }
+      .btn-danger:hover { background: #742A2A; border-color: #742A2A; }
+      .proj-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .proj-tabs .btn[aria-pressed="true"] { background: var(--ad-accent); color: #FAF9F6; border-color: var(--ad-accent); }
+      .proj-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      .pub-status-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--ad-line); margin-bottom: 12px; }
+      .pub-meta { font-size: 13.5px; color: var(--ad-muted); overflow-wrap: anywhere; }
+      .modal-overlay { position: fixed; inset: 0; background: rgba(16, 27, 32, 0.65); display: grid; place-items: center; z-index: 90; padding: 16px; }
+      .modal-card { background: var(--ad-card); color: var(--ad-ink); border: 1px solid var(--ad-line); border-radius: 12px; padding: 20px; width: min(94vw, 460px); display: flex; flex-direction: column; gap: 12px; }
+      .badge-err { background: #FDE8E8; color: #9B2C2C; }
       .bidi-ltr { direction: ltr; unicode-bidi: isolate; }
     </style>
   </head>
@@ -287,12 +297,17 @@ const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
             </div>
           </section>
 
-          <!-- 2. PROJECTS LIBRARY + GUIDED 6-STEP ADD PROJECT -->
+          <!-- 2. PROJECTS LIBRARY + LIFECYCLE + TRASH + GUIDED 6-STEP ADD PROJECT -->
           <section data-screen="projects" class="hidden">
             <div class="panel">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
                 <h2 data-ui-ar="مكتبة المشاريع" data-ui-en="Projects Library">مكتبة المشاريع</h2>
                 <button type="button" id="toggle-wizard-btn" class="btn btn-accent btn-sm" data-ui-ar="+ مشروع جديد" data-ui-en="+ New Project">+ مشروع جديد</button>
+              </div>
+              <div class="proj-tabs" role="group" aria-label="حالة المشاريع">
+                <button type="button" class="btn btn-sm" data-proj-tab="active" aria-pressed="true" data-ui-ar="المشاريع النشطة" data-ui-en="Active">المشاريع النشطة</button>
+                <button type="button" class="btn btn-sm" data-proj-tab="archived" aria-pressed="false" data-ui-ar="المؤرشفة" data-ui-en="Archived">المؤرشفة</button>
+                <button type="button" class="btn btn-sm" data-proj-tab="trash" aria-pressed="false" data-ui-ar="سلة المحذوفات" data-ui-en="Trash">سلة المحذوفات</button>
               </div>
               <div class="field-grid field-grid-2" style="margin-top:10px;">
                 <input type="search" id="proj-lib-search" placeholder="ابحث باسم المشروع..." data-ui-ph-ar="ابحث باسم المشروع..." data-ui-ph-en="Search projects..." />
@@ -589,18 +604,22 @@ const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
             </div>
           </section>
 
-          <!-- 11. PUBLISH & RELEASES (Fixes D16) -->
+          <!-- 11. PUBLISH & RELEASES (Fixes D16 & status sync) -->
           <section data-screen="publish" class="hidden">
             <div class="panel">
               <h2 data-ui-ar="النشر والإصدارات" data-ui-en="Publishing & Releases">النشر والإصدارات</h2>
-              <p style="color:var(--ad-muted);margin:0 0 12px;" data-ui-ar="المسار المعتمد: تم حفظ المسودة ← جاهز للمعاينة ← جارٍ النشر ← جارٍ التحقق من الموقع ← تم النشر بنجاح." data-ui-en="Lifecycle: Draft Saved → Ready for Preview → Publishing → Verifying Live Site → Published.">المسار المعتمد: تم حفظ المسودة ← جاهز للمعاينة ← جارٍ النشر ← جارٍ التحقق من الموقع ← تم النشر بنجاح.</p>
-              <div id="pub-status-pill" class="badge badge-ok" style="margin-bottom:12px;" data-ui-ar="جاهز للنشر" data-ui-en="Ready">جاهز للنشر</div>
+              <p style="color:var(--ad-muted);margin:0 0 12px;" data-ui-ar="المسار المعتمد: مسودة ← معتمد ← في الانتظار ← جارٍ البناء ← جارٍ النشر ← جارٍ التحقق ← تم النشر بنجاح." data-ui-en="Lifecycle: Draft → Approved → Queued → Building → Deploying → Verifying → Published.">المسار المعتمد: مسودة ← معتمد ← في الانتظار ← جارٍ البناء ← جارٍ النشر ← جارٍ التحقق ← تم النشر بنجاح.</p>
+              <div class="pub-status-box">
+                <div id="pub-status-pill" class="badge badge-ok" data-ui-ar="جاهز للنشر" data-ui-en="Ready">جاهز للنشر</div>
+                <span id="pub-status-meta" class="pub-meta">—</span>
+                <a id="pub-open-site-link" class="btn btn-sm" href="https://ahmed29f.github.io/ahmed-dg-portfolio/ar/" target="_blank" rel="noopener" data-ui-ar="فتح الموقع المنشور" data-ui-en="Open Live Site">فتح الموقع المنشور</a>
+              </div>
               <div class="row-actions">
                 <button type="button" class="btn btn-accent" id="dispatch-production-btn" data-ui-ar="نشر التغييرات إلى الموقع العام" data-ui-en="Publish to Live Website">نشر التغييرات إلى الموقع العام</button>
                 <button type="button" class="btn" id="dispatch-staging-btn" data-ui-ar="إنشاء معاينة منفصلة" data-ui-en="Create Isolated Preview">إنشاء معاينة منفصلة</button>
                 <button type="button" class="btn" id="refresh-data-btn" data-ui-ar="تحديث الحالة" data-ui-en="Refresh Status">تحديث الحالة</button>
               </div>
-              <div class="table-wrap" style="margin-top:16px;"><table><thead><tr><th data-ui-ar="الإصدار" data-ui-en="Release">الإصدار</th><th data-ui-ar="البيئة" data-ui-en="Environment">البيئة</th><th data-ui-ar="الحالة" data-ui-en="Status">الحالة</th><th data-ui-ar="التاريخ" data-ui-en="Date">التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table></div>
+              <div class="table-wrap" style="margin-top:16px;"><table><thead><tr><th data-ui-ar="الإصدار" data-ui-en="Release">الإصدار</th><th data-ui-ar="البيئة" data-ui-en="Environment">البيئة</th><th data-ui-ar="الحالة" data-ui-en="Status">الحالة</th><th data-ui-ar="النسخة (SHA)" data-ui-en="SHA">النسخة (SHA)</th><th data-ui-ar="التاريخ" data-ui-en="Date">التاريخ</th></tr></thead><tbody id="releases-tbody"></tbody></table></div>
             </div>
           </section>
 
@@ -625,6 +644,18 @@ const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
             </div>
           </section>
         </main>
+      </div>
+
+      <!-- Explicit Permanent Delete Confirmation Modal -->
+      <div id="delete-confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+        <div class="modal-card">
+          <h2 id="del-modal-title" style="margin:0;font-size:1.15rem;" data-ui-ar="تأكيد الحذف النهائي" data-ui-en="Confirm Permanent Deletion">تأكيد الحذف النهائي</h2>
+          <p id="del-modal-body" style="margin:0;font-size:14.5px;line-height:1.6;color:var(--ad-muted);"></p>
+          <div class="row-actions" style="justify-content:flex-end;margin-top:4px;">
+            <button type="button" id="del-modal-cancel" class="btn" data-ui-ar="إلغاء" data-ui-en="Cancel">إلغاء</button>
+            <button type="button" id="del-modal-confirm" class="btn btn-danger" data-ui-ar="حذف نهائي" data-ui-en="Delete Permanently">حذف نهائي</button>
+          </div>
+        </div>
       </div>
     </div>
 

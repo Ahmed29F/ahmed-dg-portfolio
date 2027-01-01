@@ -92,16 +92,18 @@ export function mountDgHero3D(rootEl) {
         float a = R.x * 0.82 + R.y * 0.74 + P.x * 0.31 - P.y * 0.26 + 0.08 * sin(t * 1.23);
         float u = R.y + 0.35 * P.y + 0.12 * P.x + 0.13 * sin(t + P.x);
         vec3 accent = vec3(0.55, 0.78, 0.76);
+        vec3 warm = vec3(0.76, 0.67, 0.54);
         vec3 iv = vec3(0.96, 0.97, 0.98);
         vec3 c = vec3(0.08, 0.10, 0.12) + iv * (0.20 + 0.15 * cos(7.0 * a + 2.0 * u));
-        c += iv * (0.58 * band(a + 0.48, 3.0) + 0.48 * band(u - 0.35, 8.0));
+        c += iv * (0.60 * band(a + 0.48, 3.0) + 0.50 * band(u - 0.35, 8.0));
         c += accent * (0.52 * band(a - 0.66, 6.0) + 0.30 * band(u + 0.6, 4.0));
+        c += warm * (0.22 * band(a - 0.18 + 0.25 * sin(t * 0.65), 7.5));
         c *= 0.52 + 0.48 * smoothstep(0.005, 0.23, abs(0.28 * sin(a * 4.0) + u - 0.15));
         float h = R.y + 0.45 * sin(3.0 * R.x + 0.53 * t);
-        vec3 side = vec3(0.07, 0.11, 0.13) + accent * 0.46 * band(h + 0.26, 3.0) + iv * 0.90 * band(h - 0.5, 6.0) + iv * 0.70 * band(R.x + 0.17, 12.0);
+        vec3 side = vec3(0.07, 0.11, 0.13) + accent * 0.46 * band(h + 0.26, 3.0) + warm * 0.18 * band(h - 0.12, 5.0) + iv * 0.92 * band(h - 0.5, 6.0) + iv * 0.72 * band(R.x + 0.17, 12.0);
         c = mix(c, side, smoothstep(0.009, 0.42, 1.0 - abs(n.z)));
-        c += iv * (band(abs(n.z) - 0.83, 19.0) + 0.64 * band(abs(n.z) - 0.31, 14.0)) + 0.42 * accent * rim;
-        c += iv * band(a + 0.49, 65.0) * 0.22;
+        c += iv * (band(abs(n.z) - 0.83, 19.0) + 0.66 * band(abs(n.z) - 0.31, 14.0)) + 0.42 * accent * rim + 0.16 * warm * rim;
+        c += iv * band(a + 0.49, 65.0) * 0.24;
         c *= uLightIntensity;
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
       }
@@ -318,15 +320,19 @@ export function mountDgHero3D(rootEl) {
       slow = dt > 37 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 7) { quality *= 0.74; slow = 0; resize(); }
     }
-    // Respect config.speed (including explicit 0!) and settle calmly after 4.5s
-    const canAdvance = testMode ? false : (now < activeUntil && config.speed > 0);
-    if (canAdvance) {
+    // Respect config.speed (including explicit 0!). Opening 4.5s runs full speed,
+    // then transitions smoothly into a calm continuous breathing idle drift (~0.38x)
+    // while still pausing completely when offscreen, document.hidden, or reduced-motion.
+    const isOpening = now < activeUntil;
+    const idleAllowed = !testMode && config.speed > 0;
+    if (idleAllowed) {
       autoElapsed += dt;
-      time.value += (dt / 1000) * config.speed;
+      const mult = isOpening ? 1.0 : 0.38;
+      time.value += (dt / 1000) * config.speed * mult;
     }
     const needSettle = Math.abs(tx - mouse.value.x) > 0.004 || Math.abs(ty - mouse.value.y) > 0.004;
     draw();
-    if (canAdvance || needSettle) rafId = requestAnimationFrame(frame);
+    if (idleAllowed || needSettle) rafId = requestAnimationFrame(frame);
   }
 
   function wake(extendMs = 1200) {

@@ -8,7 +8,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const ALLOWLIST_REPO = 'Ahmed29F/ahmed-dg-portfolio';
 const ALLOWLIST_TARGETS: Record<string, { workflow: string; ref: string }> = {
-  staging: { workflow: 'staging-validate.yml', ref: Deno.env.get('STAGING_REF_BRANCH') || 'staging/v84-preview' },
+  staging: { workflow: 'staging-validate.yml', ref: Deno.env.get('STAGING_REF_BRANCH') || 'staging/live-preview' },
   production: { workflow: 'deploy.yml', ref: 'main' },
 };
 const MAX_CLOCK_SKEW_SEC = 600;
@@ -48,47 +48,83 @@ function timingSafeEq(a: string, b: string): boolean {
 }
 
 async function buildApprovedSnapshot(admin: ReturnType<typeof createClient>) {
-  const [entRes, trRes, ptrRes, catRes, offRes, cmpRes, colRes, brandRes] = await Promise.all([
-    admin.from('dg_entities').select('id,legacy_id,entity_kind,site_category,category_id,platform,is_concept,factual_proof,live_url').order('created_at', { ascending: true }),
-    admin.from('dg_entity_translations').select('entity_id,locale,revision,state,slug,title,short_name,description,hero,body,alt_text,cta_text,whatsapp_template'),
+  const [entRes, trRes, ptrRes, catRes, projCatRes, offRes, cmpRes, colRes, brandRes, settingsRes, mediaRes, seoRes] = await Promise.all([
+    admin.from('dg_entities').select('id,legacy_id,entity_kind,site_category,category_id,platform,is_concept,factual_proof,live_url,archived').order('created_at', { ascending: true }),
+    admin.from('dg_entity_translations').select('entity_id,locale,revision,state,slug,title,short_name,description,hero,body,faq,alt_text,cta_text,whatsapp_template'),
     admin.from('dg_locale_live_pointers').select('entity_id,locale,published_revision,parent_hash'),
     admin.from('dg_categories').select('id,parent_id,slug,title_ar,title_en,sort_order').order('sort_order', { ascending: true }),
+    admin.from('dg_project_categories').select('entity_id,category_id'),
     admin.from('dg_offer_terms').select('entity_id,locale,mode,currency,minor_units,approved').eq('approved', true),
     admin.from('dg_campaigns').select('locale,campaign_key,channel,cta_text,terms_summary,active').eq('active', true),
     admin.from('dg_locale_collections').select('locale,collection_key,entity_ids,visible,sort_order'),
     admin.from('dg_brand_settings').select('brand_name,whatsapp_e164,email_public').eq('id', 'primary').maybeSingle(),
+    admin.from('dg_site_settings').select('*').eq('id', 'default').maybeSingle(),
+    admin.from('dg_media_assets').select('id,storage_path,public_url,kind,mime_type,width,height,byte_size,alt_ar,alt_en,rights_note,usage_refs'),
+    admin.from('dg_search_briefs').select('entity_id,locale,primary_intent,canonical_path,seo_title,seo_description,indexable'),
   ]);
 
   const entities = entRes.data || [];
   const translations = trRes.data || [];
   const pointers = ptrRes.data || [];
   const categories = catRes.data || [];
+  const projCats = projCatRes.data || [];
   const offers = offRes.data || [];
   const campaigns = cmpRes.data || [];
   const collections = colRes.data || [];
   const brand = brandRes.data || { brand_name: 'AHMED DG', whatsapp_e164: '966507432678', email_public: 'ahmed.fathi.smaili2009@gmail.com' };
+  const siteSettings = settingsRes.data || null;
+  const mediaAssets = mediaRes.data || [];
+  const seoBriefs = seoRes.data || [];
 
   const trMap = new Map(translations.map((t: Record<string, unknown>) => [`${t.entity_id}:${t.locale}:${t.revision}`, t]));
   const ptrMap = new Map(pointers.map((p: Record<string, unknown>) => [`${p.entity_id}:${p.locale}`, p]));
+  const pcMap = new Map<string, string[]>();
+  for (const pc of projCats as Array<{ entity_id: string; category_id: string }>) {
+    if (!pcMap.has(pc.entity_id)) pcMap.set(pc.entity_id, []);
+    pcMap.get(pc.entity_id)!.push(pc.category_id);
+  }
 
-  const liveEntities = entities.map((e: Record<string, unknown>) => {
+  // Build anti-resurrection deleted/archived project ID list
+  const deletedSet = new Set<string>();
+  const storedDeleted = Array.isArray(siteSettings?.deleted_legacy_ids) ? siteSettings.deleted_legacy_ids : [];
+  for (const id of storedDeleted) {
+    if (typeof id === 'string' && id.trim()) deletedSet.add(id.trim());
+  }
+
+  const activeEntities = [];
+  for (const e of entities as Array<Record<string, unknown>>) {
+    const proof = (e.factual_proof || {}) as Record<string, unknown>;
+    const isRemoved = Boolean(e.archived) || Boolean(proof.trashed);
+    if (isRemoved) {
+      if (typeof e.legacy_id === 'string' && e.legacy_id.trim()) deletedSet.add(e.legacy_id.trim());
+      if (typeof e.id === 'string' && e.id.trim()) deletedSet.add(e.id.trim());
+      continue;
+    }
     const arPtr = ptrMap.get(`${e.id}:ar`) as Record<string, unknown> | undefined;
     const enPtr = ptrMap.get(`${e.id}:en`) as Record<string, unknown> | undefined;
-    return {
+    const catIds = pcMap.get(String(e.id)) || (e.category_id ? [String(e.category_id)] : []);
+    activeEntities.push({
       ...e,
+      category_ids: catIds,
       ar: arPtr ? trMap.get(`${e.id}:ar:${arPtr.published_revision}`) || null : null,
       en: enPtr ? trMap.get(`${e.id}:en:${enPtr.published_revision}`) || null : null,
-    };
-  });
+    });
+  }
+
+  const deletedProjectIds = Array.from(deletedSet);
 
   const payload = {
-    schema: 'ahmed-dg-v4-snapshot',
+    schema: 'ahmed-dg-v85-snapshot',
     brand,
+    siteSettings,
     categories,
     collections,
     campaigns,
     offers,
-    entities: liveEntities,
+    mediaAssets,
+    seoBriefs,
+    deletedProjectIds,
+    entities: activeEntities,
   };
   const digest = await sha256Hex(JSON.stringify(payload));
   return { payload, digest };
@@ -270,6 +306,8 @@ Deno.serve(async (req) => {
       ok: ghRes.ok,
       release_id: release.id,
       snapshot_sha256: release.snapshot_sha256,
+      target_env: targetEnv,
+      target_ref: targetCfg.ref,
       status: ghRes.ok ? 'dispatched' : 'failed',
       http: ghRes.status,
     },

@@ -34,7 +34,7 @@ const script = fs.readFileSync(jsPath, 'utf-8');
 
 const sha256 = crypto.createHash('sha256').update(`${style}\n${appHtml}\n${script}`).digest('hex');
 const out = {
-  version: 'v8.4',
+  version: 'v8.5',
   builtAt: new Date().toISOString(),
   sha256,
   style,
