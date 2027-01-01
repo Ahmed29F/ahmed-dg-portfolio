@@ -39,10 +39,13 @@ export function mountMotionV7(main = document.querySelector('main')) {
         if (e.isIntersecting) {
           const el = e.target;
           io.unobserve(el);
+          if (el.hasAttribute('data-dg-heading')) {
+            el.classList.add('v84-revealed');
+          }
           if (el.hasAttribute('data-dg-divider')) {
             play(el, [{ transform: 'scaleX(0.15)', opacity: 0.3 }, { transform: 'scaleX(1)', opacity: 1 }], 640);
           } else {
-            play(el, [{ transform: 'translateY(24px)', opacity: 0.65 }, { transform: 'translateY(0)', opacity: 1 }], 520);
+            play(el, [{ transform: 'translateY(16px)', opacity: 0.82 }, { transform: 'translateY(0)', opacity: 1 }], 420);
           }
         }
       }

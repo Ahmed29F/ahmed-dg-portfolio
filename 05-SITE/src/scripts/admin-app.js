@@ -1,7 +1,7 @@
 // Unified AHMED DG Vision 6 Admin Studio Client
 // Strictly public anon key + Supabase Auth JWT + server-enforced RLS.
 import { createBuilderController } from './admin-builder.js';
-import { SAFE_PALETTES, checkCategoryCycle, validateSlug } from '../lib/cms-schema.mjs';
+import { SAFE_PALETTES, checkCategoryCycle, sanitizePlacement, validateSlug } from '../lib/cms-schema.mjs';
 import {
   clearSensitiveFormInputs,
   normalizeDigits,
@@ -12,10 +12,12 @@ import {
 } from './admin-auth-v8.js';
 
 const WA_PHONE = '966507432678';
-const SUPA_URL = document.body.dataset.supabaseUrl || 'https://hyrbjhgkmarybtedcujt.supabase.co';
+const SUPA_URL = (document.body.dataset.supabaseUrl || '').trim();
 const anonKey = (document.body.dataset.supabaseAnon || '').trim();
 const LOGOUT_KEY = 'ahmed_dg_admin_logout_ts';
 let pendingMfa = null;
+let enrollSession = null;
+let placements = [];
 let otpCode = '';
 let otpBusy = false;
 let uiLang = 'ar';
@@ -59,10 +61,12 @@ async function clearSession({ notifyRemote = true } = {}) {
   let remoteConfirmed = false;
   let remoteErr = '';
   // Always wipe in-memory state and form inputs FIRST (safe even if offline)
-  session = null; pendingMfa = null; otpCode = ''; otpBusy = false; role = null;
-  entities = []; translations = []; pointers = [];
+  session = null; pendingMfa = null; enrollSession = null; otpCode = ''; otpBusy = false; role = null;
+  entities = []; translations = []; pointers = []; placements = [];
   categories = []; offers = []; campaigns = []; seoBriefs = []; releases = [];
   builders.ar.setItems([]); builders.en.setItems([]);
+  const qrWrap = $('totp-qr-wrap'); if (qrWrap) qrWrap.innerHTML = '';
+  const enrollBox = $('totp-enroll-box'); if (enrollBox) enrollBox.hidden = true;
   clearSensitiveFormInputs();
 
   document.body.classList.add('auth-mode');
@@ -129,6 +133,8 @@ async function loadAll() {
     $('set-3d-light').value = String(s.hero_3d_config?.lightIntensity ?? 1.2);
     $('set-3d-speed').value = String(s.hero_3d_config?.speed ?? 1.0);
     if ($('set-featured-ids')) $('set-featured-ids').value = Array.isArray(s.hero_3d_config?.featuredIds) ? s.hero_3d_config.featuredIds.join(',') : '';
+    placements = Array.isArray(s.placements) ? s.placements.map((p, i) => sanitizePlacement(p, i)).filter(Boolean) : [];
+    renderPlacementsList();
     if ($('set-topics-ar')) $('set-topics-ar').value = Array.isArray(s.contact_topics?.ar) ? s.contact_topics.ar.join(',') : '';
     if ($('set-topics-en')) $('set-topics-en').value = Array.isArray(s.contact_topics?.en) ? s.contact_topics.en.join(',') : '';
     if ($('set-synonyms')) $('set-synonyms').value = Array.isArray(s.search_synonyms) ? s.search_synonyms.map((g) => g.join(',')).join('\n') : '';
@@ -467,7 +473,9 @@ $('login-form').addEventListener('submit', async (e) => {
       return;
     }
     // R20 strict MFA gate: NEVER bypass to enterWorkspace without a verified TOTP factor!
-    // Clear access token and show clear MFA-required notice without fetching workspace data.
+    // Hold temporary AAL1 token ONLY inside enrollSession so owner can enroll TOTP once in-browser.
+    // Workspace data stays strictly hidden and unfetched until AAL2 verification succeeds.
+    enrollSession = { token: data.access_token, user: data.user, factorId: null };
     resetCheckingState(goBtn, uiLang);
     $('login-section').hidden = true;
     const mfaReq = $('mfa-required');
@@ -478,9 +486,6 @@ $('login-form').addEventListener('submit', async (e) => {
         ? 'يلزم تفعيل عامل التحقق الثنائي (TOTP) قبل فتح لوحة الإدارة.'
         : 'A verified TOTP authenticator factor is required before opening the admin workspace.';
     }
-    try {
-      await fetch(`${SUPA_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${data.access_token}` } });
-    } catch (_) {}
     return;
   } catch (_) {
     resetCheckingState(goBtn, uiLang);
@@ -489,6 +494,109 @@ $('login-form').addEventListener('submit', async (e) => {
 });
 
 $('mfa-req-logout')?.addEventListener('click', () => { clearSession({ notifyRemote: true }); });
+$('totp-start-enroll-btn')?.addEventListener('click', async () => {
+  const errEl = $('totp-enroll-err');
+  if (!enrollSession?.token || !SUPA_URL || !anonKey) return;
+  if (errEl) errEl.textContent = '';
+  try {
+    const res = await fetch(`${SUPA_URL}/auth/v1/factors`, {
+      method: 'POST',
+      headers: { apikey: anonKey, Authorization: `Bearer ${enrollSession.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ factor_type: 'totp', friendly_name: 'AHMED DG Owner' }),
+    });
+    const d = await res.json();
+    if (!res.ok || !d.id || !d.totp?.qr_code) throw new Error('enroll_failed');
+    enrollSession.factorId = d.id;
+    const qrWrap = $('totp-qr-wrap');
+    if (qrWrap) {
+      // Render SVG strictly inside authenticated user session (never logged/stored/screenshotted).
+      const raw = String(d.totp.qr_code);
+      if (raw.startsWith('data:image/')) {
+        const img = document.createElement('img'); img.src = raw; img.width = 180; img.height = 180; img.alt = 'TOTP QR';
+        qrWrap.innerHTML = ''; qrWrap.appendChild(img);
+      } else {
+        qrWrap.innerHTML = '';
+        const img = document.createElement('img'); img.src = `data:image/svg+xml;utf8,${encodeURIComponent(raw)}`; img.width = 180; img.height = 180; img.alt = 'TOTP QR';
+        qrWrap.appendChild(img);
+      }
+    }
+    const box = $('totp-enroll-box'); if (box) box.hidden = false;
+    $('totp-enroll-code')?.focus();
+  } catch (_) {
+    if (errEl) errEl.textContent = uiLang === 'ar' ? 'تعذّر بدء تسجيل TOTP.' : 'Could not start TOTP enrollment.';
+  }
+});
+$('totp-enroll-verify-btn')?.addEventListener('click', async () => {
+  const errEl = $('totp-enroll-err');
+  const code = normalizeDigits($('totp-enroll-code')?.value || '').slice(0, 6);
+  if (!enrollSession?.factorId || code.length !== 6) {
+    if (errEl) errEl.textContent = uiLang === 'ar' ? 'أدخل 6 أرقام صحيحة.' : 'Enter a valid 6-digit code.';
+    return;
+  }
+  try {
+    const chRes = await fetch(`${SUPA_URL}/auth/v1/factors/${enrollSession.factorId}/challenge`, {
+      method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${enrollSession.token}`, 'Content-Type': 'application/json' },
+    });
+    const ch = await chRes.json();
+    if (!chRes.ok || !ch.id) throw new Error('ch_fail');
+    const vfRes = await fetch(`${SUPA_URL}/auth/v1/factors/${enrollSession.factorId}/verify`, {
+      method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${enrollSession.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ challenge_id: ch.id, code }),
+    });
+    const vf = await vfRes.json();
+    if (!vfRes.ok) throw new Error('vf_fail');
+    const qrWrap = $('totp-qr-wrap'); if (qrWrap) qrWrap.innerHTML = '';
+    const nextSession = vf.session || { access_token: vf.access_token, user: vf.user || enrollSession.user };
+    enrollSession = null;
+    $('mfa-required').hidden = true;
+    await enterWorkspace(nextSession);
+  } catch (_) {
+    if (errEl) errEl.textContent = uiLang === 'ar' ? 'رمز التحقق غير صحيح أو منتهي.' : 'Invalid or expired verification code.';
+  }
+});
+function renderPlacementsList() {
+  const ul = $('placements-list');
+  if (!ul) return;
+  ul.innerHTML = '';
+  placements.forEach((p, idx) => {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.textContent = `${p.entityKind}:${p.entityId} → [${p.targetPages.join(', ')}] (${p.slot}, ${p.locale}, #${p.order})`;
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'btn btn-sm'; del.textContent = 'حذف';
+    del.addEventListener('click', async () => {
+      placements.splice(idx, 1);
+      await savePlacements();
+    });
+    li.append(span, del); ul.appendChild(li);
+  });
+}
+async function savePlacements() {
+  await api('/rest/v1/dg_site_settings?id=eq.default', {
+    method: 'PATCH',
+    body: JSON.stringify({ placements, updated_by: session.user.id }),
+  });
+  renderPlacementsList();
+  setStatus(`تم حفظ ${placements.length} موضع ظهور في الإعدادات.`);
+}
+$('placement-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const item = sanitizePlacement({
+      entityId: $('pl-entity').value.trim(),
+      entityKind: $('pl-kind').value,
+      targetPages: $('pl-pages').value.split(',').map((x) => x.trim()).filter(Boolean),
+      slot: $('pl-slot').value,
+      locale: $('pl-locale').value,
+      order: Number($('pl-order').value) || 0,
+      visible: $('pl-visible').checked,
+    }, placements.length);
+    if (!item) { setStatus('بيانات موضع الظهور غير صالحة.'); return; }
+    placements.push(item);
+    await savePlacements();
+    $('placement-form').reset();
+  } catch (err) { setStatus(`خطأ مواضع: ${err.message}`); }
+});
 $('logout-btn').addEventListener('click', () => { clearSession({ notifyRemote: true }); });
 $('refresh-data-btn').addEventListener('click', () => loadAll().catch((err) => setStatus(err.message)));
 
@@ -758,15 +866,18 @@ $('seo-form').addEventListener('submit', async (e) => {
     await loadAll(); setStatus('تم حفظ موجز SEO.');
   } catch (err) { setStatus(`خطأ SEO: ${err.message}`); }
 });
-$('dispatch-staging-btn').addEventListener('click', async () => {
+async function triggerDispatch(targetEnv) {
   try {
+    setStatus(targetEnv === 'production' ? 'جارٍ إرسال إصدار الإنتاج المعتمد...' : 'جارٍ إرسال معاينة Staging...');
     const res = await fetch(`${SUPA_URL}/functions/v1/dispatch-staging`, {
       method: 'POST',
       headers: { apikey: anonKey, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ locales: ['ar', 'en'] }),
+      body: JSON.stringify({ target_env: targetEnv, locales: ['ar', 'en'] }),
     });
     const data = await res.json();
     await loadAll();
-    setStatus(`Staging Dispatch (HTTP ${res.status}): ${JSON.stringify(data)}`);
+    setStatus(`${targetEnv === 'production' ? 'Production' : 'Staging'} Dispatch (HTTP ${res.status}): ${data.status || data.reason || 'done'}`);
   } catch (err) { setStatus(`خطأ Dispatch: ${err.message}`); }
-});
+}
+$('dispatch-staging-btn').addEventListener('click', () => triggerDispatch('staging'));
+$('dispatch-production-btn')?.addEventListener('click', () => triggerDispatch('production'));

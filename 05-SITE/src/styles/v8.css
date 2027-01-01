@@ -2,18 +2,19 @@
    Calm dark signature hero transitioning into warm light editorial reading surfaces.
    No pause/play/triangle clutter, no hamburger next to full desktop nav, exact MATCH.md entrance. */
 :root {
-  --v8-ink: #202829;
-  --v8-ink-2: #4A5456;
-  --v8-bg: #F5F2EB;
-  --v8-surface: #ECE7DC;
-  --v8-card: #FAF8F3;
-  --v8-line: rgba(32, 40, 41, 0.14);
-  --v8-line-strong: rgba(32, 40, 41, 0.28);
-  --v8-accent: #14594F;
-  --v8-accent-hover: #0E433B;
-  --v8-hero-bg: #142022;
-  --v8-hero-ink: #F5F2EB;
-  --v8-hero-muted: #D1DCD9;
+  --v8-ink: #20302F;
+  --v8-ink-2: #465454;
+  --v8-bg: #F5F2EC;
+  --v8-surface: #ECE8DF;
+  --v8-card: #FAF8F4;
+  --v8-line: rgba(32, 48, 47, 0.14);
+  --v8-line-strong: rgba(32, 48, 47, 0.28);
+  --v8-accent: #17564F;
+  --v8-accent-hover: #10403B;
+  --v8-silver-edge: #B7C7C7;
+  --v8-hero-bg: #152728;
+  --v8-hero-ink: #F5F2EC;
+  --v8-hero-muted: #D2DFDD;
   --v8-hero-accent: #8CC4BC;
   --v8-container: 1280px;
 }
@@ -118,11 +119,11 @@ html[dir="ltr"] body.v7-dark { line-height: 1.6; }
   object-fit: cover;
   display: block;
 }
-.v7-hero-bg picture { z-index: 1; opacity: 1; transition: opacity 260ms ease-out; }
+.v7-hero-bg picture { z-index: 1; opacity: 1; transition: opacity 100ms linear; }
 .v7-hero-bg canvas {
   z-index: 2;
   opacity: 0;
-  transition: opacity 260ms ease-out;
+  transition: opacity 100ms linear;
 }
 .v7-hero-scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(48% 40% at 50% 62%, rgba(14, 23, 25, 0.34), transparent 72%); }
 
@@ -315,8 +316,20 @@ html[dir="ltr"] .v7-hero-title { line-height: 1.1; }
 .v7-svc-solo-meta { padding: 16px 18px; background: var(--v8-bg); border: 1px solid var(--v8-line); border-radius: 6px; }
 [data-work-grid] .work-card { content-visibility: auto; contain-intrinsic-size: 360px 340px; }
 .v7-faq-item { background: var(--v8-card); border: 1px solid var(--v8-line); border-radius: 8px; padding: 16px 20px; }
-.v7-faq-item summary { font-size: 17px; font-weight: 600; cursor: pointer; min-height: 36px; list-style: none; color: var(--v8-ink); }
+.v7-faq-item summary { font-size: 17px; font-weight: 600; cursor: pointer; min-height: 36px; list-style: none; color: var(--v8-ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.v7-faq-item summary::after { content: "+"; font-size: 20px; font-weight: 500; color: var(--v8-accent); flex-shrink: 0; transition: transform 200ms ease; line-height: 1; }
+.v7-faq-item[open] summary::after { transform: rotate(45deg); }
 .v7-faq-item p { margin-block-start: 10px; color: var(--v8-ink-2); font-size: 16px; }
+/* V8.4 Silver-Edge micro-motion (transform + opacity only, one-shot, reduced-motion safe) */
+[data-dg-heading] { position: relative; padding-block-end: 8px; }
+[data-dg-heading]::after { content: ""; position: absolute; inset-block-end: 0; inset-inline-start: 0; width: min(96px, 28%); height: 2px; background: linear-gradient(90deg, var(--v8-accent), var(--v8-silver-edge)); transform-origin: inline-start; transform: scaleX(0.15); transition: transform 320ms cubic-bezier(0.22, 0.78, 0.24, 1); pointer-events: none; }
+[data-dg-heading].v84-revealed::after { transform: scaleX(1); }
+.v7-cap-preview:not([hidden]) { animation: v84CapShift 200ms cubic-bezier(0.22, 0.78, 0.24, 1); }
+@keyframes v84CapShift { from { opacity: 0.75; transform: translateX(6px); } to { opacity: 1; transform: translateX(0); } }
+html[dir="ltr"] .v7-cap-preview:not([hidden]) { animation-name: v84CapShiftLtr; }
+@keyframes v84CapShiftLtr { from { opacity: 0.75; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+.work-card img { transition: transform 360ms cubic-bezier(0.22, 0.78, 0.24, 1); }
+.work-card:hover img { transform: scale(1.015); }
 .v7-step-num { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--v8-accent); letter-spacing: 0.08em; }
 
 /* Closing Finale & Footer (Warm dark ink bookend matching hero) */
@@ -378,5 +391,6 @@ body.v7-dark .v6-device-desk figcaption, body.v7-dark .v6-device-mob figcaption 
 .v8-signature-stroke path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: v8Draw 900ms ease-out 180ms forwards; }
 @keyframes v8Draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .v7-hero-phrase, .v7-hero-lead, .v7-hero-actions, .v8-signature-stroke path { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
+  .v7-hero-phrase, .v7-hero-lead, .v7-hero-actions, .v8-signature-stroke path, .v7-cap-preview:not([hidden]) { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
+  [data-dg-heading]::after, .v7-faq-item summary::after, .work-card img { transition: none !important; transform: scaleX(1) !important; }
 }

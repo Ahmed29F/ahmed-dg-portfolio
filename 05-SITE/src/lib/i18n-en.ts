@@ -110,6 +110,5 @@ export const EN_COPY = {
     rightsNote: '© 2027 AHMED DG — All rights reserved.',
     whatsappLabel: 'WhatsApp:',
     emailLabel: 'Email:',
-    adminLabel: 'Admin Console',
   },
 };

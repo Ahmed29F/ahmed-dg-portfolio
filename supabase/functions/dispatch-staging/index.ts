@@ -7,9 +7,21 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const ALLOWLIST_REPO = 'Ahmed29F/ahmed-dg-portfolio';
-const ALLOWLIST_WORKFLOW = 'staging-validate.yml';
-const ALLOWLIST_REF = Deno.env.get('STAGING_REF_BRANCH') || 'main';
+const ALLOWLIST_TARGETS: Record<string, { workflow: string; ref: string }> = {
+  staging: { workflow: 'staging-validate.yml', ref: Deno.env.get('STAGING_REF_BRANCH') || 'staging/v84-preview' },
+  production: { workflow: 'deploy.yml', ref: 'main' },
+};
 const MAX_CLOCK_SKEW_SEC = 600;
+
+function decodeJwtAal(authHeader: string): string {
+  try {
+    const part = authHeader.replace(/^Bearer\s+/i, '').split('.')[1] || '';
+    const json = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
+    return String(json.aal || 'aal1');
+  } catch (_) {
+    return 'aal1';
+  }
+}
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -169,18 +181,38 @@ Deno.serve(async (req) => {
     return new Response('Unauthorized', { status: 401, headers: CORS_HEADERS });
   }
   const { data: profile } = await admin.from('dg_profiles').select('role').eq('user_id', userData.user.id).maybeSingle();
-  if (!profile || !['owner', 'deployer'].includes(profile.role)) {
-    return new Response('Forbidden', { status: 403, headers: CORS_HEADERS });
+  if (!profile || profile.role !== 'owner') {
+    return Response.json({ ok: false, error: 'OWNER_ONLY' }, { status: 403, headers: CORS_HEADERS });
+  }
+  const aalLevel = decodeJwtAal(authHeader);
+  if (aalLevel !== 'aal2') {
+    return Response.json({ ok: false, error: 'AAL2_REQUIRED' }, { status: 403, headers: CORS_HEADERS });
   }
 
   const body = rawBody ? JSON.parse(rawBody) : {};
+  const targetEnv = body.target_env === 'production' ? 'production' : 'staging';
+  const targetCfg = ALLOWLIST_TARGETS[targetEnv];
   const locales = Array.isArray(body.locales) ? body.locales.filter((l: string) => l === 'ar' || l === 'en') : ['ar', 'en'];
   const { payload: snapshotPayload, digest: snapshotSha256 } = await buildApprovedSnapshot(admin);
+
+  // Prevent duplicate identical dispatch unless explicitly forced
+  const { data: dup } = await admin
+    .from('dg_releases')
+    .select('id,status,snapshot_sha256')
+    .eq('target_env', targetEnv)
+    .eq('snapshot_sha256', snapshotSha256)
+    .in('status', ['dispatched', 'succeeded'])
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (dup && body.force !== true) {
+    return Response.json({ ok: true, deduplicated: true, release_id: dup.id, snapshot_sha256: snapshotSha256, status: dup.status }, { status: 200, headers: CORS_HEADERS });
+  }
 
   const { data: release, error: relErr } = await admin
     .from('dg_releases')
     .insert({
-      target_env: 'staging',
+      target_env: targetEnv,
       locales_included: locales,
       status: 'pending',
       snapshot_payload: snapshotPayload,
@@ -211,7 +243,7 @@ Deno.serve(async (req) => {
     );
   }
 
-  const ghRes = await fetch(`https://api.github.com/repos/${ALLOWLIST_REPO}/actions/workflows/${ALLOWLIST_WORKFLOW}/dispatches`, {
+  const ghRes = await fetch(`https://api.github.com/repos/${ALLOWLIST_REPO}/actions/workflows/${targetCfg.workflow}/dispatches`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${ghToken}`,
@@ -219,7 +251,7 @@ Deno.serve(async (req) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      ref: ALLOWLIST_REF,
+      ref: targetCfg.ref,
       inputs: {
         release_id: String(release.id),
         snapshot_sha256: String(release.snapshot_sha256),
