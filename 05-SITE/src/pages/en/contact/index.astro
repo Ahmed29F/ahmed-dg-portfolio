@@ -28,9 +28,18 @@ const waHref = buildWaUrl(buildContactWaDraft('en', initialTopic));
       var wa = document.getElementById('v7-contact-wa');
       var cp = document.getElementById('v8-copy-phone');
       function buildMsg(topic) {
-        return topic
-          ? 'Hi Ahmed, I would like to discuss ' + topic + ' for my business. What do you need from me to estimate scope, timeline and cost?'
-          : 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+        if (!topic) {
+          return 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+        }
+        var map = {
+          'Website': 'a website for my business',
+          'Storefront': 'an online storefront for my brand',
+          'Web tool': 'a custom web tool for my workflow',
+          'Product film': 'a product launch video',
+          'Motion graphics': 'motion graphics for my campaign',
+          'Product visuals': 'product visuals for my store'
+        };
+        return 'Hi Ahmed, I’d like ' + (map[topic] || topic) + '. What do you need from me to estimate scope, timeline and cost?';
       }
       function syncWa(topic) {
         if (wa) wa.href = 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(buildMsg(topic));

@@ -1,0 +1,169 @@
+---
+// Minimal Auth-Only Gate (/studio-gate/) — NOINDEX, unlinked anywhere in public site.
+// Contains ZERO CMS workspace HTML, ZERO builder logic, ZERO privileged data.
+// Authenticated AAL2 owner session fetches workspace bundle from Supabase Edge Function.
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { withBase } from '../../lib/paths';
+
+const supaUrl = (import.meta.env.PUBLIC_SUPABASE_URL || '').trim();
+const supaAnon = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl" id="admin-html">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#06080b" />
+    <title>AHMED DG — Owner Gate</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <style>
+      * { box-sizing: border-box; }
+      body.admin-v8 { margin: 0; min-height: 100svh; background: #F5F2EC; color: #20302F; font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, Arial, sans-serif; }
+      body.admin-v8.auth-mode { background: radial-gradient(ellipse at 50% 15%, #19232b, transparent 58%), #06080b; color: #fff; color-scheme: dark; }
+      .hidden { display: none !important; }
+      .auth-stage { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; }
+      .auth-wrap { width: min(92vw, 412px); text-align: center; }
+      .auth-brand { font: 700 22px "Plus Jakarta Sans", Arial, sans-serif; letter-spacing: -0.02em; margin-bottom: 24px; color: #fff; }
+      .auth-brand span { font-weight: 400; color: #b1bac8; }
+      .auth-card { background: radial-gradient(ellipse at 50% 0, #263844, transparent 42%), linear-gradient(155deg, #141a20, #0f1115 70%); box-shadow: inset 0 0 0 1px rgba(182, 218, 250, 0.14), 0 28px 72px rgba(0, 0, 0, 0.45); border-radius: 28px; width: 100%; position: relative; overflow: hidden; }
+      .auth-section { padding: 30px 8% 30px; position: relative; animation: v8Enter .38s ease-out; }
+      .auth-section h1 { font-size: 23px; font-weight: 600; margin: 10px 0 4px; color: #fff; }
+      .auth-section p { color: #aba8af; margin: 0 auto; font-size: 13.5px; line-height: 1.65; }
+      #print { width: 60px; height: 60px; stroke: #c2dfef; stroke-width: 1.8; stroke-linecap: round; fill: none; filter: drop-shadow(0 0 7px rgba(138, 207, 255, 0.45)); }
+      #print path { stroke-dasharray: 155; animation: v8Trace 1.45s ease-out both; }
+      #print g { animation: v8Scan 1.3s ease-in-out 3 alternate; }
+      @keyframes v8Trace { from { stroke-dashoffset: 155; } }
+      @keyframes v8Scan { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(56px); } }
+      .v8-field { display: flex; align-items: center; gap: 10px; position: relative; height: 54px; margin: 38px 0 0; padding: 0 14px; background: rgba(9, 14, 20, 0.7); border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); transition: box-shadow .32s, background-color .32s; }
+      .v8-field:focus-within, .v8-field.active { box-shadow: inset 0 0 0 1px #a3ccdf, 0 0 20px rgba(142, 215, 255, 0.08); }
+      .v8-field svg { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.65; width: 22px; height: 22px; flex-shrink: 0; color: #9896a0; }
+      .v8-field:focus-within svg { color: #cbdff6; }
+      .v8-field label { position: absolute; top: -27px; inset-inline-start: 2px; font-size: 13px; color: #dee5eb; font-weight: 500; pointer-events: none; }
+      .v8-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: 15.5px "Plus Jakarta Sans", Arial, sans-serif; direction: ltr; text-align: left; padding: 0; min-height: 44px; }
+      .lid { transform-origin: center; transition: transform .4s; }
+      .v8-field:focus-within .lid { transform: translateY(-4px) scaleY(-0.7); }
+      .shackle { transition: transform .38s; }
+      .v8-field:focus-within .shackle { transform: translateY(-3px) rotate(-9deg); transform-origin: 8px 11px; }
+      #eye { border: 0; background: none; display: grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0; cursor: pointer; color: #9896a0; flex-shrink: 0; }
+      #go { border: 0; background: linear-gradient(110deg, #eef5fb, #b8d4e5); color: #13151a; width: 100%; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15.5px; margin-top: 24px; height: 52px; cursor: pointer; transition: transform .22s; }
+      #go:active { transform: scale(.97); }
+      #go.checking { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px; color: #10232d; background: linear-gradient(105deg, #a6cada, #f3fcff, #9cc5db); animation: v8Charge 1.55s ease both; }
+      #go.checking:before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.86) 48%, transparent 65%); animation: v8Sweep 1.35s ease both; }
+      #go.checking strong { position: relative; font-size: 16px; font-weight: 650; }
+      #go.checking b { display: flex; gap: 3px; align-items: center; position: relative; height: 22px; }
+      #go.checking em { background: #234453; border-radius: 5px; width: 3px; height: 17px; animation: v8Wave .56s infinite alternate ease-in-out; }
+      #go.checking em:nth-child(2) { animation-delay: -.18s; }
+      #go.checking em:nth-child(3) { animation-delay: -.36s; }
+      #go.checking em:nth-child(4) { animation-delay: -.54s; }
+      #verify { padding: 14% 8% 10%; isolation: isolate; }
+      #verify:before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 58%, rgba(8, 80, 45, 0.6), transparent 72%); opacity: 0; transition: opacity .65s; }
+      #verify.success:before { opacity: 1; }
+      #copy { min-height: 78px; transition: opacity .2s; }
+      #boxes { display: flex; width: 92%; max-width: 310px; margin: 18px auto 22px; direction: ltr; justify-content: space-between; gap: 8px; position: relative; perspective: 470px; isolation: isolate; cursor: text; }
+      .cell, #check { flex: 1 1 0; aspect-ratio: 1; display: grid; place-items: center; position: relative; border-radius: 24%; background: #363339; isolation: isolate; overflow: hidden; font: 700 22px "Plus Jakarta Sans", Arial, sans-serif; color: #fff; }
+      .cell:before { position: absolute; content: ""; width: 155%; height: 155%; background: conic-gradient(transparent 0deg, #b5324677 72deg, #fd6d79 116deg, transparent 121deg); opacity: 0; animation: v8Spin 1.18s linear infinite; z-index: -2; }
+      .cell.hot:before, .scanning .cell:before { opacity: 1; }
+      .cell:after, #check:after { position: absolute; inset: 1.6px; content: ""; border-radius: 22%; background: #18171a; z-index: -1; }
+      .cell span { animation: v8Pop .23s ease-out; }
+      #check { position: absolute; left: 50%; top: 0; width: 52px; margin-left: -26px; opacity: 0; background: #42dd88; transition: opacity .14s, box-shadow .7s; transform: scale(1.08); }
+      #check:after { display: none; }
+      #check svg { width: 54%; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.7; stroke-dasharray: 30; stroke-dashoffset: 30; }
+      #verify.success #check { opacity: 1; box-shadow: 0 0 12px rgba(37, 229, 125, 0.4), 0 0 34px rgba(39, 222, 112, 0.28); }
+      #verify.success #check svg { animation: v8Tick .32s .1s ease-out forwards; }
+      #otp-hidden-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+      .auth-note { font-size: 12.5px; color: #a29da8; margin-top: 12px; }
+      .auth-link-btn { border: 0; background: none; color: #c8def0; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 8px; }
+      .auth-err { color: #ff9ba3; font-size: 13px; margin-top: 12px; min-height: 20px; }
+      .auth-footer { margin-top: 16px; display: flex; justify-content: center; gap: 14px; font-size: 13px; color: #b1bac8; }
+      .btn-enroll { border: 0; border-radius: 10px; background: #17564F; color: #fff; font: inherit; font-weight: 600; min-height: 44px; width: 100%; cursor: pointer; margin-top: 12px; }
+      @keyframes v8Wave { from { transform: scaleY(.24); } to { transform: scaleY(1.24); } }
+      @keyframes v8Sweep { from { transform: translateX(105%); } to { transform: translateX(-105%); } }
+      @keyframes v8Charge { 0% { transform: scale(.975); } 45% { transform: scale(1.018); box-shadow: 0 0 28px rgba(136, 205, 255, 0.3); } 100% { transform: scale(1); } }
+      @keyframes v8Spin { to { transform: rotate(360deg); } }
+      @keyframes v8Pop { from { transform: translateY(6px) scale(.65); opacity: 0; } }
+      @keyframes v8Tick { to { stroke-dashoffset: 0; } }
+      @keyframes v8Enter { from { opacity: 0; transform: translateY(15px); } }
+      @media (prefers-reduced-motion: reduce) { #print path, #print g, #go.checking, #go.checking:before, #go.checking em, .cell:before, #verify.success #check svg { animation: none !important; } }
+    </style>
+  </head>
+  <body class="admin-v8 auth-mode" data-supabase-url={supaUrl} data-supabase-anon={supaAnon}>
+    <div id="auth-view" class="auth-stage">
+      <div class="auth-wrap">
+        <div class="auth-brand" dir="ltr">AHMED <span>DG</span></div>
+        <div class="auth-card">
+          <section id="login-section" class="auth-section">
+            <svg id="print" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M13 16Q29 0 48 13M7 32C7 6 55 1 56 33M12 43C18 34 8 23 27 17Q49 13 50 34L49 45M19 49C26 39 16 26 29 23S47 34 41 52M24 54C33 41 22 29 32 29S37 51 32 57M33 36Q33 46 29 51"/>
+              <g stroke="#f2fbff"><line x1="7" x2="57" y1="0" y2="0"/></g>
+            </svg>
+            <h1 data-ui-ar="حيّاك يا أحمد" data-ui-en="Welcome back">حيّاك يا أحمد</h1>
+            <p data-ui-ar="سجّل دخولك لإدارة موقعك" data-ui-en="Sign in to manage your website">سجّل دخولك لإدارة موقعك</p>
+            <form id="login-form" autocomplete="on" novalidate>
+              <div class="v8-field" id="mail-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path class="lid" d="M3 7l9 7 9-7"/></svg>
+                <label for="login-email" data-ui-ar="البريد الإلكتروني" data-ui-en="Email">البريد الإلكتروني</label>
+                <input type="email" id="login-email" required autocomplete="username" />
+              </div>
+              <div class="v8-field" id="pw">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path class="shackle" d="M7 10V7a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>
+                <label for="login-password" data-ui-ar="كلمة المرور" data-ui-en="Password">كلمة المرور</label>
+                <input type="password" id="login-password" required autocomplete="current-password" />
+                <button type="button" id="eye" aria-label="إظهار أو إخفاء كلمة المرور">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12 -3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <button type="submit" id="go" aria-live="polite" data-ui-ar="متابعة" data-ui-en="Continue">متابعة</button>
+            </form>
+            <div id="auth-error" class="auth-err" role="alert" aria-live="polite"></div>
+          </section>
+
+          <section id="verify" class="auth-section" hidden>
+            <div id="copy" aria-live="polite">
+              <h1 data-ui-ar="تحقّق من هويّتك" data-ui-en="Verify your identity">تحقّق من هويّتك</h1>
+              <p data-ui-ar="أدخل رمز تطبيق المصادقة المكوّن من 6 أرقام." data-ui-en="Enter the 6-digit authenticator code.">أدخل رمز تطبيق المصادقة المكوّن من 6 أرقام.</p>
+            </div>
+            <div id="boxes" role="group" aria-label="OTP digits">
+              <div class="cell hot"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div id="check"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 16 7 7 13-14"/></svg></div>
+            </div>
+            <input id="otp-hidden-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Verification code" />
+            <div id="otp-error" class="auth-err" role="alert" aria-live="polite"></div>
+            <div class="auth-note"><button type="button" id="otp-back" class="auth-link-btn" data-ui-ar="العودة لتسجيل الدخول" data-ui-en="Back to sign in">العودة لتسجيل الدخول</button></div>
+          </section>
+
+          <section id="mfa-required" class="auth-section" hidden>
+            <h1 data-ui-ar="التحقق الثنائي إلزامي" data-ui-en="Two-factor auth required">التحقق الثنائي إلزامي</h1>
+            <p data-ui-ar="لا يمكن فتح لوحة الإدارة قبل تفعيل عامل TOTP موثّق على هذا الحساب." data-ui-en="The admin workspace stays locked until a verified TOTP factor is enrolled.">لا يمكن فتح لوحة الإدارة قبل تفعيل عامل TOTP موثّق على هذا الحساب.</p>
+            <div id="totp-enroll-box" hidden style="margin-top:16px;text-align:center;">
+              <p class="auth-note" data-ui-ar="امسح رمز QR بتطبيق Google Authenticator ثم أدخل الرمز:" data-ui-en="Scan this QR code in Google Authenticator, then enter the code:">امسح رمز QR بتطبيق Google Authenticator ثم أدخل الرمز:</p>
+              <div id="totp-qr-wrap" style="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin:10px auto;"></div>
+              <div class="v8-field" style="margin-top:26px;">
+                <label for="totp-enroll-code" data-ui-ar="رمز التحقق (6 أرقام)" data-ui-en="Verification code (6 digits)">رمز التحقق (6 أرقام)</label>
+                <input type="text" id="totp-enroll-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+              </div>
+              <button type="button" id="totp-enroll-verify-btn" class="btn-enroll" data-ui-ar="تفعيل والتحقق" data-ui-en="Enroll & verify">تفعيل والتحقق</button>
+              <div id="totp-enroll-err" class="auth-err" role="alert" aria-live="polite"></div>
+            </div>
+            <div class="auth-note" style="margin-top:14px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" id="totp-start-enroll-btn" class="auth-link-btn" data-ui-ar="إعداد TOTP لأول مرة" data-ui-en="Set up TOTP now">إعداد TOTP لأول مرة</button>
+              <button type="button" id="mfa-req-logout" class="auth-link-btn" data-ui-ar="تسجيل الخروج" data-ui-en="Sign out">تسجيل الخروج</button>
+            </div>
+          </section>
+        </div>
+        <div class="auth-footer">
+          <button type="button" id="auth-lang-toggle" class="auth-link-btn">EN UI</button>
+          <a class="auth-link-btn" href={withBase('ar/')} style="display:inline-flex;align-items:center;text-decoration:none;" data-ui-ar="العودة للموقع" data-ui-en="Back to site">العودة للموقع</a>
+        </div>
+      </div>
+    </div>
+    <div id="app-mount" class="hidden"></div>
+    <script>
+      import '../../scripts/studio-gate-auth.js';
+    </script>
+  </body>
+</html>
