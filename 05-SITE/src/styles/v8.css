@@ -142,9 +142,9 @@ html[data-motion="fallback"] .v7-hero-bg picture::after {
 /* V8.5 Editorial featured portfolio layout & constrained 9:16 vertical video showcase (D11, D13) */
 .v85-featured-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 860px) {
-  .v85-featured-grid { grid-template-columns: 1.45fr 1fr; grid-template-rows: repeat(2, 1fr); }
-  .v85-featured-lead { grid-row: 1 / span 2; display: flex; flex-direction: column; }
-  .v85-featured-lead img { flex: 1 1 auto; min-height: 290px; object-fit: cover; }
+  .v85-featured-grid { grid-template-columns: 1.45fr 1fr; grid-template-rows: auto auto; align-items: stretch; }
+  .v85-featured-lead { grid-row: 1 / span 2; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .v85-featured-lead img { width: 100%; height: 100%; max-height: 440px; min-height: 280px; object-fit: cover; aspect-ratio: 16 / 10; }
 }
 .v85-vertical-showcase {
   display: grid;
