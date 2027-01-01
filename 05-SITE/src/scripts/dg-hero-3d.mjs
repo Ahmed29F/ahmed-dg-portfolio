@@ -1,46 +1,49 @@
-// Deferred, accessible, adaptive Three.js DG Glass Monogram (AHMED DG Vision 6)
-// Immediate static SVG fallback stays visible until idle/post-paint WebGL init succeeds.
-// Stops rendering when offscreen, tab hidden, paused by user, or prefers-reduced-motion.
+// AHMED DG V7 — Fullscreen Sculpted Petroleum Crystal & Brushed Metal DG Scene
+// Shared single WebGL context, deferred post-paint init, discreet nav/settings motion control,
+// scroll-linked 20-35deg rotation & subtle scale, offscreen pause, .dispose() & context recovery.
+
+const STORAGE_KEY = 'ahmed_dg_motion_paused';
 
 export function mountDgHero3D(rootEl) {
   if (!rootEl) return () => {};
   const canvas = rootEl.querySelector('[data-dg-3d-canvas]');
   const fallback = rootEl.querySelector('[data-dg-3d-fallback]');
-  const pauseBtn = document.querySelector('[data-dg-motion-toggle]');
+  const toggleBtns = Array.from(document.querySelectorAll('[data-dg-motion-toggle]'));
   if (!canvas || !fallback) return () => {};
 
-  const configRaw = rootEl.getAttribute('data-dg-3d-config');
-  let config = { enabled: true, lightIntensity: 1.2, speed: 1.0, scrollTurnDeg: 18 };
-  try { if (configRaw) config = { ...config, ...JSON.parse(configRaw) }; } catch (_) {}
+  let config = { enabled: true, lightIntensity: 1.24, speed: 1.0, scrollTurnDeg: 26 };
+  try {
+    const raw = rootEl.getAttribute('data-dg-3d-config');
+    if (raw) config = { ...config, ...JSON.parse(raw) };
+  } catch (_) {}
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const weakDevice = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
 
-  if (!config.enabled || reduced.matches || saveData || weakDevice) {
-    canvas.hidden = true;
-    fallback.hidden = false;
-    return () => {};
-  }
+  let userPaused = false;
+  try { userPaused = window.localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) {}
 
   let disposed = false;
-  let paused = false;
+  let paused = !config.enabled || reduced.matches || saveData || weakDevice || userPaused;
   let inView = true;
   let rafId = 0;
   let cleanupThree = null;
   let io = null;
 
-  function setMotionLabel() {
-    if (!pauseBtn) return;
+  function syncToggleUI() {
     const isAr = document.documentElement.lang === 'ar';
-    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    pauseBtn.textContent = paused
-      ? (isAr ? 'تشغيل الحركة' : 'Resume motion')
-      : (isAr ? 'إيقاف الحركة' : 'Pause motion');
+    document.documentElement.dataset.motion = paused ? 'off' : 'on';
+    toggleBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.setAttribute('aria-label', isAr ? (paused ? 'تشغيل الحركة' : 'إيقاف الحركة') : (paused ? 'Enable motion' : 'Pause motion'));
+      const txt = btn.querySelector('[data-motion-label]');
+      if (txt) txt.textContent = isAr ? (paused ? 'الحركة: متوقفة' : 'الحركة: مفعّلة') : (paused ? 'Motion: off' : 'Motion: on');
+    });
   }
 
   async function initScene() {
-    if (disposed || cleanupThree) return;
+    if (disposed || cleanupThree || paused) return;
     let THREE;
     try {
       THREE = await import('three');
@@ -49,7 +52,7 @@ export function mountDgHero3D(rootEl) {
       fallback.hidden = false;
       return;
     }
-    if (disposed) return;
+    if (disposed || paused) return;
 
     let renderer;
     try {
@@ -63,129 +66,148 @@ export function mountDgHero3D(rootEl) {
     const maxDpr = window.innerWidth < 768 ? 1.5 : 2.0;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2 * (Number(config.lightIntensity) || 1.2) / 1.2;
+    renderer.toneMappingExposure = Math.max(0.85, Math.min(1.65, Number(config.lightIntensity) || 1.24));
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-    camera.position.set(0, 0.08, 7.6);
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
 
-    // Offline studio HDR lighting rig (zero external HDR downloads)
+    function applyCameraFit() {
+      const r = rootEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / Math.max(r.height, 1);
+      const z = camera.aspect < 0.72 ? 17.8 : camera.aspect < 1.0 ? 14.2 : camera.aspect < 1.35 ? 11.4 : 10.2;
+      camera.position.set(0, 0.08, z);
+      camera.updateProjectionMatrix();
+    }
+    applyCameraFit();
+
+    // Offline studio HDR rig via PMREMGenerator (zero remote HDR fetches)
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color('#14232C');
-    const addPanel = (color, intensity, pos, scale) => {
+    envScene.background = new THREE.Color('#091116');
+    const addPanel = (col, int, pos, scale) => {
       const m = new THREE.Mesh(
         new THREE.PlaneGeometry(scale[0], scale[1]),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(int), side: THREE.DoubleSide })
       );
       m.position.set(...pos);
       m.lookAt(0, 0, 0);
       envScene.add(m);
     };
-    addPanel('#F4F1E9', 3.4, [6, 5, 4], [9, 4]);
-    addPanel('#72BDB7', 3.8, [-6, 1.5, 3], [5.5, 7]);
-    addPanel('#B7C9CC', 1.8, [0, -5, 5], [10, 3]);
-    const envRT = pmrem.fromScene(envScene, 0.04);
+    addPanel('#F3F4F1', 3.8, [6, 5, 5], [10, 3.6]);
+    addPanel('#73BBB5', 4.6, [-7, 1.5, 4], [5.5, 9]);
+    addPanel('#286A70', 3.2, [0, -6, 3], [14, 5]);
+    const envRT = pmrem.fromScene(envScene, 0.03);
     scene.environment = envRT.texture;
     pmrem.dispose();
 
-    function makeDShape() {
+    function makeD() {
       const s = new THREE.Shape();
-      s.moveTo(-1.05, -1.24);
-      s.lineTo(-0.08, -1.24);
-      s.bezierCurveTo(1.12, -1.24, 1.32, -0.5, 1.32, 0);
-      s.bezierCurveTo(1.32, 0.55, 1.12, 1.24, -0.08, 1.24);
-      s.lineTo(-1.05, 1.24);
-      s.closePath();
-      const hole = new THREE.Path();
-      hole.moveTo(-0.56, -0.78);
-      hole.lineTo(-0.08, -0.78);
-      hole.bezierCurveTo(0.66, -0.78, 0.82, -0.35, 0.82, 0);
-      hole.bezierCurveTo(0.82, 0.35, 0.66, 0.78, -0.08, 0.78);
-      hole.lineTo(-0.56, 0.78);
-      hole.closePath();
-      s.holes.push(hole);
+      s.moveTo(-1.05, -1.28); s.lineTo(-0.08, -1.28);
+      s.bezierCurveTo(1.16, -1.28, 1.38, -0.52, 1.38, 0);
+      s.bezierCurveTo(1.38, 0.56, 1.16, 1.28, -0.08, 1.28);
+      s.lineTo(-1.05, 1.28); s.closePath();
+      const h = new THREE.Path();
+      h.moveTo(-0.56, -0.8); h.lineTo(-0.08, -0.8);
+      h.bezierCurveTo(0.68, -0.8, 0.85, -0.36, 0.85, 0);
+      h.bezierCurveTo(0.85, 0.36, 0.68, 0.8, -0.08, 0.8);
+      h.lineTo(-0.56, 0.8); h.closePath();
+      s.holes.push(h);
       return s;
     }
 
-    function makeGShape() {
+    function makeG() {
       const s = new THREE.Shape();
-      s.moveTo(1.12, 0.78);
-      s.bezierCurveTo(0.8, 1.22, 0.22, 1.32, -0.26, 1.28);
-      s.bezierCurveTo(-1.14, 1.2, -1.34, 0.45, -1.34, 0);
-      s.bezierCurveTo(-1.34, -0.55, -1.06, -1.28, -0.1, -1.28);
-      s.bezierCurveTo(0.74, -1.28, 1.24, -0.82, 1.26, -0.08);
-      s.lineTo(1.26, 0.22);
-      s.lineTo(0.06, 0.22);
-      s.lineTo(0.06, -0.22);
-      s.lineTo(0.76, -0.22);
-      s.bezierCurveTo(0.68, -0.62, 0.36, -0.82, -0.08, -0.82);
-      s.bezierCurveTo(-0.62, -0.82, -0.84, -0.45, -0.84, 0);
-      s.bezierCurveTo(-0.84, 0.42, -0.62, 0.82, -0.08, 0.82);
-      s.bezierCurveTo(0.32, 0.82, 0.6, 0.68, 0.76, 0.44);
+      s.moveTo(1.15, 0.8); s.bezierCurveTo(0.82, 1.25, 0.22, 1.34, -0.28, 1.3);
+      s.bezierCurveTo(-1.18, 1.22, -1.38, 0.46, -1.38, 0);
+      s.bezierCurveTo(-1.38, -0.56, -1.08, -1.3, -0.1, -1.3);
+      s.bezierCurveTo(0.76, -1.3, 1.28, -0.84, 1.3, -0.08);
+      s.lineTo(1.3, 0.24); s.lineTo(0.06, 0.24); s.lineTo(0.06, -0.22); s.lineTo(0.78, -0.22);
+      s.bezierCurveTo(0.7, -0.64, 0.36, -0.84, -0.08, -0.84);
+      s.bezierCurveTo(-0.64, -0.84, -0.86, -0.46, -0.86, 0);
+      s.bezierCurveTo(-0.86, 0.44, -0.64, 0.84, -0.08, 0.84);
+      s.bezierCurveTo(0.32, 0.84, 0.62, 0.68, 0.78, 0.44);
       s.closePath();
       return s;
     }
 
-    const extrudeOpts = { depth: 0.56, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.075, bevelSegments: 5, curveSegments: 28 };
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#30737C'),
-      emissive: new THREE.Color('#0E343D'),
-      emissiveIntensity: 0.42,
-      metalness: 0.14,
+    const crystalMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#133B42'),
+      emissive: new THREE.Color('#0A272D'),
+      emissiveIntensity: 0.46,
+      metalness: 0.18,
       roughness: 0.12,
-      transmission: 0.58,
-      thickness: 1.25,
-      ior: 1.48,
+      transmission: 0.42,
+      thickness: 1.35,
+      ior: 1.52,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
-      iridescence: 0.22,
-      envMapIntensity: 2.1,
+      clearcoatRoughness: 0.05,
+      envMapIntensity: 2.35,
+    });
+    const metalMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#B2C5CA'),
+      metalness: 0.96,
+      roughness: 0.24,
+      envMapIntensity: 2.0,
     });
 
+    const coreOpts = { depth: 0.56, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.085, bevelSegments: 5, curveSegments: 28 };
+    const rimOpts = { depth: 0.12, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.11, bevelSegments: 3, curveSegments: 28 };
+
     const group = new THREE.Group();
-    const dGeo = new THREE.ExtrudeGeometry(makeDShape(), extrudeOpts);
-    const gGeo = new THREE.ExtrudeGeometry(makeGShape(), extrudeOpts);
-    const dMesh = new THREE.Mesh(dGeo, glassMat);
-    dMesh.position.set(-1.42, 0, -0.28);
-    const gMesh = new THREE.Mesh(gGeo, glassMat);
-    gMesh.position.set(1.38, 0, -0.18);
-    group.add(dMesh, gMesh);
+    const dShape = makeD();
+    const gShape = makeG();
+    const dCoreGeo = new THREE.ExtrudeGeometry(dShape, coreOpts);
+    const gCoreGeo = new THREE.ExtrudeGeometry(gShape, coreOpts);
+    const dRimGeo = new THREE.ExtrudeGeometry(dShape, rimOpts);
+    const gRimGeo = new THREE.ExtrudeGeometry(gShape, rimOpts);
+
+    const dCore = new THREE.Mesh(dCoreGeo, crystalMat);
+    const gCore = new THREE.Mesh(gCoreGeo, crystalMat);
+    const dRim = new THREE.Mesh(dRimGeo, metalMat);
+    const gRim = new THREE.Mesh(gRimGeo, metalMat);
+    dCore.position.set(-1.62, 0, -0.28); dRim.position.set(-1.62, 0, -0.34);
+    gCore.position.set(1.56, 0, -0.18); gRim.position.set(1.56, 0, -0.24);
+    group.add(dCore, dRim, gCore, gRim);
     scene.add(group);
 
-    const key = new THREE.DirectionalLight('#F4F1E9', 2.8);
+    // Subtle atmospheric wave plane far beneath the sculpture
+    const waveGeo = new THREE.PlaneGeometry(36, 18, 36, 20);
+    const waveMat = new THREE.MeshBasicMaterial({ color: '#286A70', wireframe: true, transparent: true, opacity: 0.14 });
+    const wave = new THREE.Mesh(waveGeo, waveMat);
+    wave.rotation.x = -Math.PI / 2.25;
+    wave.position.set(0, -3.2, -3.6);
+    scene.add(wave);
+    const baseVerts = Float32Array.from(waveGeo.attributes.position.array);
+
+    const key = new THREE.DirectionalLight('#F3F4F1', 2.9);
     key.position.set(5, 4, 6);
-    const rim = new THREE.DirectionalLight('#72BDB7', 3.4);
-    rim.position.set(-5, 2, -1);
-    const amb = new THREE.AmbientLight('#B7C9CC', 0.5);
-    scene.add(key, rim, amb);
+    const rim = new THREE.DirectionalLight('#73BBB5', 3.9);
+    rim.position.set(-6, 2, 1);
+    scene.add(key, rim);
 
-    function resize() {
-      const r = rootEl.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / Math.max(r.height, 1);
-      camera.updateProjectionMatrix();
-    }
-    resize();
-
-    const maxRad = ((Number(config.scrollTurnDeg) || 18) * Math.PI) / 180;
-    const speed = Number(config.speed) || 1.0;
+    const maxRad = ((Math.max(20, Math.min(35, Number(config.scrollTurnDeg) || 26))) * Math.PI) / 180;
+    const speed = Math.max(0.4, Math.min(1.8, Number(config.speed) || 1.0));
     const t0 = performance.now();
 
     function renderFrame(now) {
-      if (disposed || paused || !inView || document.hidden) {
-        rafId = 0;
-        return;
-      }
+      if (disposed || paused || !inView || document.hidden) { rafId = 0; return; }
       const s = ((now - t0) / 1000) * speed;
-      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight, 600)));
-      const baseTurn = -0.24 + scrollRatio * maxRad;
-      group.rotation.y = baseTurn + Math.sin(s * 0.65) * 0.12;
-      group.rotation.x = 0.06 + scrollRatio * 0.08 + Math.cos(s * 0.5) * 0.04;
-      group.position.y = -scrollRatio * 0.35;
-      const sc = 1 - scrollRatio * 0.12;
-      group.scale.setScalar(sc);
+      const sr = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight, 600)));
+      group.rotation.y = -0.22 + sr * maxRad + Math.sin(s * 0.72) * 0.22;
+      group.rotation.x = 0.06 + sr * 0.1 + Math.cos(s * 0.56) * 0.07;
+      group.scale.setScalar(1.0 + sr * 0.08);
+      rim.position.x = -6 + Math.sin(s * 0.85) * 4.5;
+
+      const pos = waveGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = baseVerts[i * 3];
+        const y = baseVerts[i * 3 + 1];
+        pos.setZ(i, Math.sin(x * 0.35 + s * 0.9) * 0.26 + Math.cos(y * 0.42 + s * 0.65) * 0.18);
+      }
+      pos.needsUpdate = true;
+
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(renderFrame);
     }
@@ -196,15 +218,13 @@ export function mountDgHero3D(rootEl) {
       }
     }
 
-    function onContextLost(e) {
+    function onLost(e) {
       e.preventDefault();
       canvas.hidden = true;
       fallback.hidden = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = 0;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     }
-
-    function onContextRestored() {
+    function onRestored() {
       canvas.hidden = false;
       fallback.hidden = true;
       wake();
@@ -216,73 +236,80 @@ export function mountDgHero3D(rootEl) {
     rootEl.setAttribute('data-dg-3d-ready', 'true');
     wake();
 
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('resize', applyCameraFit, { passive: true });
     window.addEventListener('scroll', wake, { passive: true });
     document.addEventListener('visibilitychange', wake);
-    canvas.addEventListener('webglcontextlost', onContextLost);
-    canvas.addEventListener('webglcontextrestored', onContextRestored);
+    canvas.addEventListener('webglcontextlost', onLost);
+    canvas.addEventListener('webglcontextrestored', onRestored);
 
     io = new IntersectionObserver((entries) => {
       inView = entries.some((x) => x.isIntersecting);
       if (inView) wake();
       else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    }, { threshold: 0.05 });
+    }, { threshold: 0.04 });
     io.observe(rootEl);
 
     cleanupThree = () => {
       if (rafId) cancelAnimationFrame(rafId);
       io?.disconnect();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', applyCameraFit);
       window.removeEventListener('scroll', wake);
       document.removeEventListener('visibilitychange', wake);
-      canvas.removeEventListener('webglcontextlost', onContextLost);
-      canvas.removeEventListener('webglcontextrestored', onContextRestored);
-      dGeo.dispose();
-      gGeo.dispose();
-      glassMat.dispose();
-      envRT.dispose();
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      dCoreGeo.dispose(); gCoreGeo.dispose(); dRimGeo.dispose(); gRimGeo.dispose(); waveGeo.dispose();
+      crystalMat.dispose(); metalMat.dispose(); waveMat.dispose(); envRT.dispose();
       renderer.dispose();
     };
   }
 
-  function onToggle() {
+  function handleToggle() {
     paused = !paused;
-    setMotionLabel();
-    if (paused && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    else if (!paused) initScene();
+    try { window.localStorage.setItem(STORAGE_KEY, paused ? '1' : '0'); } catch (_) {}
+    syncToggleUI();
+    if (paused) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      canvas.hidden = true;
+      fallback.hidden = false;
+    } else if (cleanupThree) {
+      canvas.hidden = false;
+      fallback.hidden = true;
+      initScene();
+    } else {
+      initScene();
+    }
   }
 
-  function onReducedChange() {
+  function onReduced() {
     if (reduced.matches) {
       paused = true;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       canvas.hidden = true;
       fallback.hidden = false;
-      setMotionLabel();
+      syncToggleUI();
     }
   }
 
-  if (pauseBtn) {
-    setMotionLabel();
-    pauseBtn.addEventListener('click', onToggle);
-  }
-  reduced.addEventListener('change', onReducedChange);
+  syncToggleUI();
+  toggleBtns.forEach((b) => b.addEventListener('click', handleToggle));
+  reduced.addEventListener('change', onReduced);
 
-  // Defer WebGL initialization after first paint so LCP & mobile Lighthouse stay fast
-  const schedule = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => { if (!disposed) initScene(); }, { timeout: 1400 });
-    } else {
-      window.setTimeout(() => { if (!disposed) initScene(); }, 650);
-    }
-  };
-  if (document.readyState === 'complete') schedule();
-  else window.addEventListener('load', schedule, { once: true });
+  if (!paused) {
+    const schedule = () => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(() => { if (!disposed && !paused) initScene(); }, { timeout: 1200 });
+      else window.setTimeout(() => { if (!disposed && !paused) initScene(); }, 500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  } else {
+    canvas.hidden = true;
+    fallback.hidden = false;
+  }
 
   return () => {
     disposed = true;
     cleanupThree?.();
-    if (pauseBtn) pauseBtn.removeEventListener('click', onToggle);
-    reduced.removeEventListener('change', onReducedChange);
+    toggleBtns.forEach((b) => b.removeEventListener('click', handleToggle));
+    reduced.removeEventListener('change', onReduced);
   };
 }

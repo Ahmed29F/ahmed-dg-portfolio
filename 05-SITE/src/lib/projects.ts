@@ -133,15 +133,16 @@ export const ALL_PROJECTS: Array<NormalizedProject & { bodyBlocks?: { ar: BodyBl
 export const SITE_CONTENT = rawSiteContent as SiteContent;
 export const NESTED_CATEGORIES = LIVE_CMS.categories || [];
 export const SITE_SETTINGS = LIVE_CMS.siteSettings || null;
+export const FEATURED_IDS: string[] | null = Array.isArray((LIVE_CMS as any).featuredIds) ? (LIVE_CMS as any).featuredIds : null;
 export const HOME_BLOCKS = LIVE_CMS.homeBlocks || { ar: null, en: null };
 export const EXTRA_PAGES = Array.isArray(LIVE_CMS.extraPages) ? LIVE_CMS.extraPages : [];
 export const MEDIA_ASSETS = Array.isArray(LIVE_CMS.mediaAssets) ? LIVE_CMS.mediaAssets : [];
 
 export function getFeaturedProjects(): NormalizedProject[] {
-  const byId = new Map(ALL_PROJECTS.map((p) => [p.id, p]));
-  return SITE_CONTENT.featuredIds
-    .map((id) => byId.get(id))
-    .filter((p): p is NormalizedProject => Boolean(p));
+  const byKey = new Map<string, NormalizedProject>();
+  for (const p of ALL_PROJECTS) { byKey.set(p.id, p); byKey.set(p.slug, p); }
+  const sourceIds = FEATURED_IDS && FEATURED_IDS.length > 0 ? FEATURED_IDS : SITE_CONTENT.featuredIds;
+  return sourceIds.map((id) => byKey.get(id)).filter((p): p is NormalizedProject => Boolean(p));
 }
 
 export function getProjectBySlug(slug: string): NormalizedProject | undefined {

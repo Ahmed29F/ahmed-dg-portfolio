@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeView from '../../components/HomeView.astro';
-import { getProjectById } from '../../lib/projects';
-
-const lead = getProjectById('lp-03');
+import { getCopy } from '../../lib/i18n';
+const copy = getCopy('ar');
 ---
-
-<BaseLayout locale="ar" ogImage={lead?.media.hero.out_rel}>
+<BaseLayout locale="ar" description={copy.siteDescription} overlayHeader={true}>
   <HomeView locale="ar" />
 </BaseLayout>

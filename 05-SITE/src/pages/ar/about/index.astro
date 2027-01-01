@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCopy } from '../../../lib/i18n';
+import { localeHref, withBase } from '../../../lib/paths';
+import { buildWaUrl } from '../../../lib/services';
+const copy = getCopy('ar');
+const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
+---
+<BaseLayout locale="ar" title={copy.aboutPage.title} description={copy.aboutPage.subtitle}>
+  <section class="v7-band">
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <h1>{copy.aboutPage.title}</h1>
+        <p class="v7-lead">{copy.aboutPage.subtitle}</p>
+        <p class="v7-muted" style="font-size:17px;">{copy.aboutPage.intro}</p>
+        <div class="hero-actions" style="margin-block-start:8px;">
+          <a class="v7-btn-ivory" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
+          <a class="v7-btn-ghost" href={localeHref('ar', 'work/')}>{copy.home.explorePortfolio}</a>
+        </div>
+      </div>
+      <div style="border:1px solid var(--v7-line);border-radius:8px;overflow:hidden;background:#091116;">
+        <img src={withBase('media/dg-hero-poster.svg')} alt="AHMED DG" width="460" height="260" style="width:100%;height:auto;display:block;" />
+      </div>
+    </div>
+  </section>
+  <section class="v7-band v7-band--alt">
+    <div class="container">
+      <div class="v7-head"><h2>{copy.home.whyHeading}</h2></div>
+      <div class="v7-grid-3">
+        {copy.home.whyPoints.map((pt) => (
+          <article class="v7-panel"><h3>{pt.title}</h3><p class="v7-muted">{pt.body}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

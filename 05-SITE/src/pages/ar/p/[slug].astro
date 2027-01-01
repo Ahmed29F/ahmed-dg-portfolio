@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CmsBlockRenderer from '../../../components/CmsBlockRenderer.astro';
+import { EXTRA_PAGES } from '../../../lib/projects';
+import { buildWaUrl } from '../../../lib/services';
+import { getCopy } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return (EXTRA_PAGES || []).map((page: any) => ({
+    params: { slug: page.ar.slug },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const loc = page.ar;
+const copy = getCopy('ar');
+const waHref = buildWaUrl(loc.whatsappDraft || copy.home.contactDraft);
+---
+<BaseLayout locale="ar" title={loc.title} description={loc.description}>
+  <section class="v7-band">
+    <div class="container">
+      <h1>{loc.title}</h1>
+      <p class="v7-lead">{loc.description}</p>
+    </div>
+  </section>
+  {(loc.body || []).filter((b: any) => b && b.visible !== false).map((blk: any) => (
+    <CmsBlockRenderer block={blk} locale="ar" generalWaHref={waHref} />
+  ))}
+</BaseLayout>

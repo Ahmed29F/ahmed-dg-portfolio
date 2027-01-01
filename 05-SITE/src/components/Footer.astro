@@ -11,33 +11,25 @@ interface Props {
 const { locale, currentPath } = Astro.props;
 const copy = getCopy(locale);
 const otherLocale: Locale = locale === 'ar' ? 'en' : 'ar';
-const homeHref = localeHref(locale);
-const servicesHref = localeHref(locale, 'services/');
-const workHref = localeHref(locale, 'work/');
-const switchHref = switchLocalePath(currentPath, otherLocale);
 const waHref = buildWaUrl(copy.home.contactDraft);
 ---
 
-<footer class="site-footer">
+<footer class="v7-footer">
   <div class="container footer-grid">
     <div class="footer-top">
-      <div style="display:flex;flex-direction:column;gap:6px;">
-        <span class="brand-link" style="min-height:auto;">AHMED DG</span>
-        <span style="font-size:16px;color:var(--ink-quiet);max-width:46ch;">
-          {copy.footer.tagline}
-        </span>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:16px;letter-spacing:0.08em;color:var(--v7-text);" dir="ltr">AHMED DG</strong>
+        <p style="font-size:15px;color:var(--v7-silver);">{copy.footer.tagline}</p>
       </div>
 
       <div class="footer-links">
-        <a class="nav-link" href={homeHref}>{copy.nav.home}</a>
-        <a class="nav-link" href={servicesHref}>{copy.nav.services}</a>
-        <a class="nav-link" href={workHref}>{copy.nav.work}</a>
-        <a class="nav-link" href={switchHref} data-set-locale={otherLocale}>
-          {copy.nav.langSwitchShort}
-        </a>
-        <button type="button" class="nav-link" data-scroll-top>
-          {copy.footer.backToTop} ↑
-        </button>
+        <a class="nav-link" href={localeHref(locale)}>{copy.nav.home}</a>
+        <a class="nav-link" href={localeHref(locale, 'services/')}>{copy.nav.services}</a>
+        <a class="nav-link" href={localeHref(locale, 'work/')}>{copy.nav.work}</a>
+        <a class="nav-link" href={localeHref(locale, 'about/')}>{copy.nav.about}</a>
+        <a class="nav-link" href={localeHref(locale, 'contact/')}>{copy.nav.contact}</a>
+        <a class="nav-link" href={switchLocalePath(currentPath, otherLocale)} data-set-locale={otherLocale}>{copy.nav.langSwitchShort}</a>
+        <button type="button" class="nav-link" data-scroll-top>{copy.footer.backToTop} ↑</button>
       </div>
     </div>
 
@@ -50,12 +42,10 @@ const waHref = buildWaUrl(copy.home.contactDraft);
         <span>{copy.footer.emailLabel}</span>
         <span class="bidi-ltr">{OFFICIAL_EMAIL}</span>
       </a>
-      <a href={withBase('admin/')} rel="nofollow">
-        {copy.footer.adminLabel}
-      </a>
+      <a href={withBase('admin/')}>{copy.footer.adminLabel}</a>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-bottom" style="border-block-start-color:var(--v7-line);color:var(--v7-silver);">
       <span>{copy.footer.rightsNote}</span>
     </div>
   </div>

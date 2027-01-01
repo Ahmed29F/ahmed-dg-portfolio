@@ -78,6 +78,7 @@ async function loadAll() {
     $('set-3d-enabled').checked = s.hero_3d_config?.enabled !== false;
     $('set-3d-light').value = String(s.hero_3d_config?.lightIntensity ?? 1.2);
     $('set-3d-speed').value = String(s.hero_3d_config?.speed ?? 1.0);
+    if ($('set-featured-ids')) $('set-featured-ids').value = Array.isArray(s.hero_3d_config?.featuredIds) ? s.hero_3d_config.featuredIds.join(',') : '';
     $('set-motion-enabled').checked = s.motion_config?.enabled !== false;
     $('set-scroll-deg').value = String(s.motion_config?.scrollTurnDeg ?? 18);
     $('set-motion-preset').value = s.motion_config?.preset || 'editorial';
@@ -359,7 +360,11 @@ $('brand-form').addEventListener('submit', async (e) => {
         logo_text: $('set-logo-text').value.trim() || 'DG',
         palette: SAFE_PALETTES[palKey] || SAFE_PALETTES.petrol,
         typography: { ar: 'IBM Plex Sans Arabic', en: 'Plus Jakarta Sans', baseSizePx: Number($('set-font-size').value) || 17 },
-        hero_3d_config: { enabled: $('set-3d-enabled').checked, model: 'glass-dg', lightIntensity: Number($('set-3d-light').value) || 1.2, speed: Number($('set-3d-speed').value) || 1.0 },
+        hero_3d_config: {
+          enabled: $('set-3d-enabled').checked, model: 'crystal-metal-dg',
+          lightIntensity: Number($('set-3d-light').value) || 1.24, speed: Number($('set-3d-speed').value) || 1.0,
+          featuredIds: ($('set-featured-ids')?.value || '').split(',').map((x) => x.trim()).filter(Boolean),
+        },
         motion_config: { enabled: $('set-motion-enabled').checked, preset: $('set-motion-preset').value, scrollTurnDeg: Number($('set-scroll-deg').value) || 18 },
         updated_by: session.user.id,
       }),
@@ -475,6 +480,7 @@ $('service-form').addEventListener('submit', async (e) => {
       body: JSON.stringify({
         legacy_id: $('svc-id').value.trim(), entity_kind: 'service', site_category: 'web',
         platform: $('svc-platform').value.trim(), is_concept: false, proof_approved: true, exposure_rights: 'owner_portfolio_existing',
+        factual_proof: { family: $('service-family')?.value || 'websites', parentServiceId: $('svc-parent')?.value.trim() || null },
       }),
     });
     for (const loc of ['ar', 'en']) {
@@ -495,6 +501,43 @@ $('service-form').addEventListener('submit', async (e) => {
     $('service-form').reset(); await loadAll();
     setStatus(`تم إنشاء الخدمة الديناميكية "${arSlug}" / "${enSlug}" بنجاح.`);
   } catch (err) { setStatus(`خطأ خدمة: ${err.message}`); }
+});
+
+// Create Standalone Bilingual Page (/ar/p/<slug>/ and /en/p/<slug>/)
+$('page-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const slug = $('pg-slug').value.trim();
+    if (!validateSlug(slug)) { setStatus('Slug الصفحة غير صالح.'); return; }
+    const [ent] = await api('/rest/v1/dg_entities', {
+      method: 'POST', headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ legacy_id: $('pg-id').value.trim(), entity_kind: 'page', site_category: 'web', platform: 'Page', is_concept: false, proof_approved: true, exposure_rights: 'owner_portfolio_existing' }),
+    });
+    for (const loc of ['ar', 'en']) {
+      const title = $(`pg-title-${loc}`).value.trim();
+      const desc = $(`pg-desc-${loc}`).value.trim();
+      await api('/rest/v1/dg_entity_translations', {
+        method: 'POST',
+        body: JSON.stringify({
+          entity_id: ent.id, locale: loc, revision: 1, state: 'approved', slug, title, short_name: title, description: desc,
+          body: [{ type: 'paragraph', text: desc }],
+          cta_text: loc === 'ar' ? 'ابدأ مشروعك' : 'Start a project',
+          whatsapp_template: loc === 'ar' ? `هلا أحمد، اطلعت على صفحة ${title}.` : `Hi Ahmed, I viewed ${title}.`,
+          created_by: session.user.id,
+        }),
+      });
+      await api('/rest/v1/dg_locale_live_pointers', { method: 'POST', body: JSON.stringify({ entity_id: ent.id, locale: loc, published_revision: 1, published_by: session.user.id }) });
+    }
+    $('page-form').reset(); await loadAll();
+    setStatus(`تم إنشاء الصفحة المستقلة "/ar/p/${slug}/" و"/en/p/${slug}/".`);
+  } catch (err) { setStatus(`خطأ صفحة: ${err.message}`); }
+});
+
+// Export safe JSON backup
+$('export-backup-btn')?.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), entities, categories, offers, campaigns, seoBriefs }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ahmed-dg-v7-backup.json'; a.click();
+  setStatus('تم تصدير النسخة الاحتياطية JSON.');
 });
 
 // Offers, Campaigns, SEO & Dispatch

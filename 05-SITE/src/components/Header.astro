@@ -8,16 +8,17 @@ interface Props {
   locale: Locale;
   currentPath: string;
   activeOtherLocale: Locale;
+  overlay?: boolean;
 }
 
-const { locale, currentPath, activeOtherLocale } = Astro.props;
+const { locale, currentPath, activeOtherLocale, overlay = false } = Astro.props;
 const copy = getCopy(locale);
 
 const homeHref = localeHref(locale);
 const servicesHref = localeHref(locale, 'services/');
 const workHref = localeHref(locale, 'work/');
-const aboutHref = `${homeHref}#about`;
-const contactHref = `${homeHref}#contact`;
+const aboutHref = localeHref(locale, 'about/');
+const contactHref = localeHref(locale, 'contact/');
 
 // Smart entity-ID language switch for services with independent AR/EN slugs
 let switchHref = switchLocalePath(currentPath, activeOtherLocale);
@@ -27,28 +28,34 @@ if (svcMatch) {
   if (matched) switchHref = localeHref(activeOtherLocale, `services/${getServiceSlug(matched, activeOtherLocale)}/`);
 }
 
-const isWorkActive = currentPath.includes('/work');
-const isServicesActive = currentPath.includes('/services');
-const waHref = buildWaUrl(copy.home.contactDraft);
-const cmsNav = (rawLiveCms as any)?.navigation?.[locale];
+const isHome = currentPath === homeHref || currentPath === `/${locale}/` || currentPath === `/${locale}`;
+const isServices = currentPath.includes('/services');
+const isWork = currentPath.includes('/work');
+const isAbout = currentPath.includes('/about');
+const isContact = currentPath.includes('/contact');
+
+const rawCmsNav = (rawLiveCms as any)?.navigation?.[locale];
+const isLegacyV6Nav = Array.isArray(rawCmsNav) && rawCmsNav.some((n: any) => n.path === '#about' || n.path === '#contact');
+const cmsNav = isLegacyV6Nav ? null : rawCmsNav;
 const brandName = (rawLiveCms as any)?.siteSettings?.brand_name || 'AHMED DG';
 const navItems: Array<{ label: string; href: string; current?: boolean }> =
   Array.isArray(cmsNav) && cmsNav.length > 0
     ? cmsNav.map((n: any) => ({
         label: n.label,
         href: String(n.path || '').startsWith('#') ? `${homeHref}${n.path}` : localeHref(locale, n.path || ''),
-        current: n.path && !String(n.path).startsWith('#') ? currentPath.includes(n.path) : false,
+        current: n.path ? currentPath.includes(n.path) : isHome,
       }))
     : [
-        { label: copy.nav.work, href: workHref, current: isWorkActive },
-        { label: copy.nav.services, href: servicesHref, current: isServicesActive },
-        { label: copy.nav.about, href: aboutHref, current: false },
-        { label: copy.nav.contact, href: contactHref, current: false },
+        { label: copy.nav.home, href: homeHref, current: isHome },
+        { label: copy.nav.services, href: servicesHref, current: isServices },
+        { label: copy.nav.work, href: workHref, current: isWork },
+        { label: copy.nav.about, href: aboutHref, current: isAbout },
+        { label: copy.nav.contact, href: contactHref, current: isContact },
       ];
-const isHome = currentPath === homeHref || currentPath === `/${locale}/` || currentPath === `/${locale}`;
+const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
 ---
 
-<header class={`site-header ${isHome ? 'site-header--petrol' : ''}`}>
+<header class={`site-header v7-header ${overlay ? 'v7-header--overlay' : ''}`}>
   <div class="container header-inner">
     <a class="brand-link" href={homeHref} aria-label={brandName}>
       <span dir="ltr">{brandName}</span>
@@ -63,6 +70,16 @@ const isHome = currentPath === homeHref || currentPath === `/${locale}/` || curr
     </nav>
 
     <div class="header-actions">
+      <button
+        type="button"
+        class="v7-motion-nav-btn v7-motion-nav-btn--desk"
+        data-dg-motion-toggle
+        aria-pressed="false"
+        aria-label={locale === 'ar' ? 'إيقاف الحركة' : 'Pause motion'}
+      >
+        <span data-motion-label>{locale === 'ar' ? 'الحركة: مفعّلة' : 'Motion: on'}</span>
+      </button>
+
       <a
         class="lang-switch"
         href={switchHref}
@@ -103,12 +120,7 @@ const isHome = currentPath === homeHref || currentPath === `/${locale}/` || curr
     <div>
       <div class="mobile-nav-head">
         <span class="brand-link" dir="ltr">{brandName}</span>
-        <button
-          type="button"
-          class="mobile-close-btn"
-          data-mobile-menu-close
-          aria-label={copy.nav.menuClose}
-        >
+        <button type="button" class="mobile-close-btn" data-mobile-menu-close aria-label={copy.nav.menuClose}>
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
@@ -116,21 +128,20 @@ const isHome = currentPath === homeHref || currentPath === `/${locale}/` || curr
       </div>
 
       <nav class="mobile-nav-links" aria-label={locale === 'ar' ? 'روابط الجوال' : 'Mobile navigation'}>
-        <a class="mobile-nav-link" href={homeHref}><span>{copy.nav.home}</span></a>
-        <a class="mobile-nav-link" href={workHref} aria-current={isWorkActive ? 'page' : undefined}><span>{copy.nav.work}</span></a>
-        <a class="mobile-nav-link" href={servicesHref} aria-current={isServicesActive ? 'page' : undefined}><span>{copy.nav.services}</span></a>
-        <a class="mobile-nav-link" href={aboutHref}><span>{copy.nav.about}</span></a>
-        <a class="mobile-nav-link" href={contactHref}><span>{copy.nav.contact}</span></a>
+        <a class="mobile-nav-link" href={homeHref} aria-current={isHome ? 'page' : undefined}><span>{copy.nav.home}</span></a>
+        <a class="mobile-nav-link" href={servicesHref} aria-current={isServices ? 'page' : undefined}><span>{copy.nav.services}</span></a>
+        <a class="mobile-nav-link" href={workHref} aria-current={isWork ? 'page' : undefined}><span>{copy.nav.work}</span></a>
+        <a class="mobile-nav-link" href={aboutHref} aria-current={isAbout ? 'page' : undefined}><span>{copy.nav.about}</span></a>
+        <a class="mobile-nav-link" href={contactHref} aria-current={isContact ? 'page' : undefined}><span>{copy.nav.contact}</span></a>
       </nav>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">
-        {copy.home.heroSecondaryCta}
-      </a>
-      <a class="btn-secondary" href={switchHref} data-set-locale={activeOtherLocale}>
-        {copy.nav.langSwitchLabel}
-      </a>
+      <button type="button" class="v7-motion-nav-btn" data-dg-motion-toggle aria-pressed="false" style="width:100%;">
+        <span data-motion-label>{locale === 'ar' ? 'الحركة: مفعّلة' : 'Motion: on'}</span>
+      </button>
+      <a class="v7-btn-ivory" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
+      <a class="v7-btn-ghost" href={switchHref} data-set-locale={activeOtherLocale}>{copy.nav.langSwitchLabel}</a>
     </div>
   </div>
 </div>

@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
 import '../styles/v6.css';
+import '../styles/v7.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCopy } from '../lib/i18n';
@@ -16,6 +17,7 @@ interface Props {
   currentPath?: string;
   canonicalOverride?: string;
   noindex?: boolean;
+  overlayHeader?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -27,6 +29,7 @@ const {
   currentPath = Astro.url.pathname,
   canonicalOverride,
   noindex = false,
+  overlayHeader = false,
   jsonLd,
 } = Astro.props;
 
@@ -38,17 +41,22 @@ const otherLocale: Locale = locale === 'ar' ? 'en' : 'ar';
 
 const canonicalUrl = canonicalOverride
   ? canonicalOverride
-  : Astro.site
-    ? new URL(currentPath, Astro.site).toString()
-    : undefined;
-const arUrl = Astro.site
-  ? new URL(switchLocalePath(currentPath, 'ar'), Astro.site).toString()
-  : switchLocalePath(currentPath, 'ar');
-const enUrl = Astro.site
-  ? new URL(switchLocalePath(currentPath, 'en'), Astro.site).toString()
-  : switchLocalePath(currentPath, 'en');
-const resolvedOgImage = ogImage ? withBase(ogImage) : undefined;
-const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astro.site).toString() : resolvedOgImage;
+  : Astro.site ? new URL(currentPath, Astro.site).toString() : undefined;
+const arUrl = Astro.site ? new URL(switchLocalePath(currentPath, 'ar'), Astro.site).toString() : switchLocalePath(currentPath, 'ar');
+const enUrl = Astro.site ? new URL(switchLocalePath(currentPath, 'en'), Astro.site).toString() : switchLocalePath(currentPath, 'en');
+const resolvedOgImage = ogImage ? withBase(ogImage) : withBase('media/dg-hero-poster.svg');
+const absOgImage = Astro.site ? new URL(resolvedOgImage, Astro.site).toString() : resolvedOgImage;
+
+const baseSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'AHMED DG',
+    url: Astro.site ? new URL(`/${locale}/`, Astro.site).toString() : undefined,
+    email: 'ahmed.fathi.smaili2009@gmail.com',
+  },
+];
+const allSchemas = jsonLd ? (Array.isArray(jsonLd) ? [...baseSchema, ...jsonLd] : [...baseSchema, jsonLd]) : baseSchema;
 ---
 
 <!doctype html>
@@ -56,7 +64,7 @@ const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#14232C" />
+    <meta name="theme-color" content="#091116" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -69,32 +77,23 @@ const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astr
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     {canonicalUrl && !noindex && <meta property="og:url" content={canonicalUrl} />}
-    {absOgImage && <meta property="og:image" content={absOgImage} />}
-    <meta name="twitter:card" content={absOgImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={absOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     {locale === 'ar' ? (
-      <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=optional"
-        rel="stylesheet"
-      />
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=optional" rel="stylesheet" />
     ) : (
-      <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional"
-        rel="stylesheet"
-      />
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet" />
     )}
-    {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    <script type="application/ld+json" set:html={JSON.stringify(allSchemas)} />
   </head>
-  <body>
+  <body class="v7-dark">
     <a class="skip-link" href="#main-content">{copy.skipToContent}</a>
-
     <div class="site-shell">
-      <Header locale={locale} currentPath={currentPath} activeOtherLocale={otherLocale} />
+      <Header locale={locale} currentPath={currentPath} activeOtherLocale={otherLocale} overlay={overlayHeader} />
       <main id="main-content">
         <slot />
       </main>
@@ -114,9 +113,7 @@ const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astr
         }
         if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
         closeBtns.forEach(function (b) { b.addEventListener('click', function () { setDrawer(false); }); });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') setDrawer(false);
-        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
         document.querySelectorAll('[data-scroll-top]').forEach(function (b) {
           b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         });
@@ -128,8 +125,8 @@ const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astr
       })();
     </script>
     <script>
-      import { mountMotion } from '../scripts/motion.mjs';
-      mountMotion();
+      import { mountMotionV7 } from '../scripts/motion-v7.mjs';
+      mountMotionV7();
     </script>
   </body>
 </html>

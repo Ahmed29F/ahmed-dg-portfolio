@@ -1,10 +1,13 @@
 ---
+// AHMED DG V7 — Clean 10-Section Personal Brand & Conversion Homepage
+// ZERO portfolio project cards, thumbnails, store screenshots, or galleries on home!
+// Every visible section and FAQ obeys the unified CMS block registry (CmsBlockRenderer).
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { ALL_PROJECTS, HOME_BLOCKS, SITE_SETTINGS, getProjectBySlug } from '../lib/projects';
-import { ALL_SERVICES, OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildProjectWaDraft, buildWaUrl, getServiceSlug } from '../lib/services';
+import { HOME_BLOCKS, SITE_SETTINGS } from '../lib/projects';
+import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildProjectWaDraft, buildWaUrl } from '../lib/services';
 import { DEFAULT_HOME_BLOCKS_AR, DEFAULT_HOME_BLOCKS_EN } from '../lib/cms-schema.mjs';
-import rawLiveCms from '../data/live-cms.json';
+import CmsBlockRenderer from './CmsBlockRenderer.astro';
 
 interface Props {
   locale: Locale;
@@ -12,179 +15,123 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = getCopy(locale);
-const homeOverride = (rawLiveCms as any)?.home?.[locale] || null;
-const customOrder = HOME_BLOCKS?.[locale];
-const activeBlocks = Array.isArray(customOrder) && customOrder.length > 0
-  ? customOrder
+const customBlocks = HOME_BLOCKS?.[locale];
+const activeBlocks = Array.isArray(customBlocks) && customBlocks.length > 0
+  ? customBlocks
   : (locale === 'ar' ? DEFAULT_HOME_BLOCKS_AR : DEFAULT_HOME_BLOCKS_EN);
 
-const hero3dConfig = SITE_SETTINGS?.hero_3d_config || { enabled: true, lightIntensity: 1.2, speed: 1.0, scrollTurnDeg: 18 };
-const heroLead = homeOverride?.lead || copy.home.heroLead;
+const hero3dConfig = SITE_SETTINGS?.hero_3d_config || { enabled: true, lightIntensity: 1.24, speed: 1.0, scrollTurnDeg: 26 };
 const generalWaHref = buildWaUrl(copy.home.heroPrimaryDraft);
-const workHref = localeHref(locale, 'work/');
 
-// Distinct projects across chapters — ZERO duplicate covers on the homepage!
-// Chapter 2: Selected Works (6 diverse works starting with real client work mukth-oud)
-const selectedSlugs = ['mukth-oud', 'luxury-arabic-fragrance-house', 'ad-perfume', 'top-store', 'verne-luxury-watch', 'saudi-luxury-tailor'];
-const selectedProjects = selectedSlugs.map((s) => getProjectBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const capabilities = [
+  { id: 'web', label: locale === 'ar' ? 'تصميم المواقع' : 'Website Design', desc: locale === 'ar' ? 'مواقع شركات وصفحات هبوط سريعة وواضحة تبرز قيمة علامتك وتقود الزائر لاتخاذ خطوة.' : 'Fast corporate websites and landing pages presenting your value clearly on every device.', slug: 'web-design', icon: 'M4 6h16v12H4z M4 10h16 M8 14h5' },
+  { id: 'stores', label: locale === 'ar' ? 'المتاجر الإلكترونية' : 'E-Commerce', desc: locale === 'ar' ? 'تأسيس وترتيب متاجر سلة وووكومرس والمتاجر المخصصة لتجربة شراء مريحة على الجوال.' : 'Structured Salla, WooCommerce, and custom storefronts shaped for effortless mobile buying.', slug: 'salla-store-design', icon: 'M5 8h14l-1.2 11H6.2z M9 8V6a3 3 0 0 1 6 0v2' },
+  { id: 'code', label: locale === 'ar' ? 'البرمجة والتطوير' : 'Programming & Tools', desc: locale === 'ar' ? 'أدوات ويب مخصصة ولوحات تحكم وأتمتة تختصر الوقت وتبقي الشيفرة ملكًا لك.' : 'Custom web apps, dashboards, and automation workflows delivered with full code ownership.', slug: 'programming-tools', icon: 'M8 8l-4 4 4 4 M16 8l4 4-4 4 M13 6l-2 12' },
+  { id: 'ads', label: locale === 'ar' ? 'الإعلانات المرئية' : 'Video Advertising', desc: locale === 'ar' ? 'إعلانات منتجات عمودية ومقاطع إطلاق واضحة الإيقاع جاهزة لريلز وتيك توك.' : 'Vertical product ads and launch films engineered to hold attention in the opening seconds.', slug: 'product-launch-video', icon: 'M4 7h12v10H4z M16 10l4-2v8l-4-2z' },
+  { id: 'motion', label: locale === 'ar' ? 'الموشن جرافيك' : 'Motion Graphics', desc: locale === 'ar' ? 'حركة نظيفة تشرح فكرة خدمتك أو عرضك بوضوح سريع ومناسب لمنصات التواصل.' : 'Purposeful motion graphics explaining offers, identities, and product stories fast.', slug: 'motion-graphics', icon: 'M5 12a7 7 0 1 1 14 0 M9 12l6-3-3 6z' },
+  { id: 'visuals', label: locale === 'ar' ? 'مرئيات المنتجات' : 'Product Visuals', desc: locale === 'ar' ? 'تصوير وإخراج بصري يبرز خامة المنتج وجودته في متجرك وحملاتك الإعلانية.' : 'Cohesive product imagery and compositions elevating perceived craft across stores and ads.', slug: 'product-visuals', icon: 'M4 17l5-6 4 4 3-4 4 6z M15 8a1.5 1.5 0 1 0 0-.01' },
+];
 
-// Chapter 4: Dual-Device Websites & Storefronts (distinct slugs from Chapter 2)
-const devicePlatforms = [
-  { key: 'salla', label: locale === 'ar' ? 'سلة' : 'Salla', slug: 'al-siriya-automotive', service: locale === 'ar' ? 'تصميم متجر سلة' : 'Salla Store Design' },
-  { key: 'wordpress', label: 'WordPress', slug: 'interior-furniture-studio', service: locale === 'ar' ? 'متجر WordPress' : 'WordPress Site' },
-  { key: 'custom', label: locale === 'ar' ? 'مخصص' : 'Custom', slug: 'specialty-coffee-brand', service: locale === 'ar' ? 'متجر مخصص' : 'Custom Storefront' },
-].map((item) => ({ ...item, project: getProjectBySlug(item.slug) })).filter((x) => Boolean(x.project));
-
-// Chapter 5: Screening Room films (distinct from Chapter 2 ad-perfume)
-const filmSlugs = ['ad-watch', 'ad-headphones', 'ad-shemagh'];
-const filmProjects = filmSlugs.map((s) => getProjectBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-// Chapter 6: Product Visuals (4 distinct stills from Chapter 2)
-const visualSlugs = ['solith-luxury-perfume', 'koma-a1-premium-headphones', 'nura-botanical-skincare', 'vectra-09-premium-sneaker'];
-const visualProjects = visualSlugs.map((s) => getProjectBySlug(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-// Chapter 3: Interactive Disciplines
-const disciplines = [
-  { id: 'web', label: locale === 'ar' ? 'المواقع وصفحات الهبوط' : 'Websites & Landing Pages', desc: locale === 'ar' ? 'واجهات سريعة توازن بين وضوح الرسالة، الطباعة العربية، وتجربة الجوال.' : 'Fast editorial websites pairing clear positioning with crisp responsive craft.', slug: 'web-design', img: withBase(getProjectBySlug('premium-automotive-workshop')?.media.hero.out_rel || 'media/premium-automotive-workshop/hero.webp') },
-  { id: 'stores', label: locale === 'ar' ? 'المتاجر الإلكترونية' : 'E-Commerce Storefronts', desc: locale === 'ar' ? 'تصميم وترتيب متاجر سلة وووكومرس والمتاجر المخصصة بملكية كاملة للحساب.' : 'Structured Salla, WooCommerce, and custom storefronts with full client ownership.', slug: 'salla-store-design', img: withBase(getProjectBySlug('motion-salla-store')?.media.hero.out_rel || 'media/motion-salla-store/hero.webp') },
-  { id: 'code', label: locale === 'ar' ? 'البرمجة والأدوات' : 'Programming & Tools', desc: locale === 'ar' ? 'بناء أدوات ويب وأتمتة عملية تملك شيفرتها المصدرية بالكامل.' : 'Custom web tools and internal workflows handed over with full source ownership.', slug: 'programming-tools', img: withBase(getProjectBySlug('premium-technology-product')?.media.hero.out_rel || 'media/premium-technology-product/hero.webp') },
-  { id: 'ads', label: locale === 'ar' ? 'إعلانات المنتجات' : 'Product Ad Films', desc: locale === 'ar' ? 'مقاطع 9:16 واضحة الإيقاع جاهزة للإطلاق على ريلز وتيك توك.' : 'High-clarity vertical product ad cuts built for Reels and paid social launches.', slug: 'product-launch-video', img: withBase(getProjectBySlug('ad-burger')?.media.hero.out_rel || 'media/ad-burger/hero.webp') },
-  { id: 'motion', label: locale === 'ar' ? 'الموشن جرافيك' : 'Motion Graphics', desc: locale === 'ar' ? 'حركة نظيفة تشرح فكرة خدمتك أو عرضك بوضوح سريع على الجوال.' : 'Purposeful brand and explainer motion tailored for mobile feeds.', slug: 'motion-graphics', img: withBase(getProjectBySlug('motion-digital-identity')?.media.hero.out_rel || 'media/motion-digital-identity/hero.webp') },
-  { id: 'visuals', label: locale === 'ar' ? 'مرئيات المنتجات' : 'Product Visuals', desc: locale === 'ar' ? 'لقطات منتجات متزنة الإضاءة والتكوين بأبعاد متنوعة للمتجر والحملات.' : 'Studio-directed stills in web and social ratios elevating perceived product craft.', slug: 'product-visuals', img: withBase(getProjectBySlug('ad-skincare')?.media.hero.out_rel || 'media/ad-skincare/hero.webp') },
+const solutions = locale === 'ar' ? [
+  { title: 'أريد إطلاق نشاط جديد', desc: 'هوية رقمية متكاملة تشمل الموقع أو المتجر وأول إعلان.', href: localeHref(locale, 'services/'), cta: 'استكشف الحل' },
+  { title: 'أريد متجرًا احترافيًا', desc: 'متجر سلة أو ووكومرس أو مخصص بملكية كاملة وتصفح واضح على الجوال.', href: localeHref(locale, 'services/salla-store-design/'), cta: 'تفاصيل المتاجر' },
+  { title: 'أريد تطوير موقعي الحالي', desc: 'تحسين الواجهة والسرعة وتجربة العميل بدون خسارة بياناتك أو روابطك.', href: localeHref(locale, 'services/salla-store-redesign/'), cta: 'تحسين المتجر والموقع' },
+  { title: 'أحتاج إعلانًا لمنتجي', desc: 'فيديو ريلز أو موشن أو صور منتجات جاهزة للحملات.', href: localeHref(locale, 'services/product-launch-video/'), cta: 'اطلب إعلان منتج' },
+  { title: 'أحتاج نظامًا أو أداة برمجية', desc: 'واجهة إدارة، ربط خدمات، أو أتمتة تختصر العمل اليدوي.', href: localeHref(locale, 'services/programming-tools/'), cta: 'ناقش الأداة' },
+  { title: 'أحتاج أكثر من خدمة', desc: 'خطة موحدة تجمع التصميم والتطوير والإنتاج تحت إشراف واحد.', href: generalWaHref, cta: 'تواصل مباشرة', ext: true },
+] : [
+  { title: 'Launching a new brand', desc: 'Unified web presence, storefront, and initial launch visuals.', href: localeHref(locale, 'services/'), cta: 'Explore options' },
+  { title: 'Building an online store', desc: 'Salla, WooCommerce, or custom storefront with full ownership.', href: localeHref(locale, 'services/salla-store-design/'), cta: 'Storefront scope' },
+  { title: 'Upgrading an existing site', desc: 'Clearer layout, faster mobile speed, and preserved routes.', href: localeHref(locale, 'services/salla-store-redesign/'), cta: 'Redesign scope' },
+  { title: 'Producing a product ad', desc: 'Reels films, motion graphics, or campaign product stills.', href: localeHref(locale, 'services/product-launch-video/'), cta: 'Launch video' },
+  { title: 'Custom software or tool', desc: 'Dashboards, integrations, and lightweight workflow automation.', href: localeHref(locale, 'services/programming-tools/'), cta: 'Discuss a tool' },
+  { title: 'Combining multiple services', desc: 'One coordinated plan unifying design, code, and media.', href: generalWaHref, cta: 'Start a chat', ext: true },
 ];
 
 const closingTopics = locale === 'ar'
-  ? ['متجر إلكتروني', 'موقع تعريفي', 'أداة برمجية', 'إعلان منتج', 'موشن ومرئيات']
-  : ['Storefront', 'Website', 'Custom tool', 'Product film', 'Visuals & motion'];
-
-function cleanPlatform(raw: string): string {
-  return (raw || '').split('(')[0].replace(/\s+\d+(\.\d+)+/g, '').trim();
-}
+  ? ['تصميم موقع', 'متجر إلكتروني', 'أداة برمجية', 'إعلان منتج', 'موشن جرافيك', 'مرئيات منتجات']
+  : ['Website', 'Storefront', 'Web tool', 'Product ad', 'Motion graphics', 'Product visuals'];
 ---
 
-<div data-v6-home>
-  {activeBlocks.filter((b: any) => b && b.visible !== false).map((blk: any) => {
+<div data-v7-home>
+  {activeBlocks.filter((b: any) => b && b.visible !== false).map((blk: any, bIdx: number) => {
     if (blk.type === 'hero') {
+      const hTitle = blk.text || `${copy.home.heroLine1} ${copy.home.heroLine2}`;
+      const hSub = blk.subtext || copy.home.heroLead;
+      const pCta = blk.primaryCta || copy.home.heroPrimaryCta;
+      const sCta = blk.secondaryCta || copy.home.heroSecondaryCta;
       return (
-        <>
-          <section class="v6-hero" id="top" data-block-id={blk.id} data-block-type="hero">
-            <div class="container v6-hero-grid">
-              <div class="v6-hero-copy">
-                <h1 class="v6-hero-title">
-                  <span data-dg-phrase>{copy.home.phrase1}</span>{' '}
-                  <span data-dg-phrase>{copy.home.phrase2}</span>{' '}
-                  <span data-dg-phrase>{copy.home.phrase3}</span>
-                </h1>
-                <p class="v6-hero-lead">{heroLead}</p>
-                <div class="hero-actions">
-                  <a class="v6-btn-ivory" href="#selected-works">{copy.home.heroPrimaryCta}</a>
-                  <a class="v6-btn-ghost" href={generalWaHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
-                </div>
-                <div class="v6-hero-meta">
-                  <button type="button" class="v6-motion-toggle" data-dg-motion-toggle aria-pressed="false">
-                    {locale === 'ar' ? 'إيقاف الحركة' : 'Pause motion'}
-                  </button>
-                </div>
-              </div>
-
-              <div class="v6-hero-stage" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
-                <img
-                  data-dg-3d-fallback
-                  src={withBase('media/dg-hero-poster.svg')}
-                  alt="AHMED DG"
-                  width="640"
-                  height="420"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-                <canvas data-dg-3d-canvas hidden aria-label={locale === 'ar' ? 'مجسم زجاجي ثلاثي الأبعاد للحرفين DG' : '3D sculpted glass DG monogram'}></canvas>
-              </div>
-            </div>
-          </section>
-          <svg class="v6-dg-curve" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,36 L0,16 Q720,40 1440,8 L1440,36 Z" />
-          </svg>
-        </>
-      );
-    }
-
-    if (blk.type === 'selected-works') {
-      return (
-        <section class="section" id="selected-works" data-block-id={blk.id} data-block-type="selected-works">
-          <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading>{copy.home.selectedHeading}</h2>
-              <p class="section-lead">{copy.home.selectedLead}</p>
-            </div>
-
-            <div class="v6-carousel-bar">
-              <div class="v6-dots" role="group" aria-label={copy.home.selectedHeading}>
-                {selectedProjects.map((p, idx) => (
-                  <button type="button" class="v6-dot-btn" data-slide-select={idx} aria-pressed={idx === 0 ? 'true' : 'false'}>
-                    {String(idx + 1).padStart(2, '0')}
-                  </button>
-                ))}
-              </div>
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="v6-dot-btn" data-slide-prev aria-label={locale === 'ar' ? 'السابق' : 'Previous'}>←</button>
-                <button type="button" class="v6-dot-btn" data-slide-next aria-label={locale === 'ar' ? 'التالي' : 'Next'}>→</button>
-              </div>
-            </div>
-
-            <div data-selected-carousel>
-              {selectedProjects.map((p, idx) => (
-                <article class="v6-slide-frame" data-slide-panel={idx} hidden={idx !== 0}>
-                  <div class="v6-slide-grid">
-                    <div class="v6-slide-media">
-                      <img class={p.slug === 'mukth-oud' ? 'v5-client-shot' : undefined} src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} width="1024" height="640" loading={idx === 0 ? 'eager' : 'lazy'} decoding="async" />
-                    </div>
-                    <div class="v6-slide-copy">
-                      <div class="card-meta-row">
-                        <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
-                        {cleanPlatform(p.platform) && <span>{cleanPlatform(p.platform)}</span>}
-                      </div>
-                      <h3>{p.title[locale]}</h3>
-                      <p style="color:var(--ink-quiet);font-size:16px;">{p.summary[locale]}</p>
-                      <div class="hero-actions">
-                        <a class="btn-primary btn-ink" href={localeHref(locale, `work/${p.slug}/`)}>{copy.home.exploreProject}</a>
-                        <a class="btn-secondary" href={buildWaUrl(buildProjectWaDraft(locale, p.title[locale]))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
+        <section class="v7-hero" id="top" data-block-id={blk.id} data-block-type="hero">
+          <div class="v7-hero-bg" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
+            <img
+              data-dg-3d-fallback
+              src={withBase('media/dg-hero-poster.svg')}
+              alt="AHMED DG"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <canvas data-dg-3d-canvas hidden aria-label={locale === 'ar' ? 'منحوتة DG ثلاثية الأبعاد' : '3D sculpted DG monogram'}></canvas>
+          </div>
+          <div class="v7-hero-scrim" aria-hidden="true"></div>
+          <div class="v7-hero-fg">
+            <h1 class="v7-hero-title">
+              <span class="v7-hero-phrase" data-dg-phrase>{blk.text ? blk.text : copy.home.heroLine1}</span>
+              {!blk.text && <span class="v7-hero-phrase" data-dg-phrase>{copy.home.heroLine2}</span>}
+            </h1>
+            <p class="v7-hero-lead" data-dg-hero-sub>{hSub}</p>
+            <div class="v7-hero-actions" data-dg-hero-sub>
+              <a class="v7-btn-ivory" href={localeHref(locale, 'services/')}>{pCta}</a>
+              <a class="v7-btn-ghost" href={generalWaHref} target="_blank" rel="noopener noreferrer">{sCta}</a>
             </div>
           </div>
         </section>
       );
     }
 
-    if (blk.type === 'expertise') {
+    if (blk.type === 'positioning') {
       return (
-        <section class="section" id="disciplines" data-block-id={blk.id} data-block-type="expertise">
+        <section class="v7-band v7-band--alt" id="positioning" data-block-id={blk.id} data-block-type="positioning">
           <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading>{copy.home.expertiseHeading}</h2>
-              <p class="section-lead">{copy.home.expertiseLead}</p>
+            <div class="v7-head" data-dg-reveal>
+              <h2 data-dg-heading>{blk.text || copy.home.positioningHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.positioningLead}</p>
             </div>
-            <div class="v6-disciplines-grid">
-              <div class="v6-discipline-list" role="tablist" aria-label={copy.home.expertiseHeading}>
-                {disciplines.map((d, idx) => (
-                  <button type="button" role="tab" class="v6-discipline-btn" data-disc-tab={d.id} aria-selected={idx === 0 ? 'true' : 'false'}>
-                    <span>{d.label}</span>
+            <div class="v7-divider" data-dg-divider></div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'capabilities') {
+      return (
+        <section class="v7-band" id="capabilities" data-block-id={blk.id} data-block-type="capabilities">
+          <div class="container">
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.capabilitiesHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.capabilitiesLead}</p>
+            </div>
+            <div class="v7-cap-grid">
+              <div class="v7-cap-list" role="tablist" aria-label={copy.home.capabilitiesHeading}>
+                {capabilities.map((c, idx) => (
+                  <button type="button" role="tab" class="v7-cap-btn" data-cap-tab={c.id} aria-selected={idx === 0 ? 'true' : 'false'}>
+                    <span>{c.label}</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 ))}
               </div>
               <div>
-                {disciplines.map((d, idx) => (
-                  <article class="v6-discipline-panel" role="tabpanel" data-disc-panel={d.id} hidden={idx !== 0}>
-                    <img src={d.img} alt={d.label} width="1024" height="640" loading="lazy" decoding="async" />
-                    <h3>{d.label}</h3>
-                    <p style="color:var(--ink-quiet);font-size:16px;">{d.desc}</p>
+                {capabilities.map((c, idx) => (
+                  <article class="v7-cap-preview" role="tabpanel" data-cap-panel={c.id} hidden={idx !== 0}>
+                    <svg class="v7-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={c.icon} />
+                    </svg>
+                    <h3>{c.label}</h3>
+                    <p class="v7-lead">{c.desc}</p>
                     <div class="hero-actions">
-                      <a class="btn-primary btn-ink" href={localeHref(locale, `services/${d.slug}/`)}>{copy.home.viewService}</a>
-                      <a class="btn-secondary" href={buildWaUrl(buildProjectWaDraft(locale, undefined, d.label))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
+                      <a class="v7-btn-ivory" href={localeHref(locale, `services/${c.slug}/`)}>{copy.home.viewService}</a>
+                      <a class="v7-btn-ghost" href={buildWaUrl(buildProjectWaDraft(locale, undefined, c.label))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
                     </div>
                   </article>
                 ))}
@@ -195,137 +142,23 @@ function cleanPlatform(raw: string): string {
       );
     }
 
-    if (blk.type === 'web-stores') {
+    if (blk.type === 'solutions') {
       return (
-        <section class="section" id="storefronts" data-block-id={blk.id} data-block-type="web-stores">
+        <section class="v7-band v7-band--alt" id="solutions" data-block-id={blk.id} data-block-type="solutions">
           <div class="container">
-            <div class="section-head v5-head-split">
-              <div>
-                <h2 data-dg-heading>{copy.home.storesHeading}</h2>
-                <p class="section-lead">{copy.home.storesLead}</p>
-              </div>
-              <div class="v5-switch-controls" role="group" aria-label={copy.home.storesHeading}>
-                {devicePlatforms.map((dp, idx) => (
-                  <button type="button" class="filter-btn" data-platform-btn={dp.key} aria-pressed={idx === 0 ? 'true' : 'false'}>
-                    {dp.label}
-                  </button>
-                ))}
-              </div>
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.solutionsHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.solutionsLead}</p>
             </div>
-
-            {devicePlatforms.map((dp, idx) => {
-              const p = dp.project!;
-              const mob = p.media.mobile?.[0]?.out_rel || p.media.hero.out_rel;
-              return (
-                <div data-platform-panel={dp.key} hidden={idx !== 0}>
-                  <div class="v6-devices-stage">
-                    <figure class="v6-device-desk">
-                      <img src={withBase(p.media.hero.out_rel)} alt={`${p.title[locale]} desktop`} width="1024" height="640" loading="lazy" decoding="async" />
-                      <figcaption>{p.title[locale]} — {locale === 'ar' ? 'معاينة سطح المكتب' : 'Desktop capture'} ({p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel})</figcaption>
-                    </figure>
-                    <figure class="v6-device-mob">
-                      <img src={withBase(mob)} alt={`${p.title[locale]} mobile`} width="390" height="844" loading="lazy" decoding="async" />
-                      <figcaption>{locale === 'ar' ? 'معاينة الجوال' : 'Mobile capture'}</figcaption>
-                    </figure>
+            <div class="v7-grid-3">
+              {solutions.map((s) => (
+                <a class="v7-solution-link" href={s.href} target={s.ext ? '_blank' : undefined} rel={s.ext ? 'noopener noreferrer' : undefined} data-dg-reveal>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <h3>{s.title}</h3>
+                    <p class="v7-muted">{s.desc}</p>
                   </div>
-                  <div class="hero-actions" style="margin-block-start:20px;">
-                    <a class="btn-primary btn-ink" href={localeHref(locale, `work/${p.slug}/`)}>{copy.home.exploreProject}</a>
-                    <a class="btn-secondary" href={buildWaUrl(buildProjectWaDraft(locale, p.title[locale], dp.service))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      );
-    }
-
-    if (blk.type === 'screening-room') {
-      const firstFilm = filmProjects[0];
-      return (
-        <section class="v6-screening" id="screening-room" data-block-id={blk.id} data-block-type="screening-room">
-          <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading style="color:var(--v6-ivory);">{copy.home.filmHeading}</h2>
-              <p class="section-lead" style="color:var(--v6-silver);">{copy.home.filmLead}</p>
-            </div>
-            <div class="v6-film-layout">
-              <figure class="v6-film-frame">
-                <video
-                  id="v6-screening-video"
-                  controls
-                  preload="none"
-                  playsinline
-                  poster={firstFilm ? withBase(firstFilm.media.hero.out_rel) : undefined}
-                >
-                  {firstFilm?.media.videos?.[0] && (
-                    <source id="v6-screening-src" src={withBase(firstFilm.media.videos[0].out_rel)} type="video/mp4" />
-                  )}
-                </video>
-              </figure>
-              <div>
-                <div class="v6-film-list" role="group" aria-label={copy.home.filmHeading}>
-                  {filmProjects.map((fp, idx) => {
-                    const dur = fp.videoMeta?.duration ? `${Math.round(fp.videoMeta.duration)}s` : '';
-                    const wa = buildWaUrl(buildProjectWaDraft(locale, fp.title[locale], locale === 'ar' ? 'فيديو إعلاني لمنتج' : 'Product Launch Video'));
-                    return (
-                      <button
-                        type="button"
-                        class="v6-film-pick"
-                        data-film-pick
-                        data-film-src={fp.media.videos?.[0] ? withBase(fp.media.videos[0].out_rel) : ''}
-                        data-film-poster={withBase(fp.media.hero.out_rel)}
-                        data-film-wa={wa}
-                        data-film-title={fp.title[locale]}
-                        aria-pressed={idx === 0 ? 'true' : 'false'}
-                      >
-                        <img src={withBase(fp.media.hero.out_rel)} alt={fp.alt[locale]} width="160" height="100" loading="lazy" decoding="async" />
-                        <div>
-                          <div style="font-weight:700;font-size:16px;">{fp.title[locale]}</div>
-                          <div style="font-size:14px;color:var(--v6-silver);">{copy.workPage.conceptLabel}{dur ? ` · ${dur}` : ''}</div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div class="hero-actions" style="margin-block-start:20px;">
-                  <a
-                    id="v6-screening-wa"
-                    class="v6-btn-ivory"
-                    href={firstFilm ? buildWaUrl(buildProjectWaDraft(locale, firstFilm.title[locale], locale === 'ar' ? 'فيديو إعلاني لمنتج' : 'Product Launch Video')) : generalWaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {copy.workPage.discussSimilar}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      );
-    }
-
-    if (blk.type === 'product-visuals') {
-      return (
-        <section class="section" id="visuals" data-block-id={blk.id} data-block-type="product-visuals">
-          <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading>{copy.home.visualsHeading}</h2>
-              <p class="section-lead">{copy.home.visualsLead}</p>
-            </div>
-            <div class="v6-visuals-grid">
-              {visualProjects.map((vp) => (
-                <button
-                  type="button"
-                  class="v6-visual-btn"
-                  data-lightbox-open
-                  data-lightbox-src={withBase(vp.media.hero.out_rel)}
-                  data-lightbox-alt={vp.title[locale]}
-                >
-                  <img src={withBase(vp.media.hero.out_rel)} alt={vp.alt[locale]} width="600" height="400" loading="lazy" decoding="async" />
-                  <span class="v6-visual-caption">{vp.title[locale]}</span>
-                </button>
+                  <span class="v7-link-arrow">{s.cta} →</span>
+                </a>
               ))}
             </div>
           </div>
@@ -333,80 +166,38 @@ function cleanPlatform(raw: string): string {
       );
     }
 
-    if (blk.type === 'programming') {
-      const codeSvc = ALL_SERVICES.find((s) => s.id === 'svc-programming-tools');
+    if (blk.type === 'why-ahmed') {
       return (
-        <section class="section" id="programming" data-block-id={blk.id} data-block-type="programming">
+        <section class="v7-band" id="why-ahmed" data-block-id={blk.id} data-block-type="why-ahmed">
           <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading>{copy.home.codeHeading}</h2>
-              <p class="section-lead">{copy.home.codeLead}</p>
-            </div>
-            <div class="cards-grid-3">
-              <article class="editorial-card" style="justify-content:flex-start;">
-                <h3>{locale === 'ar' ? 'المشكلة التشغيلية' : 'The Bottleneck'}</h3>
-                <p>{locale === 'ar' ? 'المهام المتكررة وجداول التحديث اليدوي تستهلك الوقت وتُعرّض المحتوى للأخطاء.' : 'Repetitive manual updates slow teams down and introduce inconsistent data.'}</p>
-              </article>
-              <article class="editorial-card" style="justify-content:flex-start;">
-                <h3>{locale === 'ar' ? 'الأداة العملية' : 'The Practical Tool'}</h3>
-                <p>{locale === 'ar' ? 'واجهة ويب نظيفة وأتمتة متصلة ببياناتك — كما في نظام إدارة المحتوى الثنائي اللغة لهذا الموقع.' : 'Lean web interfaces and workflow automation wired directly to your data — like this site’s own bilingual CMS.'}</p>
-              </article>
-              <article class="editorial-card" style="justify-content:flex-start;">
-                <h3>{locale === 'ar' ? 'الملكية والتسليم' : 'Handover & Ownership'}</h3>
-                <p>{locale === 'ar' ? 'تستلم الشيفرة المصدرية وتوثيق التشغيل كاملًا تحت حساباتك دون أي احتكار.' : 'You keep the full source repository, hosting account, and deployment runbook.'}</p>
-              </article>
-            </div>
-            {codeSvc && (
-              <div class="hero-actions" style="margin-block-start:24px;">
-                <a class="btn-primary btn-ink" href={localeHref(locale, `services/${getServiceSlug(codeSvc, locale)}/`)}>{copy.home.viewService}</a>
-                <a class="btn-secondary" href={buildWaUrl(codeSvc[locale].whatsappDraft)} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
-              </div>
-            )}
-          </div>
-        </section>
-      );
-    }
-
-    if (blk.type === 'work-archive-preview') {
-      return (
-        <section class="section" id="archive" data-block-id={blk.id} data-block-type="work-archive-preview">
-          <div class="container">
-            <div class="v5-head-split">
-              <div>
-                <h2 data-dg-heading>{copy.home.archiveHeading} ({ALL_PROJECTS.length})</h2>
-                <p class="section-lead">{copy.home.archiveLead}</p>
-              </div>
-              <a class="btn-primary btn-ink" href={workHref}>{copy.home.viewAllWork}</a>
-            </div>
-            <ul class="v5-service-directory" style="margin-block-start:28px;">
-              {ALL_SERVICES.map((svc) => (
-                <li class="v5-service-row">
-                  <div class="v5-service-meta">
-                    <h3>{svc[locale].shortName}</h3>
-                    <p>{svc[locale].description}</p>
-                  </div>
-                  <a class="btn-plain" href={localeHref(locale, `services/${getServiceSlug(svc, locale)}/`)}>{copy.home.viewService}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      );
-    }
-
-    if (blk.type === 'process') {
-      return (
-        <section class="section" id="process" data-block-id={blk.id} data-block-type="process">
-          <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading>{copy.home.processHeading}</h2>
-              <p class="section-lead">{copy.home.processLead}</p>
-            </div>
-            <div class="cards-grid-2">
-              {copy.home.processPoints.map((pt) => (
-                <article class="editorial-card" style="justify-content:flex-start;">
+            <div class="v7-head"><h2 data-dg-heading>{blk.text || copy.home.whyHeading}</h2></div>
+            <div class="v7-grid-3">
+              {copy.home.whyPoints.map((pt) => (
+                <article class="v7-panel" data-dg-reveal>
                   <h3>{pt.title}</h3>
-                  <p>{pt.body}</p>
+                  <p class="v7-muted">{pt.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'timeline') {
+      return (
+        <section class="v7-band v7-band--alt" id="process" data-block-id={blk.id} data-block-type="timeline">
+          <div class="container">
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.processHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.processLead}</p>
+            </div>
+            <div class="v7-grid-3">
+              {copy.home.processSteps.map((st) => (
+                <article class="v7-panel" data-dg-reveal>
+                  <span class="v7-step-num">{st.n}</span>
+                  <h3>{st.title}</h3>
+                  <p class="v7-muted">{st.body}</p>
                 </article>
               ))}
             </div>
@@ -417,21 +208,15 @@ function cleanPlatform(raw: string): string {
 
     if (blk.type === 'trust-proof') {
       return (
-        <section class="section" id="trust" data-block-id={blk.id} data-block-type="trust-proof">
+        <section class="v7-band" id="trust" data-block-id={blk.id} data-block-type="trust-proof">
           <div class="container">
-            <div class="section-head">
-              <h2 data-dg-heading>{copy.home.trustHeading}</h2>
-              <p class="section-lead">{copy.home.trustLead}</p>
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.trustHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.trustLead}</p>
             </div>
-            <div class="cards-grid-2">
-              <article class="info-panel">
-                <h3>{copy.workPage.clientLabel}</h3>
-                <p style="font-size:16px;color:var(--ink-quiet);">{locale === 'ar' ? 'أعمال منفّذة لعملاء فعليين (مُكث العود، متجر توب، السرية للسيارات) وموسومة بوضوح كأعمال عملاء.' : 'Commissioned storefront deliveries (Mukth Oud, TOP Store, Al-Siriya Automotive) labeled transparently as client work.'}</p>
-              </article>
-              <article class="info-panel">
-                <h3>{copy.workPage.conceptLabel}</h3>
-                <p style="font-size:16px;color:var(--ink-quiet);">{locale === 'ar' ? 'نماذج مستقلة وتجارب إخراجية تُعرض بصدق لإظهار مستوى التصميم والبرمجة والإعلان دون ادعاء مبيعات وهمية.' : 'Self-directed concepts and launch films labeled honestly to demonstrate craft without fabricated metrics.'}</p>
-              </article>
+            <div class="hero-actions">
+              <a class="v7-btn-ivory" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
+              <a class="v7-btn-ghost" href={localeHref(locale, 'services/')}>{copy.home.heroPrimaryCta}</a>
             </div>
           </div>
         </section>
@@ -440,22 +225,13 @@ function cleanPlatform(raw: string): string {
 
     if (blk.type === 'about') {
       return (
-        <section class="section" id="about" data-block-id={blk.id} data-block-type="about">
+        <section class="v7-band" id="about" data-block-id={blk.id} data-block-type="about">
           <div class="container">
-            <div class="v5-cut-grid" style="align-items:center;">
-              <div style="display:flex;flex-direction:column;gap:14px;">
-                <h2 data-dg-heading>{copy.home.aboutHeading}</h2>
-                <p class="section-lead">{copy.home.aboutNote}</p>
-                <div class="card-meta-row">
-                  <span class="meta-tag">{locale === 'ar' ? 'تصميم مواقع ومتاجر' : 'Web & Stores'}</span>
-                  <span class="meta-tag">{locale === 'ar' ? 'برمجة وأدوات' : 'Tools & Code'}</span>
-                  <span class="meta-tag">{locale === 'ar' ? 'إعلانات وموشن' : 'Films & Motion'}</span>
-                </div>
-              </div>
-              <div style="background:var(--v6-bg);border-radius:6px;padding:24px;display:grid;place-items:center;">
-                <img src={withBase('media/dg-hero-poster.svg')} alt="DG Monogram" width="420" height="275" loading="lazy" decoding="async" style="max-width:340px;width:100%;" />
-              </div>
+            <div class="v7-head" data-dg-reveal>
+              <h2 data-dg-heading>{blk.text || copy.home.aboutHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.aboutNote}</p>
             </div>
+            <a class="v7-btn-ghost" href={localeHref(locale, 'about/')}>{locale === 'ar' ? 'اقرأ المزيد عن أحمد' : 'More about Ahmed'}</a>
           </div>
         </section>
       );
@@ -463,67 +239,28 @@ function cleanPlatform(raw: string): string {
 
     if (blk.type === 'contact-closing') {
       return (
-        <>
-          <svg class="v6-dg-curve v6-dg-curve--end" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,36 L0,16 Q720,40 1440,8 L1440,36 Z" />
-          </svg>
-          <section class="v6-closing" id="contact" data-block-id={blk.id} data-block-type="contact-closing">
-            <div class="container">
-              <div style="max-width:680px;display:flex;flex-direction:column;gap:16px;">
-                <h2 data-dg-heading>{copy.home.closingHeading}</h2>
-                <p style="font-size:18px;color:var(--v6-silver);">{copy.home.closingLead}</p>
-                <div class="v6-closing-chips" role="group" aria-label={copy.home.closingHeading}>
-                  {closingTopics.map((topic, idx) => (
-                    <button type="button" class="v6-chip" data-topic-chip={topic} aria-pressed={idx === 0 ? 'true' : 'false'}>
-                      {topic}
-                    </button>
-                  ))}
-                </div>
-                <div class="hero-actions">
-                  <a id="v6-closing-wa" class="v6-btn-ivory" href={generalWaHref} target="_blank" rel="noopener noreferrer">
-                    {copy.home.contactCta}
-                  </a>
-                  <a class="v6-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
-                </div>
-                <p style="font-size:14px;color:var(--v6-silver);">
-                  <span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span>
-                </p>
-              </div>
+        <section class="v7-closing" id="contact" data-block-id={blk.id} data-block-type="contact-closing">
+          <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+            <h2 data-dg-heading style="font-size:clamp(1.85rem,4vw,3rem);">{blk.text || copy.home.closingHeading}</h2>
+            <p class="v7-lead" style="margin-inline:auto;">{blk.subtext || copy.home.closingLead}</p>
+            <div class="v7-chips" role="group" aria-label={copy.home.closingHeading}>
+              {closingTopics.map((topic, idx) => (
+                <button type="button" class="v7-chip" data-topic-chip={topic} aria-pressed={idx === 0 ? 'true' : 'false'}>{topic}</button>
+              ))}
             </div>
-          </section>
-        </>
+            <div class="v7-hero-actions">
+              <a id="v7-closing-wa" class="v7-btn-ivory" href={generalWaHref} target="_blank" rel="noopener noreferrer">{copy.home.contactCta}</a>
+              <a class="v7-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
+            </div>
+            <p class="v7-muted"><span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
+          </div>
+        </section>
       );
     }
 
-    // Dynamic CMS custom blocks added from /admin/
-    return (
-      <section class="section" data-block-id={blk.id} data-block-type={blk.type}>
-        <div class="container">
-          <article class="info-panel">
-            {blk.type === 'heading' ? <h2>{blk.text}</h2>
-              : blk.type === 'cta' ? <a class="btn-primary btn-ink" href={blk.href || generalWaHref} target="_blank" rel="noopener noreferrer">{blk.text || copy.home.contactCta}</a>
-              : blk.type === 'full-bleed-image' && blk.mediaUrl ? <img src={blk.mediaUrl} alt={blk.text || ''} loading="lazy" />
-              : blk.type === 'before-after' && blk.mediaUrl ? (
-                <div class="cards-grid-2">
-                  <figure><img src={blk.mediaUrl} alt="Before" loading="lazy" /><figcaption>{locale === 'ar' ? 'قبل' : 'Before'}</figcaption></figure>
-                  {blk.secondaryUrl && <figure><img src={blk.secondaryUrl} alt="After" loading="lazy" /><figcaption>{locale === 'ar' ? 'بعد' : 'After'}</figcaption></figure>}
-                </div>
-              )
-              : <p style="font-size:17px;color:var(--ink-quiet);">{blk.text}</p>}
-          </article>
-        </div>
-      </section>
-    );
+    return <CmsBlockRenderer block={blk} locale={locale} generalWaHref={generalWaHref} />;
   })}
 </div>
-
-<dialog id="v6-lightbox" class="v6-lightbox" aria-label={locale === 'ar' ? 'معاينة الصورة بالحجم الكبير' : 'Image preview'}>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block-end:12px;">
-    <span id="v6-lightbox-title" style="font-weight:700;"></span>
-    <button type="button" id="v6-lightbox-close" class="v6-btn-ghost" style="min-height:44px;padding-inline:14px;">{locale === 'ar' ? 'إغلاق' : 'Close'}</button>
-  </div>
-  <img id="v6-lightbox-img" src="" alt="" />
-</dialog>
 
 <script>
   import { mountDgHero3D } from '../scripts/dg-hero-3d.mjs';
@@ -533,99 +270,29 @@ function cleanPlatform(raw: string): string {
 
 <script is:inline define:vars={{ locale, phoneDigits: OFFICIAL_WHATSAPP_DIGITS }}>
   (function () {
-    // Chapter 2 Carousel
-    var panels = Array.from(document.querySelectorAll('[data-slide-panel]'));
-    var dots = Array.from(document.querySelectorAll('[data-slide-select]'));
-    var cur = 0;
-    function showSlide(i) {
-      if (!panels.length) return;
-      cur = (i + panels.length) % panels.length;
-      panels.forEach(function (p, idx) { p.hidden = idx !== cur; });
-      dots.forEach(function (d, idx) { d.setAttribute('aria-pressed', idx === cur ? 'true' : 'false'); });
+    // Capabilities interactive switcher
+    var tabs = Array.from(document.querySelectorAll('[data-cap-tab]'));
+    var panels = Array.from(document.querySelectorAll('[data-cap-panel]'));
+    function showCap(id) {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-cap-tab') === id ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-cap-panel') !== id; });
     }
-    dots.forEach(function (d) { d.addEventListener('click', function () { showSlide(Number(d.getAttribute('data-slide-select'))); }); });
-    var prevBtn = document.querySelector('[data-slide-prev]');
-    var nextBtn = document.querySelector('[data-slide-next]');
-    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(cur - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(cur + 1); });
-
-    // Chapter 3 Disciplines
-    var dTabs = Array.from(document.querySelectorAll('[data-disc-tab]'));
-    var dPanels = Array.from(document.querySelectorAll('[data-disc-panel]'));
-    function activateDisc(id) {
-      dTabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-disc-tab') === id ? 'true' : 'false'); });
-      dPanels.forEach(function (p) { p.hidden = p.getAttribute('data-disc-panel') !== id; });
-    }
-    dTabs.forEach(function (t) {
-      t.addEventListener('click', function () { activateDisc(t.getAttribute('data-disc-tab')); });
-      t.addEventListener('focus', function () { activateDisc(t.getAttribute('data-disc-tab')); });
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { showCap(t.getAttribute('data-cap-tab')); });
+      t.addEventListener('focus', function () { showCap(t.getAttribute('data-cap-tab')); });
     });
 
-    // Chapter 4 Dual-Device Platform Switcher
-    var pBtns = Array.from(document.querySelectorAll('[data-platform-btn]'));
-    var pPanels = Array.from(document.querySelectorAll('[data-platform-panel]'));
-    pBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var k = btn.getAttribute('data-platform-btn');
-        pBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        pPanels.forEach(function (p) { p.hidden = p.getAttribute('data-platform-panel') !== k; });
-      });
-    });
-
-    // Chapter 5 Screening Room selector + pause offscreen
-    var vEl = document.getElementById('v6-screening-video');
-    var vWa = document.getElementById('v6-screening-wa');
-    var fPicks = Array.from(document.querySelectorAll('[data-film-pick]'));
-    fPicks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        fPicks.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        if (vEl) {
-          vEl.pause();
-          vEl.setAttribute('poster', btn.getAttribute('data-film-poster') || '');
-          var src = vEl.querySelector('source');
-          var nextSrc = btn.getAttribute('data-film-src') || '';
-          if (src && nextSrc) { src.setAttribute('src', nextSrc); vEl.load(); }
-        }
-        if (vWa) vWa.setAttribute('href', btn.getAttribute('data-film-wa') || '#');
-      });
-    });
-    if (vEl && 'IntersectionObserver' in window) {
-      var vio = new IntersectionObserver(function (entries) {
-        if (!entries.some(function (e) { return e.isIntersecting; })) vEl.pause();
-      }, { threshold: 0.1 });
-      vio.observe(vEl);
-    }
-
-    // Chapter 6 Lightbox with focus restore
-    var dlg = document.getElementById('v6-lightbox');
-    var dlgImg = document.getElementById('v6-lightbox-img');
-    var dlgTitle = document.getElementById('v6-lightbox-title');
-    var dlgClose = document.getElementById('v6-lightbox-close');
-    var lastOpener = null;
-    document.querySelectorAll('[data-lightbox-open]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!dlg || !dlgImg || !dlg.showModal) return;
-        lastOpener = btn;
-        dlgImg.src = btn.getAttribute('data-lightbox-src') || '';
-        dlgImg.alt = btn.getAttribute('data-lightbox-alt') || '';
-        if (dlgTitle) dlgTitle.textContent = btn.getAttribute('data-lightbox-alt') || '';
-        dlg.showModal();
-      });
-    });
-    if (dlgClose && dlg) dlgClose.addEventListener('click', function () { dlg.close(); });
-    if (dlg) dlg.addEventListener('close', function () { if (lastOpener && lastOpener.focus) lastOpener.focus(); });
-
-    // Chapter 12 Closing quick-pick chips updating WhatsApp draft
-    var closingWa = document.getElementById('v6-closing-wa');
+    // Closing quick-pick chips updating direct WhatsApp link
+    var waEl = document.getElementById('v7-closing-wa');
     var chips = Array.from(document.querySelectorAll('[data-topic-chip]'));
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-        var topic = chip.getAttribute('data-topic-chip') || '';
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+        var topic = ch.getAttribute('data-topic-chip') || '';
         var msg = locale === 'ar'
-          ? 'هلا أحمد، أبغى أبدأ مشروع (' + topic + ') لنشاطي. وش الخطوة الجاية؟'
-          : 'Hi Ahmed, I would like to start a (' + topic + ') project. What are the next steps?';
-        if (closingWa) closingWa.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg));
+          ? 'هلا أحمد، أرغب بتنفيذ (' + topic + ') لنشاطي. ممكن توضح لي التفاصيل والتكلفة؟'
+          : 'Hi Ahmed, I’m interested in (' + topic + '). Could you share the expected scope, timeline and quotation?';
+        if (waEl) waEl.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg));
       });
     });
   })();

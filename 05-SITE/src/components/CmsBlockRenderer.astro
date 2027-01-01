@@ -1,0 +1,202 @@
+---
+// Dedicated renderer for every registered V7 CMS block type (zero paragraph fallbacks).
+import { localeHref, withBase, type Locale } from '../lib/paths';
+import { ALL_PROJECTS } from '../lib/projects';
+import { ALL_SERVICES, buildWaUrl, getServiceSlug } from '../lib/services';
+
+interface Props {
+  block: any;
+  locale: Locale;
+  generalWaHref: string;
+}
+
+const { block: b, locale, generalWaHref } = Astro.props;
+const t = b.type;
+const items = Array.isArray(b.items) ? b.items : [];
+const featuredList = Array.isArray(b.featuredIds) && b.featuredIds.length > 0
+  ? b.featuredIds.map((id: string) => ALL_PROJECTS.find((p) => p.id === id || p.slug === id)).filter(Boolean)
+  : [];
+---
+
+{t === 'heading' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="heading">
+    <div class="container"><h2 data-dg-heading>{b.text}</h2>{b.subtext && <p class="v7-lead">{b.subtext}</p>}</div>
+  </section>
+)}
+
+{t === 'paragraph' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="paragraph">
+    <div class="container"><p class="v7-lead" style="max-width:68ch;">{b.text}</p></div>
+  </section>
+)}
+
+{t === 'cta' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="cta">
+    <div class="container">
+      <div class="v7-cta-panel">
+        {b.subtext && <p class="v7-lead">{b.subtext}</p>}
+        <a class="v7-btn-ivory" href={b.href || generalWaHref} target={b.href?.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{b.text || (locale === 'ar' ? 'ابدأ مشروعك' : 'Start a project')}</a>
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'faq' && (
+  <section class="v7-band" id="faq" data-block-id={b.id} data-block-type="faq">
+    <div class="container">
+      <h2 data-dg-heading>{b.text || (locale === 'ar' ? 'أسئلة شائعة' : 'Common Questions')}</h2>
+      <div class="v7-faq-list">
+        {items.map((it: any) => (
+          <details class="v7-faq-item">
+            <summary>{it.q || it.question || ''}</summary>
+            <p>{it.a || it.answer || ''}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'offers' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="offers">
+    <div class="container">
+      <h2 data-dg-heading>{b.text}</h2>
+      <div class="v7-grid-3">
+        {items.map((o: any) => (
+          <article class="v7-panel">
+            <h3>{o.title || ''}</h3>
+            <p class="v7-muted">{o.price || (locale === 'ar' ? 'حسب النطاق المكتوب' : 'Custom quote')}</p>
+            {o.desc && <p>{o.desc}</p>}
+            <a class="v7-btn-ghost" href={buildWaUrl(o.draft || b.text)} target="_blank" rel="noopener noreferrer">{o.cta || (locale === 'ar' ? 'اطلب العرض' : 'Request quote')}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'testimonials' && items.length > 0 && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="testimonials">
+    <div class="container">
+      <h2 data-dg-heading>{b.text}</h2>
+      <div class="v7-grid-2">
+        {items.map((q: any) => (
+          <blockquote class="v7-panel" style="margin:0;">
+            <p>{q.quote || q.text || ''}</p>
+            <footer class="v7-muted" style="margin-block-start:10px;">— {q.author || ''}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'full-bleed-image' && b.mediaUrl && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="full-bleed-image">
+    <figure style="margin:0;">
+      <img src={b.mediaUrl.startsWith('http') ? b.mediaUrl : withBase(b.mediaUrl.replace(/^\//, ''))} alt={b.text || ''} loading="lazy" style="width:100%;max-height:76vh;object-fit:cover;" />
+      {b.text && <figcaption class="container v7-muted" style="padding-block:12px;">{b.text}</figcaption>}
+    </figure>
+  </section>
+)}
+
+{t === 'image-gallery' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="image-gallery">
+    <div class="container">
+      {b.text && <h2 data-dg-heading>{b.text}</h2>}
+      <div class="v7-grid-3">
+        {items.map((img: any) => {
+          const u = typeof img === 'string' ? img : (img.url || '');
+          return u ? <img src={u.startsWith('http') ? u : withBase(u.replace(/^\//, ''))} alt={img.alt || b.text || ''} loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;" /> : null;
+        })}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'video' && b.mediaUrl && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="video">
+    <div class="container">
+      {b.text && <h2 data-dg-heading>{b.text}</h2>}
+      <video controls preload="none" playsinline poster={b.secondaryUrl || undefined} style="width:100%;max-width:780px;background:#000;border-radius:6px;">
+        <source src={b.mediaUrl.startsWith('http') ? b.mediaUrl : withBase(b.mediaUrl.replace(/^\//, ''))} type="video/mp4" />
+      </video>
+    </div>
+  </section>
+)}
+
+{t === 'video-gallery' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="video-gallery">
+    <div class="container">
+      {b.text && <h2 data-dg-heading>{b.text}</h2>}
+      <div class="v7-grid-2">
+        {items.map((v: any) => {
+          const u = typeof v === 'string' ? v : (v.url || '');
+          return u ? (
+            <figure style="margin:0;">
+              <video controls preload="none" playsinline style="width:100%;background:#000;border-radius:6px;"><source src={u} type="video/mp4" /></video>
+              {v.title && <figcaption class="v7-muted" style="margin-block-start:8px;">{v.title}</figcaption>}
+            </figure>
+          ) : null;
+        })}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'before-after' && b.mediaUrl && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="before-after">
+    <div class="container">
+      {b.text && <h2 data-dg-heading>{b.text}</h2>}
+      <div class="v7-grid-2">
+        <figure class="v7-panel" style="margin:0;"><img src={b.mediaUrl} alt={locale === 'ar' ? 'قبل' : 'Before'} loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;" /><figcaption class="v7-muted" style="margin-block-start:8px;">{locale === 'ar' ? 'قبل' : 'Before'}</figcaption></figure>
+        {b.secondaryUrl && <figure class="v7-panel" style="margin:0;"><img src={b.secondaryUrl} alt={locale === 'ar' ? 'بعد' : 'After'} loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;" /><figcaption class="v7-muted" style="margin-block-start:8px;">{locale === 'ar' ? 'بعد' : 'After'}</figcaption></figure>}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'featured-portfolio' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="featured-portfolio">
+    <div class="container">
+      <h2 data-dg-heading>{b.text || (locale === 'ar' ? 'أعمال مختارة' : 'Featured Work')}</h2>
+      <div class="v7-grid-3">
+        {featuredList.map((p: any) => (
+          <a class="v7-card-link" href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
+            <img src={withBase(p.media.hero.out_rel)} alt={p.alt[locale]} loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;" />
+            <div style="padding:16px;"><h3>{p.title[locale]}</h3><p class="v7-muted">{p.summary[locale]}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{t === 'service-directory' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="service-directory">
+    <div class="container">
+      <h2 data-dg-heading>{b.text || (locale === 'ar' ? 'الخدمات' : 'Services')}</h2>
+      <ul class="v7-dir-list">
+        {ALL_SERVICES.map((s) => (
+          <li>
+            <div><strong>{s[locale].shortName}</strong><p class="v7-muted">{s[locale].description}</p></div>
+            <a class="v7-link-arrow" href={localeHref(locale, `services/${getServiceSlug(s, locale)}/`)}>{locale === 'ar' ? 'عرض التفاصيل' : 'View scope'}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+{t === 'layout-group' && (
+  <section class="v7-band" data-block-id={b.id} data-block-type="layout-group">
+    <div class="container">
+      {b.text && <h2 data-dg-heading>{b.text}</h2>}
+      <div class="v7-grid-3">
+        {items.map((it: any) => (
+          <article class="v7-panel"><h3>{it.title || ''}</h3><p class="v7-muted">{it.body || it.text || ''}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

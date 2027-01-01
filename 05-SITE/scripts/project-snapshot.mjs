@@ -1,4 +1,4 @@
-// Single reviewed public projection module transforming ahmed-dg-v4/v6-snapshot -> live-cms.json.
+// Single reviewed public projection module transforming ahmed-dg-v7-snapshot -> live-cms.json.
 // Shared by BOTH local export-staging-snapshot.mjs AND CI .github/workflows/staging-validate.yml.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,12 +25,8 @@ function toMediaVideo(entry) {
   const url = entry.url || entry.out_rel || entry.src_rel || '';
   if (!url) return null;
   return {
-    src_rel: url,
-    out_rel: url,
-    bytes: Number(entry.bytes) || 0,
-    mb: Number(entry.mb) || 0,
-    label_ar: entry.label_ar || 'فيديو المشروع',
-    label_en: entry.label_en || 'Project video',
+    src_rel: url, out_rel: url, bytes: Number(entry.bytes) || 0, mb: Number(entry.mb) || 0,
+    label_ar: entry.label_ar || 'فيديو المشروع', label_en: entry.label_en || 'Project video',
   };
 }
 
@@ -41,9 +37,10 @@ export function projectSnapshot(snap, historicalProjects) {
   const settings = snap.siteSettings || null;
 
   const out = {
-    schemaVersion: 6,
+    schemaVersion: 7,
     categories,
     siteSettings: settings,
+    featuredIds: Array.isArray(settings?.hero_3d_config?.featuredIds) ? settings.hero_3d_config.featuredIds : (Array.isArray(snap.featuredIds) ? snap.featuredIds : null),
     mediaAssets: Array.isArray(snap.mediaAssets) ? snap.mediaAssets : [],
     navigation: {
       ar: Array.isArray(settings?.navigation?.ar) ? settings.navigation.ar : [],
@@ -61,6 +58,14 @@ export function projectSnapshot(snap, historicalProjects) {
   };
 
   let nextIdx = histIds.size + 1;
+  const baseServiceIds = new Set([
+    'svc-salla-store-design', 'svc-salla-store-redesign', 'svc-product-launch-video',
+    'svc-web-design', 'svc-product-visuals', 'svc-programming-tools',
+    'svc-woocommerce-store', 'svc-custom-storefront', 'svc-motion-graphics',
+    'salla-store-design', 'salla-store-redesign', 'product-launch-video',
+    'web-design', 'product-visuals', 'programming-tools',
+    'woocommerce-store', 'custom-storefront', 'motion-graphics',
+  ]);
 
   for (const e of snap.entities || []) {
     const arBlocks = Array.isArray(e.ar?.body) ? e.ar.body.map(sanitizeBlock).filter(Boolean) : [];
@@ -75,6 +80,9 @@ export function projectSnapshot(snap, historicalProjects) {
         out.home.en = { title: e.en.title, lead: e.en.description, cta: e.en.cta_text, draft: e.en.whatsapp_template, body: enBlocks };
         if (Array.isArray(e.en.body)) out.homeBlocks.en = enBlocks;
       }
+      // Pull featuredIds if explicitly authored on a featured-portfolio block
+      const fpBlk = [...arBlocks, ...enBlocks].find((b) => b.type === 'featured-portfolio' && b.featuredIds?.length > 0);
+      if (fpBlk) out.featuredIds = fpBlk.featuredIds;
     } else if (e.entity_kind === 'page' && e.ar && e.en) {
       out.extraPages.push({
         id: e.legacy_id || e.id,
@@ -82,13 +90,11 @@ export function projectSnapshot(snap, historicalProjects) {
         en: { slug: e.en.slug, title: e.en.title, description: e.en.description, ctaText: e.en.cta_text, whatsappDraft: e.en.whatsapp_template, body: enBlocks },
       });
     } else if (e.entity_kind === 'project') {
-      const catIds = Array.isArray(e.category_ids) && e.category_ids.length > 0
-        ? e.category_ids
-        : (e.category_id ? [e.category_id] : []);
+      const catIds = Array.isArray(e.category_ids) && e.category_ids.length > 0 ? e.category_ids : (e.category_id ? [e.category_id] : []);
       const proof = e.factual_proof || {};
 
       if (histIds.has(e.legacy_id)) {
-        const ov = { categoryIds: catIds };
+        const ov = { categoryIds: catIds, categorySlugs: catIds.map((cid) => catMap.get(cid)?.slug).filter(Boolean) };
         if (e.ar) ov.ar = { title: e.ar.title, summary: e.ar.description, body: arBlocks, slug: e.ar.slug };
         if (e.en) ov.en = { title: e.en.title, summary: e.en.description, body: enBlocks, slug: e.en.slug };
         out.projectOverrides[e.legacy_id] = ov;
@@ -131,61 +137,49 @@ export function projectSnapshot(snap, historicalProjects) {
           services: Array.isArray(proof.services) ? proof.services : [],
           tags: Array.isArray(proof.tags) ? proof.tags : [],
           videoMeta: proof.videoMeta || null,
-          atmosphere: { rgb: '20,35,44', accent: '#72BDB7', label: 'editorial' },
-          media: {
-            hero: heroImg,
-            thumbnail: toMediaImage(heroUrl, 720, 450) || heroImg,
-            desktop,
-            mobile,
-            gallery,
-            boards,
-            videos,
-          },
+          atmosphere: { rgb: '9,17,22', accent: '#73BBB5', label: 'editorial' },
+          media: { hero: heroImg, thumbnail: toMediaImage(heroUrl, 720, 450) || heroImg, desktop, mobile, gallery, boards, videos },
           canonicalPath: `/ar/work/${e.ar.slug}/`,
         });
       }
     } else if (e.entity_kind === 'service' && e.legacy_id) {
       const arOffer = (snap.offers || []).find((o) => o.entity_id === e.id && o.locale === 'ar' && o.approved) || null;
       const enOffer = (snap.offers || []).find((o) => o.entity_id === e.id && o.locale === 'en' && o.approved) || null;
-      const baseIds = new Set(['salla-store-design', 'salla-store-redesign', 'product-launch-video', 'web-design', 'product-visuals', 'programming-tools', 'woocommerce-store', 'custom-storefront', 'motion-graphics']);
-
       const arObj = e.ar ? { slug: e.ar.slug, title: e.ar.title, shortName: e.ar.short_name || e.ar.title, description: e.ar.description, heroLead: e.ar.description, ctaText: e.ar.cta_text, whatsappDraft: e.ar.whatsapp_template, body: arBlocks, offer: arOffer } : null;
       const enObj = e.en ? { slug: e.en.slug, title: e.en.title, shortName: e.en.short_name || e.en.title, description: e.en.description, heroLead: e.en.description, ctaText: e.en.cta_text, whatsappDraft: e.en.whatsapp_template, body: enBlocks, offer: enOffer } : null;
 
-      if (baseIds.has(e.legacy_id)) {
+      if (baseServiceIds.has(e.legacy_id)) {
         out.serviceOverrides[e.legacy_id] = { ar: arObj, en: enObj };
       } else if (arObj && enObj) {
         out.extraServices.push({
           id: e.legacy_id,
           slug: arObj.slug,
           slugs: { ar: arObj.slug, en: enObj.slug },
+          family: e.factual_proof?.family || 'websites',
+          parentServiceId: e.factual_proof?.parentServiceId || null,
           platform: e.platform || 'Custom',
           siteCategory: e.site_category || 'web',
           offer: { mode: 'quote', approved: false },
           relatedProjectSlugs: Array.isArray(e.factual_proof?.relatedProjectSlugs) ? e.factual_proof.relatedProjectSlugs : [],
           ar: {
-            ...arObj,
-            scope: arObj.description,
+            ...arObj, scope: arObj.description,
             inclusions: Array.isArray(e.factual_proof?.inclusions_ar) ? e.factual_proof.inclusions_ar : [],
             exclusions: Array.isArray(e.factual_proof?.exclusions_ar) ? e.factual_proof.exclusions_ar : [],
             thirdPartyFees: e.factual_proof?.fees_ar || 'رسوم الاستضافة والمنصة والنطاق تُدفع مباشرة من العميل.',
             ownershipNote: 'ملكية كاملة للعميل عند التسليم.',
             timeline: e.factual_proof?.timeline_ar || 'تُحدّد حسب النطاق المكتوب.',
             revisionPolicy: e.factual_proof?.revisions_ar || 'جولتا مراجعة مركزتان ضمن النطاق المتفق عليه.',
-            clientInputs: [],
-            faq: Array.isArray(e.ar?.faq) ? e.ar.faq : [],
+            clientInputs: [], faq: Array.isArray(e.ar?.faq) ? e.ar.faq : [],
           },
           en: {
-            ...enObj,
-            scope: enObj.description,
+            ...enObj, scope: enObj.description,
             inclusions: Array.isArray(e.factual_proof?.inclusions_en) ? e.factual_proof.inclusions_en : [],
             exclusions: Array.isArray(e.factual_proof?.exclusions_en) ? e.factual_proof.exclusions_en : [],
             thirdPartyFees: e.factual_proof?.fees_en || 'Hosting, domain, and platform fees are billed directly to the client.',
             ownershipNote: 'Full client ownership upon handover.',
             timeline: e.factual_proof?.timeline_en || 'Confirmed in the written scope.',
             revisionPolicy: e.factual_proof?.revisions_en || 'Two focused revision rounds included in scope.',
-            clientInputs: [],
-            faq: Array.isArray(e.en?.faq) ? e.en.faq : [],
+            clientInputs: [], faq: Array.isArray(e.en?.faq) ? e.en.faq : [],
           },
           bodyBlocks: { ar: arBlocks, en: enBlocks },
         });
@@ -203,5 +197,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const snap = JSON.parse(fs.readFileSync(inFile, 'utf8'));
   const projected = projectSnapshot(snap, hist);
   fs.writeFileSync(outFile, JSON.stringify(projected, null, 2) + '\n', 'utf8');
-  console.log(`PROJECTED_OK entities=${(snap.entities || []).length} extraProjects=${projected.extraProjects.length} extraServices=${projected.extraServices.length} extraPages=${projected.extraPages.length}`);
+  console.log(`PROJECTED_V7_OK entities=${(snap.entities || []).length} extraProjects=${projected.extraProjects.length} extraServices=${projected.extraServices.length} extraPages=${projected.extraPages.length}`);
 }

@@ -2,41 +2,51 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCopy } from '../../../lib/i18n';
 import { localeHref } from '../../../lib/paths';
-import { ALL_SERVICES, buildWaUrl, formatOfferPrice } from '../../../lib/services';
+import { ALL_SERVICES, buildWaUrl, getServiceSlug } from '../../../lib/services';
+import { SERVICE_FAMILIES } from '../../../lib/cms-schema.mjs';
 
 const copy = getCopy('ar');
+function familyFor(s: any): string {
+  if (s.family) return s.family;
+  if (s.slug.includes('salla') || s.slug.includes('woocommerce') || s.slug.includes('storefront')) return 'ecommerce';
+  if (s.slug.includes('programming')) return 'programming';
+  if (s.slug.includes('launch-video')) return 'video-ads';
+  if (s.slug.includes('motion')) return 'motion';
+  if (s.slug.includes('visual')) return 'product-visuals';
+  return 'websites';
+}
 ---
-
 <BaseLayout locale="ar" title={copy.servicesPage.title} description={copy.servicesPage.subtitle}>
-  <section class="section">
+  <section class="v7-band">
     <div class="container">
-      <div class="section-head">
+      <div class="v7-head">
         <h1>{copy.servicesPage.title}</h1>
-        <p class="section-lead">{copy.servicesPage.subtitle}</p>
+        <p class="v7-lead">{copy.servicesPage.subtitle}</p>
       </div>
-      <div class="cards-grid-3">
-        {ALL_SERVICES.map((svc) => (
-          <article class="editorial-card">
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="card-meta-row">
-                <span class="meta-tag">{svc.platform}</span>
+      <div style="display:flex;flex-direction:column;gap:32px;">
+        {SERVICE_FAMILIES.map((fam) => {
+          const items = ALL_SERVICES.filter((s) => familyFor(s) === fam.id);
+          return items.length > 0 ? (
+            <section style={`border-inline-start:3px solid ${fam.accent};padding-inline-start:20px;`}>
+              <div style="display:flex;align-items:baseline;gap:12px;margin-block-end:14px;">
+                <span class="v7-step-num">{fam.num}</span>
+                <h2 style="font-size:1.5rem;">{fam.ar}</h2>
               </div>
-              <h2>{svc.ar.shortName}</h2>
-              <p>{svc.ar.description}</p>
-              <p style="font-size:14px;color:var(--ink);">
-                <strong>{copy.servicesPage.offerModeLabel}:</strong> {formatOfferPrice(svc.offer, 'ar')}
-              </p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn-primary" href={buildWaUrl(svc.ar.whatsappDraft)} target="_blank" rel="noopener noreferrer">
-                {svc.ar.ctaText}
-              </a>
-              <a class="btn-plain" href={localeHref('ar', `services/${svc.slug}/`)}>
-                {copy.home.viewService}
-              </a>
-            </div>
-          </article>
-        ))}
+              <div class="v7-grid-3">
+                {items.map((svc) => (
+                  <article class="v7-panel">
+                    <h3>{svc.ar.shortName}</h3>
+                    <p class="v7-muted">{svc.ar.description}</p>
+                    <div class="hero-actions" style="margin-block-start:auto;padding-block-start:8px;">
+                      <a class="v7-btn-ivory" href={localeHref('ar', `services/${getServiceSlug(svc, 'ar')}/`)} style="min-height:44px;padding-inline:16px;font-size:15px;">تفاصيل الخدمة</a>
+                      <a class="v7-btn-ghost" href={buildWaUrl(svc.ar.whatsappDraft)} target="_blank" rel="noopener noreferrer" style="min-height:44px;padding-inline:16px;font-size:15px;">اطلب الآن</a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null;
+        })}
       </div>
     </div>
   </section>

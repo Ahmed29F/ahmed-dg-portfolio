@@ -14,7 +14,7 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#14232C" />
-    <title>لوحة إدارة AHMED DG — Vision 6</title>
+    <title>لوحة إدارة AHMED DG — V7</title>
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <style>
       .admin-shell { max-width: 1280px; margin-inline: auto; padding: 20px clamp(14px, 4vw, 32px) 64px; }
@@ -70,8 +70,8 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
     <div class="admin-shell">
       <header class="admin-header">
         <div>
-          <h1 style="font-size:clamp(1.35rem,2.4vw,1.85rem);" data-ui-ar="لوحة إدارة AHMED DG — V6" data-ui-en="AHMED DG Admin Studio — V6">لوحة إدارة AHMED DG — V6</h1>
-          <p style="font-size:14.5px;color:var(--ink-quiet);" data-ui-ar="تحكم كامل بدون كود: 21 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات ديناميكية، 3D/حركة، ونشر Staging." data-ui-en="Full no-code studio: 21 blocks, undo/redo, multi-level categories, dynamic services, 3D/motion, and staging release.">تحكم كامل بدون كود: 21 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات ديناميكية، 3D/حركة، ونشر Staging.</p>
+          <h1 style="font-size:clamp(1.35rem,2.4vw,1.85rem);" data-ui-ar="لوحة إدارة AHMED DG — V7" data-ui-en="AHMED DG Admin Studio — V7">لوحة إدارة AHMED DG — V7</h1>
+          <p style="font-size:14.5px;color:var(--ink-quiet);" data-ui-ar="تحكم كامل بدون كود: 23 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات وصفحات ديناميكية، 3D/حركة، ونشر Staging." data-ui-en="Full no-code studio: 23 blocks, undo/redo, multi-level categories, dynamic services & pages, 3D/motion, and staging release.">تحكم كامل بدون كود: 23 كتلة، تراجع/إعادة، تصنيفات متعددة العمق، خدمات وصفحات ديناميكية، 3D/حركة، ونشر Staging.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="button" id="ui-lang-toggle" class="btn">EN UI</button>
@@ -135,7 +135,7 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
             <p style="font-size:13.5px;color:var(--ink-quiet);">معاينة الرابط: <span id="ar-wa-preview" class="bidi-ltr"></span></p>
           </div>
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;">باني الصفحات المرئي — 21 نوع كتلة</h3>
+            <h3 style="font-size:1.05rem;">باني الصفحات المرئي — 23 نوع كتلة</h3>
             <div class="field-grid field-grid-2" style="margin-block-start:8px;">
               <label>نوع الكتلة <select id="ar-block-type"></select></label>
               <label>النص / العنوان <input id="ar-block-text" placeholder="اكتب محتوى الكتلة..." /></label>
@@ -178,7 +178,7 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
             <p style="font-size:13.5px;color:var(--ink-quiet);">Preview: <span id="en-wa-preview"></span></p>
           </div>
           <div class="sub-card">
-            <h3 style="font-size:1.05rem;">Visual Page Builder — 21 Block Types</h3>
+            <h3 style="font-size:1.05rem;">Visual Page Builder — 23 Block Types</h3>
             <div class="field-grid field-grid-2" style="margin-block-start:8px;">
               <label>Block Type <select id="en-block-type"></select></label>
               <label>Text / Label <input id="en-block-text" placeholder="Enter block content..." /></label>
@@ -225,7 +225,8 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
                 <option value="off">off</option>
               </select>
             </label>
-            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">حفظ إعدادات الهوية و3D</button></div>
+            <label>المعرّفات المختارة للمعرض (featuredIds) <input id="set-featured-ids" class="bidi-ltr" placeholder="mukth-oud,top-store,al-siriya-automotive" /></label>
+            <div style="grid-column:1 / -1;display:flex;gap:10px;flex-wrap:wrap;"><button type="submit" class="btn btn-accent">حفظ إعدادات الهوية و3D</button><button type="button" class="btn" id="export-backup-btn">تصدير نسخة احتياطية JSON</button></div>
           </form>
         </section>
 
@@ -281,12 +282,23 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
           </div>
         </section>
 
-        <!-- Dynamic Services & Custom Pages -->
+        <!-- Dynamic Services & Custom Standalone Pages -->
         <section class="panel hidden" data-panel="services">
-          <h2 style="font-size:1.2rem;">إنشاء خدمة جديدة بمسارين مختلفين (AR/EN) أو صفحة مخصصة</h2>
+          <h2 style="font-size:1.2rem;">إنشاء خدمة جديدة بعائلتها أو صفحة مستقلة جديدة (AR/EN)</h2>
           <form id="service-form" class="field-grid field-grid-2" style="margin-block-start:12px;">
             <label>معرّف الخدمة (legacy_id) <input id="svc-id" class="bidi-ltr" required placeholder="svc-audit-cro" /></label>
+            <label>عائلة الخدمة
+              <select id="service-family">
+                <option value="websites">01 · تصميم المواقع (websites)</option>
+                <option value="ecommerce">02 · المتاجر الإلكترونية (ecommerce)</option>
+                <option value="programming">03 · البرمجة والتطوير (programming)</option>
+                <option value="video-ads">04 · الإعلانات المرئية (video-ads)</option>
+                <option value="motion">05 · الموشن جرافيك (motion)</option>
+                <option value="product-visuals">06 · مرئيات المنتجات (product-visuals)</option>
+              </select>
+            </label>
             <label>المنصة <input id="svc-platform" required value="Custom" /></label>
+            <label>الخدمة الأب (اختياري لخدمة فرعية) <input id="svc-parent" class="bidi-ltr" placeholder="svc-web-design" /></label>
             <label>Slug العربية <input id="svc-slug-ar" class="bidi-ltr" required placeholder="audit-ar" /></label>
             <label>English Slug <input id="svc-slug-en" class="bidi-ltr" required placeholder="cro-audit" /></label>
             <label>عنوان الخدمة بالعربية <input id="svc-title-ar" required /></label>
@@ -295,6 +307,19 @@ const supaAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
             <label>English Description <textarea id="svc-desc-en" required></textarea></label>
             <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ إنشاء الخدمة الثنائية اللغة</button></div>
           </form>
+
+          <div class="sub-card">
+            <h3 style="font-size:1.05rem;">إنشاء صفحة مستقلة جديدة (تُبنى تلقائيًا في /ar/p/ و /en/p/)</h3>
+            <form id="page-form" class="field-grid field-grid-2" style="margin-block-start:10px;">
+              <label>معرّف الصفحة (legacy_id) <input id="pg-id" class="bidi-ltr" required placeholder="page-landing-qa" /></label>
+              <label>Slug الصفحة (AR/EN) <input id="pg-slug" class="bidi-ltr" required placeholder="special-offer" /></label>
+              <label>عنوان عربي <input id="pg-title-ar" required /></label>
+              <label>English Title <input id="pg-title-en" required /></label>
+              <label>وصف عربي <textarea id="pg-desc-ar" required></textarea></label>
+              <label>English Description <textarea id="pg-desc-en" required></textarea></label>
+              <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-accent">+ إنشاء صفحة مستقلة</button></div>
+            </form>
+          </div>
         </section>
 
         <!-- Offers & Campaigns -->

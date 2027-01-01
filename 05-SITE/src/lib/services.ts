@@ -24,6 +24,8 @@ export interface ServiceItem {
   id: string;
   slug: string;
   slugs?: { ar: string; en: string };
+  family?: string;
+  parentServiceId?: string | null;
   platform: string;
   siteCategory: string;
   offer: {
@@ -101,15 +103,15 @@ export function buildWaUrl(draft: string, phone = OFFICIAL_WHATSAPP_DIGITS): str
 
 export function buildProjectWaDraft(locale: Locale, projectTitle?: string, serviceName?: string): string {
   if (locale === 'ar') {
-    if (projectTitle && serviceName) return `هلا أحمد، شفت مشروع ${projectTitle} وأبغى ${serviceName} لنشاطي. وش المعلومات اللي تحتاجها عشان تعطيني عرض؟`;
-    if (projectTitle) return `هلا أحمد، شفت مشروع ${projectTitle} وأبغى مشروع مشابه لنشاطي. وش الخطوة الجاية؟`;
-    if (serviceName) return `هلا أحمد، أبغى خدمة ${serviceName} لنشاطي. وش المعلومات اللي تحتاجها عشان تعطيني عرض؟`;
-    return 'هلا أحمد، شفت معرض أعمالك وأبغى أبدأ مشروع معك.';
+    if (projectTitle && serviceName) return `هلا أحمد، شاهدت مشروع ${projectTitle} وأرغب بتنفيذ ${serviceName} مشابه لنشاطي. ممكن توضح لي التفاصيل والتكلفة؟`;
+    if (projectTitle) return `هلا أحمد، شاهدت مشروع ${projectTitle} وأرغب بتنفيذ مشروع مشابه لنشاطي. ممكن توضح لي التفاصيل والتكلفة؟`;
+    if (serviceName) return `هلا أحمد، اطلعت على خدمة ${serviceName}، وأرغب بمعرفة التكلفة والمدة المطلوبة لمشروعي.`;
+    return 'هلا أحمد، اطلعت على موقعك وأرغب ببدء مشروع جديد معك.';
   }
-  if (projectTitle && serviceName) return `Hi Ahmed, I saw ${projectTitle}. Could you quote a similar ${serviceName} and outline the next steps?`;
-  if (projectTitle) return `Hi Ahmed, I saw ${projectTitle} and would like to discuss a similar project.`;
-  if (serviceName) return `Hi Ahmed, I would like a quote for ${serviceName}. What details do you need to begin?`;
-  return 'Hi Ahmed, I viewed your portfolio and would like to start a project.';
+  if (projectTitle && serviceName) return `Hi Ahmed, I viewed ${projectTitle} and I’m interested in a similar ${serviceName}. Could you share the expected scope, timeline and quotation?`;
+  if (projectTitle) return `Hi Ahmed, I viewed ${projectTitle} and would like to discuss a similar project. Could you share the next steps and quotation?`;
+  if (serviceName) return `Hi Ahmed, I’m interested in your ${serviceName} service. Could you share the expected scope, timeline and quotation?`;
+  return 'Hi Ahmed, I viewed your website and would like to discuss a new project.';
 }
 
 export function formatOfferPrice(offer: ServiceItem['offer'], locale: Locale): string {

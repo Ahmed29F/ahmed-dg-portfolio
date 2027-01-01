@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCopy } from '../../../lib/i18n';
+import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildWaUrl } from '../../../lib/services';
+const copy = getCopy('en');
+const topics = ['Website', 'Storefront', 'Web tool', 'Product film', 'Motion graphics', 'Product visuals'];
+const waHref = buildWaUrl(copy.home.contactDraft);
+---
+<BaseLayout locale="en" title={copy.contactPage.title} description={copy.contactPage.subtitle}>
+  <section class="v7-closing" style="min-height:70vh;display:grid;place-items:center;">
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:18px;max-width:960px;">
+      <h1>{copy.contactPage.title}</h1>
+      <p class="v7-lead">{copy.contactPage.subtitle}</p>
+      <div class="v7-chips" role="group" aria-label={copy.contactPage.title}>
+        {topics.map((t, i) => <button type="button" class="v7-chip" data-c-topic={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+      </div>
+      <div class="v7-hero-actions">
+        <a id="v7-contact-wa" class="v7-btn-ivory" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.contactCta}</a>
+        <a class="v7-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
+      </div>
+      <p class="v7-muted">{copy.footer.whatsappLabel} <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
+    </div>
+  </section>
+  <script is:inline define:vars={{ phoneDigits: OFFICIAL_WHATSAPP_DIGITS }}>
+    (function(){
+      var wa = document.getElementById('v7-contact-wa');
+      var chips = Array.from(document.querySelectorAll('[data-c-topic]'));
+      chips.forEach(function(ch){
+        ch.addEventListener('click', function(){
+          chips.forEach(function(c){ c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+          var msg = 'Hi Ahmed, I’m interested in (' + (ch.getAttribute('data-c-topic') || '') + '). Could you share the expected scope, timeline and quotation?';
+          if (wa) wa.href = 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

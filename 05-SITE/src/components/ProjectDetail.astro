@@ -116,8 +116,21 @@ const waHref = buildWaUrl(waDraft);
       </div>
     )}
 
-    {(project.media.desktop.length > 1 || project.media.gallery.length > 0) && (
+    {(project.media.desktop.length > 1 || project.media.mobile.length > 0 || project.media.gallery.length > 0) && (
       <div class="gallery-stack">
+        {project.media.mobile.length > 0 && (
+          <figure class="gallery-frame" style="max-width:340px;margin-inline:auto;">
+            <img
+              src={withBase(project.media.mobile[0].out_rel)}
+              alt={`${project.alt[locale]} (${locale === 'ar' ? 'الجوال' : 'mobile'})`}
+              width={project.media.mobile[0].width || 390}
+              height={project.media.mobile[0].height || 844}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{locale === 'ar' ? 'معاينة الجوال' : 'Mobile preview'}</figcaption>
+          </figure>
+        )}
         {project.media.desktop.slice(1, 5).map((img) => (
           <figure class="gallery-frame">
             <img

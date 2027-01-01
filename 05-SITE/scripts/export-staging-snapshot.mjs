@@ -126,10 +126,12 @@ if (!snapshotOnly) {
 const allProjects = [...historicalProjects, ...liveCms.extraProjects];
 const allServices = [...baseServices, ...liveCms.extraServices];
 
-const arHomeTitle = liveCms.home?.ar?.title ? `${liveCms.home.ar.title} — AHMED DG` : 'AHMED DG — أحمد | أصمّم وأبرمج وأصنع أفلامًا لعلامتك';
-const arHomeDesc = liveCms.home?.ar?.lead || 'أنا أحمد. أصمّم المواقع والمتاجر، وأبرمج الأدوات، وأنتج إعلانات المنتجات بهوية بصرية واضحة وسريعة بالعربية والإنجليزية.';
-const enHomeTitle = liveCms.home?.en?.title ? `${liveCms.home.en.title} — AHMED DG` : 'AHMED DG — Websites, Digital Tools & Product Films';
-const enHomeDesc = liveCms.home?.en?.lead || 'I’m Ahmed. I design websites, build digital tools and direct product films with clear bilingual craft and full ownership.';
+const hasV7HomeAr = Array.isArray(liveCms.home?.ar?.body) && liveCms.home.ar.body.length > 0;
+const hasV7HomeEn = Array.isArray(liveCms.home?.en?.body) && liveCms.home.en.body.length > 0;
+const arHomeTitle = hasV7HomeAr && liveCms.home?.ar?.title ? `${liveCms.home.ar.title} — AHMED DG` : 'AHMED DG — أحمد | تصميم وبرمجة وتجارب رقمية';
+const arHomeDesc = hasV7HomeAr && liveCms.home?.ar?.lead ? liveCms.home.ar.lead : 'أنا أحمد. أصمّم وأبرمج وأصنع تجارب رقمية متكاملة — مواقع ومتاجر وأدوات برمجية وإعلانات، من الفكرة إلى التنفيذ.';
+const enHomeTitle = hasV7HomeEn && liveCms.home?.en?.title ? `${liveCms.home.en.title} — AHMED DG` : 'AHMED DG — Design, Engineering & Digital Experiences';
+const enHomeDesc = hasV7HomeEn && liveCms.home?.en?.lead ? liveCms.home.en.lead : 'I’m Ahmed. I design websites, build custom digital tools and produce product advertising — from concept to launch.';
 
 const expected = [];
 function addPage(id, locale, relPath, title, description, draft = undefined) {
@@ -142,18 +144,24 @@ function addPage(id, locale, relPath, title, description, draft = undefined) {
   expected.push(row);
 }
 
-addPage('home', 'ar', 'ar/', arHomeTitle, arHomeDesc, 'هلا أحمد، شفت معرض أعمالك وأبغى أبدأ مشروع معك.');
-addPage('home', 'en', 'en/', enHomeTitle, enHomeDesc, 'Hi Ahmed, I viewed your portfolio and would like to start a project.');
-addPage('services-hub', 'ar', 'ar/services/', 'الخدمات ونطاق العمل — AHMED DG', 'تسع خدمات مستقلة تشمل المواقع، البرمجة، متاجر سلة وووكومرس والمتاجر المخصصة، الإعلانات، الموشن، ومرئيات المنتجات.');
-addPage('services-hub', 'en', 'en/services/', 'Services & Scope — AHMED DG', 'Nine independent services spanning web design, custom tools, Salla/WooCommerce/custom stores, product films, motion, and visuals.');
+addPage('home', 'ar', 'ar/', arHomeTitle, arHomeDesc, 'هلا أحمد، اطلعت على موقعك وأرغب ببدء مشروع جديد معك.');
+addPage('home', 'en', 'en/', enHomeTitle, enHomeDesc, 'Hi Ahmed, I viewed your website and would like to discuss a new project.');
+addPage('services-hub', 'ar', 'ar/services/', 'الخدمات والتخصصات — AHMED DG', 'ست عائلات خدمات متخصصة — من مواقع الشركات والمتاجر الإلكترونية إلى الأدوات البرمجية والإعلانات المرئية.');
+addPage('services-hub', 'en', 'en/services/', 'Services Directory — AHMED DG', 'Six specialized service families spanning web design, e-commerce, custom software tools, video ads, motion, and product visuals.');
+addPage('about', 'ar', 'ar/about/', 'عن أحمد — AHMED DG', 'تصميم، برمجة، وإنتاج مرئي تحت إشراف واحد.');
+addPage('about', 'en', 'en/about/', 'About Ahmed — AHMED DG', 'Design, engineering, and visual production under one roof.');
+addPage('contact', 'ar', 'ar/contact/', 'تواصل معي — AHMED DG', 'أخبرني باختصار عن فكرتك أو مشروعك وسأرد عليك بأنسب مسار وتقدير مبدئي.');
+addPage('contact', 'en', 'en/contact/', 'Contact — AHMED DG', 'Share a brief note about your project and I will reply with the clearest path forward and a quote outline.');
 for (const s of allServices) {
   const arSlug = s.slugs?.ar || s.slug;
   const enSlug = s.slugs?.en || s.slug;
-  addPage(s.id, 'ar', `ar/services/${arSlug}/`, `${s.ar.title} — AHMED DG`, s.ar.description, s.ar.whatsappDraft);
-  addPage(s.id, 'en', `en/services/${enSlug}/`, `${s.en.title} — AHMED DG`, s.en.description, s.en.whatsappDraft);
+  const arOv = liveCms.serviceOverrides?.[s.id]?.ar;
+  const enOv = liveCms.serviceOverrides?.[s.id]?.en;
+  addPage(s.id, 'ar', `ar/services/${arSlug}/`, `${arOv?.title || s.ar.title} — AHMED DG`, arOv?.description || s.ar.description, arOv?.whatsappDraft || s.ar.whatsappDraft);
+  addPage(s.id, 'en', `en/services/${enSlug}/`, `${enOv?.title || s.en.title} — AHMED DG`, enOv?.description || s.en.description, enOv?.whatsappDraft || s.en.whatsappDraft);
 }
-addPage('work-hub', 'ar', 'ar/work/', 'معرض الأعمال الكامل — AHMED DG', `${allProjects.length} عملًا موثّقًا تشمل مواقع وصفحات هبوط ومتاجر وتصوير منتجات وإعلانات وموشن جرافيك.`);
-addPage('work-hub', 'en', 'en/work/', 'Complete Work Archive — AHMED DG', `${allProjects.length} documented works spanning web experiences, storefronts, product visuals, advertising, and motion.`);
+addPage('work-hub', 'ar', 'ar/work/', 'معرض الأعمال — AHMED DG', 'استكشف الأعمال المصمَّمة والمنفّذة حسب المجال أو المنصة — مواقع، متاجر، إعلانات، موشن جرافيك، ومرئيات منتجات.');
+addPage('work-hub', 'en', 'en/work/', 'Portfolio — AHMED DG', 'Browse completed and independent work by discipline or platform — websites, storefronts, ads, motion, and product visuals.');
 for (const p of allProjects) {
   const arSlug = p.slugs?.ar || p.slug;
   const enSlug = p.slugs?.en || p.slug;

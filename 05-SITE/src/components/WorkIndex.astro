@@ -1,19 +1,20 @@
 ---
+// AHMED DG V7 — Dedicated Portfolio Index (Featured Work from CMS featuredIds, ALL root+nested categories, live search, URL sync)
 import { getCopy } from '../lib/i18n';
 import { localeHref, withBase, type Locale } from '../lib/paths';
-import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT } from '../lib/projects';
+import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT, getFeaturedProjects } from '../lib/projects';
 import { getDescendantCategoryIds } from '../lib/cms-schema.mjs';
 
-interface Props {
-  locale: Locale;
-}
-
+interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const copy = getCopy(locale);
-const cats = SITE_CONTENT.categories;
-const nestedOnly = NESTED_CATEGORIES.filter((c) => c.parent_id !== null);
+const featured = getFeaturedProjects().slice(0, 6);
 
-function countForNested(catId: string, catSlug: string): number {
+// Merge base categories + ALL CMS categories (both root AND nested!) — fixes V6-BUG-05
+const baseSlugs = new Set(SITE_CONTENT.categories.map((c) => c.id));
+const cmsExtraCats = NESTED_CATEGORIES.filter((c) => !baseSlugs.has(c.slug));
+
+function countForCmsCat(catId: string, catSlug: string): number {
   const family = getDescendantCategoryIds(NESTED_CATEGORIES, catId);
   return ALL_PROJECTS.filter((p) => {
     const ids = p.categoryIds || [];
@@ -28,7 +29,6 @@ function projectCatAttr(p: (typeof ALL_PROJECTS)[number]): string {
   for (const s of p.categorySlugs || []) tokens.add(s);
   for (const cid of p.categoryIds || []) {
     tokens.add(cid);
-    // Include ancestors so parent filters inherit children without double counting
     let cur = NESTED_CATEGORIES.find((c) => c.id === cid);
     let guard = 0;
     while (cur && cur.parent_id && guard < 16) {
@@ -44,53 +44,60 @@ function projectCatAttr(p: (typeof ALL_PROJECTS)[number]): string {
 }
 
 function cleanPlatform(raw: string): string {
-  return (raw || '').split('(')[0].replace(/\s+\d+(\.\d+)+/g, '').trim();
+  const cleaned = (raw || '').split('(')[0].replace(/\s+\d+(\.\d+)+/g, '').trim();
+  if (/static bilingual web/i.test(cleaned)) return locale === 'ar' ? 'موقع ثنائي اللغة' : 'Bilingual Website';
+  if (/custom/i.test(cleaned)) return locale === 'ar' ? 'تطوير مخصص' : 'Custom Build';
+  return cleaned;
 }
 ---
 
-<section class="section">
+<section class="v7-band">
   <div class="container">
-    <div class="section-head">
+    <div class="v7-head">
       <h1>{copy.workPage.title}</h1>
-      <p class="section-lead">{copy.workPage.subtitle}</p>
+      <p class="v7-lead">{copy.workPage.subtitle}</p>
     </div>
+
+    {featured.length > 0 && (
+      <div style="margin-block-end:44px;" data-featured-portfolio>
+        <h2 style="font-size:1.35rem;margin-block-end:16px;">{locale === 'ar' ? 'أعمال مختارة' : 'Featured Work'}</h2>
+        <div class="cards-grid-3">
+          {featured.slice(0, 3).map((p) => (
+            <a class="work-card" href={localeHref(locale, `work/${p.slugs?.[locale] || p.slug}/`)}>
+              <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt[locale]} width="720" height="450" loading="eager" decoding="async" />
+              <div class="work-card-body">
+                <div class="card-meta-row">
+                  <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
+                  {cleanPlatform(p.platform) && <span>{cleanPlatform(p.platform)}</span>}
+                </div>
+                <h3 style="font-size:1.1rem;">{p.title[locale]}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
 
     <div class="v6-work-toolbar">
       <label class="v6-search-label">
         <span class="sr-only">{copy.workPage.searchPlaceholder}</span>
-        <input
-          type="search"
-          id="work-search"
-          class="v6-search-input"
-          placeholder={copy.workPage.searchPlaceholder}
-          autocomplete="off"
-        />
+        <input type="search" id="work-search" class="v6-search-input" placeholder={copy.workPage.searchPlaceholder} autocomplete="off" />
       </label>
-      <p id="work-result-count" class="v6-result-count" aria-live="polite">
-        {ALL_PROJECTS.length} / {ALL_PROJECTS.length}
-      </p>
+      <p id="work-result-count" class="v6-result-count" aria-live="polite">{ALL_PROJECTS.length} / {ALL_PROJECTS.length}</p>
     </div>
 
     <div class="filter-bar" role="group" aria-label={locale === 'ar' ? 'تصفية الأعمال' : 'Filter projects'}>
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
-        {copy.workPage.allFilter} ({ALL_PROJECTS.length})
-      </button>
-      {cats.map((c) => {
-        const count = ALL_PROJECTS.filter((p) => p.siteCategory === c.id).length;
-        return (
-          <button type="button" class="filter-btn" data-filter={c.id} aria-pressed="false">
-            {locale === 'ar' ? c.title_ar : c.title_en} ({count})
-          </button>
-        );
-      })}
-      {nestedOnly.map((nc) => {
-        const count = countForNested(nc.id, nc.slug);
-        return (
-          <button type="button" class="filter-btn" data-filter={nc.slug} aria-pressed="false">
-            ↳ {locale === 'ar' ? nc.title_ar : nc.title_en} ({count})
-          </button>
-        );
-      })}
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">{copy.workPage.allFilter} ({ALL_PROJECTS.length})</button>
+      {SITE_CONTENT.categories.map((c) => (
+        <button type="button" class="filter-btn" data-filter={c.id} aria-pressed="false">
+          {locale === 'ar' ? c.title_ar : c.title_en} ({ALL_PROJECTS.filter((p) => p.siteCategory === c.id).length})
+        </button>
+      ))}
+      {cmsExtraCats.map((nc) => (
+        <button type="button" class="filter-btn" data-filter={nc.slug} data-cms-cat={nc.slug} aria-pressed="false">
+          {nc.parent_id ? '↳ ' : ''}{locale === 'ar' ? nc.title_ar : nc.title_en} ({countForCmsCat(nc.id, nc.slug)})
+        </button>
+      ))}
     </div>
 
     <div class="cards-grid-3" data-work-grid>
@@ -101,14 +108,7 @@ function cleanPlatform(raw: string): string {
           data-cat={projectCatAttr(p)}
           data-search={`${p.title.ar} ${p.title.en} ${p.platform} ${p.siteCategory}`.toLowerCase()}
         >
-          <img
-            src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)}
-            alt={p.alt[locale]}
-            width={p.media.thumbnail.width || 720}
-            height={p.media.thumbnail.height || 450}
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt[locale]} width={p.media.thumbnail.width || 720} height={p.media.thumbnail.height || 450} loading="lazy" decoding="async" />
           <div class="work-card-body">
             <div class="card-meta-row">
               <span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span>
@@ -137,15 +137,11 @@ function cleanPlatform(raw: string): string {
       cards.forEach(function (c) {
         var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
         var hay = c.getAttribute('data-search') || '';
-        var catOk = activeFilter === 'all' || cats.indexOf(activeFilter) >= 0;
-        var qOk = !q || hay.indexOf(q) >= 0;
-        var show = catOk && qOk;
+        var show = (activeFilter === 'all' || cats.indexOf(activeFilter) >= 0) && (!q || hay.indexOf(q) >= 0);
         c.style.display = show ? '' : 'none';
         if (show) visible++;
       });
-      btns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false');
-      });
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
       if (countEl) countEl.textContent = visible + ' / ' + cards.length;
       if (pushUrl && history.replaceState) {
         var params = new URLSearchParams(location.search);
@@ -160,25 +156,13 @@ function cleanPlatform(raw: string): string {
     if (initParams.get('cat')) activeFilter = initParams.get('cat');
     if (searchInput && initParams.get('q')) searchInput.value = initParams.get('q');
     applyFilter(false);
-
-    btns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeFilter = btn.getAttribute('data-filter') || 'all';
-        applyFilter(true);
-      });
-    });
-    if (searchInput) {
-      searchInput.addEventListener('input', function () { applyFilter(true); });
-    }
+    btns.forEach(function (btn) { btn.addEventListener('click', function () { activeFilter = btn.getAttribute('data-filter') || 'all'; applyFilter(true); }); });
+    if (searchInput) searchInput.addEventListener('input', function () { applyFilter(true); });
     try {
       var key = 'ahmed_dg_work_scroll_' + location.pathname;
       var saved = sessionStorage.getItem(key);
       if (saved) window.scrollTo(0, Number(saved));
-      cards.forEach(function (card) {
-        card.addEventListener('click', function () {
-          sessionStorage.setItem(key, String(window.scrollY));
-        });
-      });
+      cards.forEach(function (card) { card.addEventListener('click', function () { sessionStorage.setItem(key, String(window.scrollY)); }); });
     } catch (_) {}
   })();
 </script>
