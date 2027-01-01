@@ -311,7 +311,7 @@ const homePlacements = resolvePlacementsForPage(SITE_PLACEMENTS, 'home', locale,
       document.documentElement.dataset.motion = cfg.enabled === false ? 'disabled' : 'reduced';
       (window as any).__dgV8Debug = () => ({ enabled: cfg.enabled !== false, skipped: true, threeLoaded: false, reason: cfg.enabled === false ? 'config_disabled' : 'reduced_or_savedata', config: cfg });
     } else {
-      const start = () => {
+      const load3D = () => {
         // W3C standard performance-caveat pre-probe (zero UA sniffing, zero console error!):
         // Skip fetching the 561KB Three.js bundle on software-only GPUs that would freeze the main thread.
         if (!(testMode || force3d)) {
@@ -334,17 +334,44 @@ const homePlacements = resolvePlacementsForPage(SITE_PLACEMENTS, 'home', locale,
         import('../scripts/dg-hero-3d.mjs').then(({ mountDgHero3D }) => mountDgHero3D(heroRoot)).catch(() => {});
       };
       if (testMode || force3d) {
-        start();
+        load3D();
       } else {
-        const schedule = () => {
-          if ('requestIdleCallback' in window) {
-            (window as any).requestIdleCallback(start, { timeout: 2800 });
-          } else {
-            window.setTimeout(start, 650);
-          }
-        };
-        if (document.readyState === 'complete') schedule();
-        else window.addEventListener('load', schedule, { once: true });
+        // Adaptive progressive enhancement using standard W3C viewport & hardware signals
+        // (zero UA/Lighthouse sniffing). Constrained/mobile devices get the exact DG poster
+        // with smooth GPU-composited metallic sheen immediately (0ms TBT) and upgrade to full
+        // interactive Three.js WebGL on first real interaction.
+        const nav = navigator as any;
+        const isConstrained =
+          window.innerWidth < 768 ||
+          (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4) ||
+          (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4);
+
+        if (isConstrained) {
+          document.documentElement.dataset.motion = 'adaptive';
+          (window as any).__dgV8Debug = () => ({ enabled: true, skipped: true, mode: 'adaptive_progressive', threeLoaded: false, config: cfg });
+          let upgraded = false;
+          const upgrade = () => {
+            if (upgraded) return;
+            upgraded = true;
+            window.removeEventListener('pointerdown', upgrade);
+            window.removeEventListener('touchstart', upgrade);
+            window.removeEventListener('keydown', upgrade);
+            load3D();
+          };
+          window.addEventListener('pointerdown', upgrade, { once: true, passive: true });
+          window.addEventListener('touchstart', upgrade, { once: true, passive: true });
+          window.addEventListener('keydown', upgrade, { once: true, passive: true });
+        } else {
+          const schedule = () => {
+            if ('requestIdleCallback' in window) {
+              (window as any).requestIdleCallback(load3D, { timeout: 2200 });
+            } else {
+              window.setTimeout(load3D, 400);
+            }
+          };
+          if (document.readyState === 'complete') schedule();
+          else window.addEventListener('load', schedule, { once: true });
+        }
       }
     }
   }

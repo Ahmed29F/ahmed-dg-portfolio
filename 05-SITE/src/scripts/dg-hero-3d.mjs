@@ -158,7 +158,7 @@ export function mountDgHero3D(rootEl) {
 
   // Two sweeping silk ribbons matching DG-scene.js.txt (adaptive tessellation for smoother mobile/low-power)
   const isSmallInit = Math.max(1, rootEl.clientWidth) < 700;
-  const silkGeo = new T.PlaneGeometry(2, 2, isSmallInit ? 44 : 60, isSmallInit ? 28 : 38);
+  const silkGeo = new T.PlaneGeometry(2, 2, isSmallInit ? 36 : 48, isSmallInit ? 22 : 30);
   geoms.push(silkGeo);
   const silkMats = [];
   for (let i = 0; i < 2; i++) {
