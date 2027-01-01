@@ -1,29 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCopy } from '../lib/i18n';
 import { localeHref } from '../lib/paths';
-
-const copyAr = getCopy('ar').notFound;
-const copyEn = getCopy('en').notFound;
 ---
 
-<BaseLayout locale="en" title="404" currentPath={localeHref('en')}>
-  <div class="finale-dark-band">
-    <section class="band">
-      <div class="container">
-        <div class="contact-box">
-          <span class="eyebrow-mono bidi-ltr">{copyEn.code}</span>
-          <h1 class="band-title">{copyEn.title} / {copyAr.title}</h1>
-          <p class="band-subtitle">{copyEn.desc}</p>
-          <p class="band-subtitle" dir="rtl" lang="ar">{copyAr.desc}</p>
-
-          <div class="contact-actions">
-            <a class="btn-primary mobile-full-cta" href={localeHref('ar')}>{copyAr.homeAr}</a>
-            <a class="btn-outline mobile-full-cta" href={localeHref('en')}>{copyEn.homeEn}</a>
-            <a class="btn-outline mobile-full-cta" href={localeHref('ar', 'work/')}>{copyAr.allWork}</a>
-          </div>
-        </div>
+<BaseLayout
+  locale="ar"
+  title="404 — الصفحة غير موجودة"
+  description="الصفحة المطلوبة غير متوفرة. يمكنك العودة للرئيسية أو تصفح الأعمال."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width:680px;display:flex;flex-direction:column;gap:16px;">
+      <h1>404 — الصفحة غير موجودة</h1>
+      <p class="section-lead">الرابط الذي فتحته غير متاح أو نُقل. يمكنك العودة إلى الصفحة الرئيسية العربية أو الإنجليزية.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href={localeHref('ar')}>الرئيسية العربية</a>
+        <a class="btn-secondary" href={localeHref('en')}>English Home</a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -2,6 +2,9 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
+import '../styles/v6.css';
+import '../styles/v7.css';
+import '../styles/v8.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCopy } from '../lib/i18n';
@@ -13,6 +16,10 @@ interface Props {
   description?: string;
   ogImage?: string;
   currentPath?: string;
+  canonicalOverride?: string;
+  noindex?: boolean;
+  overlayHeader?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
@@ -21,6 +28,10 @@ const {
   description,
   ogImage,
   currentPath = Astro.url.pathname,
+  canonicalOverride,
+  noindex = false,
+  overlayHeader = false,
+  jsonLd,
 } = Astro.props;
 
 const copy = getCopy(locale);
@@ -29,15 +40,24 @@ const pageTitle = title ? `${title} — AHMED DG` : copy.siteTitle;
 const pageDescription = description || copy.siteDescription;
 const otherLocale: Locale = locale === 'ar' ? 'en' : 'ar';
 
-const canonicalUrl = Astro.site ? new URL(currentPath, Astro.site).toString() : undefined;
-const arUrl = Astro.site
-  ? new URL(switchLocalePath(currentPath, 'ar'), Astro.site).toString()
-  : switchLocalePath(currentPath, 'ar');
-const enUrl = Astro.site
-  ? new URL(switchLocalePath(currentPath, 'en'), Astro.site).toString()
-  : switchLocalePath(currentPath, 'en');
-const resolvedOgImage = ogImage ? withBase(ogImage) : undefined;
-const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astro.site).toString() : resolvedOgImage;
+const canonicalUrl = canonicalOverride
+  ? canonicalOverride
+  : Astro.site ? new URL(currentPath, Astro.site).toString() : undefined;
+const arUrl = Astro.site ? new URL(switchLocalePath(currentPath, 'ar'), Astro.site).toString() : switchLocalePath(currentPath, 'ar');
+const enUrl = Astro.site ? new URL(switchLocalePath(currentPath, 'en'), Astro.site).toString() : switchLocalePath(currentPath, 'en');
+const resolvedOgImage = ogImage ? withBase(ogImage) : withBase('media/dg-hero-poster-desktop-v82.webp');
+const absOgImage = Astro.site ? new URL(resolvedOgImage, Astro.site).toString() : resolvedOgImage;
+
+const baseSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'AHMED DG',
+    url: Astro.site ? new URL(`/${locale}/`, Astro.site).toString() : undefined,
+    email: 'ahmed.fathi.smaili2009@gmail.com',
+  },
+];
+const allSchemas = jsonLd ? (Array.isArray(jsonLd) ? [...baseSchema, ...jsonLd] : [...baseSchema, jsonLd]) : baseSchema;
 ---
 
 <!doctype html>
@@ -45,88 +65,69 @@ const absOgImage = resolvedOgImage && Astro.site ? new URL(resolvedOgImage, Astr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07070C" />
+    <meta name="theme-color" content="#142022" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    <link rel="alternate" hreflang="ar" href={arUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={arUrl} />
+    {canonicalUrl && !noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && <link rel="alternate" hreflang="ar" href={arUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={arUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-    {absOgImage && <meta property="og:image" content={absOgImage} />}
-    <meta name="twitter:card" content={absOgImage ? 'summary_large_image' : 'summary'} />
+    {canonicalUrl && !noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={absOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {locale === 'ar' ? (
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=optional" rel="stylesheet" />
+    ) : (
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet" />
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify(allSchemas)} />
   </head>
-  <body>
-    <div class="cosmos-aurora-bg" aria-hidden="true">
-      <span class="cosmos-orb cosmos-orb--iris"></span>
-      <span class="cosmos-orb cosmos-orb--emerald"></span>
-      <span class="cosmos-orb cosmos-orb--gold"></span>
-    </div>
+  <body class="v7-dark">
     <a class="skip-link" href="#main-content">{copy.skipToContent}</a>
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div class="scroll-progress-bar" data-scroll-progress></div>
-    </div>
-
     <div class="site-shell">
-      <Header locale={locale} currentPath={currentPath} activeOtherLocale={otherLocale} />
+      <Header locale={locale} currentPath={currentPath} activeOtherLocale={otherLocale} overlay={overlayHeader} />
       <main id="main-content">
         <slot />
       </main>
       <Footer locale={locale} currentPath={currentPath} />
     </div>
 
-    <nav
-      class="chapter-rail"
-      data-chapter-rail
-      aria-label={locale === 'ar' ? 'التنقل بين الفصول' : 'Chapter navigation'}
-      hidden
-    ></nav>
-
-    <div
-      id="media-lightbox"
-      class="lightbox-modal"
-      data-lightbox-modal
-      role="dialog"
-      aria-modal="true"
-      aria-hidden="true"
-      aria-label={locale === 'ar' ? 'معاينة الصورة بالحجم الكامل' : 'Full-screen image preview'}
-    >
-      <div class="lightbox-backdrop" data-lightbox-close></div>
-      <div class="lightbox-dialog">
-        <div class="lightbox-bar">
-          <span class="lightbox-caption" data-lightbox-caption></span>
-          <button
-            type="button"
-            class="lightbox-close-btn"
-            data-lightbox-close
-            aria-label={copy.nav.menuClose}
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
-        <div class="lightbox-stage" data-lightbox-stage></div>
-      </div>
-    </div>
-
+    <script is:inline>
+      (function () {
+        var drawer = document.querySelector('[data-mobile-drawer]');
+        var openBtn = document.querySelector('[data-mobile-menu-open]');
+        var closeBtns = document.querySelectorAll('[data-mobile-menu-close]');
+        function setDrawer(open) {
+          if (!drawer || !openBtn) return;
+          drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+          openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.body.style.overflow = open ? 'hidden' : '';
+        }
+        if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+        closeBtns.forEach(function (b) { b.addEventListener('click', function () { setDrawer(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+        document.querySelectorAll('[data-scroll-top]').forEach(function (b) {
+          b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        });
+        document.querySelectorAll('[data-set-locale]').forEach(function (a) {
+          a.addEventListener('click', function () {
+            try { window.localStorage.setItem('ahmed_dg_locale', a.getAttribute('data-set-locale') || 'ar'); } catch (_) {}
+          });
+        });
+      })();
+    </script>
     <script>
-      import '../scripts/site.js';
-      if (document.querySelector('#hero-3d-canvas, #finale-3d-globe')) {
-        import('../scripts/webgl-scenes').then((m) => m.initWebGLScenes());
-      }
+      import { mountMotionV7 } from '../scripts/motion-v7.mjs';
+      mountMotionV7();
     </script>
   </body>
 </html>

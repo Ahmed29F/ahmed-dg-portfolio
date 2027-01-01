@@ -10,8 +10,8 @@ const enTarget = localeHref('en');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090A0D" />
-    <title>AHMED DG — Portfolio</title>
+    <meta name="theme-color" content="#F8F7F4" />
+    <title>AHMED DG — Arabic &amp; English Storefront Design</title>
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <meta http-equiv="refresh" content={`0; url=${arTarget}`} />
     <script is:inline define:vars={{ arTarget, enTarget }}>
@@ -22,14 +22,12 @@ const enTarget = localeHref('en');
             window.location.replace(enTarget);
             return;
           }
-        } catch (err) {
-          /* ignore */
-        }
+        } catch (err) {}
         window.location.replace(arTarget);
       })();
     </script>
   </head>
-  <body style="background:#090A0D;color:#F3F1EC;font-family:system-ui,sans-serif;padding:32px;">
-    <p>AHMED DG — <a href={arTarget} style="color:#C9A46B;">العربية</a> · <a href={enTarget} style="color:#C9A46B;">English</a></p>
+  <body style="background:#F8F7F4;color:#191A18;font-family:system-ui,sans-serif;padding:32px;font-size:17px;">
+    <p>AHMED DG — <a href={arTarget} style="color:#173A56;font-weight:600;">العربية</a> · <a href={enTarget} style="color:#173A56;font-weight:600;">English</a></p>
   </body>
 </html>

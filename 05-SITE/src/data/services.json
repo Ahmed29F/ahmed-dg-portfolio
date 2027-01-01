@@ -1,0 +1,669 @@
+[
+  {
+    "id": "svc-salla-store-design",
+    "slug": "salla-store-design",
+    "platform": "Salla",
+    "siteCategory": "stores",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["mukth-oud", "top-store", "luxury-arabic-fragrance-house"],
+    "ar": {
+      "title": "تصميم متجر سلة جاهز للبيع على الجوال",
+      "shortName": "تصميم متجر سلة",
+      "heroLead": "متجر سلة مرتّب على الجوال من أول زيارة، مع فصل واضح بين أجر التصميم ورسوم المنصة.",
+      "description": "تأسيس وتجهيز واجهة متجر سلة واضحة وسريعة على الجوال مع ملكية كاملة للحساب وفصل رسوم المنصة عن أجر التصميم.",
+      "ctaText": "ابدأ متجري في سلة",
+      "whatsappDraft": "مرحبًا أحمد، أرغب في تصميم متجر سلة جديد. هذا نوع نشاطي:",
+      "scope": "هيكلة الصفحة الرئيسية، التصنيفات، صفحة المنتج، وضبط تجربة الجوال.",
+      "inclusions": [
+        "هيكلة الصفحة الرئيسية وتدفق الأقسام للجوال أولاً",
+        "تنظيم التصنيفات وقائمة التنقل والبحث",
+        "تهيئة صفحة المنتج وعرض السعر والخيارات بوضوح",
+        "جولتان مراجعة معتمدتان قبل التسليم النهائي"
+      ],
+      "exclusions": [
+        "كتابة محتوى ضخم لمئات المنتجات أو التصوير الفوتوغرافي الميداني",
+        "برمجة تطبيقات خاصة خارج إمكانات منصة سلة"
+      ],
+      "thirdPartyFees": "رسوم اشتراك سلة والقوالب والبوابات تُدفع مباشرة من العميل للمنصة.",
+      "ownershipNote": "الحساب والنطاق وجميع التصميمات المسلمة تبقى ملكاً كاملاً للعميل.",
+      "timeline": "حسب حجم المتجر والنطاق المكتوب بعد استلام المواد الأساسية.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان ضمن النطاق المتفق عليه.",
+      "clientInputs": [
+        "نوع النشاط ورابط المتجر أو الحساب (اختياري قبل بدء المحادثة)",
+        "الشعار والصور الأساسية للمنتجات إن وجدت",
+        "أهم هدف للبيع خلال الإطلاق الأول"
+      ],
+      "faq": [
+        {
+          "q": "هل السعر يشمل اشتراك سلة أو القالب؟",
+          "a": "لا. اشتراك منصة سلة والقوالب المدفوعة وبوابات الدفع تُدفع مباشرة منك للمنصة حتى تبقى ملكيتك واضحة ومستقلة."
+        },
+        {
+          "q": "هل أحتاج إرسال كلمة مرور الحساب عبر واتساب؟",
+          "a": "أبداً. لا يُطلب إرسال كلمات المرور في الدردشة؛ يتم التنسيق عبر صلاحيات فريق العمل الرسمية بعد الاتفاق."
+        }
+      ]
+    },
+    "en": {
+      "title": "Mobile-First Salla Store Design",
+      "shortName": "Salla Store Design",
+      "heroLead": "A clean, mobile-first Salla storefront with full client ownership and transparent fee separation.",
+      "description": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
+      "ctaText": "Discuss my storefront",
+      "whatsappDraft": "Hi Ahmed, I want to launch a new Salla storefront. Here is my business:",
+      "scope": "Homepage layout, collection navigation, product page clarity, and mobile QA.",
+      "inclusions": [
+        "Mobile-first homepage structure and clear offer framing",
+        "Structured categories, navigation menu, and search clarity",
+        "Product detail layout tuned for quick reading on 390px screens",
+        "Two structured review rounds prior to handover"
+      ],
+      "exclusions": [
+        "Bulk catalog copywriting for hundreds of SKUs or on-site photography",
+        "Custom backend apps outside Salla platform capabilities"
+      ],
+      "thirdPartyFees": "Salla subscription, theme licenses, and payment gateways are billed directly to the client.",
+      "ownershipNote": "You retain full ownership of your Salla account, domain, and final delivered assets.",
+      "timeline": "Confirmed in writing based on catalog size and receipt of core assets.",
+      "revisionPolicy": "Two structured review rounds included.",
+      "clientInputs": [
+        "Business overview and current URL if live (optional before chatting)",
+        "Brand logo and available product photos",
+        "Primary conversion goal for launch"
+      ],
+      "faq": [
+        {
+          "q": "Does the quote include Salla subscription or theme fees?",
+          "a": "No. Platform plans, paid themes, and gateway fees are paid directly by you so account ownership stays fully yours."
+        },
+        {
+          "q": "Do I need to share account passwords over chat?",
+          "a": "Never. Access is coordinated safely through official collaborator permissions only after scope agreement."
+        }
+      ]
+    }
+  },
+  {
+    "id": "svc-salla-store-redesign",
+    "slug": "salla-store-redesign",
+    "platform": "Salla",
+    "siteCategory": "stores",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["mukth-oud", "al-siriya-automotive"],
+    "ar": {
+      "title": "إعادة تصميم متجر سلة",
+      "shortName": "إعادة تصميم سلة",
+      "heroLead": "عندك متجر سلة وتبي ترتّب واجهته؟ نعيد بناء التسلسل البصري وتصفح المنتجات على الجوال بعد مراجعة القالب والروابط معك.",
+      "description": "نعيد تنظيم التسلسل البصري وتجربة الشراء على الجوال في متجر سلة، مع توضيح أي تعديل مطلوب على القالب أو الروابط قبل تنفيذه.",
+      "ctaText": "ناقش تحسين متجري",
+      "whatsappDraft": "هلا أحمد، عندي متجر على سلة وأبي أحسّن تجربة الشراء بالجوال. وش تحتاج مني عشان تقدّر التكلفة والمدة؟",
+      "scope": "مثالان شائعان للنطاق: (1) ترتيب الصفحة الرئيسية وتجربة الجوال فقط، أو (2) ترتيب الرئيسية وصفحة المنتج معًا.",
+      "inclusions": [
+        "تشخيص مشاكل العرض الأول والخطوط والتباين على الجوال",
+        "إعادة ترتيب الأقسام وبطاقات المنتجات والانتقال للطلب",
+        "ضبط المسافات العربية والاتجاه RTL بدون عناصر مزعجة",
+        "جولتان مراجعة معتمدتان بعد النسخة الأولى"
+      ],
+      "exclusions": [
+        "نقل قاعدة بيانات من منصة خارجية إلا باتفاق مستقل",
+        "أي وعود تسويقية بنسبة مبيعات أو حملات إعلانية ممولة"
+      ],
+      "thirdPartyFees": "أي إضافات أو قوالب مدفوعة يوافق عليها العميل مسبقاً.",
+      "ownershipNote": "أراجع القالب والروابط قبل البدء، وأوضح لك أي تغيير مطلوب وأنتظر موافقتك قبل تنفيذه.",
+      "timeline": "يُحدد بعد معاينة المتجر الحالي ونوع القالب المستخدم.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان بعد التسليم الأول.",
+      "clientInputs": [
+        "رابط متجرك الحالي (اختياري — يمكنك البدء بوصف سريع فقط)",
+        "أبرز نقطة تزعجك أو تزعج عملاءك في الواجهة الحالية",
+        "إن كان المتجر يحتاج لغة إنجليزية أيضاً"
+      ],
+      "faq": [
+        {
+          "q": "هل لازم أرسل رابط متجري قبل فتح واتساب؟",
+          "a": "لا، الرابط اختياري تماماً. يمكنك البدء بمحادثة سريعة تشرح فيها نوع المتجر وسأرد عليك بالخطوة الأنسب."
+        },
+        {
+          "q": "هل سأفقد المنتجات أو الروابط الحالية عند الترتيب؟",
+          "a": "لا. نعمل على ترتيب الواجهة مع الحفاظ على بنية المنتجات والروابط القائمة قدر ما يسمح القالب."
+        }
+      ]
+    },
+    "en": {
+      "title": "Arabic RTL Storefront Redesign",
+      "shortName": "Storefront Redesign",
+      "heroLead": "A storefront that works in Arabic and English — clearer hierarchy, calm typography, and zero mobile clutter.",
+      "description": "A storefront that works in Arabic and English. Fix cramped mobile layouts, broken RTL hierarchy, and unclear purchase paths without losing your existing data.",
+      "ctaText": "Discuss my storefront",
+      "whatsappDraft": "Hi Ahmed, I want to redesign my existing Salla/Arabic RTL storefront. URL (optional):",
+      "scope": "UX audit, mobile hierarchy cleanup, RTL/LTR spacing parity, and cleaner product pages.",
+      "inclusions": [
+        "Focused audit of above-the-fold clarity, type size, and contrast on mobile",
+        "Rebuilt section hierarchy and navigation rhythm for Arabic RTL & English LTR",
+        "Refined product card framing and checkout entry clarity",
+        "Two structured review rounds after the first staging preview"
+      ],
+      "exclusions": [
+        "Full cross-platform migrations unless scoped separately",
+        "Paid ad management or guaranteed revenue promises"
+      ],
+      "thirdPartyFees": "Paid themes or third-party apps require prior client approval.",
+      "ownershipNote": "All existing catalog data, routes, and brand accounts remain under your ownership.",
+      "timeline": "Quoted after reviewing current storefront and active theme constraints.",
+      "revisionPolicy": "Two focused review rounds included.",
+      "clientInputs": [
+        "Storefront URL (optional — you may open chat with a brief note first)",
+        "The top friction point buyers report today",
+        "Whether you need independent Arabic and English editions"
+      ],
+      "faq": [
+        {
+          "q": "Who handles the work and how is handover done?",
+          "a": "Work is executed directly by Ahmed with documented review rounds, clean staging preview, and full owner handover."
+        },
+        {
+          "q": "Can we keep our existing Arabic and English URLs?",
+          "a": "Yes. Existing routes are mapped first and preserved with explicit redirects only when necessary."
+        }
+      ]
+    }
+  },
+  {
+    "id": "svc-product-launch-video",
+    "slug": "product-launch-video",
+    "platform": "Reels / 9:16",
+    "siteCategory": "motion",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["ad-perfume", "ad-watch", "motion-salla-store"],
+    "ar": {
+      "title": "فيديو إعلاني لمنتج وإطلاق حملات",
+      "shortName": "فيديو إعلاني لمنتج",
+      "heroLead": "فيديو ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ وجاهز للنشر على إنستغرام وتيك توك.",
+      "description": "إنتاج فيديو إعلاني ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ مع تسليم جاهز للنشر على إنستغرام وتيك توك.",
+      "ctaText": "اطلب فيديو لمنتجي",
+      "whatsappDraft": "مرحبًا أحمد، أرغب في فيديو إعلاني لمنتجي بمقاس ريلز. نوع المنتج:",
+      "scope": "إخراج الإيقاع، نصوص واضحة، ومخرجات جاهزة للنشر.",
+      "inclusions": [
+        "صياغة خطاف بصري مناسب لأول ثوانٍ من المشاهدة",
+        "مقاس عمودي 9:16 (مع خيار 16:9 أو مربع عند الاتفاق)",
+        "نصوص عربية واضحة داخل المناطق الآمنة للجوال",
+        "جولتان تعديل على المونتاج والإيقاع ضمن السيناريو المعتمد"
+      ],
+      "exclusions": [
+        "التصوير الميداني أو شراء منتجات فعلية إلا بترتيب مستقل",
+        "تراخيص موسيقى تجارية مدفوعة دون موافقة العميل المسبقة"
+      ],
+      "thirdPartyFees": "تُوضح أي تكاليف تراخيص صوت/لقطات مسبقاً إن لزم الأمر.",
+      "ownershipNote": "تحصل على النسخ النهائية الجاهزة للنشر للاستخدام التجاري الكامل.",
+      "timeline": "حسب مدة الفيديو والمواد المتوفرة من العميل.",
+      "revisionPolicy": "جولتان تعديل على المونتاج والإيقاع ضمن السيناريو المعتمد.",
+      "clientInputs": [
+        "صور أو لقطات المنتج المتوفرة لديك",
+        "مدة الفيديو المطلوبة والمنصة المستهدفة",
+        "المعلومة الأساسية التي يجب أن يتذكرها المشاهد"
+      ],
+      "faq": [
+        {
+          "q": "ما هي المقاسات التي أستلمها؟",
+          "a": "المقاس الأساسي هو 9:16 لمنصات ريلز وتيك توك، ويمكن إضافة نسخة أفقية 16:9 أو مربعة ضمن النطاق المتفق عليه."
+        },
+        {
+          "q": "كم جولة تعديل مشمولة؟",
+          "a": "جولتان تعديل على الإيقاع والنصوص داخل نفس الفكرة المعتمدة."
+        }
+      ]
+    },
+    "en": {
+      "title": "Product Launch & Ad Video",
+      "shortName": "Product Launch Video",
+      "heroLead": "Focused vertical (9:16) and widescreen (16:9) launch videos built to highlight your product within seconds.",
+      "description": "High-clarity vertical (9:16) and widescreen (16:9) product launch videos engineered to showcase craft and product value in the opening seconds.",
+      "ctaText": "Request a launch video",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss a product launch video. Product category:",
+      "scope": "Visual pacing, concise on-screen captions, and ready-to-publish exports.",
+      "inclusions": [
+        "Clear opening visual hook tailored to mobile feeds",
+        "Vertical 9:16 master export (16:9 optional within agreed scope)",
+        "Readable bilingual/Arabic/English captions within safe zones",
+        "Two focused edit rounds within the approved storyboard"
+      ],
+      "exclusions": [
+        "Physical studio shoots or product shipping unless arranged separately",
+        "Paid third-party audio/stock licenses without prior approval"
+      ],
+      "thirdPartyFees": "Any licensed music or stock assets are confirmed before purchase.",
+      "ownershipNote": "Final rendered deliverables are yours for commercial publication across your channels.",
+      "timeline": "Based on runtime and client-supplied footage.",
+      "revisionPolicy": "Two edit rounds included within approved storyboard.",
+      "clientInputs": [
+        "Available product photos, renders, or raw footage",
+        "Target platform and desired runtime",
+        "The single takeaway viewers should remember"
+      ],
+      "faq": [
+        {
+          "q": "Which aspect ratios are delivered?",
+          "a": "Vertical 9:16 is standard for Reels and TikTok. A 16:9 launch cut can be added in the agreed scope."
+        },
+        {
+          "q": "How are revisions structured?",
+          "a": "Two edit rounds covering pacing, captions, and visual polish inside the agreed concept."
+        }
+      ]
+    }
+  },
+  {
+    "id": "svc-web-design",
+    "slug": "web-design",
+    "platform": "Web / Astro / HTML",
+    "siteCategory": "web",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["luxury-arabic-fragrance-house", "saudi-luxury-tailor", "interior-furniture-studio"],
+    "ar": {
+      "title": "تصميم مواقع وصفحات هبوط عربية وإنجليزية",
+      "shortName": "تصميم مواقع وصفحات",
+      "heroLead": "موقع سريع وواضح يعبّر عن هويتك ويقود الزائر للخطوة المطلوبة على الجوال وسطح المكتب.",
+      "description": "تصميم وتطوير مواقع تعريفية وصفحات هبوط عربية وإنجليزية متقنة الإيقاع والطباعة وأداء الجوال مع ملكية كاملة للشيفرة.",
+      "ctaText": "ناقش مشروع موقعك",
+      "whatsappDraft": "مرحبًا أحمد، أرغب في تصميم موقع تعريفي أو صفحة هبوط جديدة. مجال العمل:",
+      "scope": "بناء الواجهة، التجاوب الكامل، تهيئة SEO الأساسية، وملكية كاملة للملفات.",
+      "inclusions": [
+        "تصميم مخصص على نظام ألوان وخطوط واضح بدون قوالب مزدحمة",
+        "تجاوب دقيق من 320px حتى الشاشات الواسعة",
+        "تهيئة عربية RTL وإنجليزية LTR منفصلتين عند الطلب",
+        "جولتان مراجعة معتمدتان قبل التسليم"
+      ],
+      "exclusions": [
+        "استضافة النطاق أو خدمات الطرف الثالث المدفوعة",
+        "تطوير أنظمة خلفية معقدة إلا بنطاق منفصل"
+      ],
+      "thirdPartyFees": "النطاق والاستضافة تُسجل باسم العميل وتُدفع مباشرة لمزود الخدمة.",
+      "ownershipNote": "تستلم كامل ملفات الموقع وتبقى الملكية بالكامل لك.",
+      "timeline": "تُحدد بعد مراجعة عدد الصفحات واللغات المطلوبة.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان بعد النسخة التجريبية.",
+      "clientInputs": [
+        "نبذة عن النشاط والهدف الأساسي للموقع",
+        "النصوص والصور المتوفرة لديك",
+        "هل تحتاج لغة عربية فقط أم عربية وإنجليزية"
+      ],
+      "faq": [
+        { "q": "هل يمكن تعديل النصوص لاحقاً دون كود؟", "a": "نعم، يمكن ربط الموقع بلوحة إدارة ثنائية اللغة متى احتجت ذلك ضمن النطاق." },
+        { "q": "هل المواقع متوافقة مع الجوال وسرعة التحميل؟", "a": "نعم، تُبنى أولاً للجوال مع فحوصات أداء فعلية قبل التسليم." }
+      ]
+    },
+    "en": {
+      "title": "Bilingual Web Design & Landing Pages",
+      "shortName": "Web Design & Pages",
+      "heroLead": "Fast, editorial websites and landing pages engineered for typography, clarity, and mobile conversion.",
+      "description": "Custom bilingual Arabic and English websites and landing pages designed with deliberate pacing, calm contrast, and full source ownership.",
+      "ctaText": "Discuss my website",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss a new website or landing page project:",
+      "scope": "Editorial UI design, responsive engineering, core SEO setup, and clean code handover.",
+      "inclusions": [
+        "Custom visual direction built around your brand material",
+        "Responsive layout verified from 320px to desktop",
+        "Independent Arabic RTL and English LTR editions when needed",
+        "Two structured review rounds before handover"
+      ],
+      "exclusions": [
+        "Domain registration and ongoing hosting bills",
+        "Complex custom backend software unless scoped separately"
+      ],
+      "thirdPartyFees": "Domains and hosting are registered directly under your account.",
+      "ownershipNote": "You receive full ownership of the codebase and delivered visual assets.",
+      "timeline": "Confirmed after reviewing page count and language scope.",
+      "revisionPolicy": "Two structured review rounds included.",
+      "clientInputs": [
+        "Short project brief and primary visitor goal",
+        "Available copy, brand marks, and imagery",
+        "Single-language or bilingual AR/EN requirement"
+      ],
+      "faq": [
+        { "q": "Can we edit content without code later?", "a": "Yes, a bilingual headless admin setup can be wired when required in scope." },
+        { "q": "Are sites tested on mobile performance?", "a": "Yes, every release is built mobile-first and checked with Lighthouse and Core Web Vitals." }
+      ]
+    }
+  },
+  {
+    "id": "svc-product-visuals",
+    "slug": "product-visuals",
+    "platform": "Stills / Campaigns",
+    "siteCategory": "product-visuals",
+    "offer": {
+      "mode": "quote",
+      "approved": false
+    },
+    "relatedProjectSlugs": ["verne-luxury-watch", "solith-luxury-perfume", "koma-a1-premium-headphones"],
+    "ar": {
+      "title": "تصوير ومرئيات المنتجات والإعلانات",
+      "shortName": "مرئيات المنتجات",
+      "heroLead": "لقطات منتجات متزنة الإضاءة والتكوين ترفع قيمة المنتج في متجرك وحملاتك الإعلانية.",
+      "description": "إخراج بصري احترافي لصور المنتجات وتصاميم الحملات الرقمية بأبعاد متنوعة جاهزة للمتجر والمنصات الاجتماعية.",
+      "ctaText": "اطلب مرئيات لمنتجي",
+      "whatsappDraft": "مرحبًا أحمد، أرغب في تجهيز صور أو مرئيات إعلانية لمنتجاتي. نوع المنتج:",
+      "scope": "إخراج التكوين، توحيد الإضاءة والهوية، وتسليم مقاسات الويب والتواصل الاجتماعي.",
+      "inclusions": [
+        "مقاسات متعددة مناسبة للمتجر والإعلانات",
+        "معالجة لونية نظيفة تبرز خامة المنتج الحقيقية",
+        "ملفات WebP/PNG جاهزة للنشر بسرعة تحميل عالية",
+        "جولتان مراجعة على اللقطات المعتمدة"
+      ],
+      "exclusions": [
+        "تكاليف شحن منتجات فعلية أو استوديو خارجي إلا بترتيب مستقل",
+        "طباعة المواد التسويقية"
+      ],
+      "thirdPartyFees": "أي تراخيص خطوط أو خامات خارجية تُعرض عليك قبل الشراء.",
+      "ownershipNote": "حقوق الاستخدام التجاري للصور المسلمة تعود بالكامل لك.",
+      "timeline": "حسب عدد المنتجات واللقطات المطلوبة.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان لكل مجموعة.",
+      "clientInputs": [
+        "نوع المنتج واللقطات المرجعية إن وجدت",
+        "الاستخدام الأساسي (متجر، إعلان، سوشيال ميديا)",
+        "الألوان أو الإحساس البصري الأقرب لهوية علامتك"
+      ],
+      "faq": [
+        { "q": "ما صيغ الملفات المستلمة؟", "a": "ملفات PNG عالية الدقة بالإضافة إلى نسخ WebP محسّنة لسرعة المتاجر الإلكترونية." },
+        { "q": "هل يمكن طلب مقاسات خاصة للإعلانات؟", "a": "نعم، تُجهَّز المقاسات المطلوبة ضمن نفس النطاق المتفق عليه." }
+      ]
+    },
+    "en": {
+      "title": "Product Visuals & Campaign Imagery",
+      "shortName": "Product Visuals",
+      "heroLead": "Studio-directed product stills and campaign compositions built to elevate perceived craft across stores and ads.",
+      "description": "Cohesive art direction for product visuals and digital campaign stills delivered in web-ready and social aspect ratios.",
+      "ctaText": "Request product visuals",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss product visuals or campaign imagery:",
+      "scope": "Art direction, lighting cohesion, multi-ratio exports, and web-optimized assets.",
+      "inclusions": [
+        "Aspect ratios tailored for storefronts and social campaigns",
+        "Balanced lighting and color fidelity highlighting real materials",
+        "Optimized WebP and high-res PNG deliverables",
+        "Two focused review rounds on approved frames"
+      ],
+      "exclusions": [
+        "Physical product shipping or studio rental unless scoped separately",
+        "Print production costs"
+      ],
+      "thirdPartyFees": "Any external stock or license fees are approved beforehand.",
+      "ownershipNote": "Full commercial usage rights transfer to your brand on final delivery.",
+      "timeline": "Confirmed based on SKU count and shot list.",
+      "revisionPolicy": "Two review rounds per delivered set.",
+      "clientInputs": [
+        "Product category and reference photos if available",
+        "Primary placement (storefront, paid ads, launch page)",
+        "Desired visual tone aligned with your brand"
+      ],
+      "faq": [
+        { "q": "What file formats are included?", "a": "High-resolution PNG masters alongside fast-loading WebP derivatives for web stores." },
+        { "q": "Can you deliver vertical ad ratios?", "a": "Yes, 9:16, 4:5, and 16:9 cuts can be included in scope." }
+      ]
+    }
+  },
+  {
+    "id": "svc-programming-tools",
+    "slug": "programming-tools",
+    "platform": "Web Apps / Automation",
+    "siteCategory": "web",
+    "offer": { "mode": "quote", "approved": false },
+    "relatedProjectSlugs": ["saudi-luxury-tailor", "premium-technology-product"],
+    "ar": {
+      "title": "برمجة أدوات ويب وأتمتة مخصصة",
+      "shortName": "برمجة وأدوات رقمية",
+      "heroLead": "نحوّل المهام المتكررة والأفكار التشغيلية إلى أدوات ويب عملية سريعة وواضحة تملك شيفرتها بالكامل.",
+      "description": "بناء أدوات ويب مخصصة ولوحات تحكم وأتمتة تربط خدماتك الحالية بواجهة بسيطة عربية وإنجليزية دون تعقيد تقني.",
+      "ctaText": "اشرح لي فكرة الأداة",
+      "whatsappDraft": "هلا أحمد، عندي فكرة أداة ويب أو أتمتة لنشاطي وأبغى أعرف النطاق والتكلفة.",
+      "scope": "تحليل المشكلة، تصميم واجهة الاستخدام، البرمجة، الاختبار، وتسليم الشيفرة.",
+      "inclusions": [
+        "تحليل خطوات العمل وتحويلها إلى مواصفات مكتوبة قبل البرمجة",
+        "واجهة نظيفة متجاوبة على الجوال والكمبيوتر",
+        "ربط آمن بالبيانات أو الخدمات المطلوبة ضمن النطاق",
+        "تسليم كامل للشيفرة المصدرية وتوثيق التشغيل"
+      ],
+      "exclusions": [
+        "تكاليف الاستضافة أو اشتراكات APIs الخارجية",
+        "تطوير تطبيقات متاجر أصلية iOS/Android إلا بنطاق منفصل"
+      ],
+      "thirdPartyFees": "الاستضافة ومفاتيح الخدمات تُسجّل مباشرة باسم العميل.",
+      "ownershipNote": "تملك الشيفرة المصدرية والبيانات بالكامل عند التسليم.",
+      "timeline": "تُحدد بعد توثيق المتطلبات وحجم الربط.",
+      "revisionPolicy": "جولتان مراجعة على الواجهة والتدفق قبل التسليم.",
+      "clientInputs": ["وصف المشكلة التي تريد اختصارها", "المدخلات والمخرجات المتوقعة", "أي أدوات تستخدمها حاليًا"],
+      "faq": [
+        { "q": "هل أستلم الشيفرة المصدرية كاملة؟", "a": "نعم، كل أداة أو واجهة تُبنى لك تُسلَّم مع مستودعها وتوثيقها الكامل." },
+        { "q": "هل تشمل الصيانة الشهرية؟", "a": "يُتفق على الصيانة والتطوير المستقبلي كخيار مستقل عند الحاجة." }
+      ]
+    },
+    "en": {
+      "title": "Custom Web Tools & Automation",
+      "shortName": "Programming & Tools",
+      "heroLead": "Turn repetitive workflows into clean, reliable web tools and lightweight automation you own completely.",
+      "description": "Custom web utilities, internal admin panels, and API workflows built with lean maintainable code and full client ownership.",
+      "ctaText": "Discuss my tool idea",
+      "whatsappDraft": "Hi Ahmed, I have a workflow or web tool idea. Could you review the scope and quote next steps?",
+      "scope": "Problem scoping, UI design, clean implementation, testing, and full source handover.",
+      "inclusions": [
+        "Written workflow specification before development begins",
+        "Responsive interface usable on desktop and mobile",
+        "Secure integration with approved APIs or databases",
+        "Full source repository and clear handover docs"
+      ],
+      "exclusions": [
+        "Ongoing cloud hosting or third-party API usage bills",
+        "Native iOS/Android store builds unless scoped separately"
+      ],
+      "thirdPartyFees": "Cloud accounts and API credentials remain under client ownership.",
+      "ownershipNote": "You retain full IP and repository ownership upon delivery.",
+      "timeline": "Confirmed after scoping integrations and user roles.",
+      "revisionPolicy": "Two review rounds included on UI and workflow behavior.",
+      "clientInputs": ["Short problem statement", "Expected inputs and outputs", "Current tools involved"],
+      "faq": [
+        { "q": "Do I receive the full source code?", "a": "Yes. Every tool is delivered with its complete repository and runbook." },
+        { "q": "How do we work remotely?", "a": "Clear milestones, staging previews, and direct async updates." }
+      ]
+    }
+  },
+  {
+    "id": "svc-woocommerce-store",
+    "slug": "woocommerce-store",
+    "platform": "WordPress / WooCommerce",
+    "siteCategory": "stores",
+    "offer": { "mode": "quote", "approved": false },
+    "relatedProjectSlugs": ["top-store"],
+    "ar": {
+      "title": "تصميم متجر ووكومرس (WordPress / WooCommerce)",
+      "shortName": "متجر WordPress / WooCommerce",
+      "heroLead": "متجر مرن بملكية استضافة كاملة وتصنيفات مرتبة وسرعة تصفح ممتازة على الجوال.",
+      "description": "تأسيس وتصميم متجر إلكتروني متكامل على WordPress وWooCommerce بواجهة عربية وإنجليزية متقنة وتجربة شراء واضحة.",
+      "ctaText": "اطلب متجر ووكومرس",
+      "whatsappDraft": "هلا أحمد، أبغى تصميم أو ترتيب متجر WordPress / WooCommerce لنشاطي.",
+      "scope": "إعداد الهيكل، تصميم الصفحات الأساسية، تهيئة الدفع والشحن، وفحص الجوال.",
+      "inclusions": [
+        "تهيئة الصفحة الرئيسية والتصنيفات وصفحة المنتج",
+        "ضبط اتجاه العربية RTL وسرعة القالب على الجوال",
+        "ربط خيارات الدفع والشحن المعتمدة في حسابك",
+        "جولتان مراجعة معتمدتان قبل الإطلاق"
+      ],
+      "exclusions": [
+        "إدخال مئات المنتجات يدويًا إلا باتفاق منفصل",
+        "رسوم الاستضافة والإضافات المدفوعة"
+      ],
+      "thirdPartyFees": "الاستضافة والنطاق وتراخيص الإضافات تُدفع مباشرة من العميل.",
+      "ownershipNote": "ملكية كاملة للخادم وقاعدة البيانات والقالب.",
+      "timeline": "تُحدد حسب عدد المنتجات والتكاملات.",
+      "revisionPolicy": "جولتان مراجعة معتمدتان.",
+      "clientInputs": ["نوع المنتجات وعددها التقريبي", "الاستضافة الحالية إن وجدت", "شركات الدفع والشحن المطلوبة"],
+      "faq": [
+        { "q": "ما الفرق بين ووكومرس وسلة؟", "a": "ووكومرس يمنحك مرونة استضافة وتخصيص أوسع، بينما سلة مناسبة لمن يفضّل منصة سحابية مُدارة للسوق السعودي." },
+        { "q": "هل أستطيع إضافة منتجات بنفسي؟", "a": "نعم، نجهز لوحة إدارة واضحة تمكّنك من إضافة وتعديل المنتجات بسهولة." }
+      ]
+    },
+    "en": {
+      "title": "WordPress & WooCommerce Storefront",
+      "shortName": "WooCommerce Store",
+      "heroLead": "A flexible, self-hosted WooCommerce storefront structured for speed, clarity, and full ownership.",
+      "description": "Custom-configured WordPress and WooCommerce storefronts supporting Arabic RTL and English LTR with clean checkout paths.",
+      "ctaText": "Quote a WooCommerce store",
+      "whatsappDraft": "Hi Ahmed, I am looking to build or redesign a WordPress/WooCommerce storefront:",
+      "scope": "Store structure, key templates, checkout configuration, and mobile performance QA.",
+      "inclusions": [
+        "Homepage, catalog categories, and product page layout",
+        "Clean RTL/LTR styling and mobile responsiveness",
+        "Payment and shipping plugin setup using client accounts",
+        "Two focused review rounds before launch"
+      ],
+      "exclusions": [
+        "Large manual product migrations unless quoted separately",
+        "Hosting or premium plugin license renewals"
+      ],
+      "thirdPartyFees": "Hosting, domains, and licenses are billed directly to your account.",
+      "ownershipNote": "Full ownership of database, server, and storefront files.",
+      "timeline": "Based on catalog size and required integrations.",
+      "revisionPolicy": "Two structured review rounds included.",
+      "clientInputs": ["Product range and approximate SKU count", "Hosting status if already live", "Required payment/shipping methods"],
+      "faq": [
+        { "q": "Can I manage products without coding?", "a": "Yes, products, prices, and inventory stay editable directly in the WordPress admin." },
+        { "q": "Do you support bilingual catalogs?", "a": "Yes, Arabic and English structures are planned separately for clean SEO." }
+      ]
+    }
+  },
+  {
+    "id": "svc-custom-storefront",
+    "slug": "custom-storefront",
+    "platform": "Custom Web / Headless",
+    "siteCategory": "stores",
+    "offer": { "mode": "quote", "approved": false },
+    "relatedProjectSlugs": ["luxury-arabic-fragrance-house", "specialty-coffee-brand"],
+    "ar": {
+      "title": "متجر ويب مخصص بالكامل (Custom Storefront)",
+      "shortName": "متجر مخصص بالكامل",
+      "heroLead": "عندما لا تكفي القوالب الجاهزة — واجهة متجر سريعة مبنية خصيصًا لهوية علامتك ومنتجاتك.",
+      "description": "تصميم وبرمجة واجهة متجر مخصصة عالية السرعة مع هوية بصرية مستقلة وتجربة تصفح مصممة بدقة للجوال.",
+      "ctaText": "ناقش متجرًا مخصصًا",
+      "whatsappDraft": "هلا أحمد، أحتاج متجرًا مخصصًا يتجاوز القوالب الجاهزة لعلامتي.",
+      "scope": "تصميم الهوية الرقمية، بناء الواجهة المخصصة، ربط الكتالوج، وفحص السرعة.",
+      "inclusions": [
+        "تصميم مخصص كامل لرحلة التصفح والمنتج والسلة",
+        "أداء عالٍ على الجوال وبنية نظيفة قابلة للتوسع",
+        "تهيئة SEO مستقلة للعربية والإنجليزية",
+        "تسليم كامل للشيفرة المصدرية"
+      ],
+      "exclusions": [
+        "تكاليف بوابات الدفع أو الشحن أو الخوادم",
+        "أنظمة ERP محاسبية إلا بنطاق منفصل"
+      ],
+      "thirdPartyFees": "الاستضافة ومزودو الدفع تُسجّل مباشرة باسم العميل.",
+      "ownershipNote": "ملكية كاملة للواجهة والشيفرة المصدرية.",
+      "timeline": "تُحدد بعد توثيق المتطلبات ومراحل التنفيذ.",
+      "revisionPolicy": "مراجعات مجدولة عند كل مرحلة معتمدة.",
+      "clientInputs": ["طبيعة المنتجات وعددها", "المزايا الخاصة التي لا يوفرها القالب الجاهز", "رابط الهوية البصرية إن وجد"],
+      "faq": [
+        { "q": "متى أحتاج متجرًا مخصصًا؟", "a": "حين تتطلب علامتك تجربة بصرية أو تفاعلية مختلفة وسرعة عالية تتجاوز قيود القوالب." },
+        { "q": "هل يمكن ربطه بنظام إدارة محتوى؟", "a": "نعم، يمكن ربطه بلوحة إدارة مبسطة لتحديث المنتجات والنصوص." }
+      ]
+    },
+    "en": {
+      "title": "Custom Headless Storefront",
+      "shortName": "Custom Storefront",
+      "heroLead": "When off-the-shelf themes fall short — a bespoke, fast storefront crafted strictly around your product.",
+      "description": "Custom-engineered storefronts combining distinctive editorial presentation, fast mobile performance, and full code ownership.",
+      "ctaText": "Discuss a custom storefront",
+      "whatsappDraft": "Hi Ahmed, I need a custom storefront tailored beyond standard themes:",
+      "scope": "Art direction, custom frontend architecture, catalog wiring, and performance verification.",
+      "inclusions": [
+        "Bespoke browsing, product detail, and conversion flow",
+        "Mobile-first Core Web Vitals engineering",
+        "Separate AR/EN SEO architecture when bilingual",
+        "Complete source code handover"
+      ],
+      "exclusions": [
+        "Third-party gateway, fulfillment, or hosting bills",
+        "Custom ERP integrations unless scoped separately"
+      ],
+      "thirdPartyFees": "Infrastructure and payment providers remain directly under your account.",
+      "ownershipNote": "Full ownership of code, UI system, and assets.",
+      "timeline": "Scoped across milestone phases after discovery.",
+      "revisionPolicy": "Milestone reviews built into the schedule.",
+      "clientInputs": ["Product catalog overview", "Custom UX needs beyond templates", "Existing brand guidelines if available"],
+      "faq": [
+        { "q": "When is a custom build worth it?", "a": "When your brand needs distinctive product storytelling and mobile speed beyond template limits." },
+        { "q": "Can my team update content?", "a": "Yes, headless CMS editing can be integrated cleanly within scope." }
+      ]
+    }
+  },
+  {
+    "id": "svc-motion-graphics",
+    "slug": "motion-graphics",
+    "platform": "Motion / Social / Brand",
+    "siteCategory": "motion",
+    "offer": { "mode": "quote", "approved": false },
+    "relatedProjectSlugs": ["motion-digital-identity", "motion-instagram-social", "motion-salla-store"],
+    "ar": {
+      "title": "موشن جرافيك وتصاميم متحركة للحملات",
+      "shortName": "موشن جرافيك",
+      "heroLead": "حركة نظيفة تشرح فكرة خدمتك أو عرضك بوضوح سريع ومناسب لمنصات التواصل.",
+      "description": "تصميم وإنتاج مقاطع موشن جرافيك عربية وإنجليزية لشرح الخدمات والهويات الرقمية والحملات التسويقية.",
+      "ctaText": "اطلب مقطع موشن",
+      "whatsappDraft": "هلا أحمد، أبغى مقطع موشن جرافيك يشرح خدمتي أو عرضي بشكل واضح.",
+      "scope": "ترتيب الرسالة البصرية، التحريك، ومخرجات جاهزة للنشر بالمقاسات المطلوبة.",
+      "inclusions": [
+        "توزيع الرسائل البصرية حسب تسلسل المشاهدة",
+        "تحريك نظيف مناسب للعلامة بدون مؤثرات مزعجة",
+        "خطوط عربية متصلة وقراءة واضحة على الجوال",
+        "جولتان تعديل ضمن النص المعتمد"
+      ],
+      "exclusions": [
+        "التعليق الصوتي البشري أو الموسيقى المدفوعة إلا باتفاق مستقل",
+        "الشخصيات الكرتونية المعقدة ثلاثية الأبعاد"
+      ],
+      "thirdPartyFees": "أي تراخيص صوتية خارجية تُعتمد من العميل مسبقًا.",
+      "ownershipNote": "تحصل على النسخ النهائية للاستخدام التجاري الكامل.",
+      "timeline": "تُحدد حسب المدة وعدد المشاهد.",
+      "revisionPolicy": "جولتان تعديل معتمدتان.",
+      "clientInputs": ["الفكرة أو النص القصير المطلوب إيصاله", "الشعار وألوان العلامة", "المنصة والمقاس المطلوب"],
+      "faq": [
+        { "q": "ما المدة المناسبة لمقطع الموشن؟", "a": "عادة بين 15 إلى 45 ثانية لشدّ الانتباه وإيصال الفكرة بوضوح على الجوال." },
+        { "q": "هل توفّر نسخة بدون موسيقى؟", "a": "نعم، يمكن تسليم نسخة نظيفة أو بالمؤثرات الصوتية المناسبة حسب رغبتك." }
+      ]
+    },
+    "en": {
+      "title": "Brand & Explainer Motion Graphics",
+      "shortName": "Motion Graphics",
+      "heroLead": "Clean, purposeful motion design that explains offers, identities, and product stories fast.",
+      "description": "Arabic and English motion graphics for product explainers, social campaigns, and digital brand launches.",
+      "ctaText": "Request motion graphics",
+      "whatsappDraft": "Hi Ahmed, I would like to discuss a motion graphics piece for my brand:",
+      "scope": "Visual storyboard, clean animation pacing, and multi-ratio delivery.",
+      "inclusions": [
+        "Structured visual pacing mapped to key messages",
+        "Crisp typography and brand-faithful motion language",
+        "Delivery formatted for social feeds and landing pages",
+        "Two focused edit rounds within approved script"
+      ],
+      "exclusions": [
+        "Paid voiceover talent or commercial music licenses unless added",
+        "Full character-rigged 3D animation"
+      ],
+      "thirdPartyFees": "Any external voice or audio licenses are approved before purchase.",
+      "ownershipNote": "Full commercial broadcast rights on final delivered renders.",
+      "timeline": "Based on runtime and scene count.",
+      "revisionPolicy": "Two review rounds included.",
+      "clientInputs": ["Core message or script", "Logo and brand palette", "Target channels and aspect ratio"],
+      "faq": [
+        { "q": "What runtime works best?", "a": "15 to 45 seconds performs cleanly for mobile explainers and launch announcements." },
+        { "q": "Can you deliver silent web loops?", "a": "Yes, lightweight MP4/WebM cuts can be supplied for site embeds." }
+      ]
+    }
+  }
+]

@@ -1,0 +1,372 @@
+---
+// AHMED DG V7 — Clean 10-Section Personal Brand & Conversion Homepage
+// ZERO portfolio project cards, thumbnails, store screenshots, or galleries on home!
+// Every visible section and FAQ obeys the unified CMS block registry (CmsBlockRenderer).
+import { getCopy } from '../lib/i18n';
+import { localeHref, withBase, type Locale } from '../lib/paths';
+import { HOME_BLOCKS, SITE_SETTINGS } from '../lib/projects';
+import { OFFICIAL_EMAIL, OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY, buildContactWaDraft, buildProjectWaDraft, buildWaUrl, getContactTopics } from '../lib/services';
+import { DEFAULT_HOME_BLOCKS_AR, DEFAULT_HOME_BLOCKS_EN } from '../lib/cms-schema.mjs';
+import CmsBlockRenderer from './CmsBlockRenderer.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const customBlocks = HOME_BLOCKS?.[locale];
+const activeBlocks = Array.isArray(customBlocks) && customBlocks.length > 0
+  ? customBlocks
+  : (locale === 'ar' ? DEFAULT_HOME_BLOCKS_AR : DEFAULT_HOME_BLOCKS_EN);
+
+const hero3dConfig = SITE_SETTINGS?.hero_3d_config || { enabled: true, lightIntensity: 1.24, speed: 1.0, scrollTurnDeg: 26 };
+const generalWaHref = buildWaUrl(copy.home.heroPrimaryDraft);
+
+const capabilities = [
+  { id: 'web', label: locale === 'ar' ? 'تصميم المواقع' : 'Website Design', desc: locale === 'ar' ? 'مواقع شركات وصفحات هبوط سريعة وواضحة تبرز قيمة علامتك وتقود الزائر لاتخاذ خطوة.' : 'Fast corporate websites and landing pages presenting your value clearly on every device.', slug: 'web-design', icon: 'M4 6h16v12H4z M4 10h16 M8 14h5' },
+  { id: 'stores', label: locale === 'ar' ? 'المتاجر الإلكترونية' : 'E-Commerce', desc: locale === 'ar' ? 'تأسيس وترتيب متاجر سلة وووكومرس والمتاجر المخصصة لتجربة شراء مريحة على الجوال.' : 'Structured Salla, WooCommerce, and custom storefronts shaped for effortless mobile buying.', slug: 'salla-store-design', icon: 'M5 8h14l-1.2 11H6.2z M9 8V6a3 3 0 0 1 6 0v2' },
+  { id: 'code', label: locale === 'ar' ? 'البرمجة والتطوير' : 'Programming & Tools', desc: locale === 'ar' ? 'أدوات ويب مخصصة ولوحات تحكم وأتمتة تختصر الوقت وتبقي الشيفرة ملكًا لك.' : 'Custom web apps, dashboards, and automation workflows delivered with full code ownership.', slug: 'programming-tools', icon: 'M8 8l-4 4 4 4 M16 8l4 4-4 4 M13 6l-2 12' },
+  { id: 'ads', label: locale === 'ar' ? 'الإعلانات المرئية' : 'Video Advertising', desc: locale === 'ar' ? 'إعلانات منتجات عمودية ومقاطع إطلاق واضحة الإيقاع جاهزة لريلز وتيك توك.' : 'Vertical product ads and launch films engineered to hold attention in the opening seconds.', slug: 'product-launch-video', icon: 'M4 7h12v10H4z M16 10l4-2v8l-4-2z' },
+  { id: 'motion', label: locale === 'ar' ? 'الموشن جرافيك' : 'Motion Graphics', desc: locale === 'ar' ? 'حركة نظيفة تشرح فكرة خدمتك أو عرضك بوضوح سريع ومناسب لمنصات التواصل.' : 'Purposeful motion graphics explaining offers, identities, and product stories fast.', slug: 'motion-graphics', icon: 'M5 12a7 7 0 1 1 14 0 M9 12l6-3-3 6z' },
+  { id: 'visuals', label: locale === 'ar' ? 'مرئيات المنتجات' : 'Product Visuals', desc: locale === 'ar' ? 'تصوير وإخراج بصري يبرز خامة المنتج وجودته في متجرك وحملاتك الإعلانية.' : 'Cohesive product imagery and compositions elevating perceived craft across stores and ads.', slug: 'product-visuals', icon: 'M4 17l5-6 4 4 3-4 4 6z M15 8a1.5 1.5 0 1 0 0-.01' },
+];
+
+const solutions = locale === 'ar' ? [
+  { title: 'أريد إطلاق نشاط جديد', desc: 'هوية رقمية متكاملة تشمل الموقع أو المتجر وأول إعلان.', href: localeHref(locale, 'services/'), cta: 'استكشف الحل' },
+  { title: 'أريد متجرًا احترافيًا', desc: 'متجر سلة أو ووكومرس أو مخصص بملكية كاملة وتصفح واضح على الجوال.', href: localeHref(locale, 'services/salla-store-design/'), cta: 'تفاصيل المتاجر' },
+  { title: 'أريد تطوير موقعي الحالي', desc: 'تحسين الواجهة والسرعة وتجربة العميل بدون خسارة بياناتك أو روابطك.', href: localeHref(locale, 'services/salla-store-redesign/'), cta: 'تحسين المتجر والموقع' },
+  { title: 'أحتاج إعلانًا لمنتجي', desc: 'فيديو ريلز أو موشن أو صور منتجات جاهزة للحملات.', href: localeHref(locale, 'services/product-launch-video/'), cta: 'اطلب إعلان منتج' },
+  { title: 'أحتاج نظامًا أو أداة برمجية', desc: 'واجهة إدارة، ربط خدمات، أو أتمتة تختصر العمل اليدوي.', href: localeHref(locale, 'services/programming-tools/'), cta: 'ناقش الأداة' },
+  { title: 'أحتاج أكثر من خدمة', desc: 'خطة موحدة تجمع التصميم والتطوير والإنتاج تحت إشراف واحد.', href: generalWaHref, cta: 'تواصل مباشرة', ext: true },
+] : [
+  { title: 'Launching a new brand', desc: 'Unified web presence, storefront, and initial launch visuals.', href: localeHref(locale, 'services/'), cta: 'Explore options' },
+  { title: 'Building an online store', desc: 'Salla, WooCommerce, or custom storefront with full ownership.', href: localeHref(locale, 'services/salla-store-design/'), cta: 'Storefront scope' },
+  { title: 'Upgrading an existing site', desc: 'Clearer layout, faster mobile speed, and preserved routes.', href: localeHref(locale, 'services/salla-store-redesign/'), cta: 'Redesign scope' },
+  { title: 'Producing a product ad', desc: 'Reels films, motion graphics, or campaign product stills.', href: localeHref(locale, 'services/product-launch-video/'), cta: 'Launch video' },
+  { title: 'Custom software or tool', desc: 'Dashboards, integrations, and lightweight workflow automation.', href: localeHref(locale, 'services/programming-tools/'), cta: 'Discuss a tool' },
+  { title: 'Combining multiple services', desc: 'One coordinated plan unifying design, code, and media.', href: generalWaHref, cta: 'Start a chat', ext: true },
+];
+
+const closingTopics = getContactTopics(locale);
+const closingInitialWaHref = buildWaUrl(buildContactWaDraft(locale, closingTopics[0] || ''));
+---
+
+<div data-v7-home>
+  {activeBlocks.filter((b: any) => b && b.visible !== false).map((blk: any, bIdx: number) => {
+    if (blk.type === 'hero') {
+      const hTitle = blk.text || `${copy.home.heroLine1} ${copy.home.heroLine2}`;
+      const hSub = blk.subtext || copy.home.heroLead;
+      const pCta = blk.primaryCta || copy.home.heroPrimaryCta;
+      const pHref = blk.href || generalWaHref;
+      const sCta = blk.secondaryCta || copy.home.heroSecondaryCta;
+      const sHref = blk.secondaryUrl || localeHref(locale, 'services/');
+      return (
+        <section class="v7-hero" id="top" data-block-id={blk.id} data-block-type="hero">
+          <div class="v7-hero-bg" data-dg-3d-root data-dg-3d-config={JSON.stringify(hero3dConfig)}>
+            <picture data-dg-3d-fallback>
+              <source media="(max-width: 699px) and (max-aspect-ratio: 4/5)" srcset={withBase('media/dg-hero-poster-mobile-v82.webp')} />
+              <img
+                src={withBase('media/dg-hero-poster-desktop-v82.webp')}
+                alt="AHMED DG"
+                width="1364"
+                height="624"
+                fetchpriority="high"
+                decoding="sync"
+              />
+            </picture>
+            <canvas data-dg-3d-canvas hidden aria-label={locale === 'ar' ? 'منحوتة DG ثلاثية الأبعاد' : '3D sculpted DG monogram'}></canvas>
+          </div>
+          <div class="v7-hero-scrim" aria-hidden="true"></div>
+          <div class="v7-hero-fg">
+            <div id="dg-space" aria-hidden="true"></div>
+            <h1 class="v7-hero-title">
+              {blk.text ? (
+                <span class="v7-hero-phrase" data-dg-phrase>{blk.text}</span>
+              ) : (
+                <>
+                  <span class="v7-hero-phrase" data-dg-phrase>{copy.home.heroLine1}</span>
+                  <span class="v7-hero-phrase" data-dg-phrase>{copy.home.heroLine2}</span>
+                </>
+              )}
+            </h1>
+            <p class="v7-hero-lead" data-dg-hero-sub>{hSub}</p>
+            <div class="v7-hero-actions" data-dg-hero-sub>
+              <a class="v7-btn-ivory" data-hero-primary href={pHref} target={pHref.startsWith('https://wa.me/') ? '_blank' : undefined} rel={pHref.startsWith('https://wa.me/') ? 'noopener noreferrer' : undefined}>{pCta}</a>
+              <a class="v7-btn-ghost" data-hero-secondary href={sHref}>{sCta}</a>
+            </div>
+            <a class="v7-hero-portfolio-link" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'positioning') {
+      return (
+        <section class="v7-band v7-band--alt" id="positioning" data-block-id={blk.id} data-block-type="positioning">
+          <div class="container">
+            <div class="v7-head" data-dg-reveal>
+              <h2 data-dg-heading>{blk.text || copy.home.positioningHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.positioningLead}</p>
+            </div>
+            <div class="v7-divider" data-dg-divider></div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'capabilities') {
+      return (
+        <section class="v7-band" id="capabilities" data-block-id={blk.id} data-block-type="capabilities">
+          <div class="container">
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.capabilitiesHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.capabilitiesLead}</p>
+            </div>
+            <div class="v7-cap-grid">
+              <div class="v7-cap-list" role="tablist" aria-label={copy.home.capabilitiesHeading}>
+                {capabilities.map((c, idx) => (
+                  <button type="button" role="tab" class="v7-cap-btn" data-cap-tab={c.id} aria-selected={idx === 0 ? 'true' : 'false'}>
+                    <span>{c.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+              <div>
+                {capabilities.map((c, idx) => (
+                  <article class="v7-cap-preview" role="tabpanel" data-cap-panel={c.id} hidden={idx !== 0}>
+                    <svg class="v7-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={c.icon} />
+                    </svg>
+                    <h3>{c.label}</h3>
+                    <p class="v7-lead">{c.desc}</p>
+                    <div class="hero-actions">
+                      <a class="v7-btn-ivory" href={localeHref(locale, `services/${c.slug}/`)}>{copy.home.viewService}</a>
+                      <a class="v7-btn-ghost" href={buildWaUrl(buildProjectWaDraft(locale, undefined, c.label))} target="_blank" rel="noopener noreferrer">{copy.home.orderSimilar}</a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'solutions') {
+      return (
+        <section class="v7-band v7-band--alt" id="solutions" data-block-id={blk.id} data-block-type="solutions">
+          <div class="container">
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.solutionsHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.solutionsLead}</p>
+            </div>
+            <div class="v7-grid-3">
+              {solutions.map((s) => (
+                <a class="v7-solution-link" href={s.href} target={s.ext ? '_blank' : undefined} rel={s.ext ? 'noopener noreferrer' : undefined} data-dg-reveal>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <h3>{s.title}</h3>
+                    <p class="v7-muted">{s.desc}</p>
+                  </div>
+                  <span class="v7-link-arrow">{s.cta} →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'why-ahmed') {
+      return (
+        <section class="v7-band" id="why-ahmed" data-block-id={blk.id} data-block-type="why-ahmed">
+          <div class="container">
+            <div class="v7-head"><h2 data-dg-heading>{blk.text || copy.home.whyHeading}</h2></div>
+            <div class="v7-grid-3">
+              {copy.home.whyPoints.map((pt) => (
+                <article class="v7-panel" data-dg-reveal>
+                  <h3>{pt.title}</h3>
+                  <p class="v7-muted">{pt.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'timeline') {
+      return (
+        <section class="v7-band v7-band--alt" id="process" data-block-id={blk.id} data-block-type="timeline">
+          <div class="container">
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.processHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.processLead}</p>
+            </div>
+            <div class="v7-grid-3">
+              {copy.home.processSteps.map((st) => (
+                <article class="v7-panel" data-dg-reveal>
+                  <span class="v7-step-num">{st.n}</span>
+                  <h3>{st.title}</h3>
+                  <p class="v7-muted">{st.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'trust-proof') {
+      return (
+        <section class="v7-band" id="trust" data-block-id={blk.id} data-block-type="trust-proof">
+          <div class="container">
+            <div class="v7-head">
+              <h2 data-dg-heading>{blk.text || copy.home.trustHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.trustLead}</p>
+            </div>
+            <div class="hero-actions">
+              <a class="v7-btn-ivory" href={localeHref(locale, 'work/')}>{copy.home.explorePortfolio}</a>
+              <a class="v7-btn-ghost" href={localeHref(locale, 'services/')}>{copy.home.heroPrimaryCta}</a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'about') {
+      return (
+        <section class="v7-band" id="about" data-block-id={blk.id} data-block-type="about">
+          <div class="container">
+            <div class="v7-head" data-dg-reveal>
+              <h2 data-dg-heading>{blk.text || copy.home.aboutHeading}</h2>
+              <p class="v7-lead">{blk.subtext || copy.home.aboutNote}</p>
+            </div>
+            <a class="v7-btn-ghost" href={localeHref(locale, 'about/')}>{locale === 'ar' ? 'اقرأ المزيد عن أحمد' : 'More about Ahmed'}</a>
+          </div>
+        </section>
+      );
+    }
+
+    if (blk.type === 'contact-closing') {
+      return (
+        <section class="v7-closing" id="contact" data-block-id={blk.id} data-block-type="contact-closing">
+          <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+            <h2 data-dg-heading style="font-size:clamp(1.85rem,4vw,3rem);">{blk.text || copy.home.closingHeading}</h2>
+            <p class="v7-lead" style="margin-inline:auto;">{blk.subtext || copy.home.closingLead}</p>
+            <div class="v7-chips" role="group" aria-label={copy.home.closingHeading}>
+              {closingTopics.map((topic, idx) => (
+                <button type="button" class="v7-chip" data-topic-chip={topic} aria-pressed={idx === 0 ? 'true' : 'false'}>{topic}</button>
+              ))}
+            </div>
+            <div class="v7-hero-actions">
+              <a id="v7-closing-wa" class="v7-btn-ivory" href={closingInitialWaHref} target="_blank" rel="noopener noreferrer">{copy.home.contactCta}</a>
+              <a class="v7-btn-ghost bidi-ltr" href={`mailto:${OFFICIAL_EMAIL}`}>{OFFICIAL_EMAIL}</a>
+            </div>
+            <p class="v7-muted"><span>{copy.footer.whatsappLabel}</span> <span class="bidi-ltr">{OFFICIAL_WHATSAPP_DISPLAY}</span></p>
+          </div>
+        </section>
+      );
+    }
+
+    return <CmsBlockRenderer block={blk} locale={locale} generalWaHref={generalWaHref} />;
+  })}
+</div>
+
+<script>
+  // Smart deferred loader: NEVER imports Three.js when reduced-motion, saveData, or config.enabled === false.
+  // Poster stays mounted underneath until WebGL paints a confirmed frame.
+  const heroRoot = document.querySelector('[data-dg-3d-root]');
+  if (heroRoot instanceof HTMLElement) {
+    let cfg: Record<string, any> = {};
+    try { cfg = JSON.parse(heroRoot.getAttribute('data-dg-3d-config') || '{}') || {}; } catch (_) { cfg = {}; }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean((navigator as any).connection && (navigator as any).connection.saveData);
+    const qParams = new URLSearchParams(window.location.search);
+    const testMode = qParams.has('v8test');
+    const force3d = qParams.has('force3d');
+    const shouldLoad = cfg.enabled !== false && (testMode || force3d || (!reduced && !saveData));
+
+    if (!shouldLoad) {
+      document.documentElement.dataset.motion = cfg.enabled === false ? 'disabled' : 'reduced';
+      (window as any).__dgV8Debug = () => ({ enabled: cfg.enabled !== false, skipped: true, threeLoaded: false, reason: cfg.enabled === false ? 'config_disabled' : 'reduced_or_savedata', config: cfg });
+    } else {
+      const start = () => {
+        // W3C standard performance-caveat pre-probe (zero UA sniffing, zero console error!):
+        // Skip fetching the 561KB Three.js bundle on software-only GPUs that would freeze the main thread.
+        if (!(testMode || force3d)) {
+          try {
+            const probe = document.createElement('canvas');
+            const gl = probe.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) || probe.getContext('webgl', { failIfMajorPerformanceCaveat: true });
+            if (!gl) {
+              document.documentElement.dataset.motion = 'fallback';
+              (window as any).__dgV8Debug = () => ({ enabled: true, skipped: true, threeLoaded: false, fallbackReason: 'major_performance_caveat', config: cfg });
+              return;
+            }
+            const ext = gl.getExtension('WEBGL_lose_context');
+            if (ext) ext.loseContext();
+          } catch (_) {
+            document.documentElement.dataset.motion = 'fallback';
+            (window as any).__dgV8Debug = () => ({ enabled: true, skipped: true, threeLoaded: false, fallbackReason: 'webgl_unavailable', config: cfg });
+            return;
+          }
+        }
+        import('../scripts/dg-hero-3d.mjs').then(({ mountDgHero3D }) => mountDgHero3D(heroRoot)).catch(() => {});
+      };
+      if (testMode || force3d) {
+        start();
+      } else {
+        const schedule = () => {
+          if ('requestIdleCallback' in window) {
+            (window as any).requestIdleCallback(start, { timeout: 1400 });
+          } else {
+            window.setTimeout(start, 250);
+          }
+        };
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule, { once: true });
+      }
+    }
+  }
+</script>
+
+<script is:inline define:vars={{ locale, phoneDigits: OFFICIAL_WHATSAPP_DIGITS }}>
+  (function () {
+    // Capabilities interactive switcher
+    var tabs = Array.from(document.querySelectorAll('[data-cap-tab]'));
+    var panels = Array.from(document.querySelectorAll('[data-cap-panel]'));
+    function showCap(id) {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-cap-tab') === id ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-cap-panel') !== id; });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { showCap(t.getAttribute('data-cap-tab')); });
+      t.addEventListener('focus', function () { showCap(t.getAttribute('data-cap-tab')); });
+    });
+
+    // Closing quick-pick chips updating direct WhatsApp link from shared initial state
+    var waEl = document.getElementById('v7-closing-wa');
+    var chips = Array.from(document.querySelectorAll('[data-topic-chip]'));
+    function buildMsg(topic) {
+      if (locale === 'ar') {
+        return topic
+          ? 'هلا أحمد، أبي أستفسر عن ' + topic + ' لنشاطي. وش تحتاج مني عشان تقدّر التكلفة والمدة؟'
+          : 'هلا أحمد، اطلعت على موقعك وأرغب بمناقشة مشروع جديد معك. وش تحتاج مني عشان تقدّر النطاق والتكلفة؟';
+      }
+      return topic
+        ? 'Hi Ahmed, I would like to discuss ' + topic + ' for my business. What do you need from me to estimate scope, timeline and cost?'
+        : 'Hi Ahmed, I viewed your website and would like to discuss a new project. What do you need from me to estimate scope and cost?';
+    }
+    function syncClosing(topic) {
+      if (waEl) waEl.setAttribute('href', 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(buildMsg(topic)));
+    }
+    var initial = chips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
+    if (initial) syncClosing(initial.getAttribute('data-topic-chip') || '');
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+        syncClosing(ch.getAttribute('data-topic-chip') || '');
+      });
+    });
+  })();
+</script>

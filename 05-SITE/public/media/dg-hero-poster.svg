@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="AHMED DG sculpted petroleum crystal and brushed metal monogram">
+  <defs>
+    <radialGradient id="v7Atmo" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#286A70" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#10353B" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#091116" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="v7Crystal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#286A70" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#10353B" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#0B1F25" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="v7Metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3F4F1" stop-opacity="0.62" />
+      <stop offset="52%" stop-color="#73BBB5" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#A8BCC2" stop-opacity="0.24" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#091116" />
+  <ellipse cx="640" cy="346" rx="520" ry="270" fill="url(#v7Atmo)" />
+  <g transform="translate(270, 152) scale(1.42)">
+    <path d="M24,24 H134 C228,24 252,92 252,148 C252,204 228,272 134,272 H24 Z M76,74 V222 H130 C186,222 200,186 200,148 C200,110 186,74 130,74 Z"
+          fill="url(#v7Crystal)" stroke="url(#v7Metal)" stroke-width="3.2" fill-rule="evenodd" />
+    <path d="M446,80 C416,32 368,20 318,26 C248,34 224,96 224,148 C224,204 248,276 332,276 C404,276 452,232 456,154 V126 H342 V170 H404 C396,204 372,226 332,226 C286,226 276,190 276,148 C276,108 292,76 332,76 C366,76 388,88 402,108 Z"
+          transform="translate(46, 0)"
+          fill="url(#v7Crystal)" stroke="url(#v7Metal)" stroke-width="3.2" />
+  </g>
+</svg>

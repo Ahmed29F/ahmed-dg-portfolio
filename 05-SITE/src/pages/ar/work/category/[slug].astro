@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { ALL_PROJECTS, NESTED_CATEGORIES, SITE_CONTENT } from '../../../../lib/projects';
+import { localeHref, withBase } from '../../../../lib/paths';
+import { getCopy } from '../../../../lib/i18n';
+import { getDescendantCategoryIds } from '../../../../lib/cms-schema.mjs';
+
+export function getStaticPaths() {
+  const bySlug = new Map<string, { slug: string; title_ar: string; title_en: string; id?: string }>();
+  for (const c of SITE_CONTENT.categories) bySlug.set(c.id, { slug: c.id, title_ar: c.title_ar, title_en: c.title_en });
+  for (const nc of NESTED_CATEGORIES) bySlug.set(nc.slug, { slug: nc.slug, title_ar: nc.title_ar, title_en: nc.title_en, id: nc.id });
+  return Array.from(bySlug.values()).map((cat) => ({ params: { slug: cat.slug }, props: { cat } }));
+}
+const { cat } = Astro.props;
+const copy = getCopy('ar');
+const familyIds = cat.id ? getDescendantCategoryIds(NESTED_CATEGORIES, cat.id) : new Set<string>();
+const items = ALL_PROJECTS.filter((p) =>
+  p.siteCategory === cat.slug ||
+  (p.categorySlugs || []).includes(cat.slug) ||
+  (p.categoryIds || []).some((id) => familyIds.has(id))
+);
+---
+<BaseLayout locale="ar" title={`${cat.title_ar} — ${copy.workPage.title}`} description={`${items.length} أعمال ضمن قسم ${cat.title_ar}`}>
+  <section class="v7-band">
+    <div class="container">
+      <a class="btn-plain" href={localeHref('ar', 'work/')}>← {copy.workPage.backToWork}</a>
+      <div class="v7-head" style="margin-block-start:16px;">
+        <h1>{cat.title_ar}</h1>
+        <p class="v7-lead">{items.length} أعمال في هذا التصنيف.</p>
+      </div>
+      <div class="cards-grid-3">
+        {items.map((p) => (
+          <a class="work-card" href={localeHref('ar', `work/${p.slugs?.ar || p.slug}/`)}>
+            <img src={withBase(p.media.thumbnail.out_rel || p.media.hero.out_rel)} alt={p.alt.ar} loading="lazy" />
+            <div class="work-card-body">
+              <div class="card-meta-row"><span class="meta-tag">{p.isConcept ? copy.workPage.conceptLabel : copy.workPage.clientLabel}</span></div>
+              <h2 style="font-size:1.15rem;">{p.title.ar}</h2>
+              <p>{p.summary.ar}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

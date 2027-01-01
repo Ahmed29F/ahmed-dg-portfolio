@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceDetailView from '../../../components/ServiceDetailView.astro';
+import { ALL_SERVICES, getServiceSlug, type ServiceItem } from '../../../lib/services';
+
+export function getStaticPaths() {
+  return ALL_SERVICES.map((service) => ({
+    params: { slug: getServiceSlug(service, 'en') },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const loc = service.en;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: loc.title,
+    description: loc.description,
+    provider: { '@type': 'Person', name: 'AHMED DG' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout locale="en" title={loc.title} description={loc.description} jsonLd={jsonLd}>
+  <ServiceDetailView locale="en" service={service} />
+</BaseLayout>

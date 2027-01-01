@@ -1,23 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/Hero.astro';
-import CinemaShowcase from '../../components/CinemaShowcase.astro';
-import CategoryWorlds from '../../components/CategoryWorlds.astro';
-import PanoramaArchive from '../../components/PanoramaArchive.astro';
-import ServicesAbout from '../../components/ServicesAbout.astro';
-import ContactSection from '../../components/ContactSection.astro';
-import { getProjectById } from '../../lib/projects';
-
-const lead = getProjectById('lp-05');
+import HomeView from '../../components/HomeView.astro';
+import { getCopy } from '../../lib/i18n';
+const copy = getCopy('ar');
 ---
-
-<BaseLayout locale="ar" ogImage={lead?.media.hero.out_rel}>
-  <Hero locale="ar" />
-  <CinemaShowcase locale="ar" />
-  <CategoryWorlds locale="ar" />
-  <PanoramaArchive locale="ar" />
-  <div class="finale-dark-band">
-    <ServicesAbout locale="ar" />
-    <ContactSection locale="ar" />
-  </div>
+<BaseLayout locale="ar" description={copy.siteDescription} overlayHeader={true}>
+  <HomeView locale="ar" />
 </BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCopy } from '../../../lib/i18n';
+import { localeHref, withBase } from '../../../lib/paths';
+import { buildWaUrl } from '../../../lib/services';
+const copy = getCopy('ar');
+const waHref = buildWaUrl(copy.home.heroPrimaryDraft);
+---
+<BaseLayout locale="ar" title={copy.aboutPage.title} description={copy.aboutPage.subtitle}>
+  <section class="v7-band">
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <h1>{copy.aboutPage.title}</h1>
+        <p class="v7-lead">{copy.aboutPage.subtitle}</p>
+        <p class="v7-muted" style="font-size:17px;">{copy.aboutPage.intro}</p>
+        <div class="hero-actions" style="margin-block-start:8px;">
+          <a class="v7-btn-ivory" href={waHref} target="_blank" rel="noopener noreferrer">{copy.home.heroSecondaryCta}</a>
+          <a class="v7-btn-ghost" href={localeHref('ar', 'work/')}>{copy.home.explorePortfolio}</a>
+        </div>
+      </div>
+      <div style="border:1px solid var(--v8-line);border-radius:8px;padding:28px;background:var(--v8-card);display:flex;flex-direction:column;gap:14px;">
+        <svg class="v8-signature-stroke" viewBox="0 0 260 68" fill="none" stroke="var(--v8-accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="width:210px;height:auto;">
+          <path d="M12 52 C32 10, 56 12, 46 50 C44 58, 76 18, 92 48 C108 18, 128 18, 134 46 C142 36, 168 28, 186 44 C202 32, 224 34, 248 42" />
+        </svg>
+        <h2 style="font-size:1.15rem;margin:0;">مثال تسليم عملي (منزوع البيانات)</h2>
+        <p class="v7-muted" style="margin:0;">١) رسالة واتساب تحدد النشاط والهدف ← ٢) ملخص نطاق مكتوب (المخرجات، جولتا تعديل، رسوم المنصة منفصلة) ← ٣) معاينة على رابط تجريبي ← ٤) موافقة وتسليم كامل الملفات والحسابات باسم العميل.</p>
+      </div>
+    </div>
+  </section>
+  <section class="v7-band v7-band--alt">
+    <div class="container">
+      <div class="v7-head"><h2>{copy.home.whyHeading}</h2></div>
+      <div class="v7-grid-3">
+        {copy.home.whyPoints.map((pt) => (
+          <article class="v7-panel"><h3>{pt.title}</h3><p class="v7-muted">{pt.body}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

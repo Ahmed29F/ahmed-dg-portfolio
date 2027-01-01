@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 7,
+  "categories": [
+    {
+      "id": "7b09c86c-1714-4a11-bc64-00b9def2fb01",
+      "parent_id": null,
+      "slug": "web",
+      "title_ar": "مواقع وصفحات هبوط",
+      "title_en": "Web & Landing Pages",
+      "sort_order": 1
+    },
+    {
+      "id": "070549b2-6d92-456b-bde7-262ad1dbc705",
+      "parent_id": null,
+      "slug": "stores",
+      "title_ar": "متاجر إلكترونية",
+      "title_en": "E-Commerce Stores",
+      "sort_order": 2
+    },
+    {
+      "id": "ac11b9e2-21db-4c10-90aa-b5b1f580cf6c",
+      "parent_id": null,
+      "slug": "product-visuals",
+      "title_ar": "تصوير منتجات",
+      "title_en": "Product Visuals",
+      "sort_order": 3
+    },
+    {
+      "id": "28490aa3-7caf-45f4-9c06-ce812e020ef7",
+      "parent_id": null,
+      "slug": "advertising",
+      "title_ar": "إعلانات وتصاميم",
+      "title_en": "Advertising Visuals",
+      "sort_order": 4
+    },
+    {
+      "id": "513ed32d-60ab-4fb3-8b70-ad4fa4a4b724",
+      "parent_id": null,
+      "slug": "motion",
+      "title_ar": "موشن وفيديو",
+      "title_en": "Motion & Video",
+      "sort_order": 5
+    }
+  ],
+  "siteSettings": {
+    "id": "default",
+    "brand_name": "AHMED DG",
+    "logo_text": "DG",
+    "logo_url": "",
+    "palette": {
+      "bg": "#14232C",
+      "ink": "#14232C",
+      "ivory": "#F4F1E9",
+      "paper": "#F4F1E9",
+      "accent": "#72BDB7",
+      "silver": "#B7C9CC",
+      "surface": "#203941"
+    },
+    "typography": {
+      "ar": "IBM Plex Sans Arabic",
+      "en": "Plus Jakarta Sans",
+      "baseSizePx": 17
+    },
+    "hero_3d_config": {
+      "model": "glass-dg",
+      "speed": 1,
+      "enabled": true,
+      "fallbackPoster": "/media/dg-hero-poster.svg",
+      "lightIntensity": 1.2
+    },
+    "motion_config": {
+      "preset": "editorial",
+      "enabled": true,
+      "scrollTurnDeg": 18
+    },
+    "navigation": {
+      "ar": [
+        {
+          "path": "work/",
+          "label": "الأعمال"
+        },
+        {
+          "path": "services/",
+          "label": "الخدمات"
+        },
+        {
+          "path": "#about",
+          "label": "عن أحمد"
+        },
+        {
+          "path": "#contact",
+          "label": "تواصل"
+        }
+      ],
+      "en": [
+        {
+          "path": "work/",
+          "label": "Work"
+        },
+        {
+          "path": "services/",
+          "label": "Services"
+        },
+        {
+          "path": "#about",
+          "label": "About"
+        },
+        {
+          "path": "#contact",
+          "label": "Contact"
+        }
+      ]
+    },
+    "footer": {
+      "ar": "أحمد — مواقع، متاجر، برمجة، وأفلام منتجات.",
+      "en": "Ahmed — Websites, storefronts, tools, and product films."
+    },
+    "socials": [],
+    "updated_by": "7860c27a-212d-447b-a705-ed51b3a6d84d",
+    "updated_at": "2026-12-31T20:18:13.185684+00:00"
+  },
+  "featuredIds": null,
+  "mediaAssets": [],
+  "navigation": {
+    "ar": [
+      {
+        "path": "work/",
+        "label": "الأعمال"
+      },
+      {
+        "path": "services/",
+        "label": "الخدمات"
+      },
+      {
+        "path": "#about",
+        "label": "عن أحمد"
+      },
+      {
+        "path": "#contact",
+        "label": "تواصل"
+      }
+    ],
+    "en": [
+      {
+        "path": "work/",
+        "label": "Work"
+      },
+      {
+        "path": "services/",
+        "label": "Services"
+      },
+      {
+        "path": "#about",
+        "label": "About"
+      },
+      {
+        "path": "#contact",
+        "label": "Contact"
+      }
+    ]
+  },
+  "home": {
+    "ar": {
+      "title": "عندك متجر سلة وتبي ترتّب واجهته؟",
+      "lead": "واجهات سلة واضحة على الجوال، عربية وإنجليزية منفصلتين، مع نطاق عمل مكتوب وملكية كاملة لك.",
+      "cta": "أرسل رابط متجري لأحمد",
+      "draft": "مرحباً أحمد، عندي متجر سلة وأرغب في ترتيب واجهته (الرابط اختياري):",
+      "body": []
+    },
+    "en": {
+      "title": "A storefront that works in Arabic and English.",
+      "lead": "Mobile-first RTL/LTR storefronts and product launch videos built directly by Ahmed with written scope, clear review rounds, and full client ownership.",
+      "cta": "Discuss my storefront",
+      "draft": "Hi Ahmed, I would like to discuss a bilingual or RTL storefront project:",
+      "body": []
+    }
+  },
+  "homeBlocks": {
+    "ar": [],
+    "en": []
+  },
+  "extraProjects": [],
+  "extraServices": [],
+  "extraPages": [],
+  "projectOverrides": {
+    "lp-01": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "دار القياس — مشغل خياطة رجالية فاخرة",
+        "summary": "تجربة رقمية ثنائية اللغة لدار خياطة سعودية فاخرة تركز على خامات الصوف والحرير، دقة القص، وأناقة المجلس الخاص.",
+        "body": [],
+        "slug": "saudi-luxury-tailor"
+      },
+      "en": {
+        "title": "Dar Al-Qiyas — Saudi Bespoke Tailoring Atelier",
+        "summary": "Bilingual digital flagship for a Saudi bespoke menswear atelier highlighting wool-silk textiles, anatomical cut precision, and private lounge hospitality.",
+        "body": [],
+        "slug": "saudi-luxury-tailor"
+      }
+    },
+    "lp-02": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "مِحور للأداء — ورشة هندسة وضبط السيارات",
+        "summary": "تجربة هندسية ثنائية اللغة لورشة أداء سيارات فاخرة تفتح بضوء الخرسانة النهاري وتغوص في مختبر أشعة CAD ومسارات الورشة الأفقية ومنحنيات الداينو.",
+        "body": [],
+        "slug": "premium-automotive-workshop"
+      },
+      "en": {
+        "title": "MIHWAR PERFORMANCE — Motorsport Engineering & Dyno Lab",
+        "summary": "Bilingual motorsport engineering flagship pairing a sunlit honed-concrete bay hero with an interactive Photoreal-to-CAD X-Ray brake caliper, horizontal 4-bay rail, and live SVG dyno telemetry.",
+        "body": [],
+        "slug": "premium-automotive-workshop"
+      }
+    },
+    "lp-03": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "سُهاد — دار عطور عربية فاخرة",
+        "summary": "تجربة رقمية حسّية ثنائية اللغة لدار عطور عربية تصوّرية تبدأ بافتتاحية انكسار الضوء عبر الزجاج العنبري وتتنقّل بين ثلاثة فصول عطرية بدرجات حرارية مكانية متغيّرة.",
+        "body": [],
+        "slug": "luxury-arabic-fragrance-house"
+      },
+      "en": {
+        "title": "SUHAD — Contemporary Arabic Fragrance House",
+        "summary": "Bilingual sensory digital flagship for a concept Arabic fragrance house built around a 4-phase smoked-glass hero, spatial TOP-to-BASE olfactory temperature chambers, and macro bottle studies.",
+        "body": [],
+        "slug": "luxury-arabic-fragrance-house"
+      }
+    },
+    "lp-04": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "وَقْد — محمصة قهوة مختصة",
+        "summary": "تجربة رقمية تصوّرية ثنائية اللغة لمحمصة قهوة مختصة تنطلق من استخلاص الكريمة في الفخار الداكن وتتبع منحنى التحميص الحراري ومعايرة الاستخلاص بدون قوالب بنّية متكررة.",
+        "body": [],
+        "slug": "specialty-coffee-brand"
+      },
+      "en": {
+        "title": "WAQD — Specialty Coffee Roastery",
+        "summary": "Bilingual specialty coffee roastery concept built around charcoal stoneware espresso extraction, a 4-stage interactive green-to-development Roast Curve, and a live Brew Calibration bench free of beige café clichés.",
+        "body": [],
+        "slug": "specialty-coffee-brand"
+      }
+    },
+    "lp-05": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "مَتْن — استوديو العمارة الداخلية والأثاث النحتي",
+        "summary": "تجربة رقمية تصوّرية ثنائية اللغة لعمارة المكان والأثاث المنحوت تجمع الحجر الجيري والبلوط المدخّن والكتّان الخام عبر 11 لوحة استوديو ومبدّل خامات حيّ.",
+        "body": [],
+        "slug": "interior-furniture-studio"
+      },
+      "en": {
+        "title": "MATN — Interior Architecture & Sculpted Objects",
+        "summary": "Bilingual architectural monograph and bespoke object studio pairing honed limestone, wire-brushed smoked oak, and Belgian linen across a live polarity-shifting Material Library, walkthrough parallax, and 3-view monolith inspector.",
+        "body": [],
+        "slug": "interior-furniture-studio"
+      }
+    },
+    "lp-06": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "نَبْر M1 — وحدة صوتية مكتبية",
+        "summary": "تجربة إطلاق صناعية ثنائية اللغة لوحدة صوتية مكتبية أحادية الكتلة، مبنية بـ 10 لقطات استوديو متناسقة، ومفكّك طبقات ثلاثي الأبعاد، وخريطة انتشار صوتي، ومختبر خامات تفاعلي.",
+        "body": [],
+        "slug": "premium-technology-product"
+      },
+      "en": {
+        "title": "NABR M1 — Acoustic Desk Monitor",
+        "summary": "Completed bilingual industrial-hardware launch featuring 10 cohesive studio renders, a CSS 3D Exploded Layer Scrubber, SVG Acoustic Field Switch, and Material Specimen Inspector.",
+        "body": [],
+        "slug": "premium-technology-product"
+      }
+    },
+    "st-01": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "مكث للعود",
+        "summary": "متجر إلكتروني سعودي حقيقي متخصص في العود والعطور على منصة سلة، موثّق بلقطات حية لسطح المكتب والجوال.",
+        "body": [],
+        "slug": "mukth-oud"
+      },
+      "en": {
+        "title": "Mukth Oud",
+        "summary": "Real Saudi oud and fragrance Salla storefront audited and captured live across desktop and mobile.",
+        "body": [],
+        "slug": "mukth-oud"
+      }
+    },
+    "st-02": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "متجر تــوب",
+        "summary": "متجر أزياء وفساتين حقيقي مبني على ووردبريس ووكومرس وإليمنتور على نطاق velvets.style.",
+        "body": [],
+        "slug": "top-store"
+      },
+      "en": {
+        "title": "TOP Store",
+        "summary": "Real Saudi womenswear and evening dress storefront on velvets.style powered by WordPress, WooCommerce, and Elementor.",
+        "body": [],
+        "slug": "top-store"
+      }
+    },
+    "st-04": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "متجر السرية للسيارات",
+        "summary": "متجر سعودي حقيقي لإكسسوارات وإضاءات السيارات مبني على سلة بثيم رائد وهوية ورقية فاتحة.",
+        "body": [],
+        "slug": "al-siriya-automotive"
+      },
+      "en": {
+        "title": "Al-Siriya Automotive Store",
+        "summary": "Real Saudi automotive lighting and accessories store built on Salla Raed theme with a light architectural palette.",
+        "body": [],
+        "slug": "al-siriya-automotive"
+      }
+    },
+    "perfume-solith": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "سوليث — عطر نيش معماري فاخر",
+        "summary": "توجيه بصري وتصوير منتجات تجاري لعطر النيش المعماري المفهومي سوليث (SOLITH)، يجمع بين الزجاج المدخن الثقيل وحجر البازلت البركاني وإضاءة الترافرتين الهندسية.",
+        "body": [],
+        "slug": "solith-luxury-perfume"
+      },
+      "en": {
+        "title": "SOLITH — Architectural Niche Perfume",
+        "summary": "Concept product visual direction for SOLITH, an architectural niche extrait de parfum defined by smoked optical glass, raw volcanic basalt, and directional travertine light caustics.",
+        "body": [],
+        "slug": "solith-luxury-perfume"
+      }
+    },
+    "headphones-koma-a1": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "كوما A1 — سماعات رأس صوتية مرجعية",
+        "summary": "توجيه بصري وتصوير صناعي لسماعات الرأس المفهومية كوما A1 (KOMA A1)، يبرز دقة التيتانيوم المصنفر ونسيج الصوت الإسكندنافي وإضاءة الاستوديو الشمالية الهادئة.",
+        "body": [],
+        "slug": "koma-a1-premium-headphones"
+      },
+      "en": {
+        "title": "KOMA A1 — Acoustic Reference Headphones",
+        "summary": "Industrial-design visual direction for KOMA A1, an original over-ear reference headphone study defined by bead-blasted titanium, woven acoustic textile, and cool northern studio light.",
+        "body": [],
+        "slug": "koma-a1-premium-headphones"
+      }
+    },
+    "sneaker-vectra-09": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "فيكترا 09 — حذاء رياضي تقني نحتي",
+        "summary": "توجيه بصري وتصوير أحذية معاصر لحذاء فيكترا 09 (VECTRA 09) المفهومي، يجمع بين النعل النحتي المجزأ والشمواه الرملي والشبك التقني في بيئة خرسانية صناعية.",
+        "body": [],
+        "slug": "vectra-09-premium-sneaker"
+      },
+      "en": {
+        "title": "VECTRA 09 — Sculptural Technical Runner",
+        "summary": "Contemporary footwear art direction for VECTRA 09, an original sculptural runner uniting cantilevered sole architecture, raw sand suede, ballistic mesh, and industrial brutalist staging.",
+        "body": [],
+        "slug": "vectra-09-premium-sneaker"
+      }
+    },
+    "skincare-nura": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "نورا — سيروم نباتي للعناية بالبشرة",
+        "summary": "توجيه بصري هادئ لمستحضرات العناية الفاخرة لسيروم نورا (NURA) المفهومي، يرتكز على شفافية الزجاج المصنفر بلون الميرمية والسيراميك غير المصقول وضوء الصباح الطبيعي.",
+        "body": [],
+        "slug": "nura-botanical-skincare"
+      },
+      "en": {
+        "title": "NURA — Botanical Barrier Serum",
+        "summary": "Refined cosmetic visual direction for NURA, a conceptual botanical serum built around frosted celadon translucency, unglazed ceramic staging, and quiet morning shadow play.",
+        "body": [],
+        "slug": "nura-botanical-skincare"
+      }
+    },
+    "watch-verne": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "فيرن — ساعة ميكانيكية فاخرة بدقة معمارية",
+        "summary": "توجيه بصري وتصوير ساعات فاخرة لساعة فيرن (VERNE) الميكانيكية المفهومية من التيتانيوم المصقول وميناء أزرق بروسي ليلي وإضاءة جانبية دقيقة تبرز حرفية الصنع.",
+        "body": [],
+        "slug": "verne-luxury-watch"
+      },
+      "en": {
+        "title": "VERNE — Minimalist Mechanical Chronometer",
+        "summary": "Low-key horological product direction for VERNE, an original Grade-5 titanium mechanical watch study showcasing precision casework, faceted rhodium hands, and dramatic grazing studio light.",
+        "body": [],
+        "slug": "verne-luxury-watch"
+      }
+    },
+    "ad-perfume": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان عطر فاخر",
+        "summary": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (7.93 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+        "body": [],
+        "slug": "ad-perfume"
+      },
+      "en": {
+        "title": "Luxury Fragrance Commercial",
+        "summary": "Vertical commercial reel (7.93s) directed for social feeds with focused product framing and pacing.",
+        "body": [],
+        "slug": "ad-perfume"
+      }
+    },
+    "ad-watch": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان ساعة فاخرة",
+        "summary": "إعلان عمودي قصير (12 ثانية) لساعة فاخرة — نفّذ أحمد الإخراج البصري وتوزيع الضوء المعدني على المينا مع قطع متزامن لإبراز الحرفية في أول ثانيتين.",
+        "body": [],
+        "slug": "ad-watch"
+      },
+      "en": {
+        "title": "Luxury Watch Commercial",
+        "summary": "12-second vertical commercial for a luxury timepiece — directed by Ahmed with specular dial lighting, tight bezel framing, and rhythmic cuts built to hold feed attention.",
+        "body": [],
+        "slug": "ad-watch"
+      }
+    },
+    "ad-headphones": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان سماعات تقنية",
+        "summary": "إعلان تقني عمودي (12 ثانية) لسماعات رأس — تولّى أحمد تصميم حركة الكاميرا وإبراز خامة المعدن والوسائد بخطوط ضوء سريعة تناسب إطلاق منتجات الصوت.",
+        "body": [],
+        "slug": "ad-headphones"
+      },
+      "en": {
+        "title": "Headphones Tech Commercial",
+        "summary": "12-second vertical tech ad for over-ear headphones — Ahmed crafted rim-lit material close-ups and crisp motion transitions tuned for audio product launches.",
+        "body": [],
+        "slug": "ad-headphones"
+      }
+    },
+    "ad-shemagh": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان شماغ",
+        "summary": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (23.2 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+        "body": [],
+        "slug": "ad-shemagh"
+      },
+      "en": {
+        "title": "Shemagh Product Reel",
+        "summary": "Vertical commercial reel (23.2s) directed for social feeds with focused product framing and pacing.",
+        "body": [],
+        "slug": "ad-shemagh"
+      }
+    },
+    "ad-burger": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان برجر",
+        "summary": "إعلان طعام شهي عمودي (12 ثانية) لوجبة برجر — أخرج أحمد تتابع اللقطات القريبة وتدرج الحرارة البصرية مع إيقاع سريع يبرز الطبقات والملمس مباشرة.",
+        "body": [],
+        "slug": "ad-burger"
+      },
+      "en": {
+        "title": "Gourmet Burger Commercial",
+        "summary": "12-second vertical food commercial for a gourmet burger — Ahmed paced macro texture shots, warm specular highlights, and snappy cuts that foreground appetite appeal.",
+        "body": [],
+        "slug": "ad-burger"
+      }
+    },
+    "ad-sneaker": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان حذاء رياضي",
+        "summary": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (7.5 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+        "body": [],
+        "slug": "ad-sneaker"
+      },
+      "en": {
+        "title": "Sneaker Commercial",
+        "summary": "Vertical commercial reel (7.5s) directed for social feeds with focused product framing and pacing.",
+        "body": [],
+        "slug": "ad-sneaker"
+      }
+    },
+    "ad-skincare": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "إعلان عناية بالبشرة",
+        "summary": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (11.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+        "body": [],
+        "slug": "ad-skincare"
+      },
+      "en": {
+        "title": "Skincare Commercial",
+        "summary": "Vertical commercial reel (11.0s) directed for social feeds with focused product framing and pacing.",
+        "body": [],
+        "slug": "ad-skincare"
+      }
+    },
+    "ad-dessert-cup": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "حملة كوب حلى",
+        "summary": "حملة فيديو عمودية (12 ثانية) لكوب حلى — صمّم أحمد انتقالات ناعمة ولقطات تبرز انسيابية الصوص والطبقات لتقديم المنتج بصورة نظيفة على ريلز وتيك توك.",
+        "body": [],
+        "slug": "ad-dessert-cup"
+      },
+      "en": {
+        "title": "Dessert Cup Campaign",
+        "summary": "12-second vertical campaign reel for a layered dessert cup — Ahmed directed smooth reveals and sauce-pour framing tailored for clean mobile feed performance.",
+        "body": [],
+        "slug": "ad-dessert-cup"
+      }
+    },
+    "motion-instagram-social": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "حملة سوشيال موشن",
+        "summary": "عمل موشن جرافيك عمودي (29.5 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+        "body": [],
+        "slug": "motion-instagram-social"
+      },
+      "en": {
+        "title": "Social Campaign Motion",
+        "summary": "Vertical kinetic motion piece (29.5s) pairing typographic rhythm with structured visual pacing.",
+        "body": [],
+        "slug": "motion-instagram-social"
+      }
+    },
+    "motion-digital-identity": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "موشن الهوية الرقمية",
+        "summary": "فيديو موشن جرافيك عمودي (30 ثانية) لشرح الهوية الرقمية — بنى أحمد تسلسل العناوين والرسوم المتحركة بخطوط واضحة وتوقيت مريح يربط عناصر العلامة خطوة بخطوة.",
+        "body": [],
+        "slug": "motion-digital-identity"
+      },
+      "en": {
+        "title": "Digital Identity Motion",
+        "summary": "30-second vertical motion piece explaining digital identity — Ahmed choreographed clean Arabic-safe typography and modular graphic transitions linking brand elements clearly.",
+        "body": [],
+        "slug": "motion-digital-identity"
+      }
+    },
+    "motion-furniture-moving": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "موشن نقل الأثاث",
+        "summary": "فيديو موشن جرافيك عمودي (30 ثانية) لخدمة نقل الأثاث — رتّب أحمد مراحل الحجز والتغليف والنقل بأيقونات واضحة وإيقاع سريع يسهّل فهم الخدمة والطلب الفوري.",
+        "body": [],
+        "slug": "motion-furniture-moving"
+      },
+      "en": {
+        "title": "Furniture Moving Motion",
+        "summary": "30-second vertical explainer for a furniture-moving service — Ahmed structured booking, packing, and delivery steps with crisp iconography built for immediate mobile clarity.",
+        "body": [],
+        "slug": "motion-furniture-moving"
+      }
+    },
+    "motion-salla-store": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "موشن تصميم متجر إلكتروني",
+        "summary": "عمل موشن جرافيك عمودي (17.8 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+        "body": [],
+        "slug": "motion-salla-store"
+      },
+      "en": {
+        "title": "E-commerce Store Kinetic Motion",
+        "summary": "Vertical kinetic motion piece (17.8s) pairing typographic rhythm with structured visual pacing.",
+        "body": [],
+        "slug": "motion-salla-store"
+      }
+    },
+    "motion-chatgpt-plus": {
+      "categoryIds": [],
+      "categorySlugs": [],
+      "ar": {
+        "title": "موشن ترويجي لخدمة ChatGPT Plus",
+        "summary": "عمل موشن جرافيك عمودي (20.2 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+        "body": [],
+        "slug": "motion-chatgpt-plus"
+      },
+      "en": {
+        "title": "ChatGPT Plus Promotional Motion",
+        "summary": "Vertical kinetic motion piece (20.2s) pairing typographic rhythm with structured visual pacing.",
+        "body": [],
+        "slug": "motion-chatgpt-plus"
+      }
+    }
+  },
+  "serviceOverrides": {
+    "svc-salla-store-design": {
+      "ar": {
+        "slug": "salla-store-design",
+        "title": "تصميم متجر سلة جاهز للبيع على الجوال",
+        "shortName": "تصميم متجر سلة",
+        "description": "تأسيس وتجهيز واجهة متجر سلة واضحة وسريعة على الجوال مع ملكية كاملة للحساب وفصل رسوم المنصة عن أجر التصميم.",
+        "heroLead": "تأسيس وتجهيز واجهة متجر سلة واضحة وسريعة على الجوال مع ملكية كاملة للحساب وفصل رسوم المنصة عن أجر التصميم.",
+        "ctaText": "ابدأ متجري في سلة",
+        "whatsappDraft": "مرحباً أحمد، أرغب في تصميم متجر سلة جديد. هذا نوع نشاطي:",
+        "body": [],
+        "offer": null
+      },
+      "en": {
+        "slug": "salla-store-design",
+        "title": "Mobile-First Salla Store Design",
+        "shortName": "Salla Store Design",
+        "description": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
+        "heroLead": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
+        "ctaText": "Discuss my storefront",
+        "whatsappDraft": "Hi Ahmed, I want to launch a new Salla storefront. Here is my business:",
+        "body": [],
+        "offer": null
+      }
+    },
+    "svc-salla-store-redesign": {
+      "ar": {
+        "slug": "salla-store-redesign",
+        "title": "إعادة تصميم متجر سلة",
+        "shortName": "إعادة تصميم سلة",
+        "description": "عندك متجر سلة وتبي ترتّب واجهته؟ نعيد تنظيم التسلسل البصري وتصفح المنتجات على الجوال لتسهيل وصول العميل للطلب دون إرباك.",
+        "heroLead": "عندك متجر سلة وتبي ترتّب واجهته؟ نعيد تنظيم التسلسل البصري وتصفح المنتجات على الجوال لتسهيل وصول العميل للطلب دون إرباك.",
+        "ctaText": "أرسل رابط متجري لأحمد",
+        "whatsappDraft": "مرحباً أحمد، عندي متجر سلة وأرغب في ترتيب واجهته وإعادة تصميمه. (يمكنني إرسال الرابط هنا اختيارياً)",
+        "body": [],
+        "offer": null
+      },
+      "en": {
+        "slug": "salla-store-redesign",
+        "title": "Arabic RTL Storefront Redesign",
+        "shortName": "Storefront Redesign",
+        "description": "A storefront that works in Arabic and English. Fix cramped mobile layouts, broken RTL hierarchy, and unclear purchase paths without losing your existing data.",
+        "heroLead": "A storefront that works in Arabic and English. Fix cramped mobile layouts, broken RTL hierarchy, and unclear purchase paths without losing your existing data.",
+        "ctaText": "Discuss my storefront",
+        "whatsappDraft": "Hi Ahmed, I want to redesign my existing Salla/Arabic RTL storefront. URL (optional):",
+        "body": [],
+        "offer": null
+      }
+    },
+    "svc-product-launch-video": {
+      "ar": {
+        "slug": "product-launch-video",
+        "title": "فيديو إعلاني لمنتج وإطلاق حملات",
+        "shortName": "فيديو إعلاني لمنتج",
+        "description": "إنتاج فيديو إعلاني ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ مع تسليم جاهز للنشر على إنستغرام وتيك توك.",
+        "heroLead": "إنتاج فيديو إعلاني ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ مع تسليم جاهز للنشر على إنستغرام وتيك توك.",
+        "ctaText": "اطلب فيديو لمنتجي",
+        "whatsappDraft": "مرحباً أحمد، أرغب في فيديو إعلاني لمنتجي بمقاس ريلز. نوع المنتج:",
+        "body": [],
+        "offer": null
+      },
+      "en": {
+        "slug": "product-launch-video",
+        "title": "Product Launch & Ad Video",
+        "shortName": "Product Launch Video",
+        "description": "High-clarity vertical (9:16) and widescreen (16:9) product launch videos engineered to showcase craft and product value in the opening seconds.",
+        "heroLead": "High-clarity vertical (9:16) and widescreen (16:9) product launch videos engineered to showcase craft and product value in the opening seconds.",
+        "ctaText": "Request a launch video",
+        "whatsappDraft": "Hi Ahmed, I would like to discuss a product launch video. Product category:",
+        "body": [],
+        "offer": null
+      }
+    }
+  },
+  "campaigns": [],
+  "seoBriefs": [
+    {
+      "entity_id": "0d20fda5-6738-4756-96f9-a5d4c24ac41a",
+      "locale": "ar",
+      "primary_intent": "نموذج web",
+      "canonical_path": "/ar/work/saudi-luxury-tailor/",
+      "seo_title": "دار القياس — مشغل خياطة رجالية فاخرة",
+      "seo_description": "تجربة رقمية ثنائية اللغة لدار خياطة سعودية فاخرة تركز على خامات الصوف والحرير، دقة القص، وأناقة المجلس الخاص.",
+      "indexable": true
+    },
+    {
+      "entity_id": "0d20fda5-6738-4756-96f9-a5d4c24ac41a",
+      "locale": "en",
+      "primary_intent": "web case study",
+      "canonical_path": "/en/work/saudi-luxury-tailor/",
+      "seo_title": "Dar Al-Qiyas — Saudi Bespoke Tailoring Atelier",
+      "seo_description": "Bilingual digital flagship for a Saudi bespoke menswear atelier highlighting wool-silk textiles, anatomical cut precision, and private lounge hospitality.",
+      "indexable": true
+    },
+    {
+      "entity_id": "e69f615b-68b5-4731-9456-db7dc2ed0fa0",
+      "locale": "ar",
+      "primary_intent": "نموذج web",
+      "canonical_path": "/ar/work/premium-automotive-workshop/",
+      "seo_title": "مِحور للأداء — ورشة هندسة وضبط السيارات",
+      "seo_description": "تجربة هندسية ثنائية اللغة لورشة أداء سيارات فاخرة تفتح بضوء الخرسانة النهاري وتغوص في مختبر أشعة CAD ومسارات الورشة الأفقية ومنحنيات الداينو.",
+      "indexable": true
+    },
+    {
+      "entity_id": "e69f615b-68b5-4731-9456-db7dc2ed0fa0",
+      "locale": "en",
+      "primary_intent": "web case study",
+      "canonical_path": "/en/work/premium-automotive-workshop/",
+      "seo_title": "MIHWAR PERFORMANCE — Motorsport Engineering & Dyno Lab",
+      "seo_description": "Bilingual motorsport engineering flagship pairing a sunlit honed-concrete bay hero with an interactive Photoreal-to-CAD X-Ray brake caliper, horizontal 4-b",
+      "indexable": true
+    },
+    {
+      "entity_id": "223e9d2d-2c8e-4eb1-bf36-0ce72c333255",
+      "locale": "ar",
+      "primary_intent": "نموذج web",
+      "canonical_path": "/ar/work/luxury-arabic-fragrance-house/",
+      "seo_title": "سُهاد — دار عطور عربية فاخرة",
+      "seo_description": "تجربة رقمية حسّية ثنائية اللغة لدار عطور عربية تصوّرية تبدأ بافتتاحية انكسار الضوء عبر الزجاج العنبري وتتنقّل بين ثلاثة فصول عطرية بدرجات حرارية مكانية متغ",
+      "indexable": true
+    },
+    {
+      "entity_id": "223e9d2d-2c8e-4eb1-bf36-0ce72c333255",
+      "locale": "en",
+      "primary_intent": "web case study",
+      "canonical_path": "/en/work/luxury-arabic-fragrance-house/",
+      "seo_title": "SUHAD — Contemporary Arabic Fragrance House",
+      "seo_description": "Bilingual sensory digital flagship for a concept Arabic fragrance house built around a 4-phase smoked-glass hero, spatial TOP-to-BASE olfactory temperature",
+      "indexable": true
+    },
+    {
+      "entity_id": "8d08722e-39b0-4c89-9b3e-232c885f9328",
+      "locale": "ar",
+      "primary_intent": "نموذج web",
+      "canonical_path": "/ar/work/specialty-coffee-brand/",
+      "seo_title": "وَقْد — محمصة قهوة مختصة",
+      "seo_description": "تجربة رقمية تصوّرية ثنائية اللغة لمحمصة قهوة مختصة تنطلق من استخلاص الكريمة في الفخار الداكن وتتبع منحنى التحميص الحراري ومعايرة الاستخلاص بدون قوالب بنّية",
+      "indexable": true
+    },
+    {
+      "entity_id": "8d08722e-39b0-4c89-9b3e-232c885f9328",
+      "locale": "en",
+      "primary_intent": "web case study",
+      "canonical_path": "/en/work/specialty-coffee-brand/",
+      "seo_title": "WAQD — Specialty Coffee Roastery",
+      "seo_description": "Bilingual specialty coffee roastery concept built around charcoal stoneware espresso extraction, a 4-stage interactive green-to-development Roast Curve, an",
+      "indexable": true
+    },
+    {
+      "entity_id": "11b678e6-99f6-4138-8515-418f455bbef4",
+      "locale": "ar",
+      "primary_intent": "نموذج web",
+      "canonical_path": "/ar/work/interior-furniture-studio/",
+      "seo_title": "مَتْن — استوديو العمارة الداخلية والأثاث النحتي",
+      "seo_description": "تجربة رقمية تصوّرية ثنائية اللغة لعمارة المكان والأثاث المنحوت تجمع الحجر الجيري والبلوط المدخّن والكتّان الخام عبر 11 لوحة استوديو ومبدّل خامات حيّ.",
+      "indexable": true
+    },
+    {
+      "entity_id": "11b678e6-99f6-4138-8515-418f455bbef4",
+      "locale": "en",
+      "primary_intent": "web case study",
+      "canonical_path": "/en/work/interior-furniture-studio/",
+      "seo_title": "MATN — Interior Architecture & Sculpted Objects",
+      "seo_description": "Bilingual architectural monograph and bespoke object studio pairing honed limestone, wire-brushed smoked oak, and Belgian linen across a live polarity-shif",
+      "indexable": true
+    },
+    {
+      "entity_id": "fa8c5a9e-9e51-40dc-808f-a074a282adb7",
+      "locale": "ar",
+      "primary_intent": "نموذج web",
+      "canonical_path": "/ar/work/premium-technology-product/",
+      "seo_title": "نَبْر M1 — وحدة صوتية مكتبية",
+      "seo_description": "تجربة إطلاق صناعية ثنائية اللغة لوحدة صوتية مكتبية أحادية الكتلة، مبنية بـ 10 لقطات استوديو متناسقة، ومفكّك طبقات ثلاثي الأبعاد، وخريطة انتشار صوتي، ومختبر",
+      "indexable": true
+    },
+    {
+      "entity_id": "fa8c5a9e-9e51-40dc-808f-a074a282adb7",
+      "locale": "en",
+      "primary_intent": "web case study",
+      "canonical_path": "/en/work/premium-technology-product/",
+      "seo_title": "NABR M1 — Acoustic Desk Monitor",
+      "seo_description": "Completed bilingual industrial-hardware launch featuring 10 cohesive studio renders, a CSS 3D Exploded Layer Scrubber, SVG Acoustic Field Switch, and Mater",
+      "indexable": true
+    },
+    {
+      "entity_id": "9064b180-39f7-4a85-967f-505ad2709c99",
+      "locale": "ar",
+      "primary_intent": "نموذج stores",
+      "canonical_path": "/ar/work/mukth-oud/",
+      "seo_title": "مكث للعود",
+      "seo_description": "متجر إلكتروني سعودي حقيقي متخصص في العود والعطور على منصة سلة، موثّق بلقطات حية لسطح المكتب والجوال.",
+      "indexable": true
+    },
+    {
+      "entity_id": "9064b180-39f7-4a85-967f-505ad2709c99",
+      "locale": "en",
+      "primary_intent": "stores case study",
+      "canonical_path": "/en/work/mukth-oud/",
+      "seo_title": "Mukth Oud",
+      "seo_description": "Real Saudi oud and fragrance Salla storefront audited and captured live across desktop and mobile.",
+      "indexable": true
+    },
+    {
+      "entity_id": "8b3d728e-4e8a-4200-852e-6fe88d9ddd23",
+      "locale": "ar",
+      "primary_intent": "نموذج stores",
+      "canonical_path": "/ar/work/top-store/",
+      "seo_title": "متجر تــوب",
+      "seo_description": "متجر أزياء وفساتين حقيقي مبني على ووردبريس ووكومرس وإليمنتور على نطاق velvets.style.",
+      "indexable": true
+    },
+    {
+      "entity_id": "8b3d728e-4e8a-4200-852e-6fe88d9ddd23",
+      "locale": "en",
+      "primary_intent": "stores case study",
+      "canonical_path": "/en/work/top-store/",
+      "seo_title": "TOP Store",
+      "seo_description": "Real Saudi womenswear and evening dress storefront on velvets.style powered by WordPress, WooCommerce, and Elementor.",
+      "indexable": true
+    },
+    {
+      "entity_id": "75b4c199-8b8a-40f8-a71e-9136f2cd4d1b",
+      "locale": "ar",
+      "primary_intent": "نموذج stores",
+      "canonical_path": "/ar/work/al-siriya-automotive/",
+      "seo_title": "متجر السرية للسيارات",
+      "seo_description": "متجر سعودي حقيقي لإكسسوارات وإضاءات السيارات مبني على سلة بثيم رائد وهوية ورقية فاتحة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "75b4c199-8b8a-40f8-a71e-9136f2cd4d1b",
+      "locale": "en",
+      "primary_intent": "stores case study",
+      "canonical_path": "/en/work/al-siriya-automotive/",
+      "seo_title": "Al-Siriya Automotive Store",
+      "seo_description": "Real Saudi automotive lighting and accessories store built on Salla Raed theme with a light architectural palette.",
+      "indexable": true
+    },
+    {
+      "entity_id": "9a23c912-5bbd-423e-ba48-20a09f377991",
+      "locale": "ar",
+      "primary_intent": "نموذج product-visuals",
+      "canonical_path": "/ar/work/solith-luxury-perfume/",
+      "seo_title": "سوليث — عطر نيش معماري فاخر",
+      "seo_description": "توجيه بصري وتصوير منتجات تجاري لعطر النيش المعماري المفهومي سوليث (SOLITH)، يجمع بين الزجاج المدخن الثقيل وحجر البازلت البركاني وإضاءة الترافرتين الهندسية.",
+      "indexable": true
+    },
+    {
+      "entity_id": "9a23c912-5bbd-423e-ba48-20a09f377991",
+      "locale": "en",
+      "primary_intent": "product-visuals case study",
+      "canonical_path": "/en/work/solith-luxury-perfume/",
+      "seo_title": "SOLITH — Architectural Niche Perfume",
+      "seo_description": "Concept product visual direction for SOLITH, an architectural niche extrait de parfum defined by smoked optical glass, raw volcanic basalt, and directional",
+      "indexable": true
+    },
+    {
+      "entity_id": "439916f4-5698-45bc-9d80-3359763af2c6",
+      "locale": "ar",
+      "primary_intent": "نموذج product-visuals",
+      "canonical_path": "/ar/work/koma-a1-premium-headphones/",
+      "seo_title": "كوما A1 — سماعات رأس صوتية مرجعية",
+      "seo_description": "توجيه بصري وتصوير صناعي لسماعات الرأس المفهومية كوما A1 (KOMA A1)، يبرز دقة التيتانيوم المصنفر ونسيج الصوت الإسكندنافي وإضاءة الاستوديو الشمالية الهادئة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "439916f4-5698-45bc-9d80-3359763af2c6",
+      "locale": "en",
+      "primary_intent": "product-visuals case study",
+      "canonical_path": "/en/work/koma-a1-premium-headphones/",
+      "seo_title": "KOMA A1 — Acoustic Reference Headphones",
+      "seo_description": "Industrial-design visual direction for KOMA A1, an original over-ear reference headphone study defined by bead-blasted titanium, woven acoustic textile, an",
+      "indexable": true
+    },
+    {
+      "entity_id": "36cc3141-d633-4252-9bb6-d4f5ef08ecc2",
+      "locale": "ar",
+      "primary_intent": "نموذج product-visuals",
+      "canonical_path": "/ar/work/vectra-09-premium-sneaker/",
+      "seo_title": "فيكترا 09 — حذاء رياضي تقني نحتي",
+      "seo_description": "توجيه بصري وتصوير أحذية معاصر لحذاء فيكترا 09 (VECTRA 09) المفهومي، يجمع بين النعل النحتي المجزأ والشمواه الرملي والشبك التقني في بيئة خرسانية صناعية.",
+      "indexable": true
+    },
+    {
+      "entity_id": "36cc3141-d633-4252-9bb6-d4f5ef08ecc2",
+      "locale": "en",
+      "primary_intent": "product-visuals case study",
+      "canonical_path": "/en/work/vectra-09-premium-sneaker/",
+      "seo_title": "VECTRA 09 — Sculptural Technical Runner",
+      "seo_description": "Contemporary footwear art direction for VECTRA 09, an original sculptural runner uniting cantilevered sole architecture, raw sand suede, ballistic mesh, an",
+      "indexable": true
+    },
+    {
+      "entity_id": "05c744a6-da23-4353-9638-fe60f5350eee",
+      "locale": "ar",
+      "primary_intent": "نموذج product-visuals",
+      "canonical_path": "/ar/work/nura-botanical-skincare/",
+      "seo_title": "نورا — سيروم نباتي للعناية بالبشرة",
+      "seo_description": "توجيه بصري هادئ لمستحضرات العناية الفاخرة لسيروم نورا (NURA) المفهومي، يرتكز على شفافية الزجاج المصنفر بلون الميرمية والسيراميك غير المصقول وضوء الصباح الط",
+      "indexable": true
+    },
+    {
+      "entity_id": "05c744a6-da23-4353-9638-fe60f5350eee",
+      "locale": "en",
+      "primary_intent": "product-visuals case study",
+      "canonical_path": "/en/work/nura-botanical-skincare/",
+      "seo_title": "NURA — Botanical Barrier Serum",
+      "seo_description": "Refined cosmetic visual direction for NURA, a conceptual botanical serum built around frosted celadon translucency, unglazed ceramic staging, and quiet mor",
+      "indexable": true
+    },
+    {
+      "entity_id": "0836a2b9-7636-4061-80e7-da7b20aeb1ec",
+      "locale": "ar",
+      "primary_intent": "نموذج product-visuals",
+      "canonical_path": "/ar/work/verne-luxury-watch/",
+      "seo_title": "فيرن — ساعة ميكانيكية فاخرة بدقة معمارية",
+      "seo_description": "توجيه بصري وتصوير ساعات فاخرة لساعة فيرن (VERNE) الميكانيكية المفهومية من التيتانيوم المصقول وميناء أزرق بروسي ليلي وإضاءة جانبية دقيقة تبرز حرفية الصنع.",
+      "indexable": true
+    },
+    {
+      "entity_id": "0836a2b9-7636-4061-80e7-da7b20aeb1ec",
+      "locale": "en",
+      "primary_intent": "product-visuals case study",
+      "canonical_path": "/en/work/verne-luxury-watch/",
+      "seo_title": "VERNE — Minimalist Mechanical Chronometer",
+      "seo_description": "Low-key horological product direction for VERNE, an original Grade-5 titanium mechanical watch study showcasing precision casework, faceted rhodium hands, ",
+      "indexable": true
+    },
+    {
+      "entity_id": "92711857-e6e5-4d45-982d-76667cc30d33",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-perfume/",
+      "seo_title": "إعلان عطر فاخر",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (7.93 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "92711857-e6e5-4d45-982d-76667cc30d33",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-perfume/",
+      "seo_title": "Luxury Fragrance Commercial",
+      "seo_description": "Vertical commercial reel (7.93s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "738ca20d-4d46-4cd1-88d8-d6304afeb550",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-watch/",
+      "seo_title": "إعلان ساعة فاخرة",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "738ca20d-4d46-4cd1-88d8-d6304afeb550",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-watch/",
+      "seo_title": "Luxury Watch Commercial",
+      "seo_description": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "b292fbfe-6c93-4dc5-a81d-f994d522995c",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-headphones/",
+      "seo_title": "إعلان سماعات تقنية",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "b292fbfe-6c93-4dc5-a81d-f994d522995c",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-headphones/",
+      "seo_title": "Headphones Tech Commercial",
+      "seo_description": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "26a1c2db-434a-46fe-aeb6-78eb6f637976",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-shemagh/",
+      "seo_title": "إعلان شماغ",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (23.2 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "26a1c2db-434a-46fe-aeb6-78eb6f637976",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-shemagh/",
+      "seo_title": "Shemagh Product Reel",
+      "seo_description": "Vertical commercial reel (23.2s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "f283a555-4611-412f-8fbf-988fd79b1595",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-burger/",
+      "seo_title": "إعلان برجر",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "f283a555-4611-412f-8fbf-988fd79b1595",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-burger/",
+      "seo_title": "Gourmet Burger Commercial",
+      "seo_description": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "7dbb6a53-fe9d-4202-a496-854cb698efbf",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-sneaker/",
+      "seo_title": "إعلان حذاء رياضي",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (7.5 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "7dbb6a53-fe9d-4202-a496-854cb698efbf",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-sneaker/",
+      "seo_title": "Sneaker Commercial",
+      "seo_description": "Vertical commercial reel (7.5s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "47673733-2438-4373-9064-f37d02085dc6",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-skincare/",
+      "seo_title": "إعلان عناية بالبشرة",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (11.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "47673733-2438-4373-9064-f37d02085dc6",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-skincare/",
+      "seo_title": "Skincare Commercial",
+      "seo_description": "Vertical commercial reel (11.0s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "34a60027-f8e2-4a0d-894f-43573925dbec",
+      "locale": "ar",
+      "primary_intent": "نموذج advertising",
+      "canonical_path": "/ar/work/ad-dessert-cup/",
+      "seo_title": "حملة كوب حلى",
+      "seo_description": "إعلان مرئي عمودي موجه للمنصات الاجتماعية (12.0 ثانية) يركز على إبراز المنتج وإيقاع اللقطة.",
+      "indexable": true
+    },
+    {
+      "entity_id": "34a60027-f8e2-4a0d-894f-43573925dbec",
+      "locale": "en",
+      "primary_intent": "advertising case study",
+      "canonical_path": "/en/work/ad-dessert-cup/",
+      "seo_title": "Dessert Cup Campaign",
+      "seo_description": "Vertical commercial reel (12.0s) directed for social feeds with focused product framing and pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "2c39b977-6cc6-4990-93cf-92376c7a0950",
+      "locale": "ar",
+      "primary_intent": "نموذج motion",
+      "canonical_path": "/ar/work/motion-instagram-social/",
+      "seo_title": "حملة سوشيال موشن",
+      "seo_description": "عمل موشن جرافيك عمودي (29.5 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "indexable": true
+    },
+    {
+      "entity_id": "2c39b977-6cc6-4990-93cf-92376c7a0950",
+      "locale": "en",
+      "primary_intent": "motion case study",
+      "canonical_path": "/en/work/motion-instagram-social/",
+      "seo_title": "Social Campaign Motion",
+      "seo_description": "Vertical kinetic motion piece (29.5s) pairing typographic rhythm with structured visual pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "c50972c7-249b-4c1f-a5fe-d2a44da66082",
+      "locale": "ar",
+      "primary_intent": "نموذج motion",
+      "canonical_path": "/ar/work/motion-digital-identity/",
+      "seo_title": "موشن الهوية الرقمية",
+      "seo_description": "عمل موشن جرافيك عمودي (30.0 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "indexable": true
+    },
+    {
+      "entity_id": "c50972c7-249b-4c1f-a5fe-d2a44da66082",
+      "locale": "en",
+      "primary_intent": "motion case study",
+      "canonical_path": "/en/work/motion-digital-identity/",
+      "seo_title": "Digital Identity Motion",
+      "seo_description": "Vertical kinetic motion piece (30.0s) pairing typographic rhythm with structured visual pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "72160f68-d5d1-4f30-ba4e-264f7cc2ed5f",
+      "locale": "ar",
+      "primary_intent": "نموذج motion",
+      "canonical_path": "/ar/work/motion-furniture-moving/",
+      "seo_title": "موشن نقل الأثاث",
+      "seo_description": "عمل موشن جرافيك عمودي (30.0 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "indexable": true
+    },
+    {
+      "entity_id": "72160f68-d5d1-4f30-ba4e-264f7cc2ed5f",
+      "locale": "en",
+      "primary_intent": "motion case study",
+      "canonical_path": "/en/work/motion-furniture-moving/",
+      "seo_title": "Furniture Moving Motion",
+      "seo_description": "Vertical kinetic motion piece (30.0s) pairing typographic rhythm with structured visual pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "41b98d4f-f1e0-4577-9bce-dc765b3d5688",
+      "locale": "ar",
+      "primary_intent": "نموذج motion",
+      "canonical_path": "/ar/work/motion-salla-store/",
+      "seo_title": "موشن تصميم متجر إلكتروني",
+      "seo_description": "عمل موشن جرافيك عمودي (17.8 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "indexable": true
+    },
+    {
+      "entity_id": "41b98d4f-f1e0-4577-9bce-dc765b3d5688",
+      "locale": "en",
+      "primary_intent": "motion case study",
+      "canonical_path": "/en/work/motion-salla-store/",
+      "seo_title": "E-commerce Store Kinetic Motion",
+      "seo_description": "Vertical kinetic motion piece (17.8s) pairing typographic rhythm with structured visual pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "2dc3ccfe-0e31-48d2-96b6-ea8a4b4656ae",
+      "locale": "ar",
+      "primary_intent": "نموذج motion",
+      "canonical_path": "/ar/work/motion-chatgpt-plus/",
+      "seo_title": "موشن ترويجي لخدمة ChatGPT Plus",
+      "seo_description": "عمل موشن جرافيك عمودي (20.2 ثانية) يعتمد على حركة النصوص والإيقاع البصري السريع.",
+      "indexable": true
+    },
+    {
+      "entity_id": "2dc3ccfe-0e31-48d2-96b6-ea8a4b4656ae",
+      "locale": "en",
+      "primary_intent": "motion case study",
+      "canonical_path": "/en/work/motion-chatgpt-plus/",
+      "seo_title": "ChatGPT Plus Promotional Motion",
+      "seo_description": "Vertical kinetic motion piece (20.2s) pairing typographic rhythm with structured visual pacing.",
+      "indexable": true
+    },
+    {
+      "entity_id": "6050a850-c0eb-4492-ac62-b29ae61490d1",
+      "locale": "ar",
+      "primary_intent": "تصميم متجر سلة",
+      "canonical_path": "/ar/services/salla-store-design/",
+      "seo_title": "تصميم متجر سلة جاهز للبيع على الجوال",
+      "seo_description": "تأسيس وتجهيز واجهة متجر سلة واضحة وسريعة على الجوال مع ملكية كاملة للحساب وفصل رسوم المنصة عن أجر التصميم.",
+      "indexable": true
+    },
+    {
+      "entity_id": "92fe9d53-b3c7-4408-8a7f-e12e89475c8c",
+      "locale": "ar",
+      "primary_intent": "إعادة تصميم متجر سلة",
+      "canonical_path": "/ar/services/salla-store-redesign/",
+      "seo_title": "إعادة تصميم متجر سلة",
+      "seo_description": "عندك متجر سلة وتبي ترتّب واجهته؟ نعيد تنظيم التسلسل البصري وتصفح المنتجات على الجوال لتسهيل وصول العميل للطلب دون إرباك.",
+      "indexable": true
+    },
+    {
+      "entity_id": "92fe9d53-b3c7-4408-8a7f-e12e89475c8c",
+      "locale": "en",
+      "primary_intent": "Arabic RTL storefront redesign",
+      "canonical_path": "/en/services/salla-store-redesign/",
+      "seo_title": "Arabic RTL Storefront Redesign",
+      "seo_description": "A storefront that works in Arabic and English. Fix cramped mobile layouts, broken RTL hierarchy, and unclear purchase paths without losing your existing da",
+      "indexable": true
+    },
+    {
+      "entity_id": "04d12b03-9095-4a8f-b73a-376649703d59",
+      "locale": "ar",
+      "primary_intent": "فيديو إعلاني لمنتج",
+      "canonical_path": "/ar/services/product-launch-video/",
+      "seo_title": "فيديو إعلاني لمنتج وإطلاق حملات",
+      "seo_description": "إنتاج فيديو إعلاني ريلز (9:16) واضح الإيقاع يبرز المنتج خلال أول ثوانٍ مع تسليم جاهز للنشر على إنستغرام وتيك توك.",
+      "indexable": true
+    },
+    {
+      "entity_id": "04d12b03-9095-4a8f-b73a-376649703d59",
+      "locale": "en",
+      "primary_intent": "product launch video",
+      "canonical_path": "/en/services/product-launch-video/",
+      "seo_title": "Product Launch & Ad Video",
+      "seo_description": "High-clarity vertical (9:16) and widescreen (16:9) product launch videos engineered to showcase craft and product value in the opening seconds.",
+      "indexable": true
+    },
+    {
+      "entity_id": "6050a850-c0eb-4492-ac62-b29ae61490d1",
+      "locale": "en",
+      "primary_intent": "bilingual website design",
+      "canonical_path": "/en/services/salla-store-design/",
+      "seo_title": "Mobile-First Salla Store Design",
+      "seo_description": "Structured Salla storefront built for mobile conversion, full client ownership, and clear separation between design fees and platform subscriptions.",
+      "indexable": true
+    }
+  ]
+}
